@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-29 00:07 IST",
+ "generated_at": "2026-11-29 02:02 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 311,
+ "release_scene_clips": 318,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -42,6 +42,46 @@
     "shorts",
     "trending",
     "hinata"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "suzume",
+   "slot": "2026-11-29T06:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261129-0630-suzume",
+   "pillar": "romance",
+   "words": "SUZUME",
+   "scene_types": [
+    "romantic",
+    "emotional",
+    "confession"
+   ],
+   "search_queries": [
+    "SUZUME romantic scene",
+    "SUZUME emotional scene",
+    "SUZUME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "missing_assets": [],
+   "on_release": [
+    "suzume_scene3_h264.mp4"
+   ],
+   "hook": "The door would not stay closed",
+   "title": "The door would not stay closed | Suzume | #edit",
+   "tags": [
+    "suzume",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "suzume"
    ],
    "market": "US/UK"
   },
@@ -178,7 +218,9 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=JKvNlvV6ZW4",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "hellsparadise_scene1_h264.mp4"
+   ],
    "hook": "Gabimaru fights to go home",
    "title": "Gabimaru fights to go home | Hell's Paradise | #edit",
    "tags": [
