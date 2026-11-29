@@ -1,21 +1,20 @@
 {
   "id": "stock-dandadanevil-14",
-  "status": "retry_queued",
-  "detail": "all 4 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 5.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-  "at": "2026-11-29 08:08 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46211952925",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.27s; QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.934, 'edge_corr_median': 0.878, 'shift_px_median': 1.72, 'pairs': 6}; auto_qc: 2 frame(s) failed empty-dark/logo/text detectors; auto_qc: tail freeze 0.8s in the last 3s (held frame)",
+  "at": "2026-11-29 19:43 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46259053273",
   "slot": null,
-  "title": "Goku got small, not weak | Dragon Ball Daima | #edit",
-  "hook": "Goku got small, not weak",
-  "description": "Goku got small, not weak. From official Dragon Ball Daima clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #dragonballdaima",
+  "title": "Why Leo hid his true identity | Leo Vijay cafe fight | #edit",
+  "hook": "Why Leo hid his true identity",
+  "description": "Why Leo hid his true identity. From official Leo clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #leo #thalapathyvijay #lokeshkanagaraj",
   "tags": [
-    "dragonballdaima",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "goku"
+    "leo",
+    "thalapathyvijay",
+    "lokeshkanagaraj",
+    "southcinema",
+    "leoedit",
+    "kollywood"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -39,73 +38,13 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 11.9,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 10.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 7.7,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 6.5,
-      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 9.6,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 11.3,
-      "ok": true
     },
     {
       "purpose": "logo_scenes",
@@ -115,217 +54,409 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 26.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 7.5,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 14.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 28.5,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
       "err": "TimeoutError"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 13.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 34.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 12.1,
-      "ok": true
+      "key": "key6",
+      "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key7",
-      "s": 15.0,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key7",
-      "s": 17.9,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key3",
+      "err": "HTTP 503"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 5.4,
-      "ok": true
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
     }
   ],
   "backup_item": "backup-dandadanevil",
   "stock": true,
   "stock_topic": "backup-dandadanevil",
   "spare": true,
-  "words": "DRAGON BALL DAIMA",
+  "words": "LEO",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "dandadan",
       "from_words": "DAN DA DAN",
-      "to": "uri",
-      "to_words": "URI THE SURGICAL STRIKE VIHAAN SPEECH",
-      "reason": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
-    },
-    {
-      "from": "uri",
-      "from_words": "URI THE SURGICAL STRIKE VIHAAN SPEECH",
-      "to": "rrr",
-      "to_words": "RRR",
-      "reason": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
-    },
-    {
-      "from": "rrr",
-      "from_words": "RRR",
-      "to": "dragonballdaima",
-      "to_words": "DRAGON BALL DAIMA",
-      "reason": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+      "to": "leomovie",
+      "to_words": "LEO",
+      "reason": "pipeline/QA failed (exit 1): only 11.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
     }
   ],
-  "swapped_from": "rrr",
-  "swapped_to": "dragonballdaima",
-  "auto_retries": 0,
+  "swapped_from": "dandadan",
+  "swapped_to": "leomovie",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
-      "music": "pr_montagemguerreiroslowed.mp3",
+      "error": "pipeline/QA failed (exit 1): only 11.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+      "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-      "music": "pr_passobemsoltoslowed.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 5.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dragonballdaima_scene3_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.27s; QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.934, 'edge_corr_median': 0.878, 'shift_px_median': 1.72, 'pairs': 6}; auto_qc: 2 frame(s) failed empty-dark/logo/text detectors; auto_qc: tail freeze 0.8s in the last 3s (held frame)",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene1_h264.mp4",
+      "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 5.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.27s; QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.934, 'edge_corr_median': 0.878, 'shift_px_median': 1.72, 'pairs': 6}; auto_qc: 2 frame(s) failed empty-dark/logo/text detectors; auto_qc: tail freeze 0.8s in the last 3s (held frame)",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 8.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-29 07:13 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 11.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-11-29 19:11 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-29 07:18 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 8.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-29 07:24 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-29 07:29 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 8.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-29 07:35 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-",
-      "at": "2026-11-29 07:42 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dragonballdaima_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 8.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 2.8s of unique clean shots (need ≥18s, aim 20-28",
-      "at": "2026-11-29 07:58 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dragonballdaima_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 0.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 12.4s of unique clean shots (need ≥18s, aim 20-",
-      "at": "2026-11-29 08:08 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 24.27s; QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.934, 'edge_corr_median': 0.878, 'shift_px_median': 1.72, 'pairs': 6}; auto_qc: 2 f",
+      "at": "2026-11-29 19:43 IST"
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
   "id": "stock-cyberpunk2077-04",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.67s; QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 960], 'plate': [1080, 540], 'letterbox_rows_black': True, 'frame_corr_median': 0.946, 'edge_corr_median': 0.953, 'shift_px_median': 1.71, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-  "at": "2026-11-29 06:52 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46205053425",
+  "status": "failed",
+  "detail": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "at": "2026-11-29 17:56 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46259053273",
   "slot": null,
-  "title": "Why David could not stop the cyberpsychosis | David enters the final battle | #edit",
-  "hook": "Why David could not stop the cyberpsychosis",
-  "description": "Why David could not stop the cyberpsychosis. From official Cyberpunk Edgerunners clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #cyberpunk #edgerunners #davidmartinez",
+  "title": "Why he is the villain 💀 | Hallway massacre | #edit",
+  "hook": "Why he is the villain",
+  "description": "Why he is the villain. From official Animal clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #animal #ranbirkapoor #bollywood",
   "tags": [
-    "cyberpunk",
-    "edgerunners",
-    "davidmartinez",
-    "animeedit",
+    "animal",
+    "ranbirkapoor",
+    "bollywood",
+    "edit",
     "phonk",
-    "netflix",
-    "anime"
+    "aura",
+    "action"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -45,54 +45,39 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "s": 19.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 13.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 10.3,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 12.7,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 7.6,
+      "key": "key6",
+      "s": 41.6,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 25.3,
+      "key": "key6",
+      "s": 17.3,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
+      "key": "key6",
+      "s": 23.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
       "err": "HTTP 429"
     },
     {
@@ -122,58 +107,82 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key6",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 14.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key6",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 79.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 34.7,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
       "key": "key7",
       "err": "TimeoutError"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "s": 38.7,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key7",
+      "s": 8.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key7",
+      "s": 7.5,
       "ok": true
     }
   ],
@@ -181,34 +190,50 @@
   "stock": true,
   "stock_topic": "backup-cyberpunk2077",
   "spare": true,
-  "words": "CYBERPUNK EDGERUNNERS",
-  "edit_format": null,
-  "title_swaps": null,
-  "swapped_from": null,
-  "swapped_to": null,
-  "auto_retries": 0,
+  "words": "ANIMAL",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "cyberpunkedgerunners",
+      "from_words": "CYBERPUNK EDGERUNNERS",
+      "to": "animal",
+      "to_words": "ANIMAL",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: cyberpunk2077_scene3_h264.mp4, cyberpunk2077_scene4_h264.mp4, cyberpunk2077_scene5_h264.mp4, cyberpunk2077_scene6_h264.mp4"
+    }
+  ],
+  "swapped_from": "cyberpunkedgerunners",
+  "swapped_to": "animal",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.67s; QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 960], 'plate': [1080, 540], 'letterbox_rows_black': True, 'frame_corr_median': 0.946, 'edge_corr_median': 0.953, 'shift_px_median': 1.71, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: cyberpunk2077_scene3_h264.mp4, cyberpunk2077_scene4_h264.mp4, cyberpunk2077_scene5_h264.mp4, cyberpunk2077_scene6_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene4_h264.mp4",
+      "music": "pr_luzrojaslowed.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.67s; QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 960], 'plate': [1080, 540], 'letterbox_rows_black': True, 'frame_corr_median': 0.946, 'edge_corr_median': 0.953, 'shift_px_median': 1.71, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
+  "last_error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.832, 'edge_corr_median': 0.887, 'shift_px_median': 6.71, 'pairs': 6}",
-      "at": "2026-11-29 06:09 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-11-29 17:36 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): missing frame at 24.67s; QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 960], 'plate': [1080, 540], 'letterbox_rows_black': True, 'frame_corr_median': 0.946, 'edge_corr_median': 0.953, 'shift_px_median': 1.71, 'pairs': 6}; auto_qc: 1 fr",
-      "at": "2026-11-29 06:52 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-11-29 17:56 IST"
     }
   ]
 }
