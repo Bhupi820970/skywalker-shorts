@@ -1,9 +1,8 @@
 {
-  "at": "2026-11-29 22:07 IST",
+  "at": "2026-11-29 22:59 IST",
   "slots_checked": 9,
   "ready": [],
   "short": [
-    "2026-11-29T20:30:00+05:30",
     "2026-11-29T22:30:00+05:30",
     "2026-11-30T06:30:00+05:30",
     "2026-11-30T09:00:00+05:30",
@@ -11,18 +10,18 @@
     "2026-11-30T13:30:00+05:30",
     "2026-11-30T16:00:00+05:30",
     "2026-11-30T18:30:00+05:30",
-    "2026-11-30T20:30:00+05:30"
+    "2026-11-30T20:30:00+05:30",
+    "2026-11-30T22:30:00+05:30"
   ],
   "need_render": [
-    "20261129-2030-minecraftmovie",
-    "20261129-2230-interstellardocking",
     "20261130-0630-oakstreet",
     "20261130-0900-titanic",
     "20261130-1130-strangerthings",
     "20261130-1330-deathnote",
     "20261130-1600-shershaah",
     "20261130-1830-bleachthbw",
-    "20261130-2030-gta5"
+    "20261130-2030-gta5",
+    "20261130-2230-hellsparadise"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -174,10 +173,10 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 0,
-  "stock_pending": 3,
+  "stock_pending": 4,
   "stock_used": 50,
   "stock_target": 20,
-  "stock_need_refill": true,
+  "stock_need_refill": false,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 7,

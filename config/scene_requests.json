@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29 22:07 IST",
+ "generated_at": "2026-11-29 22:59 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 333,
@@ -145,6 +145,37 @@
     "shorts",
     "trending",
     "gabimaru"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "zootopia",
+   "slot": "2026-12-01T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261201-2230-zootopia",
+   "pillar": "anime",
+   "words": "ZOOTOPIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "tags": [
+    "zootopia",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   },
@@ -413,7 +444,9 @@
    "missing_assets": [
     "drstone_scene3_h264.mp4"
    ],
-   "on_release": [],
+   "on_release": [
+    "drstone_scene1_h264.mp4"
+   ],
    "hook": "Senku rebuilt the world with science",
    "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
    "tags": [
@@ -1609,37 +1642,6 @@
     "vinland",
     "anime",
     "ihavenoenemies"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "zootopia",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-zootopia",
-   "pillar": "anime",
-   "words": "ZOOTOPIA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ZOOTOPIA fight scene official clip",
-    "ZOOTOPIA best scene official clip",
-    "ZOOTOPIA official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Why Nick never trusted anyone",
-   "title": "Why Nick never trusted anyone | Zootopia | #edit",
-   "tags": [
-    "zootopia",
-    "anime",
-    "edit",
-    "shorts"
    ],
    "market": "US/UK"
   }
