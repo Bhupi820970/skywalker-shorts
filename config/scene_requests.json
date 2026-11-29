@@ -1,42 +1,40 @@
 {
- "generated_at": "2026-11-29 23:44 IST",
+ "generated_at": "2026-11-30 00:55 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 333,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "battleship",
-   "slot": "2026-11-29T18:30:00+05:30",
+   "slug": "minecraftmovie",
+   "slot": "2026-11-29T20:30:00+05:30",
    "for": "slot",
-   "item_id": "20261129-1830-battleship",
+   "item_id": "20261129-2030-minecraftmovie",
    "pillar": "hollywood",
-   "words": "BATTLESHIP",
+   "words": "MINECRAFT",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "BATTLESHIP fight scene official clip",
-    "BATTLESHIP best scene official clip",
-    "BATTLESHIP official clip"
+    "MINECRAFT fight scene official clip",
+    "MINECRAFT best scene official clip",
+    "MINECRAFT official clip"
    ],
    "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=nCqDdsZY7RA",
+   "source_url": "https://www.youtube.com/watch?v=3bW2cJ3oHiM",
    "missing_assets": [],
-   "on_release": [
-    "battleship_scene1_h264.mp4"
-   ],
-   "hook": "They never saw the fleet coming",
-   "title": "They never saw the fleet coming | Battleship | #edit",
+   "on_release": [],
+   "hook": "They jumped off the edge of the world",
+   "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
    "tags": [
-    "battleship",
-    "hollywood",
-    "action",
+    "minecraftmovie",
+    "minecraft",
+    "jackblack",
     "edit",
     "shorts",
-    "aura"
+    "trending"
    ],
    "market": "US/UK"
   },
@@ -442,9 +440,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=j5dwAVn4eJM",
    "missing_assets": [],
-   "on_release": [
-    "dragonballdaima_scene2_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Goku got small, not weak",
    "title": "Goku got small, not weak | Dragon Ball Daima | #edit",
    "tags": [
@@ -519,7 +515,7 @@
    "source_url": "https://www.youtube.com/watch?v=bV1Unml2PuM",
    "missing_assets": [],
    "on_release": [
-    "dune2_scene2_h264.mp4"
+    "dune2_scene1_h264.mp4"
    ],
    "hook": "Paul Atreides became something else",
    "title": "Paul Atreides became something else | the desert answers | #edit",
@@ -807,44 +803,6 @@
     "shorts",
     "trending",
     "hinata"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "jjk0",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-jjk0",
-   "pillar": "anime",
-   "words": "JUJUTSU KAISEN 0",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JUJUTSU KAISEN 0 fight scene official clip",
-    "JUJUTSU KAISEN 0 best scene official clip",
-    "JUJUTSU KAISEN 0 official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll Store Australia",
-    "Prime Video India"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=9xnSDHDW5QQ",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Yuta only fights for her",
-   "title": "Yuta only fights for her | Jujutsu Kaisen 0 | #edit",
-   "tags": [
-    "jjk0",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "yuta"
    ],
    "market": "US/UK"
   },
@@ -1612,6 +1570,44 @@
    "market": "US/UK"
   },
   {
+   "slug": "suzume",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-suzume",
+   "pillar": "anime",
+   "words": "SUZUME",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SUZUME fight scene official clip",
+    "SUZUME best scene official clip",
+    "SUZUME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "She keeps closing doors alone",
+   "title": "She keeps closing doors alone | Suzume | #edit",
+   "tags": [
+    "suzume",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "suzume"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "topgunmaverick",
    "slot": "9999",
    "for": "backup_pool",
@@ -1680,6 +1676,48 @@
     "vinland",
     "anime",
     "ihavenoenemies"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "yourname",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-yourname",
+   "pillar": "anime",
+   "words": "YOUR NAME",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "YOUR NAME fight scene official clip",
+    "YOUR NAME best scene official clip",
+    "YOUR NAME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "TOHO animation",
+    "TOHO",
+    "CoMix Wave Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "missing_assets": [],
+   "on_release": [
+    "yourname_scene3_h264.mp4"
+   ],
+   "hook": "He forgot her name again",
+   "title": "He forgot her name again | Your Name | #edit",
+   "tags": [
+    "yourname",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "taki"
    ],
    "market": "US/UK"
   }

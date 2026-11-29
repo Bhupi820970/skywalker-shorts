@@ -1,9 +1,8 @@
 {
-  "at": "2026-11-29 23:44 IST",
-  "slots_checked": 9,
+  "at": "2026-11-30 00:55 IST",
+  "slots_checked": 8,
   "ready": [],
   "short": [
-    "2026-11-29T22:30:00+05:30",
     "2026-11-30T06:30:00+05:30",
     "2026-11-30T09:00:00+05:30",
     "2026-11-30T11:30:00+05:30",
@@ -173,10 +172,10 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 0,
-  "stock_pending": 4,
+  "stock_pending": 2,
   "stock_used": 50,
   "stock_target": 20,
-  "stock_need_refill": false,
+  "stock_need_refill": true,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 7,
@@ -185,6 +184,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 7): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "9 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
