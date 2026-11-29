@@ -1,21 +1,20 @@
 {
   "id": "20261129-2030-minecraftmovie",
-  "status": "retry_queued",
-  "detail": "all 2 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 876], 'plate': [1080, 492], 'letterbox_rows_black': True, 'frame_corr_median': 0.93, 'edge_corr_median': 0.938, 'shift_px_median': 0.94, 'pairs': 6}",
-  "at": "2026-11-29 18:29 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46258249986",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.951, 'edge_corr_median': 0.959, 'shift_px_median': 1.78, 'pairs': 6}",
+  "at": "2026-11-29 22:57 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46284578030",
   "slot": "2026-11-29T20:30:00+05:30",
-  "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
-  "hook": "Senku rebuilt the world with science",
-  "description": "Senku rebuilt the world with science. From official Dr. Stone clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #drstone",
+  "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
+  "hook": "They jumped off the edge of the world",
+  "description": "From official A Minecraft Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #minecraftmovie #hollywood",
   "tags": [
-    "drstone",
-    "anime",
-    "animeedit",
+    "minecraftmovie",
+    "minecraft",
+    "jackblack",
     "edit",
     "shorts",
-    "trending",
-    "senku"
+    "trending"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -51,14 +50,7 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 33.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 32.8,
+      "s": 7.3,
       "ok": true
     },
     {
@@ -69,16 +61,35 @@
     },
     {
       "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 5.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 5.7,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 24.0,
-      "ok": true
+      "err": "TimeoutError"
     },
     {
       "purpose": "scenes",
@@ -96,116 +107,73 @@
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "s": 40.5,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "s": 7.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "s": 10.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 17.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 17.1,
-      "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key7",
-      "s": 20.1,
-      "ok": true
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "TimeoutError"
     },
     {
       "purpose": "hook",
       "model": "gemini-3.5-flash",
       "key": "key7",
-      "s": 24.3,
-      "ok": true
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
@@ -236,13 +204,6 @@
       "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 11.3,
-      "ok": true
     },
     {
       "purpose": "logo_scenes",
@@ -254,61 +215,25 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key5",
+      "key": "key6",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "TimeoutError"
+      "key": "key7",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-flash-latest",
       "key": "key1",
       "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
@@ -332,6 +257,12 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
       "err": "HTTP 429"
     },
     {
@@ -349,179 +280,54 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "s": 74.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
+      "key": "key1",
       "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key7",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 5.8,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
+      "err": "HTTP 503"
     }
   ],
   "backup_item": null,
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "DR. STONE",
-  "edit_format": "action",
-  "title_swaps": [
-    {
-      "from": "minecraftmovie",
-      "from_words": "MINECRAFT",
-      "to": "drstone",
-      "to_words": "DR. STONE",
-      "reason": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.937, 'edge_corr_median': 0.893, 'shift_px_median': 1.65, 'pairs': 6}"
-    }
-  ],
-  "swapped_from": "minecraftmovie",
-  "swapped_to": "drstone",
-  "auto_retries": 0,
+  "words": "MINECRAFT",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.937, 'edge_corr_median': 0.893, 'shift_px_median': 1.65, 'pairs': 6}",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 876], 'plate': [1080, 492], 'letterbox_rows_black': True, 'frame_corr_median': 0.93, 'edge_corr_median': 0.938, 'shift_px_median': 0.94, 'pairs': 6}",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene2_h264.mp4",
-      "music": "pr_montagemsantafe2.mp3",
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.951, 'edge_corr_median': 0.959, 'shift_px_median': 1.78, 'pairs': 6}",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene2_h264.mp4",
+      "music": "pr_luzrojaslowed.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 876], 'plate': [1080, 492], 'letterbox_rows_black': True, 'frame_corr_median': 0.93, 'edge_corr_median': 0.938, 'shift_px_median': 0.94, 'pairs': 6}",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.951, 'edge_corr_median': 0.959, 'shift_px_median': 1.78, 'pairs': 6}",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.937, 'edge_corr_median': 0.893, 'shift_px_median': 1.65, 'pairs': 6}",
-      "at": "2026-11-29 17:32 IST"
+      "error": "pipeline/QA failed (exit 1): missing frame at 24.80s; QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.936, 'edge_corr_median': 0.913, 'shift_px_median': 1.65, 'pairs': 6}",
+      "at": "2026-11-29 22:30 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): missing frame at 24.40s; QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 804], 'plate': [1080, 452], 'letterbox_rows_black': True, 'frame_corr_median': 0.877, 'edge_corr_median': 0.801, 'shift_px_median': 8.46, 'pairs': 6}; auto_qc: 1 fr",
-      "at": "2026-11-29 17:56 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 876], 'plate': [1080, 492], 'letterbox_rows_black': True, 'frame_corr_median': 0.93, 'edge_corr_median': 0.938, 'shift_px_median': 0.94, 'pairs': 6}",
-      "at": "2026-11-29 18:29 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1038], 'plate': [1080, 584], 'letterbox_rows_black': True, 'frame_corr_median': 0.951, 'edge_corr_median': 0.959, 'shift_px_median': 1.78, 'pairs': 6}",
+      "at": "2026-11-29 22:57 IST"
     }
   ]
 }
