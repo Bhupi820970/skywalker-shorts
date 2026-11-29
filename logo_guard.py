@@ -198,8 +198,24 @@ def _sheets(frames: list[Path], work: Path, tag: str, per: int, cols: int, w: in
     return out
 
 
+def apply_boxes(img_path: Path, boxes: list, t: float) -> None:
+    """Blank our own on-picture captions (story_caption_boxes, 1080x1920 coords) while on screen."""
+    live = [c for c in boxes or [] if float(c.get("t0", 0)) - 0.15 <= t <= float(c.get("t1", 0)) + 0.15]
+    if not live:
+        return
+    from PIL import Image, ImageDraw
+    im = Image.open(img_path).convert("RGB")
+    sx, sy = im.size[0] / 1080.0, im.size[1] / 1920.0
+    dr = ImageDraw.Draw(im)
+    for c in live:
+        x, y, bw, bh = c["box"]
+        dr.rectangle([int((x - 12) * sx), int((y - 12) * sy), int((x + bw + 12) * sx), int((y + bh + 12) * sy)],
+                     fill=(128, 128, 128))
+    im.save(img_path, quality=92)
+
+
 def scan(video: Path, windows: list[tuple[str, float, float]], work: Path, *, tag: str,
-         fps: float = 2.0, w: int = 480, vertical: bool = False, ask=None, mask=None) -> dict:
+         fps: float = 2.0, w: int = 480, vertical: bool = False, ask=None, mask=None, boxes=None) -> dict:
     """Gemini scan of every window at `fps`. Returns {"ok": bool|None, "hits": {key: [what]}, "frames": n}.
 
     ok=None means no verdict (Gemini unavailable) -> callers treat it as NOT clean.
@@ -211,7 +227,10 @@ def scan(video: Path, windows: list[tuple[str, float, float]], work: Path, *, ta
     frames, owner = [], []
     for key, t0, t1 in windows:
         for t in sample_times(t0, t1, fps):
-            frames.append(_grab(Path(video), t, work / f"f{len(frames):04d}.jpg", w, mask=mask))
+            fp = _grab(Path(video), t, work / f"f{len(frames):04d}.jpg", w, mask=mask)
+            if boxes and fp.exists():
+                apply_boxes(fp, boxes, t)
+            frames.append(fp)
             owner.append((key, t))
     if not frames:
         return {"ok": True, "hits": {}, "frames": 0}
@@ -287,4 +306,6 @@ def scan_video(video: Path, work: Path, ask=None, layout: dict | None = None) ->
         _grab(Path(video), min(1.0, dur / 2), probe_img, 540)
         band = detect_caption_band(probe_img)
         mask = [band] if band else None
-    return scan(video, [("final", 0.0, dur)], work, tag="final", fps=2.0, vertical=True, ask=ask, mask=mask)
+    boxes = (layout or {}).get("story_caption_boxes") or None
+    return scan(video, [("final", 0.0, dur)], work, tag="final", fps=2.0, vertical=True, ask=ask, mask=mask,
+                boxes=boxes)
