@@ -85,9 +85,14 @@ def geometry_ok(lay: dict) -> bool:
         px = int(lay.get("plate_x") or 0)
     except (KeyError, TypeError, ValueError):
         return False
-    if bar_h < 2 or ph < 2 or pw < 2 or bar_y < 0 or px < 0:
+    if ph < 2 or pw < 2 or bar_y < 0 or px < 0 or bar_h < 0:
         return False
     if px + pw > W or plate_y + ph > H:
+        return False
+    if bar_h == 0:
+        # No on-screen hook banner (user, Nov 28): plate must just be centered.
+        return abs(plate_y - even((H - ph) // 2)) <= 2
+    if bar_h < 2:
         return False
     if bar_y + bar_h != plate_y:
         return False
