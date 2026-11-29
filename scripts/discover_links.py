@@ -707,6 +707,26 @@ class SampleResult:
         self.bot_check = bot_check
 
 
+def strict_gemini_reason(dest: Path, work: Path) -> str | None:
+    """Intake gate: the same dense Gemini logo/subtitle scan the render uses, at 2 fps
+    over the whole sample (incl. the opening seconds where the Netflix N sits).
+    No verdict = reject, so a dirty clip never reaches the sources release."""
+    import logo_guard
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", str(dest)], capture_output=True, text=True)
+    try:
+        dur = float(r.stdout.strip())
+    except Exception:
+        return "could not probe sample"
+    res = logo_guard.scan(dest, [("intake", 0.0, dur)], work, tag="intake", fps=2.0)
+    if res.get("ok") is True:
+        return None
+    if res.get("ok") is None:
+        return "gemini_no_verdict"
+    hits = (res.get("hits") or {}).get("intake") or []
+    return "gemini_logo: " + "; ".join(hits[:3])
+
+
 def sample_logo_check(url: str, work: Path) -> SampleResult:
     """Download a short mid-clip sample and run overlay_guard. Never crop/blur."""
     work.mkdir(parents=True, exist_ok=True)
@@ -715,7 +735,7 @@ def sample_logo_check(url: str, work: Path) -> SampleResult:
         old.unlink(missing_ok=True)
     cmd = [
         "yt-dlp", "--no-playlist", "--no-warnings", "--no-cookies",
-        "--download-sections", "*0:04-0:16",
+        "--download-sections", "*0:00-0:20",
         "--force-keyframes-at-cuts",
         "-f", "bv*[height<=720][height>=240]+ba/b[height<=720]/bv*",
         "--merge-output-format", "mp4",
@@ -731,7 +751,7 @@ def sample_logo_check(url: str, work: Path) -> SampleResult:
         return SampleResult(False, "youtube_bot_check", bot_check=True)
     if r.returncode != 0 or not dest.exists() or dest.stat().st_size < 20_000:
         # One fallback: a slightly longer sample window, still not a full render.
-        cmd[cmd.index("*0:04-0:16")] = "*0:02-0:20"
+        cmd[cmd.index("*0:00-0:20")] = "*0:00-0:30"
         try:
             r = _run(cmd, timeout=240)
         except Exception as e:
@@ -743,6 +763,8 @@ def sample_logo_check(url: str, work: Path) -> SampleResult:
             return SampleResult(False, "sample download failed")
     try:
         why = overlay_guard.clip_reason(dest)
+        if not why:
+            why = strict_gemini_reason(dest, work)
     except Exception as e:
         return SampleResult(False, f"logo check error {type(e).__name__}")
     finally:
