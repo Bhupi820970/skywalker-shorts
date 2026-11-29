@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-29 16:34 IST",
+ "generated_at": "2026-11-29 17:17 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 320,
+ "release_scene_clips": 325,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -118,42 +118,177 @@
    "market": "IN"
   },
   {
-   "slug": "spiritedaway",
-   "slot": "2026-11-30T06:30:00+05:30",
+   "slug": "battleship",
+   "slot": "2026-11-29T18:30:00+05:30",
    "for": "slot",
-   "item_id": "20261130-0630-spiritedaway",
-   "pillar": "anime",
-   "words": "SPIRITED AWAY",
+   "item_id": "20261129-1830-battleship",
+   "pillar": "hollywood",
+   "words": "BATTLESHIP",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "SPIRITED AWAY fight scene official clip",
-    "SPIRITED AWAY best scene official clip",
-    "SPIRITED AWAY official clip"
+    "BATTLESHIP fight scene official clip",
+    "BATTLESHIP best scene official clip",
+    "BATTLESHIP official clip"
    ],
-   "official_channels": [
-    "Crunchyroll Store Australia",
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=70NhEBzLKU8",
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=nCqDdsZY7RA",
    "missing_assets": [],
    "on_release": [
-    "spiritedaway_scene3_h264.mp4"
+    "battleship_scene1_h264.mp4"
    ],
-   "hook": "Chihiro had to forget her name",
-   "title": "Chihiro had to forget her name | Spirited Away | #edit",
+   "hook": "They never saw the fleet coming",
+   "title": "They never saw the fleet coming | Battleship | #edit",
    "tags": [
-    "spiritedaway",
-    "anime",
-    "animeedit",
+    "battleship",
+    "hollywood",
+    "action",
     "edit",
     "shorts",
-    "trending",
-    "chihiro"
+    "aura"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "minecraftmovie",
+   "slot": "2026-11-29T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261129-2030-minecraftmovie",
+   "pillar": "hollywood",
+   "words": "MINECRAFT",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "MINECRAFT fight scene official clip",
+    "MINECRAFT best scene official clip",
+    "MINECRAFT official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=3bW2cJ3oHiM",
+   "missing_assets": [],
+   "on_release": [
+    "minecraftmovie_scene1_h264.mp4"
+   ],
+   "hook": "They jumped off the edge of the world",
+   "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
+   "tags": [
+    "minecraftmovie",
+    "minecraft",
+    "jackblack",
+    "edit",
+    "shorts",
+    "trending"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "interstellardocking",
+   "slot": "2026-11-29T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261129-2230-interstellardocking",
+   "pillar": "hollywood",
+   "words": "INTERSTELLAR",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "INTERSTELLAR fight scene official clip",
+    "INTERSTELLAR best scene official clip",
+    "INTERSTELLAR official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=v2H1s9gj5DA",
+   "missing_assets": [],
+   "on_release": [
+    "interstellardocking_scene1_h264.mp4"
+   ],
+   "hook": "No time for caution",
+   "title": "No time for caution | Interstellar | #edit",
+   "tags": [
+    "interstellar",
+    "nolan",
+    "hollywood",
+    "edit",
+    "shorts",
+    "aura"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "oakstreet",
+   "slot": "2026-11-30T06:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261130-0630-oakstreet",
+   "pillar": "hollywood",
+   "words": "OAK STREET",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "OAK STREET fight scene official clip",
+    "OAK STREET best scene official clip",
+    "OAK STREET official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=YeOZwM-jurA",
+   "missing_assets": [],
+   "on_release": [
+    "oakstreet_scene1_h264.mp4"
+   ],
+   "hook": "The snake was already inside",
+   "title": "The snake was already inside | The End of Oak Street | #edit",
+   "tags": [
+    "theendofoakstreet",
+    "hollywood",
+    "monster",
+    "edit",
+    "shorts",
+    "trending"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "titanic",
+   "slot": "2026-11-30T09:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261130-0900-titanic",
+   "pillar": "hollywood",
+   "words": "TITANIC",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "TITANIC fight scene official clip",
+    "TITANIC best scene official clip",
+    "TITANIC official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=y0bBmrwU318",
+   "missing_assets": [],
+   "on_release": [
+    "titanic_scene1_h264.mp4"
+   ],
+   "hook": "Iceberg, right ahead",
+   "title": "Iceberg, right ahead | Titanic | #edit",
+   "tags": [
+    "titanic",
+    "hollywood",
+    "leonardodicaprio",
+    "edit",
+    "shorts",
+    "aura"
    ],
    "market": "US/UK"
   },
@@ -1425,6 +1560,46 @@
     "trending",
     "jinwoo",
     "sungjinwoo"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "spiritedaway",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-spiritedaway",
+   "pillar": "anime",
+   "words": "SPIRITED AWAY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPIRITED AWAY fight scene official clip",
+    "SPIRITED AWAY best scene official clip",
+    "SPIRITED AWAY official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll Store Australia",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=70NhEBzLKU8",
+   "missing_assets": [],
+   "on_release": [
+    "spiritedaway_scene3_h264.mp4"
+   ],
+   "hook": "Chihiro had to forget her name",
+   "title": "Chihiro had to forget her name | Spirited Away | #edit",
+   "tags": [
+    "spiritedaway",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "chihiro"
    ],
    "market": "US/UK"
   },
