@@ -1,18 +1,18 @@
 {
   "id": "20261129-2230-interstellardocking",
   "status": "failed",
-  "detail": "time budget reached; last: gemini QC reject: logo seen: Multiple clips from different movies (Doctor Doom, Shang-Chi, etc.); The video is a compilation of random Marvel clips (Doctor Doom, Shang-Chi, etc.) rather than the requested Thor/Infinity War edit.; The footage is not consistent with the title or description provided.; The hook does not match the content of the video.",
-  "at": "2026-11-30 01:11 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46296995232",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.47s",
+  "at": "2026-11-30 03:16 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46308529403",
   "slot": "2026-11-29T22:30:00+05:30",
-  "title": "When Thor Decides To Intervene #thor #infinitywar #marvel",
-  "hook": "Gods Do Not Negotiate",
-  "description": "Gods Do Not Negotiate. Thor arrives on the battlefield in Wakanda to turn the tide of the war with his overwhelming power. From the official Avengers Infinity War Thor Arrives In Wakanda trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thor #infinitywar #marvel #shorts #edit",
+  "title": "Why Thor's entrance changed the entire war 💀 | Thor arrives in Wakanda | #edit",
+  "hook": "Why Thor's entrance changed the entire war",
+  "description": "Why Thor's entrance changed the entire war. From official Avengers Infinity War Thor Arrives In Wakanda clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #infinitywar #thor #avengers",
   "tags": [
-    "thor",
     "infinitywar",
-    "marvel",
+    "thor",
     "avengers",
+    "marvel",
     "mcu",
     "thoredit",
     "movieedit"
@@ -32,30 +32,9 @@
     ]
   },
   "gemini_meta": true,
-  "hook_source": "gemini",
-  "hook_style": "savage statement",
-  "title_candidates": [
-    {
-      "title": "When Thor Decides To Intervene",
-      "click_score": 92.0
-    },
-    {
-      "title": "Nobody Expected Thor To Show Up",
-      "click_score": 88.0
-    },
-    {
-      "title": "Thor Ending The Conflict Instantly",
-      "click_score": 85.0
-    },
-    {
-      "title": "The God Of Thunder Has Arrived",
-      "click_score": 82.0
-    },
-    {
-      "title": "Even The Smartest Guys Fear Him",
-      "click_score": 79.0
-    }
-  ],
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
@@ -109,13 +88,13 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key2",
-      "err": "HTTP 429"
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
@@ -133,110 +112,370 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
       "err": "HTTP 503"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 2.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 2.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 2.0,
-      "ok": true
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 3.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 2.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 1.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 1.5,
-      "ok": true
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 3.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 2.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 3.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "s": 1.9,
-      "ok": true
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 3.0,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
     },
     {
       "purpose": "hook",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 1.7,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
       "purpose": "qc",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 63.3,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 55.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 61.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "s": 67.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "s": 133.7,
       "ok": true
     }
   ],
@@ -250,16 +489,30 @@
     {
       "from": "interstellardocking",
       "from_words": "INTERSTELLAR",
+      "to": "uri",
+      "to_words": "URI THE SURGICAL STRIKE VIHAAN SPEECH",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: interstellardocking_scene1_h264.mp4"
+    },
+    {
+      "from": "uri",
+      "from_words": "URI THE SURGICAL STRIKE VIHAAN SPEECH",
+      "to": "kabirsingh",
+      "to_words": "KABIR SINGH CLASSROOM ENTRANCE SCENE",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: interstellardocking_scene1_h264.mp4"
+    },
+    {
+      "from": "kabirsingh",
+      "from_words": "KABIR SINGH CLASSROOM ENTRANCE SCENE",
       "to": "rrr",
       "to_words": "RRR",
-      "reason": "pipeline/QA failed (exit 1): only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+      "reason": "gemini QC reject: logo seen: T-Series logo; T-Series studio/channel watermark logo visible in the upper-right corner of the footage"
     },
     {
       "from": "rrr",
       "from_words": "RRR",
       "to": "infinitywar",
       "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "reason": "pipeline/QA failed (exit 1): only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 16.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: interstellardocking_scene1_h264.mp4"
     }
   ],
   "swapped_from": "rrr",
@@ -270,44 +523,55 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
-      "music": "pr_edw864ulya.mp3",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: interstellardocking_scene1_h264.mp4",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 16.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
-      "music": "pr_edw864ulya.mp3",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: interstellardocking_scene1_h264.mp4",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: gemini QC reject: logo seen: Multiple clips from different movies (Doctor Doom, Shang-Chi, etc.); The video is a compilation of random Marvel clips (Doctor Doom, Shang-Chi, etc.) rather than the requested Thor/Infinity War edit.; The footage is not consistent with the title or description provided.; The hook does not match the content of the video.",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
+      "error": "gemini QC reject: logo seen: T-Series logo; T-Series studio/channel watermark logo visible in the upper-right corner of the footage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kabirsingh_scene1_h264.mp4",
+      "music": "pr_yalaslowed.mp3",
       "qc_status": "fail"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: interstellardocking_scene1_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.47s",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+      "music": "pr_yalaslowed.mp3",
+      "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: gemini QC reject: logo seen: Multiple clips from different movies (Doctor Doom, Shang-Chi, etc.); The video is a compilation of random Marvel clips (Doctor Doom, Shang-Chi, etc.) rather than the requested Thor/Infinity War edit.; The footage is not consistent with the title or description provided.; The hook does not match the content of the video.",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.47s",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-30 00:31 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kabirsingh_scene1_h264.mp4",
+      "error": "gemini QC reject: logo seen: T-Series logo; T-Series studio/channel watermark logo visible in the upper-right corner of the footage",
+      "at": "2026-11-30 02:48 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 16.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-30 00:45 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
-      "error": "gemini QC reject: logo seen: Multiple clips from different movies (Doctor Doom, Shang-Chi, etc.); The video is a compilation of random Marvel clips (Doctor Doom, Shang-Chi, etc.) rather than the requested Thor/Infinity War edit.; The footage is not consistent with the title or description provided.;",
-      "at": "2026-11-30 01:11 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 24.47s",
+      "at": "2026-11-30 03:16 IST"
     }
   ]
 }
