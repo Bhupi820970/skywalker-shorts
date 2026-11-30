@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30 17:43 IST",
+ "generated_at": "2026-11-30 21:19 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 350,
@@ -76,6 +76,39 @@
    "market": "US/UK"
   },
   {
+   "slug": "zootopia",
+   "slot": "2026-12-01T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261201-2230-zootopia",
+   "pillar": "anime",
+   "words": "ZOOTOPIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "missing_assets": [],
+   "on_release": [
+    "zootopia_scene2_h264.mp4"
+   ],
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "tags": [
+    "zootopia",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "pathaan",
    "slot": "2026-12-02T09:00:00+05:30",
    "for": "slot",
@@ -107,6 +140,44 @@
     "bollywood"
    ],
    "market": "IN"
+  },
+  {
+   "slug": "witchhatatelier",
+   "slot": "2026-12-02T18:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261202-1830-witchhatatelier",
+   "pillar": "anime",
+   "words": "WITCH HAT ATELIER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WITCH HAT ATELIER fight scene official clip",
+    "WITCH HAT ATELIER best scene official clip",
+    "WITCH HAT ATELIER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Coco drew her first spell",
+   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+   "tags": [
+    "witchhatatelier",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "coco"
+   ],
+   "market": "US/UK"
   },
   {
    "slug": "aotfinal",
@@ -957,7 +1028,9 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=1VUqQqUlSv4",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "lazarus_scene3_h264.mp4"
+   ],
    "hook": "Axel has thirty days to run",
    "title": "Axel has thirty days to run | Lazarus | #edit",
    "tags": [
@@ -1613,44 +1686,6 @@
     "vinland",
     "anime",
     "ihavenoenemies"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "witchhatatelier",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-witchhatatelier",
-   "pillar": "anime",
-   "words": "WITCH HAT ATELIER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WITCH HAT ATELIER fight scene official clip",
-    "WITCH HAT ATELIER best scene official clip",
-    "WITCH HAT ATELIER official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Coco drew her first spell",
-   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
-   "tags": [
-    "witchhatatelier",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "coco"
    ],
    "market": "US/UK"
   },
