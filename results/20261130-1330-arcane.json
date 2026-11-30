@@ -673,5 +673,7 @@
   ],
   "stock_id": "stock-arcane-05",
   "assigned_from_stock": true,
-  "audit_hold": []
+  "audit_hold": [],
+  "publish_blocked": "repeat: same hook already posted (20261113-1230-war2): 'watch the last two seconds'",
+  "publish_blocked_at": "2026-11-30 08:11 IST"
 }
