@@ -1,18 +1,7 @@
 {
-  "at": "2026-11-30 21:26 IST",
-  "slots_checked": 9,
-  "ready": [
-    {
-      "slot": "2026-11-30T20:30:00+05:30",
-      "id": "20261130-2030-minecraftmovie",
-      "how": "done"
-    },
-    {
-      "slot": "2026-11-30T22:30:00+05:30",
-      "id": "20261130-2230-interstellardocking",
-      "how": "done"
-    }
-  ],
+  "at": "2026-12-01 04:50 IST",
+  "slots_checked": 8,
+  "ready": [],
   "short": [
     "2026-12-01T06:30:00+05:30",
     "2026-12-01T09:00:00+05:30",
@@ -20,7 +9,8 @@
     "2026-12-01T13:30:00+05:30",
     "2026-12-01T16:00:00+05:30",
     "2026-12-01T18:30:00+05:30",
-    "2026-12-01T20:30:00+05:30"
+    "2026-12-01T20:30:00+05:30",
+    "2026-12-01T22:30:00+05:30"
   ],
   "need_render": [
     "20261201-0630-spyxfamilycodewhite",
@@ -29,7 +19,8 @@
     "20261201-1330-pushpa",
     "20261201-1600-jjk",
     "20261201-1830-twisters",
-    "20261201-2030-jawanazad"
+    "20261201-2030-jawanazad",
+    "20261201-2230-zootopia"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -46,6 +37,7 @@
     "20261130-1330-arcane",
     "stock-wednesday-02",
     "stock-dandadanevil-11",
+    "stock-twisters-07",
     "20261130-1130-weatheringwithyou",
     "stock-boyandheron-01",
     "20261114-1130-despicableme4",
@@ -187,7 +179,7 @@
     "stock-twisters-06"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 1,
+  "stock_ready": 2,
   "stock_pending": 2,
   "stock_used": 54,
   "stock_target": 20,
@@ -199,7 +191,7 @@
   "stock_assigned": [],
   "ok": false,
   "issues": [
-    "backup stock 1 ready (<= 7): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "7 slot(s) in the next 24h without a finished video"
+    "backup stock 2 ready (<= 7): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
