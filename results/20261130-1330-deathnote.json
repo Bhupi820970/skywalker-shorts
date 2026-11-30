@@ -1,0 +1,1110 @@
+{
+  "id": "20261130-1330-deathnote",
+  "status": "retry_queued",
+  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-11-30 07:13 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46330673232",
+  "slot": "2026-11-30T13:30:00+05:30",
+  "title": "The heron knew his secret | The Boy and the Heron | #edit",
+  "hook": "The heron knew his secret",
+  "description": "The heron knew his secret. From official The Boy and the Heron clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #boyandheron",
+  "tags": [
+    "boyandheron",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "mahito"
+  ],
+  "queue_meta": {
+    "hook": "The heron knew his secret",
+    "title": "The heron knew his secret | The Boy and the Heron | #edit",
+    "description": "The heron knew his secret. From official The Boy and the Heron clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #boyandheron",
+    "tags": [
+      "boyandheron",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "mahito"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "JSONDecodeError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "THE BOY AND THE HERON",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "deathnote",
+      "from_words": "DEATH NOTE",
+      "to": "boyandheron",
+      "to_words": "THE BOY AND THE HERON",
+      "reason": "pipeline/QA failed (exit 1): only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+    }
+  ],
+  "swapped_from": "deathnote",
+  "swapped_to": "boyandheron",
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261130-1330-deathnote",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261130-1330-deathnote/render-20261130-1330-deathnote.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 17.3,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene2_h264.mp4",
+  "music": "pr_homagefunksuperslowed.mp3",
+  "music_credit": "Song: Phonk Time - HOMAGE FUNK (SUPER SLOWED)\nOfficial link: https://www.youtube.com/watch?v=EDqNynGHzQk",
+  "description_final": "The heron knew his secret. From official The Boy and the Heron clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #boyandheron\n\nMusic:\nSong: Phonk Time - HOMAGE FUNK (SUPER SLOWED)\nOfficial link: https://www.youtube.com/watch?v=EDqNynGHzQk",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261130-1330-deathnote/render-20261130-1330-deathnote-cover.jpg",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 17.3,
+    "energy": true,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.4,
+        "box": [
+          43,
+          732,
+          647,
+          91
+        ],
+        "zone": "left",
+        "text": "NOT ON PURPOSE",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.4,
+        "t1": 2.547,
+        "box": [
+          44,
+          730,
+          645,
+          94
+        ],
+        "zone": "left",
+        "text": "SHE BULLIED ME!",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 2.547,
+        "t1": 3.807,
+        "box": [
+          49,
+          732,
+          506,
+          91
+        ],
+        "zone": "left",
+        "text": "AND YOU ARE",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 3.807,
+        "t1": 4.247,
+        "box": [
+          178,
+          729,
+          247,
+          97
+        ],
+        "zone": "left",
+        "text": "WHO?",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 4.247,
+        "t1": 5.513,
+        "box": [
+          43,
+          732,
+          653,
+          91
+        ],
+        "zone": "left",
+        "text": "GIVE THAT TO ME",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 5.513,
+        "t1": 6.333,
+        "box": [
+          43,
+          732,
+          769,
+          91
+        ],
+        "zone": "left",
+        "text": "HAND ME TWO MORE",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 6.333,
+        "t1": 7.073,
+        "box": [
+          129,
+          732,
+          597,
+          91
+        ],
+        "zone": "left",
+        "text": "SLICES OF THAT",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 7.073,
+        "t1": 8.293,
+        "box": [
+          43,
+          732,
+          802,
+          91
+        ],
+        "zone": "left",
+        "text": "BACON AND SIX MORE",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 8.293,
+        "t1": 9.313,
+        "box": [
+          132,
+          732,
+          591,
+          91
+        ],
+        "zone": "left",
+        "text": "OF THOSE EGGS",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 9.313,
+        "t1": 9.893,
+        "box": [
+          188,
+          733,
+          228,
+          88
+        ],
+        "zone": "left",
+        "text": "MMM",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 9.893,
+        "t1": 10.68,
+        "box": [
+          188,
+          733,
+          228,
+          88
+        ],
+        "zone": "left",
+        "text": "MMM",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 10.68,
+        "t1": 11.2,
+        "box": [
+          188,
+          733,
+          228,
+          88
+        ],
+        "zone": "left",
+        "text": "MMM",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 11.2,
+        "t1": 11.82,
+        "box": [
+          188,
+          733,
+          228,
+          88
+        ],
+        "zone": "left",
+        "text": "MMM",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 11.82,
+        "t1": 12.28,
+        "box": [
+          188,
+          733,
+          228,
+          88
+        ],
+        "zone": "left",
+        "text": "MMM",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 12.28,
+        "t1": 12.88,
+        "box": [
+          43,
+          732,
+          732,
+          91
+        ],
+        "zone": "left",
+        "text": "WHO HIRED YOU TO",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 12.88,
+        "t1": 13.58,
+        "box": [
+          255,
+          729,
+          308,
+          97
+        ],
+        "zone": "left",
+        "text": "CLEAN?",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 13.58,
+        "t1": 14.12,
+        "box": [
+          215,
+          733,
+          174,
+          88
+        ],
+        "zone": "left",
+        "text": "DID",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 14.12,
+        "t1": 15.16,
+        "box": [
+          43,
+          731,
+          670,
+          91
+        ],
+        "zone": "left",
+        "text": "COME HAVE SOME",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 15.16,
+        "t1": 15.6,
+        "box": [
+          84,
+          731,
+          435,
+          91
+        ],
+        "zone": "left",
+        "text": "BREAKFAST",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 15.6,
+        "t1": 16.28,
+        "box": [
+          151,
+          731,
+          302,
+          91
+        ],
+        "zone": "left",
+        "text": "SOPHIE",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 16.28,
+        "t1": 17.2,
+        "box": [
+          43,
+          727,
+          524,
+          100
+        ],
+        "zone": "left",
+        "text": "TAKE A SEAT",
+        "faces": [],
+        "style": "RefSerif"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 21,
+      "text": "NOT ON PURPOSE / SHE BULLIED ME! / AND YOU ARE / WHO? / GIVE THAT TO ME / HAND ME TWO MORE / SLICES OF THAT / BACON AND SIX MORE / OF THOSE EGGS / MMM / MMM / MMM / MMM / MMM / WHO HIRED YOU TO / CLEAN? / DID / COME HAVE SOME / BREAKFAST / SOPHIE / TAKE A SEAT",
+      "style": "riyio ref glow (Playfair)"
+    },
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        2.367
+      ],
+      [
+        2.487,
+        5.127
+      ],
+      [
+        5.453,
+        8.933
+      ],
+      [
+        9.253,
+        10.5
+      ],
+      [
+        10.62,
+        12.1
+      ],
+      [
+        12.22,
+        13.18
+      ],
+      [
+        13.4,
+        15.9
+      ],
+      [
+        16.1,
+        16.92
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 4,
+      "src_start": 9.93,
+      "dur": 2.38
+    },
+    {
+      "id": 5,
+      "src_start": 15.25,
+      "dur": 1.72
+    },
+    {
+      "id": 7,
+      "src_start": 23.41,
+      "dur": 1.28
+    },
+    {
+      "id": 10,
+      "src_start": 28.52,
+      "dur": 3.82
+    },
+    {
+      "id": 13101,
+      "src_start": 51.37,
+      "dur": 1.38
+    },
+    {
+      "id": 13101,
+      "src_start": 59.43,
+      "dur": 1.6
+    },
+    {
+      "id": 15,
+      "src_start": 63.61,
+      "dur": 1.3
+    },
+    {
+      "id": 18,
+      "src_start": 78.65,
+      "dur": 2.72
+    },
+    {
+      "id": 19,
+      "src_start": 86.76,
+      "dur": 1.1
+    },
+    {
+      "id": 16,
+      "src_start": 67.131,
+      "dur": 0.58
+    },
+    {
+      "id": 20,
+      "src_start": 97.661,
+      "dur": 0.58
+    },
+    {
+      "id": 17,
+      "src_start": 72.678,
+      "dur": 0.58
+    }
+  ],
+  "qc_status": "skipped",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4",
+      "music": "pr_homagefunksuperslowed.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene2_h264.mp4",
+      "music": "pr_homagefunksuperslowed.mp3",
+      "qc_status": "skipped"
+    }
+  ],
+  "last_error": "gemini QC skipped",
+  "qc_pending": true,
+  "logo_pending": false,
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 12.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-11-30 06:34 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-11-30 06:45 IST"
+    }
+  ]
+}
