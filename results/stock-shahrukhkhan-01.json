@@ -1,72 +1,168 @@
 {
   "id": "stock-shahrukhkhan-01",
-  "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
-  "at": "2026-11-30 15:06 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46383788347",
+  "status": "failed",
+  "detail": "time budget reached; last: gemini QC reject: captions show song lyrics, not the character's dialogue; The edit uses footage from multiple different films (Avengers: Infinity War, Black Panther: Wakanda Forever, and what appears to be a Doctor Doom fan-edit or different source) rather than a single con; The hook text 'Gods Do Not Negotiate' is not present on screen, which is correct per instructions, but the video content itself is a montage of various Marvel films rather than a focused Thor edit.",
+  "at": "2026-11-30 22:04 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46454752126",
   "slot": null,
-  "title": "Why Faizal is a menace 💀 | The legend enters | #edit",
-  "hook": "Why Faizal is a menace",
-  "description": "Why Faizal is a menace. From official Gangs Of Wasseypur clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gangsofwasseypur #faizalkhan #bollywood",
+  "title": "Thor Arrives To Claim His Throne #thor #infinitywar #marvel",
+  "hook": "Gods Do Not Negotiate",
+  "description": "Gods Do Not Negotiate. The God of Thunder returns to the battlefield with unstoppable force. From the official Avengers Infinity War Thor Arrives In Wakanda trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thor #infinitywar #marvel #shorts #edit",
   "tags": [
-    "gangsofwasseypur",
-    "faizalkhan",
-    "bollywood",
-    "edit",
-    "phonk",
-    "aura",
-    "classic"
+    "thor",
+    "infinitywar",
+    "marvel",
+    "avengers",
+    "mcu",
+    "thoredit",
+    "movieedit"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Why Thor's entrance changed the entire war",
+    "title": "Why Thor's entrance changed the entire war 💀 | Thor arrives in Wakanda | #edit",
+    "description": "Why Thor's entrance changed the entire war. From official Avengers Infinity War Thor Arrives In Wakanda clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #infinitywar #thor #avengers",
+    "tags": [
+      "infinitywar",
+      "thor",
+      "avengers",
+      "marvel",
+      "mcu",
+      "thoredit",
+      "movieedit"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage flat statement",
+  "title_candidates": [
+    {
+      "title": "Thor Arrives To Claim His Throne",
+      "click_score": 92.0
+    },
+    {
+      "title": "When A God Finally Snaps",
+      "click_score": 88.0
+    },
+    {
+      "title": "The Avengers Were Never Ready",
+      "click_score": 85.0
+    },
+    {
+      "title": "Thor Brings The Storm To Wakanda",
+      "click_score": 82.0
+    },
+    {
+      "title": "Nobody Stops A God In Rage",
+      "click_score": 79.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 5.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 115.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 39.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 17.1,
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 3.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 6.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 3.3,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 9.0,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.6,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 7.8,
       "ok": true
     }
   ],
@@ -74,27 +170,20 @@
   "stock": true,
   "stock_topic": "backup-shahrukhkhan",
   "spare": true,
-  "words": "GANGS OF WASSEYPUR",
+  "words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "jawan",
       "from_words": "JAWAN",
-      "to": "gta5",
-      "to_words": "GTA V",
+      "to": "infinitywar",
+      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shahrukhkhan_scene1_h264.mp4"
-    },
-    {
-      "from": "gta5",
-      "from_words": "GTA V",
-      "to": "gangsofwasseypur",
-      "to_words": "GANGS OF WASSEYPUR",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shahrukhkhan_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "gta5",
-  "swapped_to": "gangsofwasseypur",
-  "auto_retries": 0,
+  "swapped_from": "jawan",
+  "swapped_to": "infinitywar",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -108,31 +197,18 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shahrukhkhan_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene3_h264.mp4",
-      "music": "pr_montagembailo.mp3",
-      "qc_status": null
+      "error": "time budget reached; last: gemini QC reject: captions show song lyrics, not the character's dialogue; The edit uses footage from multiple different films (Avengers: Infinity War, Black Panther: Wakanda Forever, and what appears to be a Doctor Doom fan-edit or different source) rather than a single con; The hook text 'Gods Do Not Negotiate' is not present on screen, which is correct per instructions, but the video content itself is a montage of various Marvel films rather than a focused Thor edit.",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+      "music": "pr_7fva1p4g1xk.mp3",
+      "qc_status": "fail"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "last_error": "time budget reached; last: gemini QC reject: captions show song lyrics, not the character's dialogue; The edit uses footage from multiple different films (Avengers: Infinity War, Black Panther: Wakanda Forever, and what appears to be a Doctor Doom fan-edit or different source) rather than a single con; The hook text 'Gods Do Not Negotiate' is not present on screen, which is correct per instructions, but the video content itself is a montage of various Marvel films rather than a focused Thor edit.",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "at": "2026-11-30 14:38 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "at": "2026-11-30 15:06 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+      "error": "gemini QC reject: captions show song lyrics, not the character's dialogue; The edit uses footage from multiple different films (Avengers: Infinity War, Black Panther: Wakanda Forever, and what appears to be a Doctor Doom fan-edit or different source) rather than a single con; The hook text 'Gods Do ",
+      "at": "2026-11-30 22:04 IST"
     }
   ]
 }
