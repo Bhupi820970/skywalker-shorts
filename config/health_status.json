@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-30 15:16 IST",
+  "at": "2026-11-30 16:10 IST",
   "slots_checked": 9,
   "ready": [
     {
-      "slot": "2026-11-30T13:30:00+05:30",
+      "slot": "2026-11-30T16:00:00+05:30",
       "id": "stock",
       "how": "backup_stock"
     },
@@ -14,22 +14,22 @@
     }
   ],
   "short": [
-    "2026-11-30T16:00:00+05:30",
     "2026-11-30T18:30:00+05:30",
     "2026-11-30T22:30:00+05:30",
     "2026-12-01T06:30:00+05:30",
     "2026-12-01T09:00:00+05:30",
     "2026-12-01T11:30:00+05:30",
-    "2026-12-01T13:30:00+05:30"
+    "2026-12-01T13:30:00+05:30",
+    "2026-12-01T16:00:00+05:30"
   ],
   "need_render": [
-    "20261130-1600-ghidorah",
     "20261130-1830-spyxfamily3",
     "20261130-2230-interstellardocking",
     "20261201-0630-spyxfamilycodewhite",
     "20261201-0900-spiderverse",
     "20261201-1130-salaardeva",
-    "20261201-1330-pushpa"
+    "20261201-1330-pushpa",
+    "20261201-1600-jjk"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -60,6 +60,7 @@
     "stock-sololeveling-01",
     "20261119-1130-boyandheron",
     "stock-weatheringwithyou-13",
+    "stock-jjk-07",
     "20261122-2030-weatheringwithyou",
     "20261125-0630-dandadanevil",
     "stock-superman-02",
@@ -147,6 +148,7 @@
     "20261119-0630-aotfinal",
     "stock-furiosa-02",
     "20261115-1130-runningman",
+    "20261130-1600-twisters",
     "stock-jujutsukaisencullinggame-01",
     "stock-kalki2898ad-01",
     "stock-gachiakuta-02",
@@ -186,10 +188,10 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 1,
-  "stock_pending": 1,
-  "stock_used": 53,
+  "stock_pending": 4,
+  "stock_used": 54,
   "stock_target": 20,
-  "stock_need_refill": true,
+  "stock_need_refill": false,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 7,
