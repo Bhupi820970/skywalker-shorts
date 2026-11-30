@@ -1,15 +1,14 @@
 {
-  "at": "2026-11-30 16:10 IST",
+  "at": "2026-11-30 17:43 IST",
   "alert": true,
   "ready": 1,
-  "pending": 4,
+  "pending": 3,
   "target": 20,
   "refill_at": 8,
   "alert_at": 7,
   "refilling": true,
   "short_slots": [
     "2026-11-30T18:30:00+05:30",
-    "2026-11-30T22:30:00+05:30",
     "2026-12-01T06:30:00+05:30",
     "2026-12-01T09:00:00+05:30",
     "2026-12-01T11:30:00+05:30",
@@ -18,6 +17,6 @@
   ],
   "issues": [
     "backup stock 1 ready (<= 7): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "7 slot(s) in the next 24h without a finished video"
+    "6 slot(s) in the next 24h without a finished video"
   ]
 }
