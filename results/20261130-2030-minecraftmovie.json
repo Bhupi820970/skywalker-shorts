@@ -1,0 +1,415 @@
+{
+  "id": "20261130-2030-minecraftmovie",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-11-30 14:46 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46382894162",
+  "slot": "2026-11-30T20:30:00+05:30",
+  "title": "Momoa did not expect Elytra wings to work like this #minecraftmovie #jackblack #jasonmomoa",
+  "hook": "Gravity Means Nothing Here",
+  "description": "Gravity Means Nothing Here. Steve and Garrett test out Elytra wings while escaping Ghast attacks and flying over the Minecraft Overworld mansion. From the official A Minecraft Movie trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#minecraftmovie #jackblack #jasonmomoa #shorts #edit",
+  "tags": [
+    "minecraftmovie",
+    "jackblack",
+    "jasonmomoa",
+    "minecraft",
+    "hollywood",
+    "edit",
+    "shorts",
+    "aura"
+  ],
+  "queue_meta": {
+    "hook": "The Overworld wasn't empty after all",
+    "title": "The Overworld wasn't empty after all | A Minecraft Movie | #edit",
+    "description": "From official A Minecraft Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #minecraft #minecraftmovie #hollywood",
+    "tags": [
+      "minecraft",
+      "minecraftmovie",
+      "hollywood",
+      "edit",
+      "shorts",
+      "aura"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Character-specific action hook with savage tone",
+  "title_candidates": [
+    {
+      "title": "Momoa did not expect Elytra wings to work like this",
+      "click_score": 93.0
+    },
+    {
+      "title": "Nobody expected Jack Black in Minecraft to go this hard",
+      "click_score": 89.0
+    },
+    {
+      "title": "The moment Steve showed them how Elytra wings work",
+      "click_score": 86.0
+    },
+    {
+      "title": "Jason Momoa entering the Overworld is pure chaos",
+      "click_score": 84.0
+    },
+    {
+      "title": "When Steve takes over the entire sky",
+      "click_score": 81.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 6.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 7.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 86.3,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 20.2,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 11.9,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 10.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 96.3,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "A MINECRAFT MOVIE",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
+      "music": "pr_nt4ef9ysynm.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261130-2030-minecraftmovie",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261130-2030-minecraftmovie/render-20261130-2030-minecraftmovie.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
+  "music": "pr_nt4ef9ysynm.mp3",
+  "music_credit": "Song: ATLXS - PASSO BEM SOLTO (Slowed)\nOfficial link: https://www.youtube.com/watch?v=NT4eF9YsYnM",
+  "description_final": "Gravity Means Nothing Here. Steve and Garrett test out Elytra wings while escaping Ghast attacks and flying over the Minecraft Overworld mansion. From the official A Minecraft Movie trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#minecraftmovie #jackblack #jasonmomoa #shorts #edit\n\nMusic:\nSong: ATLXS - PASSO BEM SOLTO (Slowed)\nOfficial link: https://www.youtube.com/watch?v=NT4eF9YsYnM",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261130-2030-minecraftmovie/render-20261130-2030-minecraftmovie-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.748,
+      "audio": true
+    },
+    "lufs": -14.1,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.7,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 51
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 668,
+    "bar_h": 0,
+    "plate_y": 668,
+    "video_y": 668,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 584,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "story_captions": {
+      "pattern": "P05",
+      "name": "Stepping up beside",
+      "count": 4
+    },
+    "story_caption_boxes": [
+      {
+        "t0": 1.579,
+        "t1": 2.577,
+        "box": [
+          27,
+          848,
+          1018,
+          73
+        ],
+        "text": "Gravity Means Nothing",
+        "faces": [
+          [
+            539,
+            824,
+            45,
+            56
+          ],
+          [
+            479,
+            1022,
+            48,
+            60
+          ]
+        ]
+      },
+      {
+        "t0": 3.111,
+        "t1": 4.156,
+        "box": [
+          619,
+          793,
+          316,
+          100
+        ],
+        "text": "Here",
+        "faces": []
+      },
+      {
+        "t0": 4.667,
+        "t1": 5.712,
+        "box": [
+          27,
+          760,
+          1018,
+          82
+        ],
+        "text": "The Overworld wasn't",
+        "faces": [
+          [
+            361,
+            1041,
+            62,
+            90
+          ]
+        ]
+      },
+      {
+        "t0": 6.223,
+        "t1": 7.268,
+        "box": [
+          27,
+          953,
+          451,
+          60
+        ],
+        "text": "empty after all",
+        "faces": [
+          [
+            494,
+            765,
+            153,
+            199
+          ]
+        ]
+      }
+    ],
+    "caption_y": 1280,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 24,
+      "src_start": 43.502,
+      "dur": 1.5
+    },
+    {
+      "id": 63,
+      "src_start": 132.758,
+      "dur": 1.611,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 40,
+      "src_start": 86.169,
+      "dur": 1.556,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 66,
+      "src_start": 138.388,
+      "dur": 1.556,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 29,
+      "src_start": 53.053,
+      "dur": 1.503,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 38,
+      "src_start": 78.203,
+      "dur": 1.609,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 4,
+      "src_start": 8.05,
+      "dur": 2.004,
+      "gemini_score": 5.5,
+      "reason": "gemini score 5.5"
+    },
+    {
+      "id": 27,
+      "src_start": 49.508,
+      "dur": 1.462,
+      "gemini_score": 4.5,
+      "reason": "gemini score 4.5"
+    },
+    {
+      "id": 42,
+      "src_start": 91.883,
+      "dur": 2.129,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 6,
+      "src_start": 12.137,
+      "dur": 1.65,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 2,
+      "src_start": 3.0,
+      "dur": 2.465,
+      "gemini_score": 4.5,
+      "reason": "gemini score 4.5"
+    },
+    {
+      "id": 76,
+      "src_start": 157.699,
+      "dur": 1.5
+    },
+    {
+      "id": 71,
+      "src_start": 148.94,
+      "dur": 1.5
+    },
+    {
+      "id": 19,
+      "src_start": 31.156,
+      "dur": 1.5
+    },
+    {
+      "id": 10,
+      "src_start": 18.894,
+      "dur": 0.956,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    }
+  ],
+  "qc_status": "pass"
+}
