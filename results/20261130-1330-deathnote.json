@@ -1,7 +1,7 @@
 {
   "id": "20261130-1330-deathnote",
-  "status": "retry_queued",
-  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "status": "failed",
+  "detail": "manual QC reject: footage is Howl's Moving Castle, title says The Boy and the Heron",
   "at": "2026-11-30 07:13 IST",
   "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46330673232",
   "slot": "2026-11-30T13:30:00+05:30",
@@ -1106,5 +1106,6 @@
       "error": "pipeline/QA failed (exit 1): only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
       "at": "2026-11-30 06:45 IST"
     }
-  ]
+  ],
+  "publish_blocked": true
 }
