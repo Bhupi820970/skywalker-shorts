@@ -1,8 +1,1627 @@
 {
   "id": "stock-jjk-07",
-  "status": "failed",
-  "detail": "render job ended with no result JSON (timed out or cancelled mid-render)",
-  "at": "2026-11-30T08:38:33Z",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46383242869",
-  "last_error": "no result JSON; job cancelled or timed out"
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to OPPENHEIMER)",
+  "at": "2026-11-30 15:22 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46383788347",
+  "slot": null,
+  "title": "Oppenheimer Knew The Cost #oppenheimer #cillianmurphy #nolan",
+  "hook": "History Demands A Price",
+  "description": "History Demands A Price. Robert Oppenheimer is pushed into a corner where the weight of his creation forces him to betray his own life. From the official Oppenheimer trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#oppenheimer #cillianmurphy #nolan #shorts #edit",
+  "tags": [
+    "oppenheimer",
+    "cillianmurphy",
+    "nolan",
+    "hollywood",
+    "edit",
+    "phonk",
+    "aura"
+  ],
+  "queue_meta": {
+    "hook": "Why he regrets his creation",
+    "title": "Why he regrets his creation 💀 | The Trinity Test | #edit",
+    "description": "Why he regrets his creation. From official Oppenheimer clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #oppenheimer #nolan #hollywood",
+    "tags": [
+      "oppenheimer",
+      "nolan",
+      "hollywood",
+      "cillianmurphy",
+      "edit",
+      "phonk",
+      "aura"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage dialogue reveal",
+  "title_candidates": [
+    {
+      "title": "Oppenheimer Knew The Cost",
+      "click_score": 92.0
+    },
+    {
+      "title": "Nobody Walks Away From This",
+      "click_score": 88.0
+    },
+    {
+      "title": "The Moment The World Changed",
+      "click_score": 85.0
+    },
+    {
+      "title": "Robert Oppenheimer Built His Own End",
+      "click_score": 82.0
+    },
+    {
+      "title": "They Ignored The Warning Signs",
+      "click_score": 79.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 17.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 27.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 10.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 16.1,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 5.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 2.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 3.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 2.7,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 5.2,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 4.0,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 3.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 16.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-flash-latest",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key4",
+      "s": 3.4,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-jjk",
+  "stock": true,
+  "stock_topic": "backup-jjk",
+  "spare": true,
+  "words": "OPPENHEIMER",
+  "edit_format": "love",
+  "title_swaps": [
+    {
+      "from": "jujutsukaisen",
+      "from_words": "JUJUTSU KAISEN",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: no official scene clips for this topic"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "pipeline/QA failed (exit 1): only 2.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+    },
+    {
+      "from": "wednesday",
+      "from_words": "WEDNESDAY",
+      "to": "cyberpunk2077",
+      "to_words": "CYBERPUNK EDGERUNNERS",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: wednesday_scene1_h264.mp4, wednesday_scene2_h264.mp4, wednesday_scene4_h264.mp4, wednesday_scene5_h264.mp4 | 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "cyberpunk2077",
+      "from_words": "CYBERPUNK EDGERUNNERS",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: cyberpunk2077_scene3_h264.mp4, cyberpunk2077_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "mononoke",
+      "from_words": "MONONOKE",
+      "to": "windbreaker",
+      "to_words": "WIND BREAKER",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "windbreaker",
+      "from_words": "WIND BREAKER",
+      "to": "twisters",
+      "to_words": "TWISTERS",
+      "reason": "pipeline/QA failed (exit 1): only 2.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 8.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+    },
+    {
+      "from": "twisters",
+      "from_words": "TWISTERS",
+      "to": "dune",
+      "to_words": "DUNE",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: twisters_scene1_h264.mp4, twisters_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "dune",
+      "from_words": "DUNE",
+      "to": "onepieceegghead",
+      "to_words": "ONE PIECE",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4, dune_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "onepieceegghead",
+      "from_words": "ONE PIECE",
+      "to": "oppenheimer",
+      "to_words": "OPPENHEIMER",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: onepieceegghead_scene1_h264.mp4, onepieceegghead_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "onepieceegghead",
+  "swapped_to": "oppenheimer",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): only 2.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+      "music": "pr_ytsearch1enniomorriconedeborahstheme.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: wednesday_scene1_h264.mp4, wednesday_scene2_h264.mp4, wednesday_scene4_h264.mp4, wednesday_scene5_h264.mp4 | 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: cyberpunk2077_scene3_h264.mp4, cyberpunk2077_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): only 2.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 8.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
+      "music": "sw_memoryreboot.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: twisters_scene1_h264.mp4, twisters_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4, dune_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: onepieceegghead_scene1_h264.mp4, onepieceegghead_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oppenheimer_scene2_h264.mp4",
+      "music": "sw_memoryreboot.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jjk-07.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 30.153,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oppenheimer_scene2_h264.mp4",
+  "music": "sw_memoryreboot.mp3",
+  "music_credit": "Song: VØJ, Narvent - Memory Reboot (Slowed)",
+  "description_final": "History Demands A Price. Robert Oppenheimer is pushed into a corner where the weight of his creation forces him to betray his own life. From the official Oppenheimer trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#oppenheimer #cillianmurphy #nolan #shorts #edit\n\nMusic:\nSong: VØJ, Narvent - Memory Reboot (Slowed)",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jjk-07-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 39.066667,
+      "audio": true
+    },
+    "lufs": -11.8,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 30.03,
+      "act1_frac": 0.767,
+      "act1_voice_dbfs": -19.0,
+      "bed_under_voice_dbfs": -31.1,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -14.9,
+      "speech_segments": 6,
+      "bed_gain_db": -15.5
+    },
+    "subtitle_cues": 74,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 79
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 714,
+    "bar_h": 0,
+    "plate_y": 714,
+    "video_y": 714,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 492,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 30.153,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.82,
+        "box": [
+          48,
+          843,
+          431,
+          58
+        ],
+        "zone": "left",
+        "text": "WE'RE SUPPOSED TO",
+        "faces": [
+          [
+            686,
+            840,
+            62,
+            81
+          ],
+          [
+            513,
+            814,
+            85,
+            116
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 0.82,
+        "t1": 1.56,
+        "box": [
+          57,
+          843,
+          422,
+          58
+        ],
+        "zone": "left",
+        "text": "BE YEARS AHEAD OF",
+        "faces": [
+          [
+            686,
+            840,
+            62,
+            81
+          ],
+          [
+            513,
+            814,
+            85,
+            116
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.56,
+        "t1": 1.84,
+        "box": [
+          231,
+          828,
+          248,
+          88
+        ],
+        "zone": "left",
+        "text": "THEM",
+        "faces": [
+          [
+            686,
+            840,
+            62,
+            81
+          ],
+          [
+            513,
+            814,
+            85,
+            116
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.84,
+        "t1": 2.667,
+        "box": [
+          298,
+          827,
+          181,
+          89
+        ],
+        "zone": "left",
+        "text": "BUT",
+        "faces": [
+          [
+            686,
+            840,
+            62,
+            81
+          ],
+          [
+            513,
+            814,
+            85,
+            116
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 2.667,
+        "t1": 3.52,
+        "box": [
+          494,
+          881,
+          499,
+          58
+        ],
+        "zone": "right",
+        "text": "AND HOW MANY PEOPLE",
+        "faces": [
+          [
+            403,
+            857,
+            65,
+            107
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 3.52,
+        "t1": 5.86,
+        "box": [
+          494,
+          877,
+          515,
+          65
+        ],
+        "zone": "right",
+        "text": "WERE IN THESE OPEN",
+        "faces": [
+          [
+            403,
+            857,
+            65,
+            107
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 5.86,
+        "t1": 7.513,
+        "box": [
+          494,
+          861,
+          537,
+          97
+        ],
+        "zone": "right",
+        "text": "DISCUSSIONS?",
+        "faces": [
+          [
+            403,
+            857,
+            65,
+            107
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 7.513,
+        "t1": 8.253,
+        "box": [
+          384,
+          757,
+          653,
+          74
+        ],
+        "zone": "above",
+        "text": "NOT UNLESS WE START",
+        "faces": [
+          [
+            301,
+            832,
+            106,
+            156
+          ],
+          [
+            0,
+            826,
+            92,
+            142
+          ],
+          [
+            785,
+            840,
+            118,
+            144
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 8.253,
+        "t1": 8.413,
+        "box": [
+          139,
+          757,
+          115,
+          88
+        ],
+        "zone": "between",
+        "text": "IT",
+        "faces": [
+          [
+            301,
+            832,
+            106,
+            156
+          ],
+          [
+            0,
+            826,
+            92,
+            142
+          ],
+          [
+            785,
+            840,
+            118,
+            144
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 8.413,
+        "t1": 8.973,
+        "box": [
+          436,
+          757,
+          320,
+          91
+        ],
+        "zone": "between",
+        "text": "ROBERT",
+        "faces": [
+          [
+            301,
+            832,
+            106,
+            156
+          ],
+          [
+            0,
+            826,
+            92,
+            142
+          ],
+          [
+            785,
+            840,
+            118,
+            144
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 8.973,
+        "t1": 11.153,
+        "box": [
+          442,
+          757,
+          595,
+          89
+        ],
+        "zone": "above",
+        "text": "THEY JUST FIRED A",
+        "faces": [
+          [
+            301,
+            832,
+            106,
+            156
+          ],
+          [
+            0,
+            826,
+            92,
+            142
+          ],
+          [
+            785,
+            840,
+            118,
+            144
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 11.153,
+        "t1": 12.28,
+        "box": [
+          450,
+          757,
+          520,
+          89
+        ],
+        "zone": "above",
+        "text": "STARTING GUN",
+        "faces": [
+          [
+            301,
+            832,
+            106,
+            156
+          ],
+          [
+            0,
+            826,
+            92,
+            142
+          ],
+          [
+            785,
+            840,
+            118,
+            144
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 12.28,
+        "t1": 12.78,
+        "box": [
+          43,
+          915,
+          473,
+          74
+        ],
+        "zone": "left",
+        "text": "KEEP EVERYONE",
+        "faces": [
+          [
+            561,
+            846,
+            159,
+            213
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 12.78,
+        "t1": 13.38,
+        "box": [
+          43,
+          918,
+          473,
+          68
+        ],
+        "zone": "left",
+        "text": "THERE UNTIL IT'S",
+        "faces": [
+          [
+            561,
+            846,
+            159,
+            213
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 13.38,
+        "t1": 14.013,
+        "box": [
+          255,
+          906,
+          242,
+          91
+        ],
+        "zone": "left",
+        "text": "DONE",
+        "faces": [
+          [
+            561,
+            846,
+            159,
+            213
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 14.013,
+        "t1": 14.973,
+        "box": [
+          43,
+          912,
+          462,
+          71
+        ],
+        "zone": "left",
+        "text": "BUILD MY TOWN?",
+        "faces": [
+          [
+            526,
+            851,
+            103,
+            193
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 14.973,
+        "t1": 15.993,
+        "box": [
+          43,
+          921,
+          443,
+          53
+        ],
+        "zone": "left",
+        "text": "WHY WOULD I LEAVE MY",
+        "faces": [
+          [
+            526,
+            851,
+            103,
+            193
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 15.993,
+        "t1": 16.313,
+        "box": [
+          156,
+          899,
+          328,
+          96
+        ],
+        "zone": "left",
+        "text": "FAMILY?",
+        "faces": [
+          [
+            526,
+            851,
+            103,
+            193
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 16.313,
+        "t1": 16.647,
+        "box": [
+          412,
+          903,
+          72,
+          88
+        ],
+        "zone": "left",
+        "text": "I",
+        "faces": [
+          [
+            526,
+            851,
+            103,
+            193
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 16.647,
+        "t1": 17.687,
+        "box": [
+          598,
+          874,
+          424,
+          58
+        ],
+        "zone": "right",
+        "text": "AS MUCH AS YOU LIKE",
+        "faces": [
+          [
+            367,
+            796,
+            165,
+            215
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 17.687,
+        "t1": 18.427,
+        "box": [
+          586,
+          870,
+          451,
+          65
+        ],
+        "zone": "right",
+        "text": "UNTIL YOU FEEL MY",
+        "faces": [
+          [
+            367,
+            796,
+            165,
+            215
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 18.427,
+        "t1": 19.58,
+        "box": [
+          598,
+          874,
+          417,
+          58
+        ],
+        "zone": "right",
+        "text": "BOOT ON YOUR BALLS",
+        "faces": [
+          [
+            367,
+            796,
+            165,
+            215
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 19.58,
+        "t1": 20.1,
+        "box": [
+          540,
+          850,
+          497,
+          65
+        ],
+        "zone": "right",
+        "text": "BUT YOU CAN'T TELL",
+        "faces": [
+          [
+            414,
+            815,
+            101,
+            135
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 20.1,
+        "t1": 20.42,
+        "box": [
+          548,
+          845,
+          489,
+          74
+        ],
+        "zone": "right",
+        "text": "US WHAT YOU'RE",
+        "faces": [
+          [
+            414,
+            815,
+            101,
+            135
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 20.42,
+        "t1": 21.08,
+        "box": [
+          555,
+          837,
+          274,
+          91
+        ],
+        "zone": "right",
+        "text": "DOING",
+        "faces": [
+          [
+            414,
+            815,
+            101,
+            135
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 21.08,
+        "t1": 22.22,
+        "box": [
+          203,
+          792,
+          550,
+          65
+        ],
+        "zone": "between",
+        "text": "WHY WOULD WE GO TO",
+        "faces": [
+          [
+            642,
+            867,
+            21,
+            27
+          ],
+          [
+            515,
+            867,
+            21,
+            28
+          ],
+          [
+            417,
+            863,
+            24,
+            33
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 22.22,
+        "t1": 22.66,
+        "box": [
+          205,
+          783,
+          545,
+          83
+        ],
+        "zone": "between",
+        "text": "THE MIDDLE OF",
+        "faces": [
+          [
+            642,
+            867,
+            21,
+            27
+          ],
+          [
+            515,
+            867,
+            21,
+            28
+          ],
+          [
+            417,
+            863,
+            24,
+            33
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 22.66,
+        "t1": 23.86,
+        "box": [
+          187,
+          787,
+          582,
+          74
+        ],
+        "zone": "between",
+        "text": "NOWHERE FOR WHO",
+        "faces": [
+          [
+            642,
+            867,
+            21,
+            27
+          ],
+          [
+            515,
+            867,
+            21,
+            28
+          ],
+          [
+            417,
+            863,
+            24,
+            33
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 23.86,
+        "t1": 24.84,
+        "box": [
+          193,
+          786,
+          570,
+          76
+        ],
+        "zone": "between",
+        "text": "KNOWS HOW LONG?",
+        "faces": [
+          [
+            642,
+            867,
+            21,
+            27
+          ],
+          [
+            515,
+            867,
+            21,
+            28
+          ],
+          [
+            417,
+            863,
+            24,
+            33
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 24.84,
+        "t1": 25.473,
+        "box": [
+          225,
+          769,
+          448,
+          65
+        ],
+        "zone": "right",
+        "text": "FOR A HOW ABOUT",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 25.473,
+        "t1": 26.093,
+        "box": [
+          225,
+          769,
+          515,
+          65
+        ],
+        "zone": "right",
+        "text": "BECAUSE THIS IS THE",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 26.093,
+        "t1": 26.653,
+        "box": [
+          225,
+          767,
+          478,
+          68
+        ],
+        "zone": "right",
+        "text": "MOST IMPORTANT",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 26.653,
+        "t1": 27.313,
+        "box": [
+          225,
+          767,
+          421,
+          68
+        ],
+        "zone": "right",
+        "text": "THING TO EVER",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 27.313,
+        "t1": 27.813,
+        "box": [
+          225,
+          768,
+          417,
+          67
+        ],
+        "zone": "right",
+        "text": "HAPPEN IN THE",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 27.813,
+        "t1": 28.413,
+        "box": [
+          225,
+          767,
+          445,
+          68
+        ],
+        "zone": "right",
+        "text": "HISTORY OF THE",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 28.413,
+        "t1": 29.113,
+        "box": [
+          192,
+          757,
+          306,
+          87
+        ],
+        "zone": "between",
+        "text": "WORLD?",
+        "faces": [
+          [
+            500,
+            826,
+            66,
+            94
+          ],
+          [
+            747,
+            797,
+            75,
+            115
+          ],
+          [
+            104,
+            784,
+            87,
+            122
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 29.113,
+        "t1": 30.033,
+        "box": [
+          192,
+          757,
+          463,
+          65
+        ],
+        "zone": "between",
+        "text": "GOT A LITTLE TOWN",
+        "faces": [
+          [
+            254,
+            814,
+            64,
+            97
+          ],
+          [
+            712,
+            793,
+            70,
+            99
+          ],
+          [
+            529,
+            856,
+            47,
+            69
+          ],
+          [
+            595,
+            877,
+            28,
+            37
+          ]
+        ],
+        "style": "RefSerif"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 37,
+      "text": "WE'RE SUPPOSED TO / BE YEARS AHEAD OF / THEM / BUT / AND HOW MANY PEOPLE / WERE IN THESE OPEN / DISCUSSIONS? / NOT UNLESS WE START / IT / ROBERT / THEY JUST FIRED A / STARTING GUN / KEEP EVERYONE / THERE UNTIL IT'S / DONE / BUILD MY TOWN? / WHY WOULD I LEAVE MY / FAMILY? / I / AS MUCH AS YOU LIKE / UNTIL YOU FEEL MY / BOOT ON YOUR BALLS / BUT YOU CAN'T TELL / US WHAT YOU'RE / DOING / WHY WOULD WE GO TO / THE MIDDLE OF / NOWHERE FOR WHO / KNOWS HOW LONG? / FOR A HOW ABOUT / BECAUSE THIS IS THE / MOST IMPORTANT / THING TO EVER / HAPPEN IN THE / HISTORY OF THE / WORLD? / GOT A LITTLE TOWN",
+      "style": "riyio ref glow (Playfair)"
+    },
+    "caption_y": 1048,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        7.12
+      ],
+      [
+        7.333,
+        11.893
+      ],
+      [
+        12.1,
+        13.833
+      ],
+      [
+        13.953,
+        20.7
+      ],
+      [
+        21.02,
+        25.033
+      ],
+      [
+        25.153,
+        29.793
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "love",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 8,
+      "src_start": 29.88,
+      "dur": 2.68
+    },
+    {
+      "id": 16,
+      "src_start": 40.827,
+      "dur": 4.673
+    },
+    {
+      "id": 27,
+      "src_start": 56.86,
+      "dur": 4.78
+    },
+    {
+      "id": 45,
+      "src_start": 85.84,
+      "dur": 1.74
+    },
+    {
+      "id": 48,
+      "src_start": 91.3,
+      "dur": 2.64,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 51,
+      "src_start": 101.42,
+      "dur": 2.96,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 54,
+      "src_start": 106.6,
+      "dur": 1.52
+    },
+    {
+      "id": 56,
+      "src_start": 110.5,
+      "dur": 4.14
+    },
+    {
+      "id": 67,
+      "src_start": 125.76,
+      "dur": 3.92,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 71,
+      "src_start": 133.42,
+      "dur": 1.1,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 26,
+      "src_start": 53.282,
+      "dur": 0.836,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 83,
+      "src_start": 145.458,
+      "dur": 0.836,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 32,
+      "src_start": 64.251,
+      "dur": 0.836,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 93,
+      "src_start": 162.923,
+      "dur": 0.813,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 63,
+      "src_start": 120.37,
+      "dur": 0.836,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 39,
+      "src_start": 74.032,
+      "dur": 0.836
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 2.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-11-30 14:29 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 2.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 8.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-11-30 14:42 IST"
+    }
+  ]
 }
