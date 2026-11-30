@@ -1,78 +1,78 @@
 {
- "generated_at": "2026-11-30 09:52 IST",
+ "generated_at": "2026-11-30 14:06 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 342,
+ "release_scene_clips": 347,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "oakstreet",
-   "slot": "2026-11-30T06:30:00+05:30",
+   "slug": "ghidorah",
+   "slot": "2026-11-30T16:00:00+05:30",
    "for": "slot",
-   "item_id": "20261130-0630-oakstreet",
+   "item_id": "20261130-1600-ghidorah",
    "pillar": "hollywood",
-   "words": "OAK STREET",
+   "words": "KING GHIDORAH",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "OAK STREET fight scene official clip",
-    "OAK STREET best scene official clip",
-    "OAK STREET official clip"
+    "KING GHIDORAH fight scene official clip",
+    "KING GHIDORAH best scene official clip",
+    "KING GHIDORAH official clip"
    ],
    "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=YeOZwM-jurA",
+   "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4",
    "missing_assets": [],
    "on_release": [
-    "oakstreet_scene1_h264.mp4"
+    "ghidorah_scene1_h264.mp4"
    ],
-   "hook": "The snake was already inside",
-   "title": "The snake was already inside | The End of Oak Street | #edit",
+   "hook": "When all three heads woke up",
+   "title": "When all three heads woke up | King of the Monsters | #edit",
    "tags": [
-    "theendofoakstreet",
+    "ghidorah",
+    "godzilla",
+    "kingofthemonsters",
     "hollywood",
-    "monster",
     "edit",
     "shorts",
-    "trending"
+    "aura"
    ],
    "market": "US/UK"
   },
   {
-   "slug": "hellsparadise",
+   "slug": "interstellardocking",
    "slot": "2026-11-30T22:30:00+05:30",
    "for": "slot",
-   "item_id": "20261130-2230-hellsparadise",
-   "pillar": "anime",
-   "words": "HELL'S PARADISE",
+   "item_id": "20261130-2230-interstellardocking",
+   "pillar": "hollywood",
+   "words": "INTERSTELLAR",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "HELL'S PARADISE fight scene official clip",
-    "HELL'S PARADISE best scene official clip",
-    "HELL'S PARADISE official clip"
+    "INTERSTELLAR fight scene official clip",
+    "INTERSTELLAR best scene official clip",
+    "INTERSTELLAR official clip"
    ],
-   "official_channels": [
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=JKvNlvV6ZW4",
+   "official_channels": [],
+   "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
    "missing_assets": [],
-   "on_release": [],
-   "hook": "Gabimaru fights to go home",
-   "title": "Gabimaru fights to go home | Hell's Paradise | #edit",
+   "on_release": [
+    "interstellardocking_scene1_h264.mp4"
+   ],
+   "hook": "One spin was all they had",
+   "title": "One spin was all they had | Interstellar | #edit",
    "tags": [
-    "hellsparadise",
-    "anime",
-    "animeedit",
+    "interstellar",
+    "christophernolan",
+    "hollywood",
     "edit",
     "shorts",
-    "trending",
-    "gabimaru"
+    "aura"
    ],
    "market": "US/UK"
   },
@@ -97,7 +97,7 @@
    "source_url": "https://www.youtube.com/watch?v=GPitD0-mkYA",
    "missing_assets": [],
    "on_release": [
-    "spiderverse_scene2_h264.mp4"
+    "spiderverse_scene1_h264.mp4"
    ],
    "hook": "Why did every Spider-Man chase him here?",
    "title": "Why did every Spider-Man chase him here? | Spider-Man: Across The Spider-Verse | #edit",
@@ -131,7 +131,9 @@
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "zootopia_scene2_h264.mp4"
+   ],
    "hook": "Why Nick never trusted anyone",
    "title": "Why Nick never trusted anyone | Zootopia | #edit",
    "tags": [
@@ -141,39 +143,6 @@
     "shorts"
    ],
    "market": "US/UK"
-  },
-  {
-   "slug": "shahrukhkhan",
-   "slot": "2026-12-02T06:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261202-0630-shahrukhkhan",
-   "pillar": "bollywood",
-   "words": "JAWAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JAWAN fight scene official clip",
-    "JAWAN best scene official clip",
-    "JAWAN official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=yjOEfazi9Mc",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Why did the entire room freeze here?",
-   "title": "Why did the entire room freeze here? | Jawan | #edit",
-   "tags": [
-    "jawan",
-    "srk",
-    "shahrukhkhan",
-    "bollywood",
-    "massentry",
-    "cinemaedit"
-   ],
-   "market": "IN"
   },
   {
    "slug": "pathaan",
@@ -836,6 +805,42 @@
     "shorts",
     "trending",
     "hinata"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "hellsparadise",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-hellsparadise",
+   "pillar": "anime",
+   "words": "HELL'S PARADISE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "HELL'S PARADISE fight scene official clip",
+    "HELL'S PARADISE best scene official clip",
+    "HELL'S PARADISE official clip"
+   ],
+   "official_channels": [
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=JKvNlvV6ZW4",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Gabimaru fights to go home",
+   "title": "Gabimaru fights to go home | Hell's Paradise | #edit",
+   "tags": [
+    "hellsparadise",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "gabimaru"
    ],
    "market": "US/UK"
   },
@@ -1550,11 +1555,11 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=hBgWzYapwi8",
    "missing_assets": [
-    "spyxfamily3_scene2_h264.mp4",
     "spyxfamily3_scene3_h264.mp4"
    ],
    "on_release": [
-    "spyxfamily3_scene1_h264.mp4"
+    "spyxfamily3_scene1_h264.mp4",
+    "spyxfamily3_scene2_h264.mp4"
    ],
    "hook": "Anya knows every single secret",
    "title": "Anya knows every single secret | Spy x Family | #edit",
@@ -1677,6 +1682,44 @@
     "vinland",
     "anime",
     "ihavenoenemies"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "witchhatatelier",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-witchhatatelier",
+   "pillar": "anime",
+   "words": "WITCH HAT ATELIER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WITCH HAT ATELIER fight scene official clip",
+    "WITCH HAT ATELIER best scene official clip",
+    "WITCH HAT ATELIER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Coco drew her first spell",
+   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+   "tags": [
+    "witchhatatelier",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "coco"
    ],
    "market": "US/UK"
   },
