@@ -124,11 +124,10 @@
   "music_credit": "Song: Phonk Time - MONTAGEM SENHORA\nOfficial link: https://www.youtube.com/watch?v=lQO3e4wSEMM",
   "description_final": "From official Battleship clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #battleship #hollywood\n\nMusic:\nSong: Phonk Time - MONTAGEM SENHORA\nOfficial link: https://www.youtube.com/watch?v=lQO3e4wSEMM",
   "gate": {
-    "ok": false,
-    "failures": [
-      "gemini QC skipped (unavailable/budget)"
-    ],
-    "gemini_qc": "manual_pass (repos)"
+    "ok": true,
+    "failures": [],
+    "gemini_qc": "manual_pass (repos)",
+    "manual_qc": "repos 2026-11-30 08:25 IST"
   },
   "no_publish": false,
   "scenes_picked": [
