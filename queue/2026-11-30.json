@@ -146,7 +146,7 @@
       "patriotism"
     ],
     "target_dur": 26,
-    "status": "queued",
+    "status": "failed",
     "market": "IN",
     "content_kind": "best scene",
     "fallback_mp4": [
@@ -158,7 +158,8 @@
       "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shershaah_scene2_h264.mp4"
     ],
     "fallback_release": "sources",
-    "fallback_asset": "shershaah_scene1_h264.mp4"
+    "fallback_asset": "shershaah_scene1_h264.mp4",
+    "fail_reason": "visual QC: shershaah_scene1 Prime Video logo every letterbox frame; scene2 burned English subs"
   },
   {
     "id": "20261130-1830-bleachthbw",
@@ -180,7 +181,7 @@
       "kurosaki"
     ],
     "target_dur": 26,
-    "status": "queued",
+    "status": "failed",
     "market": "US/UK",
     "content_kind": "best scene",
     "fallback_mp4": [
@@ -196,7 +197,8 @@
       "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/bleachthbw_scene4_h264.mp4"
     ],
     "fallback_release": "sources",
-    "fallback_asset": "bleachthbw_scene1_h264.mp4"
+    "fallback_asset": "bleachthbw_scene1_h264.mp4",
+    "fail_reason": "visual QC: bleachthbw_scene1-4 VIZ Media end cards + burned English subs"
   },
   {
     "id": "20261130-2030-gta5",
@@ -215,7 +217,7 @@
       "shorts"
     ],
     "target_dur": 26,
-    "status": "queued",
+    "status": "failed",
     "market": "US/UK",
     "content_kind": "best scene",
     "fallback_mp4": [
@@ -231,7 +233,8 @@
       "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gta5_scene4_h264.mp4"
     ],
     "fallback_release": "sources",
-    "fallback_asset": "gta5_scene1_h264.mp4"
+    "fallback_asset": "gta5_scene1_h264.mp4",
+    "fail_reason": "visual QC: gta5_scene3 Rockstar Editor UI, scene4 FREE UPGRADE ad; remaining scenes trailer typography/HUD risk"
   },
   {
     "id": "20261130-2230-hellsparadise",
@@ -253,7 +256,7 @@
       "gabimaru"
     ],
     "target_dur": 26,
-    "status": "queued",
+    "status": "failed",
     "market": "US/UK",
     "content_kind": "best scene",
     "fallback_mp4": [
@@ -263,6 +266,138 @@
       "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4"
     ],
     "fallback_release": "sources",
-    "fallback_asset": "hellsparadise_scene1_h264.mp4"
+    "fallback_asset": "hellsparadise_scene1_h264.mp4",
+    "fail_reason": "visual QC: hellsparadise_scene1 title bug at start + Netflix logo end card"
+  },
+  {
+    "id": "20261130-1600-ghidorah",
+    "slot": "2026-11-30T16:00:00+05:30",
+    "pillar": "hollywood",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4",
+    "template": "whitebar",
+    "hook": "When all three heads woke up",
+    "words": "KING GHIDORAH",
+    "title": "When all three heads woke up | King of the Monsters | #edit",
+    "description": "From official Godzilla: King of the Monsters clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ghidorah #godzilla #kingofthemonsters #hollywood",
+    "tags": [
+      "ghidorah",
+      "godzilla",
+      "kingofthemonsters",
+      "hollywood",
+      "edit",
+      "shorts",
+      "aura"
+    ],
+    "target_dur": 26,
+    "status": "queued",
+    "market": "US/UK",
+    "content_kind": "best scene",
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4"
+    ],
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4"
+    ],
+    "fallback_release": "sources",
+    "fallback_asset": "ghidorah_scene1_h264.mp4"
+  },
+  {
+    "id": "20261130-1830-spyxfamily3",
+    "slot": "2026-11-30T18:30:00+05:30",
+    "pillar": "anime",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamily3_scene1_h264.mp4",
+    "template": "whitebar",
+    "hook": "Why Anya smiled like that",
+    "words": "SPY X FAMILY",
+    "title": "Why Anya smiled like that | Spy x Family | #edit",
+    "description": "From official Spy x Family clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #spyxfamily #anya #anime",
+    "tags": [
+      "spyxfamily",
+      "anya",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts"
+    ],
+    "target_dur": 26,
+    "status": "queued",
+    "market": "US/UK",
+    "content_kind": "best scene",
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamily3_scene1_h264.mp4"
+    ],
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamily3_scene1_h264.mp4"
+    ],
+    "fallback_release": "sources",
+    "fallback_asset": "spyxfamily3_scene1_h264.mp4"
+  },
+  {
+    "id": "20261130-2030-minecraftmovie",
+    "slot": "2026-11-30T20:30:00+05:30",
+    "pillar": "hollywood",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
+    "template": "whitebar",
+    "hook": "The Overworld wasn't empty after all",
+    "words": "A MINECRAFT MOVIE",
+    "title": "The Overworld wasn't empty after all | A Minecraft Movie | #edit",
+    "description": "From official A Minecraft Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #minecraft #minecraftmovie #hollywood",
+    "tags": [
+      "minecraft",
+      "minecraftmovie",
+      "hollywood",
+      "edit",
+      "shorts",
+      "aura"
+    ],
+    "target_dur": 26,
+    "status": "queued",
+    "market": "US/UK",
+    "content_kind": "best scene",
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene4_h264.mp4"
+    ],
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene4_h264.mp4"
+    ],
+    "fallback_release": "sources",
+    "fallback_asset": "minecraftmovie_scene1_h264.mp4"
+  },
+  {
+    "id": "20261130-2230-interstellardocking",
+    "slot": "2026-11-30T22:30:00+05:30",
+    "pillar": "hollywood",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
+    "template": "whitebar",
+    "hook": "One spin was all they had",
+    "words": "INTERSTELLAR",
+    "title": "One spin was all they had | Interstellar | #edit",
+    "description": "From official Interstellar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #interstellar #christophernolan #hollywood",
+    "tags": [
+      "interstellar",
+      "christophernolan",
+      "hollywood",
+      "edit",
+      "shorts",
+      "aura"
+    ],
+    "target_dur": 26,
+    "status": "queued",
+    "market": "US/UK",
+    "content_kind": "best scene",
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4"
+    ],
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4"
+    ],
+    "fallback_release": "sources",
+    "fallback_asset": "interstellardocking_scene1_h264.mp4"
   }
 ]
