@@ -128,7 +128,7 @@
     "failures": [
       "gemini QC skipped (unavailable/budget)"
     ],
-    "gemini_qc": "skipped (unavailable/budget)"
+    "gemini_qc": "manual_pass (repos)"
   },
   "no_publish": false,
   "scenes_picked": [
@@ -221,5 +221,7 @@
     "edit_mode": "music_only",
     "edit_format": "action",
     "blur_fill": true
-  }
+  },
+  "moved_to": "20261130-1130-battleship",
+  "publish_blocked": true
 }

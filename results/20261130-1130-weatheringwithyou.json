@@ -1,7 +1,7 @@
 {
   "id": "20261130-1130-weatheringwithyou",
   "status": "done",
-  "detail": "manual QC pass (Gemini unavailable) (assigned from stock-dragonballdaima-06, manual by Repos)",
+  "detail": "manual QC pass (Gemini unavailable) (assigned from stock-dragonballdaima-06, manual by Repos) | blocked: source scene already posted",
   "at": "2026-11-30 08:15 IST",
   "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/44926262407",
   "slot": "2026-11-30T11:30:00+05:30",
@@ -432,6 +432,6 @@
   },
   "stock_id": "stock-dragonballdaima-06",
   "assigned_from_stock": true,
-  "publish_blocked": "repeat: same source scene already posted (20261120-2230-weatheringwithyou): weatheringwithyou_scene1_h264.mp4",
+  "publish_blocked": true,
   "publish_blocked_at": "2026-11-30 08:07 IST"
 }
