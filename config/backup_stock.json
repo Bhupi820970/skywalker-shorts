@@ -1211,11 +1211,14 @@
       "id": "stock-dragonballdaima-06",
       "topic_id": "backup-dragonballdaima",
       "slug": "dragonballdaima",
-      "status": "dup_scene",
+      "status": "used",
       "queued_at": "2026-11-20 19:08 IST",
       "result_id": "stock-dragonballdaima-06",
       "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dragonballdaima-06.mp4",
-      "dup_reason": "same source scene already posted (20261120-2230-weatheringwithyou): weatheringwithyou_scene1_h264.mp4"
+      "dup_reason": "same source scene already posted (20261120-2230-weatheringwithyou): weatheringwithyou_scene1_h264.mp4",
+      "assigned_slot": "2026-11-30T11:30:00+05:30",
+      "assigned_result": "20261130-1130-weatheringwithyou",
+      "used_at": "2026-11-30 08:15 IST"
     },
     {
       "id": "stock-dragonballdaima-07",
@@ -1763,10 +1766,13 @@
       "id": "stock-jujutsukaisencullinggame-05",
       "topic_id": "backup-jujutsukaisencullinggame",
       "slug": "jujutsukaisencullinggame",
-      "status": "not_ready",
+      "status": "used",
       "queued_at": "2026-11-20 23:26 IST",
       "result_id": "stock-jujutsukaisencullinggame-05",
-      "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jujutsukaisencullinggame-05.mp4"
+      "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jujutsukaisencullinggame-05.mp4",
+      "assigned_slot": "2026-11-30T06:30:00+05:30",
+      "assigned_result": "20261130-0630-dandadan2",
+      "used_at": "2026-11-30 08:15 IST"
     },
     {
       "id": "stock-jurassicworldrebirth-01",
