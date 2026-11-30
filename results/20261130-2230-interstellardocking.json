@@ -1,59 +1,56 @@
 {
   "id": "20261130-2230-interstellardocking",
-  "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: publish gate failed: logo scan: {\"final\": [\"6.04s burned-in text on background\", \"6.54s burned-in text on background\", \"7.04s burned-in text on background\", \"7.54s burned-in text on background\", \"8.04s burned-in text on background\", \"27.04s grey masking bar\", \"27.54s grey masking bar\", \"28.04s grey masking bar\", \"28.54s grey maski",
-  "at": "2026-11-30 15:05 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46382894162",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to GULLY BOY)",
+  "at": "2026-11-30 16:20 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46392081036",
   "slot": "2026-11-30T22:30:00+05:30",
-  "title": "Andy Refuses To Stay Dead #undeadunluck #andy #animeedit",
-  "hook": "Immortality Has No Limits",
-  "description": "Immortality Has No Limits. Andy demonstrates his terrifying regenerative immortality while battling enemies who underestimate his ability to return from any fatal wound. From the official Undead Unluck trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#undeadunluck #andy #animeedit #shorts #edit",
+  "title": "When Murad Finally Snaps Back #gullyboy #ranveersingh #drama",
+  "hook": "Silence Followed His Words",
+  "description": "Silence Followed His Words. A street rapper overcomes his doubters to deliver a cold, defining performance under pressure. From the official Gully Boy trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#gullyboy #ranveersingh #drama #shorts #edit",
   "tags": [
-    "undeadunluck",
-    "andy",
-    "animeedit",
-    "anime",
-    "edit",
-    "shorts",
-    "trending"
+    "gullyboy",
+    "ranveersingh",
+    "drama",
+    "apnatimeaayega",
+    "bollywood",
+    "bollywoodedit"
   ],
   "queue_meta": {
-    "hook": "One touch changed his life",
-    "title": "One touch changed his life | Undead Unluck | #edit",
-    "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
+    "hook": "The moment Murad proved them wrong",
+    "title": "The moment Murad proved them wrong | Murad final rap battle | #edit",
+    "description": "The moment Murad proved them wrong. From official Gully Boy clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gullyboy #ranveersingh #apnatimeaayega",
     "tags": [
-      "undeadunluck",
-      "anime",
-      "animeedit",
-      "edit",
-      "shorts",
-      "trending",
-      "andy"
+      "gullyboy",
+      "ranveersingh",
+      "apnatimeaayega",
+      "bollywood",
+      "bollywoodedit"
     ]
   },
   "gemini_meta": true,
   "hook_source": "gemini",
-  "hook_style": "Cold flat statement",
+  "hook_style": "savage/bold claim",
   "title_candidates": [
     {
-      "title": "Andy Refuses To Stay Dead",
+      "title": "When Murad Finally Snaps Back",
       "click_score": 92.0
     },
     {
-      "title": "Nobody Can Kill Andy",
+      "title": "Nobody Expected This From The Underdog",
       "click_score": 88.0
     },
     {
-      "title": "He Keeps Coming Back",
+      "title": "Murad Silences The Entire Room",
       "click_score": 85.0
     },
     {
-      "title": "Andy Masters His Own Unluck",
+      "title": "The Moment He Took The Mic",
       "click_score": 82.0
     },
     {
-      "title": "Negators Push Their Limits",
-      "click_score": 75.0
+      "title": "He Was Not Afraid To Lose",
+      "click_score": 79.0
     }
   ],
   "gemini_calls": [
@@ -61,57 +58,60 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 26.3,
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 3.8,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 25.7,
+      "s": 2.3,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 20.9,
+      "s": 4.3,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 27.6,
+      "s": 8.5,
       "ok": true
     },
     {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 24.9,
+      "s": 7.0,
       "ok": true
     },
     {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 140.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 68.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 14.6,
-      "ok": true
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
@@ -123,80 +123,102 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 51.9,
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 8.8,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 23.4,
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 2.9,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 20.0,
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 7.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 7.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 7.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 4.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 2.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.6,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 33.3,
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 4.0,
       "ok": true
     },
     {
       "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
       "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 2.4,
+      "key": "key2",
+      "s": 2.5,
       "ok": true
     },
     {
       "purpose": "qc",
       "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 2.4,
+      "key": "key2",
+      "s": 3.3,
       "ok": true
     },
     {
       "purpose": "logo_final",
       "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 4.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 4.1,
+      "key": "key2",
+      "s": 4.8,
       "ok": true
     }
   ],
@@ -204,36 +226,51 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "UNDEAD UNLUCK",
+  "words": "GULLY BOY",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "interstellardocking",
       "from_words": "INTERSTELLAR",
+      "to": "dasara",
+      "to_words": "DASARA",
+      "reason": "pipeline/QA failed (exit 1): only 17.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+    },
+    {
+      "from": "dasara",
+      "from_words": "DASARA",
       "to": "kabirsingh",
       "to_words": "KABIR SINGH CLASSROOM ENTRANCE SCENE",
-      "reason": "publish gate failed: title over 100 chars"
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
       "from": "kabirsingh",
       "from_words": "KABIR SINGH CLASSROOM ENTRANCE SCENE",
-      "to": "undeadunluck",
-      "to_words": "UNDEAD UNLUCK",
+      "to": "gullyboy",
+      "to_words": "GULLY BOY",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: kabirsingh_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
   "swapped_from": "kabirsingh",
-  "swapped_to": "undeadunluck",
-  "auto_retries": 0,
+  "swapped_to": "gullyboy",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "publish gate failed: title over 100 chars",
+      "error": "pipeline/QA failed (exit 1): only 17.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
-      "qc_status": "pass"
+      "music": "pr_montagemdune.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
     },
     {
       "attempt": 1,
@@ -245,24 +282,213 @@
     },
     {
       "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: publish gate failed: logo scan: {\"final\": [\"6.04s burned-in text on background\", \"6.54s burned-in text on background\", \"7.04s burned-in text on background\", \"7.54s burned-in text on background\", \"8.04s burned-in text on background\", \"27.04s grey masking bar\", \"27.54s grey masking bar\", \"28.04s grey masking bar\", \"28.54s grey maski",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
-      "music": "pr_edw864ulya.mp3",
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene3_h264.mp4",
+      "music": "pr_montagemestragoslowed.mp3",
       "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: publish gate failed: logo scan: {\"final\": [\"6.04s burned-in text on background\", \"6.54s burned-in text on background\", \"7.04s burned-in text on background\", \"7.54s burned-in text on background\", \"8.04s burned-in text on background\", \"27.04s grey masking bar\", \"27.54s grey masking bar\", \"28.04s grey masking bar\", \"28.54s grey maski",
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261130-2230-interstellardocking",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261130-2230-interstellardocking/render-20261130-2230-interstellardocking.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene3_h264.mp4",
+  "music": "pr_montagemestragoslowed.mp3",
+  "music_credit": "Song: Phonk Time - MONTAGEM ESTRAGO (SLOWED)\nOfficial link: https://www.youtube.com/watch?v=_STNQDKHmOk",
+  "description_final": "Silence Followed His Words. A street rapper overcomes his doubters to deliver a cold, defining performance under pressure. From the official Gully Boy trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#gullyboy #ranveersingh #drama #shorts #edit\n\nMusic:\nSong: Phonk Time - MONTAGEM ESTRAGO (SLOWED)\nOfficial link: https://www.youtube.com/watch?v=_STNQDKHmOk",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261130-2230-interstellardocking/render-20261130-2230-interstellardocking-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 23.17,
+      "audio": true
+    },
+    "lufs": -14.3,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.2,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 48
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 16,
+      "src_start": 84.4,
+      "dur": 1.5,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 13,
+      "src_start": 76.34,
+      "dur": 1.565,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 10,
+      "src_start": 61.4,
+      "dur": 1.5,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 8,
+      "src_start": 43.02,
+      "dur": 1.658,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 26,
+      "src_start": 128.68,
+      "dur": 1.742,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 19,
+      "src_start": 100.58,
+      "dur": 1.5,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 24,
+      "src_start": 119.26,
+      "dur": 1.52,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 29,
+      "src_start": 137.64,
+      "dur": 1.48,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 27,
+      "src_start": 132.94,
+      "dur": 2.0,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 21,
+      "src_start": 104.4,
+      "dur": 1.5,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 3,
+      "src_start": 14.8,
+      "dur": 1.88,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 9,
+      "src_start": 53.52,
+      "dur": 2.45,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 15,
+      "src_start": 80.22,
+      "dur": 1.5,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 31,
+      "src_start": 161.66,
+      "dur": 1.2,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    }
+  ],
+  "qc_status": "pass",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellardocking_scene1_h264.mp4",
-      "error": "publish gate failed: title over 100 chars",
-      "at": "2026-11-30 14:34 IST"
+      "error": "pipeline/QA failed (exit 1): only 17.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-11-30 15:20 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
-      "error": "publish gate failed: logo scan: {\"final\": [\"6.04s burned-in text on background\", \"6.54s burned-in text on background\", \"7.04s burned-in text on background\", \"7.54s burned-in text on background\", \"8.04s burned-in text on background\", \"27.04s grey masking bar\", \"27.54s grey masking bar\", \"28.04s grey ",
-      "at": "2026-11-30 15:05 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 17.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; No usable scenes after filtering",
+      "at": "2026-11-30 15:40 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-11-30 15:58 IST"
     }
   ]
 }
