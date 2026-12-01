@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-01 17:52 IST",
+ "generated_at": "2026-12-02 03:24 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 360,
+ "release_scene_clips": 361,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -103,6 +103,44 @@
     "bollywood"
    ],
    "market": "IN"
+  },
+  {
+   "slug": "witchhatatelier",
+   "slot": "2026-12-02T18:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261202-1830-witchhatatelier",
+   "pillar": "anime",
+   "words": "WITCH HAT ATELIER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WITCH HAT ATELIER fight scene official clip",
+    "WITCH HAT ATELIER best scene official clip",
+    "WITCH HAT ATELIER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Coco drew her first spell",
+   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+   "tags": [
+    "witchhatatelier",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "coco"
+   ],
+   "market": "US/UK"
   },
   {
    "slug": "mhafinal",
@@ -252,6 +290,76 @@
     "action"
    ],
    "market": "IN"
+  },
+  {
+   "slug": "dune2",
+   "slot": "2026-12-03T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261203-2030-dune2",
+   "pillar": "movie",
+   "words": "DUNE PART TWO",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DUNE PART TWO fight scene official clip",
+    "DUNE PART TWO best scene official clip",
+    "DUNE PART TWO official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Way9Dexny3w",
+   "missing_assets": [],
+   "on_release": [
+    "dune2_scene1_h264.mp4"
+   ],
+   "hook": "Paul Atreides became something else",
+   "title": "Paul Atreides became something else | the desert answers | #edit",
+   "tags": [
+    "dune",
+    "duneparttwo",
+    "timotheechalamet",
+    "edit",
+    "shorts",
+    "trending"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "johnwick",
+   "slot": "2026-12-03T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261203-2230-johnwick",
+   "pillar": "hollywood",
+   "words": "JOHN WICK",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "JOHN WICK fight scene official clip",
+    "JOHN WICK best scene official clip",
+    "JOHN WICK official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=01nJH1Mek6I",
+   "missing_assets": [],
+   "on_release": [
+    "johnwick_scene1_h264.mp4"
+   ],
+   "hook": "Why everyone feared the Baba Yaga",
+   "title": "Why everyone feared the Baba Yaga | John Wick nightclub rampage | #edit",
+   "tags": [
+    "johnwick",
+    "keanureeves",
+    "action",
+    "hollywood",
+    "johnwickedit",
+    "movieclips"
+   ],
+   "market": "US/UK"
   },
   {
    "slug": "aotfinal",
@@ -569,41 +677,6 @@
     "shorts",
     "trending",
     "senku"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "dune2",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-dune2",
-   "pillar": "movie",
-   "words": "DUNE PART TWO",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DUNE PART TWO fight scene official clip",
-    "DUNE PART TWO best scene official clip",
-    "DUNE PART TWO official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=bV1Unml2PuM",
-   "missing_assets": [],
-   "on_release": [
-    "dune2_scene1_h264.mp4"
-   ],
-   "hook": "Paul Atreides became something else",
-   "title": "Paul Atreides became something else | the desert answers | #edit",
-   "tags": [
-    "dune",
-    "duneparttwo",
-    "timotheechalamet",
-    "edit",
-    "shorts",
-    "trending"
    ],
    "market": "US/UK"
   },
@@ -1560,6 +1633,45 @@
    "market": "US/UK"
   },
   {
+   "slug": "spyxfamilycodewhite",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-spyxfamilycodewhite",
+   "pillar": "anime",
+   "words": "SPY X FAMILY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPY X FAMILY fight scene official clip",
+    "SPY X FAMILY best scene official clip",
+    "SPY X FAMILY official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "Sony Pictures Entertainment",
+    "Sony Pictures Releasing Australia"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=TLpqTS1iKSM",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Loid almost blew his cover",
+   "title": "Loid almost blew his cover | Spy x Family Code White | #edit",
+   "tags": [
+    "spyxfamilycodewhite",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "anya"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "suzume",
    "slot": "9999",
    "for": "backup_pool",
@@ -1594,6 +1706,42 @@
     "shorts",
     "trending",
     "suzume"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "topgunmaverick",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-topgunmaverick",
+   "pillar": "hollywood",
+   "words": "TOP GUN MAVERICK",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "TOP GUN MAVERICK fight scene official clip",
+    "TOP GUN MAVERICK best scene official clip",
+    "TOP GUN MAVERICK official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=KElCq5eCegE",
+   "missing_assets": [],
+   "on_release": [
+    "topgunmaverick_scene2_h264.mp4"
+   ],
+   "hook": "Why Maverick is the greatest pilot",
+   "title": "Why Maverick is the greatest pilot | The final training run | #edit",
+   "tags": [
+    "topgun",
+    "maverick",
+    "tomcruise",
+    "movieedit",
+    "phonk",
+    "aviation",
+    "action"
    ],
    "market": "US/UK"
   },
