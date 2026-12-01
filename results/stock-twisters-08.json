@@ -1,264 +1,170 @@
 {
   "id": "stock-twisters-08",
-  "status": "retry_queued",
-  "detail": "all 4 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/caption bar\", \"2.04s burned-in text/caption bar\", \"2.54s burned-in text/caption bar\", \"3.04s burned-in text/caption bar\", \"4.04s burned-in text/caption bar\", \"4.54s burned-in text/caption bar\", \"5.04s burned-in text/caption bar\", \"6.04s burned-in text/caption bar\", \"",
-  "at": "2026-11-30 22:18 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46454854352",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): only 13.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+  "at": "2026-12-01 15:10 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46596990519",
   "slot": null,
-  "title": "King Ghidorah Arrives To End Them #kingghidorah #godzilla #monstervese",
-  "hook": "Three Heads Rule Storms",
-  "description": "Three Heads Rule Storms. A terrifying look at the moment King Ghidorah reveals himself to the military team in the Antarctic storm. From the official King Ghidorah trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kingghidorah #godzilla #monstervese #shorts #edit",
+  "title": "Why he dominates the sky | Hrithik's aerial combat | #edit",
+  "hook": "Why he dominates the sky",
+  "description": "Why he dominates the sky. From official Fighter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fighter #hrithikroshan #bollywood",
   "tags": [
-    "kingghidorah",
-    "godzilla",
-    "monstervese",
-    "ghidorah",
-    "kingofthemonsters",
-    "hollywood",
-    "edit",
-    "shorts",
-    "aura"
+    "fighter",
+    "hrithikroshan",
+    "bollywood",
+    "movieedit",
+    "phonk",
+    "action",
+    "edit"
   ],
-  "queue_meta": {
-    "hook": "When all three heads woke up",
-    "title": "When all three heads woke up | King of the Monsters | #edit",
-    "description": "When all three heads woke up. From official King Ghidorah clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ghidorah #godzilla #kingofthemonsters",
-    "tags": [
-      "ghidorah",
-      "godzilla",
-      "kingofthemonsters",
-      "hollywood",
-      "edit",
-      "shorts",
-      "aura"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "gemini",
-  "hook_style": "Cold flat statement of threat",
-  "title_candidates": [
-    {
-      "title": "King Ghidorah Arrives To End Them",
-      "click_score": 92.0
-    },
-    {
-      "title": "When The False King Descends",
-      "click_score": 88.0
-    },
-    {
-      "title": "Ghidorah Is Not A Myth",
-      "click_score": 85.0
-    },
-    {
-      "title": "Humanity Facing The Ultimate Predator",
-      "click_score": 82.0
-    },
-    {
-      "title": "The Storm That Has Three Heads",
-      "click_score": 79.0
-    }
-  ],
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
+  "hook_style": null,
+  "title_candidates": null,
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 4.1,
+      "s": 10.1,
       "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 1.4,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 6.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 429"
+      "s": 9.7,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
+      "key": "key1",
+      "s": 7.4,
+      "ok": true
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 1.4,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 2.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 18.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 2.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 102.3,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 3.1,
+      "key": "key1",
+      "s": 13.3,
       "ok": true
     },
     {
       "purpose": "hook",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 2.0,
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 11.8,
       "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 3.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 4.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key4",
+      "key": "key1",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key4",
+      "key": "key1",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-flash-latest",
-      "key": "key4",
+      "key": "key1",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 11.6,
+      "s": 34.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 63.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 38.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 75.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 5.9,
       "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 18.0,
-      "ok": true
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 3.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 4.9,
+      "s": 3.0,
       "ok": true
     }
   ],
@@ -266,34 +172,27 @@
   "stock": true,
   "stock_topic": "backup-twisters",
   "spare": true,
-  "words": "KING GHIDORAH",
+  "words": "FIGHTER",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "twisters",
       "from_words": "TWISTERS",
-      "to": "infinitywar",
-      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: twisters_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "infinitywar",
-      "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "thedarkknight",
-      "to_words": "THE DARK KNIGHT",
-      "reason": "pipeline/QA failed (exit 1): only 5.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
-    },
-    {
-      "from": "thedarkknight",
-      "from_words": "THE DARK KNIGHT",
-      "to": "ghidorah",
-      "to_words": "KING GHIDORAH",
-      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: thedarkknight_scene2_h264.mp4, thedarkknight_scene3_h264.mp4, twisters_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "fighther",
+      "to_words": "FIGHTER",
+      "reason": "pipeline/QA failed (exit 1): auto_qc: 1 near-duplicate shot pair(s) in the output"
     }
   ],
-  "swapped_from": "thedarkknight",
-  "swapped_to": "ghidorah",
-  "auto_retries": 0,
+  "swapped_from": "undeadunluck",
+  "swapped_to": "fighther",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -307,49 +206,36 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 5.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4",
-      "music": "pr_edw864ulya.mp3",
+      "error": "pipeline/QA failed (exit 1): auto_qc: 1 near-duplicate shot pair(s) in the output",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+      "music": "pr_7fva1p4g1xk.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: thedarkknight_scene2_h264.mp4, thedarkknight_scene3_h264.mp4, twisters_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): only 13.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene3_h264.mp4",
+      "music": "pr_7fva1p4g1xk.mp3",
       "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/caption bar\", \"2.04s burned-in text/caption bar\", \"2.54s burned-in text/caption bar\", \"3.04s burned-in text/caption bar\", \"4.04s burned-in text/caption bar\", \"4.54s burned-in text/caption bar\", \"5.04s burned-in text/caption bar\", \"6.04s burned-in text/caption bar\", \"",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene2_h264.mp4",
-      "music": "pr_montagemsantafe2.mp3",
-      "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/caption bar\", \"2.04s burned-in text/caption bar\", \"2.54s burned-in text/caption bar\", \"3.04s burned-in text/caption bar\", \"4.04s burned-in text/caption bar\", \"4.54s burned-in text/caption bar\", \"5.04s burned-in text/caption bar\", \"6.04s burned-in text/caption bar\", \"",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): only 13.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 13.7s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-30 21:29 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): auto_qc: 1 near-duplicate shot pair(s) in the output",
+      "at": "2026-12-01 14:16 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 5.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-30 21:34 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): auto_qc: 1 near-duplicate shot pair(s) in the output; No usable scenes after filtering",
+      "at": "2026-12-01 14:38 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 800], 'plate': [1080, 450], 'letterbox_rows_black': False, 'frame_corr_median': 0.72, 'edge_corr_median': 0.973, 'shift_px_median': 1.7, 'pairs': 6}",
-      "at": "2026-11-30 21:56 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene2_h264.mp4",
-      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/caption bar\", \"2.04s burned-in text/caption bar\", \"2.54s burned-in text/caption bar\", \"3.04s burned-in text/caption bar\", \"4.04s burned-in text/caption bar\", \"4.54s burned-in text/caption bar\", \"5.04s burned-in text/caption bar\", \"6.04",
-      "at": "2026-11-30 22:18 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 13.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-01 15:10 IST"
     }
   ]
 }

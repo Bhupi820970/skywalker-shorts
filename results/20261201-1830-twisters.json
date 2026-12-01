@@ -1,63 +1,27 @@
 {
   "id": "20261201-1830-twisters",
-  "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: publish gate failed: logo scan: {\"final\": [\"1.54s grey caption bar\", \"2.04s grey caption bar\", \"2.54s grey caption bar\", \"3.04s grey caption bar\", \"3.54s grey caption bar\", \"4.04s grey caption bar\", \"4.54s grey caption bar\", \"5.04s grey caption bar\", \"5.54s grey caption bar\", \"6.04s grey caption bar\", \"6.54s grey caption bar\", \"7.",
-  "at": "2026-12-01 12:45 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46588801564",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "at": "2026-12-01 13:54 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46596990519",
   "slot": "2026-12-01T18:30:00+05:30",
-  "title": "Nobody expected King Ghidorah to be this terrifying #godzilla #kingghidorah #monsterverse",
-  "hook": "Earth Belongs To Him",
-  "description": "Earth Belongs To Him. King Ghidorah awakens from ancient ice and unleash pure terror on humanity in Godzilla: King of the Monsters. From the official King Ghidorah trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#godzilla #kingghidorah #monsterverse #shorts #edit",
+  "title": "Why Deva is the ultimate weapon 💀 | Deva enters | #edit",
+  "hook": "Why Deva is the ultimate weapon",
+  "description": "Why Deva is the ultimate weapon. From official Salaar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #salaar #prabhas #southindia",
   "tags": [
-    "godzilla",
-    "kingghidorah",
-    "monsterverse",
-    "ghidorah",
-    "kingofthemonsters",
-    "hollywood",
+    "salaar",
+    "prabhas",
+    "southindia",
+    "action",
+    "mass",
     "edit",
-    "shorts",
-    "aura"
+    "deva"
   ],
-  "queue_meta": {
-    "hook": "When all three heads woke up",
-    "title": "When all three heads woke up | King of the Monsters | #edit",
-    "description": "When all three heads woke up. From official King Ghidorah clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ghidorah #godzilla #kingofthemonsters",
-    "tags": [
-      "ghidorah",
-      "godzilla",
-      "kingofthemonsters",
-      "hollywood",
-      "edit",
-      "shorts",
-      "aura"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "gemini",
-  "hook_style": "Cold Threat Statement",
-  "title_candidates": [
-    {
-      "title": "Nobody expected King Ghidorah to be this terrifying",
-      "click_score": 95.0
-    },
-    {
-      "title": "The moment King Ghidorah awakened in Godzilla",
-      "click_score": 91.0
-    },
-    {
-      "title": "King Ghidorah entering the scene is peak monster cinema",
-      "click_score": 87.0
-    },
-    {
-      "title": "Watch the last two seconds of King Ghidorah awakening",
-      "click_score": 84.0
-    },
-    {
-      "title": "Why humans realized King Ghidorah cannot be stopped",
-      "click_score": 80.0
-    }
-  ],
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
+  "hook_style": null,
+  "title_candidates": null,
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
@@ -93,14 +57,21 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
-      "s": 32.8,
+      "s": 23.8,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
-      "s": 21.8,
+      "s": 23.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 16.2,
       "ok": true
     },
     {
@@ -137,183 +108,88 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 66.3,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 44.1,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 13.3,
+      "key": "key7",
+      "s": 28.6,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "key": "key7",
+      "s": 32.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 80.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 26.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 25.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 19.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "s": 10.5,
+      "s": 14.3,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 13.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 5.5,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 12.5,
-      "ok": true
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 67.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.8-flash",
-      "key": "key7",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_final",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 429"
+      "s": 18.2,
+      "ok": true
     },
     {
-      "purpose": "logo_final",
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
+      "s": 17.1,
+      "ok": true
     },
     {
-      "purpose": "logo_final",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-flash-latest",
-      "key": "key7",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key7",
-      "s": 11.8,
+      "key": "key2",
+      "s": 6.6,
       "ok": true
     }
   ],
@@ -321,7 +197,7 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "KING GHIDORAH",
+  "words": "SALAAR",
   "edit_format": "action",
   "title_swaps": [
     {
@@ -334,14 +210,21 @@
     {
       "from": "gta5",
       "from_words": "GTA V",
-      "to": "ghidorah",
-      "to_words": "KING GHIDORAH",
+      "to": "sakamotodays",
+      "to_words": "SAKAMOTO DAYS",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "sakamotodays",
+      "from_words": "SAKAMOTO DAYS",
+      "to": "salaardeva",
+      "to_words": "SALAAR",
+      "reason": "pipeline/QA failed (exit 1): No usable scenes after filtering"
     }
   ],
-  "swapped_from": "gta5",
-  "swapped_to": "ghidorah",
-  "auto_retries": 0,
+  "swapped_from": "sakamotodays",
+  "swapped_to": "salaardeva",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -363,23 +246,41 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: publish gate failed: logo scan: {\"final\": [\"1.54s grey caption bar\", \"2.04s grey caption bar\", \"2.54s grey caption bar\", \"3.04s grey caption bar\", \"3.54s grey caption bar\", \"4.04s grey caption bar\", \"4.54s grey caption bar\", \"5.04s grey caption bar\", \"5.54s grey caption bar\", \"6.04s grey caption bar\", \"6.54s grey caption bar\", \"7.",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
       "music": "pr_funktakaslowed.mp3",
-      "qc_status": "pass"
-    }
-  ],
-  "last_error": "time budget reached; last: publish gate failed: logo scan: {\"final\": [\"1.54s grey caption bar\", \"2.04s grey caption bar\", \"2.54s grey caption bar\", \"3.04s grey caption bar\", \"3.54s grey caption bar\", \"4.04s grey caption bar\", \"4.54s grey caption bar\", \"5.04s grey caption bar\", \"5.54s grey caption bar\", \"6.04s grey caption bar\", \"6.54s grey caption bar\", \"7.",
-  "source_attempts": [
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 800], 'plate': [1080, 450], 'letterbox_rows_black': False, 'frame_corr_median': 0.913, 'edge_corr_median': 0.973, 'shift_px_median': 1.76, 'pairs': 6}",
-      "at": "2026-12-01 12:13 IST"
+      "qc_status": null
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene3_h264.mp4",
-      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s grey caption bar\", \"2.04s grey caption bar\", \"2.54s grey caption bar\", \"3.04s grey caption bar\", \"3.54s grey caption bar\", \"4.04s grey caption bar\", \"4.54s grey caption bar\", \"5.04s grey caption bar\", \"5.54s grey caption bar\", \"6.04s grey caption bar",
-      "at": "2026-12-01 12:45 IST"
+      "attempt": 1,
+      "ok": false,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene2_h264.mp4",
+      "music": "pr_funktakaslowed.mp3",
+      "qc_status": null
+    }
+  ],
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-01 13:04 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-01 13:20 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-01 13:34 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-01 13:54 IST"
     }
   ]
 }
