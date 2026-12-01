@@ -1,6 +1,6 @@
 {
- "date": "2026-11-30",
- "at": "2026-11-30 19:17 IST",
+ "date": "2026-12-02",
+ "at": "2026-12-02 02:43 IST",
  "channel_id": "UCZQHU7LI-1EyLqU7fJz_q-g",
  "sources": [
   "youtube_api"
@@ -9,21 +9,26 @@
   "buffer": "RuntimeError: Buffer HTTP 429: {\"errors\":[{\"message\":\"Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit"
  },
  "channel": {
-  "subscribers": 67,
-  "channel_views": 217019
+  "subscribers": 75,
+  "channel_views": 225698
  },
  "totals": {
-  "videos": 103,
-  "views": 219650,
-  "likes": 5337,
-  "comments": 57
+  "videos": 108,
+  "views": 228198,
+  "likes": 5500,
+  "comments": 58
  },
- "crossed_1000": [],
+ "crossed_1000": [
+  "TzYggAkKA3g",
+  "EOleL31AoD0",
+  "rnZvq7Db0Pk",
+  "TkBPV0DFNmE"
+ ],
  "videos": {
   "VyUAy0H8R0s": {
    "title": "Trump as Morpheus pulls Nvidia CEO Jensen Huang into the Matrix  #trump #jensenhuang #nvidia #matrix",
    "published": "2026-11-14T06:50:58Z",
-   "views": 24528,
+   "views": 24531,
    "likes": 466,
    "comments": 18,
    "duration": "PT43S"
@@ -31,8 +36,8 @@
   "xutgmhqLhn0": {
    "title": "Why Jinshi cannot stop watching her 💀 | Maomao and Jinshi | #edit",
    "published": "2026-11-13T12:02:35Z",
-   "views": 20827,
-   "likes": 1607,
+   "views": 20844,
+   "likes": 1608,
    "comments": 7,
    "duration": "PT29S",
    "queue_id": "20261113-1730-apothecarydiaries",
@@ -43,7 +48,7 @@
   "PbsTjKRfan4": {
    "title": "Jinx finally loses her mind #arcane #jinx #leagueoflegends",
    "published": "2026-11-21T17:00:37Z",
-   "views": 14467,
+   "views": 14493,
    "likes": 604,
    "comments": 2,
    "duration": "PT26S",
@@ -55,7 +60,7 @@
   "vfi6eCOvnwE": {
    "title": "The reason why Haymitch was never the same after this 💀 | Haymitch enters the Quarter Quell | #edit",
    "published": "2026-11-11T09:09:46Z",
-   "views": 12632,
+   "views": 12691,
    "likes": 198,
    "comments": 0,
    "duration": "PT29S"
@@ -68,10 +73,22 @@
    "comments": 0,
    "duration": "PT24S"
   },
+  "zTuEqlP9Hyc": {
+   "title": "Why David could not stop the cyberpsychosis | David enters the final battle | #edit",
+   "published": "2026-11-24T17:00:20Z",
+   "views": 5485,
+   "likes": 71,
+   "comments": 0,
+   "duration": "PT24S",
+   "queue_id": "20261124-2230-cyberpunk2077",
+   "slot": "2026-11-24T22:30:00+05:30",
+   "music": "pr_turan2astxrzxguss.mp3",
+   "hook": "Why David could not stop the cyberpsychosis"
+  },
   "1-5sw90XdI4": {
    "title": "Why Okarun cannot look away from her #dandadan #anime #okarun",
    "published": "2026-11-22T01:00:21Z",
-   "views": 5475,
+   "views": 5474,
    "likes": 103,
    "comments": 2,
    "duration": "PT23S",
@@ -80,22 +97,10 @@
    "music": "sw_powergloveplaybackvinylr.mp3",
    "hook": "They realized it together"
   },
-  "zTuEqlP9Hyc": {
-   "title": "Why David could not stop the cyberpsychosis | David enters the final battle | #edit",
-   "published": "2026-11-24T17:00:20Z",
-   "views": 5299,
-   "likes": 68,
-   "comments": 0,
-   "duration": "PT24S",
-   "queue_id": "20261124-2230-cyberpunk2077",
-   "slot": "2026-11-24T22:30:00+05:30",
-   "music": "pr_turan2astxrzxguss.mp3",
-   "hook": "Why David could not stop the cyberpsychosis"
-  },
   "Yu4WM3oxj8Q": {
    "title": "Glen Powell's aura in Twisters is unreal #twisters #glenpowell #action",
    "published": "2026-11-16T06:00:30Z",
-   "views": 5287,
+   "views": 5291,
    "likes": 92,
    "comments": 0,
    "duration": "PT25S",
@@ -119,8 +124,8 @@
   "FcrJeua9yDk": {
    "title": "The moment Ashitaka stopped an entire war #princessmononoke #ashitaka #ghibli",
    "published": "2026-11-25T15:03:16Z",
-   "views": 4707,
-   "likes": 49,
+   "views": 4724,
+   "likes": 50,
    "comments": 2,
    "duration": "PT27S",
    "queue_id": "20261125-1830-witchhatatelier",
@@ -131,8 +136,8 @@
   "MCM8LgK8gPg": {
    "title": "Sakura only fights for his town | Wind Breaker | #edit",
    "published": "2026-11-27T17:00:19Z",
-   "views": 4237,
-   "likes": 93,
+   "views": 4516,
+   "likes": 94,
    "comments": 0,
    "duration": "PT20S",
    "queue_id": "20261127-2230-arcane2",
@@ -143,7 +148,7 @@
   "hABWzjYbohA": {
    "title": "Ashitaka walking through an army carrying San #princessmononoke #ashitaka #animeedit",
    "published": "2026-11-18T12:01:50Z",
-   "views": 4200,
+   "views": 4212,
    "likes": 67,
    "comments": 2,
    "duration": "PT26S",
@@ -167,8 +172,8 @@
   "axMi2FskMGo": {
    "title": "Eleven Faced The End Of Hawkins #strangerthings #eleven #scifi",
    "published": "2026-11-27T05:45:33Z",
-   "views": 3597,
-   "likes": 118,
+   "views": 3738,
+   "likes": 123,
    "comments": 0,
    "duration": "PT26S",
    "queue_id": "20261127-0900-strangerthings",
@@ -176,11 +181,19 @@
    "music": "pr_pyre.mp3",
    "hook": "Reality Is Breaking Apart"
   },
+  "tBnKXP93Wf4": {
+   "title": "Thorfinn took every punch | Vinland Saga | #edit",
+   "published": "2026-11-27T08:00:14Z",
+   "views": 3176,
+   "likes": 54,
+   "comments": 0,
+   "duration": "PT28S"
+  },
   "14QVNYdLNVM": {
    "title": "John Wick Reminds Them Who He Is #johnwick #keanureeves #action",
    "published": "2026-11-26T13:00:13Z",
-   "views": 3143,
-   "likes": 101,
+   "views": 3170,
+   "likes": 102,
    "comments": 0,
    "duration": "PT25S",
    "queue_id": "20261126-1830-johnwick",
@@ -188,13 +201,17 @@
    "music": "pr_montagemestragoslowed.mp3",
    "hook": "Peace Was Never Option"
   },
-  "tBnKXP93Wf4": {
-   "title": "Thorfinn took every punch | Vinland Saga | #edit",
-   "published": "2026-11-27T08:00:14Z",
-   "views": 2952,
-   "likes": 48,
+  "udybFxbSspE": {
+   "title": "Nobody suspected David was this dangerous #cyberpunkedgerunners #davidmartinez #animeedit",
+   "published": "2026-11-28T03:30:18Z",
+   "views": 3009,
+   "likes": 40,
    "comments": 0,
-   "duration": "PT28S"
+   "duration": "PT24S",
+   "queue_id": "20261128-0900-boyandheron",
+   "slot": "2026-11-28T09:00:00+05:30",
+   "music": "pr_jgrzsombraycoraznphonk.mp3",
+   "hook": "Titles Protect Nobody Here"
   },
   "ONYVzVxUyzQ": {
    "title": "David wanted to be a legend | Cyberpunk Edgerunners | #edit",
@@ -208,10 +225,22 @@
    "music": "sw_aura1hourauramusicplayli.mp3",
    "hook": "David wanted to be a legend"
   },
+  "lrgSKsw3Dus": {
+   "title": "Why Batman scares the criminals | Batman enters the club | #edit",
+   "published": "2026-11-28T06:00:34Z",
+   "views": 2399,
+   "likes": 40,
+   "comments": 0,
+   "duration": "PT23S",
+   "queue_id": "20261128-1130-thebatman",
+   "slot": "2026-11-28T11:30:00+05:30",
+   "music": "pr_xy0zyu6tgeq.mp3",
+   "hook": "Why Batman scares the criminals"
+  },
   "lMlZfGS6_0A": {
    "title": "Why Okarun cannot look away from Momo #dandadan #momoayase #romance",
    "published": "2026-11-22T10:30:07Z",
-   "views": 2353,
+   "views": 2358,
    "likes": 68,
    "comments": 0,
    "duration": "PT25S",
@@ -220,23 +249,11 @@
    "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
    "hook": "They found each other"
   },
-  "udybFxbSspE": {
-   "title": "Nobody suspected David was this dangerous #cyberpunkedgerunners #davidmartinez #animeedit",
-   "published": "2026-11-28T03:30:18Z",
-   "views": 2311,
-   "likes": 28,
-   "comments": 0,
-   "duration": "PT24S",
-   "queue_id": "20261128-0900-boyandheron",
-   "slot": "2026-11-28T09:00:00+05:30",
-   "music": "pr_jgrzsombraycoraznphonk.mp3",
-   "hook": "Titles Protect Nobody Here"
-  },
   "xj8MC6p9IMc": {
    "title": "Jinx Finally Cracked Under The Pressure #arcane #jinx #animation",
    "published": "2026-11-28T01:00:38Z",
-   "views": 2180,
-   "likes": 60,
+   "views": 2325,
+   "likes": 66,
    "comments": 0,
    "duration": "PT23S",
    "queue_id": "20261128-0630-arcane",
@@ -244,23 +261,11 @@
    "music": "pr_nobatidoslowed.mp3",
    "hook": "Trauma Never Leaves Her"
   },
-  "lrgSKsw3Dus": {
-   "title": "Why Batman scares the criminals | Batman enters the club | #edit",
-   "published": "2026-11-28T06:00:34Z",
-   "views": 2178,
-   "likes": 37,
-   "comments": 0,
-   "duration": "PT23S",
-   "queue_id": "20261128-1130-thebatman",
-   "slot": "2026-11-28T11:30:00+05:30",
-   "music": "pr_xy0zyu6tgeq.mp3",
-   "hook": "Why Batman scares the criminals"
-  },
   "t_wOWL8JY-g": {
    "title": "Why Wednesday never smiles | Wednesday | #edit",
    "published": "2026-11-27T05:54:34Z",
-   "views": 2045,
-   "likes": 32,
+   "views": 2128,
+   "likes": 33,
    "comments": 0,
    "duration": "PT25S",
    "queue_id": "20261127-0630-wednesday",
@@ -268,10 +273,22 @@
    "music": "pr_permiso.mp3",
    "hook": "Why Wednesday never smiles"
   },
+  "rnZvq7Db0Pk": {
+   "title": "Momoa did not expect Elytra wings to work like this #minecraftmovie #jackblack #jasonmomoa",
+   "published": "2026-11-30T15:00:05Z",
+   "views": 2064,
+   "likes": 13,
+   "comments": 0,
+   "duration": "PT25S",
+   "queue_id": "20261130-2030-minecraftmovie",
+   "slot": "2026-11-30T20:30:00+05:30",
+   "music": "pr_nt4ef9ysynm.mp3",
+   "hook": "Gravity Means Nothing Here"
+  },
   "g5NjXbAl2l8": {
    "title": "Okarun finally loses control of his power #dandadan #okarun #anime",
    "published": "2026-11-17T03:30:48Z",
-   "views": 1648,
+   "views": 1652,
    "likes": 21,
    "comments": 0,
    "duration": "PT26S",
@@ -291,15 +308,35 @@
   "W02G9J-vYI0": {
    "title": "When the maid cafe order gets weird #dandadan #okarun #anime",
    "published": "2026-11-21T13:07:51Z",
-   "views": 1610,
+   "views": 1612,
    "likes": 60,
    "comments": 0,
    "duration": "PT26S"
   },
+  "TkBPV0DFNmE": {
+   "title": "Jinx was never alone in there | Arcane | #edit",
+   "published": "2026-11-30T08:00:18Z",
+   "views": 1523,
+   "likes": 58,
+   "comments": 0,
+   "duration": "PT21S",
+   "queue_id": "20261130-1330-arcane",
+   "slot": "2026-11-30T13:30:00+05:30",
+   "music": "pr_velasnegrasslowed2ndmoonx.mp3",
+   "hook": "Jinx was never alone in there"
+  },
+  "Sdwc3bUnqpU": {
+   "title": "The reason why he chose to become a plant 💀 | Fool Night | #edit",
+   "published": "2026-11-10T07:25:41Z",
+   "views": 1507,
+   "likes": 20,
+   "comments": 3,
+   "duration": "PT27S"
+  },
   "uFsHVdf_XHI": {
    "title": "Ranbir makes them regret everything #animal #ranbirkapoor #bollywood",
    "published": "2026-11-18T07:00:37Z",
-   "views": 1460,
+   "views": 1465,
    "likes": 29,
    "comments": 0,
    "duration": "PT25S",
@@ -311,7 +348,7 @@
   "eFJMbtdTjSg": {
    "title": "Why Okarun cannot stop watching her #dandadan #okarun #anime",
    "published": "2026-11-17T15:02:00Z",
-   "views": 1453,
+   "views": 1456,
    "likes": 31,
    "comments": 0,
    "duration": "PT26S",
@@ -319,14 +356,6 @@
    "slot": "2026-11-17T20:30:00+05:30",
    "music": "sw_phnk2.mp3",
    "hook": "Why Okarun cannot stop watching her"
-  },
-  "Sdwc3bUnqpU": {
-   "title": "The reason why he chose to become a plant 💀 | Fool Night | #edit",
-   "published": "2026-11-10T07:25:41Z",
-   "views": 1422,
-   "likes": 20,
-   "comments": 3,
-   "duration": "PT27S"
   },
   "KnvhRe-t4Do": {
    "title": "Ethan Hunt's final mission goes wrong #missionimpossible #tomcruise #action",
@@ -343,7 +372,7 @@
   "juY7iO94aGQ": {
    "title": "Watch the last two seconds | War 2 #war2 #hrithikroshan #movieedit",
    "published": "2026-11-13T07:00:46Z",
-   "views": 1273,
+   "views": 1276,
    "likes": 19,
    "comments": 0,
    "duration": "PT24S",
@@ -367,10 +396,22 @@
   "6DjQ5Q4g-fA": {
    "title": "The reason why Greg Focker can never relax 💀 | Greg meets the new in-laws | #edit",
    "published": "2026-11-11T12:32:52Z",
-   "views": 1257,
+   "views": 1264,
    "likes": 19,
    "comments": 0,
    "duration": "PT29S"
+  },
+  "TzYggAkKA3g": {
+   "title": "Nobody suspected Andy was this dangerous #undeadunluck #andy #animeedit",
+   "published": "2026-12-01T10:30:22Z",
+   "views": 1254,
+   "likes": 43,
+   "comments": 1,
+   "duration": "PT24S",
+   "queue_id": "20261201-1600-jjk",
+   "slot": "2026-12-01T16:00:00+05:30",
+   "music": "pr_edw864ulya.mp3",
+   "hook": "Death Plays By His Rules"
   },
   "cSJcsaYisyU": {
    "title": "POV: you're trapped in Robert Eggers' Werwulf #werwulf #roberteggers #horrormovie",
@@ -387,7 +428,7 @@
   "8-GO1ffrIXk": {
    "title": "Evil Eye backstory in Dan Da Dan hits different #dandadan #evileye #anime",
    "published": "2026-11-24T03:30:37Z",
-   "views": 1232,
+   "views": 1237,
    "likes": 31,
    "comments": 0,
    "duration": "PT26S",
@@ -399,7 +440,7 @@
   "g65ITxlKvpw": {
    "title": "The reason why Paul Atreides became the villain 💀 | Emperor Paul's final war | #edit",
    "published": "2026-11-12T12:31:33Z",
-   "views": 1226,
+   "views": 1227,
    "likes": 19,
    "comments": 0,
    "duration": "PT29S"
@@ -443,7 +484,7 @@
   "7kkhNNOipPo": {
    "title": "Nobody expected Ranvijay to show up like this #animal #ranbirkapoor #bollywood",
    "published": "2026-11-18T15:02:37Z",
-   "views": 1181,
+   "views": 1182,
    "likes": 30,
    "comments": 0,
    "duration": "PT25S",
@@ -455,7 +496,7 @@
   "j2ojd6TzXSY": {
    "title": "Judy and Nick's dangerous new case #zootopia2 #judyhopps #animation",
    "published": "2026-11-13T08:37:06Z",
-   "views": 1159,
+   "views": 1160,
    "likes": 23,
    "comments": 0,
    "duration": "PT25S",
@@ -483,7 +524,7 @@
   "ZBUGFVhmgzs": {
    "title": "Paul Atreides was never meant to survive #dune #paulatreides #scifi",
    "published": "2026-11-14T08:00:46Z",
-   "views": 1149,
+   "views": 1150,
    "likes": 19,
    "comments": 0,
    "duration": "PT23S",
@@ -495,7 +536,7 @@
   "Z7x3LuGWSgY": {
    "title": "A Japanese Movie Just Broke a 22-Year US Box Office Record",
    "published": "2026-11-10T05:01:50Z",
-   "views": 1149,
+   "views": 1150,
    "likes": 21,
    "comments": 0,
    "duration": "PT33S"
@@ -503,7 +544,7 @@
   "k2Uu4XV8Z5w": {
    "title": "POV: You chain Prahlad but his faith remains unbroken #mahavatarnarsimha #prahlad #indiananimation",
    "published": "2026-11-15T07:00:41Z",
-   "views": 1146,
+   "views": 1147,
    "likes": 22,
    "comments": 0,
    "duration": "PT26S",
@@ -515,7 +556,7 @@
   "iMaWKD9yRAM": {
    "title": "Varang's aura in this scene is terrifying #avatar #varang #scifi",
    "published": "2026-11-14T07:13:15Z",
-   "views": 1140,
+   "views": 1142,
    "likes": 20,
    "comments": 0,
    "duration": "PT23S",
@@ -523,6 +564,18 @@
    "slot": "2026-11-15T13:30:00+05:30",
    "music": "sw_interworldrapturephonk.mp3",
    "hook": "They chose hate over peace"
+  },
+  "BT6bHOm3CXQ": {
+   "title": "Maximus Accepts His Final Fate #gladiator #maximus #history",
+   "published": "2026-11-26T17:10:13Z",
+   "views": 1139,
+   "likes": 8,
+   "comments": 0,
+   "duration": "PT25S",
+   "queue_id": "20261126-2030-bluegiant",
+   "slot": "2026-11-26T20:30:00+05:30",
+   "music": "sw_murderinmymind.mp3",
+   "hook": "Rome Demands His Sacrifice"
   },
   "en8JT8zt2LA": {
    "title": "David losing his mind in traffic #cyberpunkedgerunners #davidmartinez #anime",
@@ -535,39 +588,15 @@
   "AmFgdmFJ1KA": {
    "title": "The reason why Salman ki Maatrubhumi sabko hit karti hai 💀 | The soldier who never backs down |#edit",
    "published": "2026-11-11T17:37:23Z",
-   "views": 1138,
+   "views": 1139,
    "likes": 21,
    "comments": 1,
    "duration": "PT31S"
   },
-  "BT6bHOm3CXQ": {
-   "title": "Maximus Accepts His Final Fate #gladiator #maximus #history",
-   "published": "2026-11-26T17:10:13Z",
-   "views": 1135,
-   "likes": 8,
-   "comments": 0,
-   "duration": "PT25S",
-   "queue_id": "20261126-2030-bluegiant",
-   "slot": "2026-11-26T20:30:00+05:30",
-   "music": "sw_murderinmymind.mp3",
-   "hook": "Rome Demands His Sacrifice"
-  },
-  "1W5keha_iEs": {
-   "title": "David did not expect this from Lucy #cyberpunkedgerunners #davidmartinez #animeedit",
-   "published": "2026-11-17T06:00:47Z",
-   "views": 1135,
-   "likes": 19,
-   "comments": 0,
-   "duration": "PT26S",
-   "queue_id": "20261117-1130-cyberpunkedgerunners",
-   "slot": "2026-11-17T11:30:00+05:30",
-   "music": "sw_metamorphosis.mp3",
-   "hook": "David finally reached his limit"
-  },
   "w2Sno9wNGxs": {
    "title": "Feyd-Rautha entering the scene is peak terror #dune #feydrautha #scifi",
    "published": "2026-11-27T05:45:57Z",
-   "views": 1133,
+   "views": 1137,
    "likes": 13,
    "comments": 0,
    "duration": "PT26S",
@@ -576,10 +605,22 @@
    "music": "pr_montagemdune.mp3",
    "hook": "Feyd-Rautha Claims His Throne"
   },
+  "1W5keha_iEs": {
+   "title": "David did not expect this from Lucy #cyberpunkedgerunners #davidmartinez #animeedit",
+   "published": "2026-11-17T06:00:47Z",
+   "views": 1137,
+   "likes": 19,
+   "comments": 0,
+   "duration": "PT26S",
+   "queue_id": "20261117-1130-cyberpunkedgerunners",
+   "slot": "2026-11-17T11:30:00+05:30",
+   "music": "sw_metamorphosis.mp3",
+   "hook": "David finally reached his limit"
+  },
   "jzkUvhqi0pw": {
    "title": "The moment Hodaka fell for the sunshine girl #weatheringwithyou #hina #animeedit",
    "published": "2026-11-25T08:00:09Z",
-   "views": 1127,
+   "views": 1132,
    "likes": 28,
    "comments": 0,
    "duration": "PT25S",
@@ -588,22 +629,10 @@
    "music": "pr_ytsearch1francislailovestorythemeinstrum.mp3",
    "hook": "She brought the sun just for him"
   },
-  "Sm_Wr34n_zI": {
-   "title": "Nobody suspected Uryu was this dangerous #bleach #ichigo #animeedit",
-   "published": "2026-11-26T03:30:25Z",
-   "views": 1112,
-   "likes": 20,
-   "comments": 0,
-   "duration": "PT26S",
-   "queue_id": "20261126-0900-kgf",
-   "slot": "2026-11-26T09:00:00+05:30",
-   "music": "pr_fp0uwqgravy.mp3",
-   "hook": "He Never Came To Negotiate"
-  },
   "dA64X3MLp00": {
    "title": "Ranvijay walked in and changed everything #animal #ranbirkapoor #bollywood",
    "published": "2026-11-18T01:02:38Z",
-   "views": 1111,
+   "views": 1117,
    "likes": 12,
    "comments": 0,
    "duration": "PT25S",
@@ -612,10 +641,34 @@
    "music": "sw_lilwardenssecretsecretse2.mp3",
    "hook": "He came to end the meeting"
   },
+  "Sm_Wr34n_zI": {
+   "title": "Nobody suspected Uryu was this dangerous #bleach #ichigo #animeedit",
+   "published": "2026-11-26T03:30:25Z",
+   "views": 1115,
+   "likes": 20,
+   "comments": 0,
+   "duration": "PT26S",
+   "queue_id": "20261126-0900-kgf",
+   "slot": "2026-11-26T09:00:00+05:30",
+   "music": "pr_fp0uwqgravy.mp3",
+   "hook": "He Never Came To Negotiate"
+  },
+  "EOleL31AoD0": {
+   "title": "Oppenheimer Knew The Cost #oppenheimer #cillianmurphy #nolan",
+   "published": "2026-12-01T03:30:15Z",
+   "views": 1110,
+   "likes": 24,
+   "comments": 0,
+   "duration": "PT40S",
+   "queue_id": "20261201-0900-jjk",
+   "slot": "2026-12-01T09:00:00+05:30",
+   "music": "sw_memoryreboot.mp3",
+   "hook": "History Demands A Price"
+  },
   "gaJcYNEGj7U": {
    "title": "Nobody expected Axel to be this calm #lazarus #axel #anime",
    "published": "2026-11-17T10:30:53Z",
-   "views": 1106,
+   "views": 1108,
    "likes": 14,
    "comments": 0,
    "duration": "PT25S",
@@ -627,7 +680,7 @@
   "cKsLjKeGC74": {
    "title": "Glen Powell is not holding back in this scene #therunningman #glenpowell #scifi",
    "published": "2026-11-15T06:17:14Z",
-   "views": 1102,
+   "views": 1103,
    "likes": 22,
    "comments": 1,
    "duration": "PT22S",
@@ -651,7 +704,7 @@
   "nm5UY6pHCeE": {
    "title": "Ares aura in Tron Ares is unreal #tronares #jaredleto #scifi",
    "published": "2026-11-16T03:30:51Z",
-   "views": 1086,
+   "views": 1087,
    "likes": 20,
    "comments": 0,
    "duration": "PT25S",
@@ -663,7 +716,7 @@
   "zp-8Tv3rVmk": {
    "title": "Violet waking up only to remember him #violetevergarden #violet #romance",
    "published": "2026-11-24T01:00:39Z",
-   "views": 1080,
+   "views": 1083,
    "likes": 22,
    "comments": 0,
    "duration": "PT25S",
@@ -687,7 +740,7 @@
   "ED6n83bj56Q": {
    "title": "Housefull 5 cast is pure madness #housefull5 #bollywood #comedy",
    "published": "2026-11-16T07:01:06Z",
-   "views": 1076,
+   "views": 1077,
    "likes": 9,
    "comments": 0,
    "duration": "PT26S",
@@ -711,7 +764,7 @@
   "EP8nrla749A": {
    "title": "Why Hodaka cannot stop watching her #weatheringwithyou #hina #anime",
    "published": "2026-11-20T17:02:56Z",
-   "views": 1072,
+   "views": 1073,
    "likes": 23,
    "comments": 0,
    "duration": "PT25S",
@@ -723,8 +776,8 @@
   "LAC1WIvBZe0": {
    "title": "Hutch Mansell aura in this scene is unreal #nobody2 #hutchmansell #action",
    "published": "2026-11-16T13:03:15Z",
-   "views": 1067,
-   "likes": 12,
+   "views": 1071,
+   "likes": 13,
    "comments": 0,
    "duration": "PT29S",
    "queue_id": "20261116-1830-nobody2",
@@ -759,7 +812,7 @@
   "WZTZCvWLG58": {
    "title": "A Father's Hardest Goodbye... 💔 #interstellar",
    "published": "2026-11-24T15:30:48Z",
-   "views": 1058,
+   "views": 1059,
    "likes": 18,
    "comments": 0,
    "duration": "PT43S"
@@ -767,7 +820,7 @@
   "X5utIT9zn6M": {
    "title": "Thalaivar Rajinikanth's aura in Coolie is unreal #coolie #rajinikanth #thalaivar",
    "published": "2026-11-14T17:01:36Z",
-   "views": 1052,
+   "views": 1053,
    "likes": 9,
    "comments": 0,
    "duration": "PT26S",
@@ -779,7 +832,7 @@
   "JQGOukoBahY": {
    "title": "She put her whole mind into a beaver in Pixar Hoppers #hoppers #pixar #animation",
    "published": "2026-11-16T04:30:56Z",
-   "views": 1050,
+   "views": 1051,
    "likes": 17,
    "comments": 6,
    "duration": "PT25S",
@@ -799,6 +852,18 @@
    "slot": "2026-11-13T06:30:00+05:30",
    "music": "ncs_godless.mp3",
    "hook": null
+  },
+  "JvOSI6pQn-U": {
+   "title": "Ranbir Kapoor enters the room and changes everything #animal #ranbirkapoor #bollywood",
+   "published": "2026-11-18T03:30:45Z",
+   "views": 1040,
+   "likes": 9,
+   "comments": 0,
+   "duration": "PT24S",
+   "queue_id": "20261118-0900-vinlandsaga2",
+   "slot": "2026-11-18T09:00:00+05:30",
+   "music": "sw_phonkmusicarchiveultimat2.mp3",
+   "hook": "He does not play by rules"
   },
   "bWqew0H7ebM": {
    "title": "Ashwatthama's aura in this scene is unreal #kalki2898ad #ashwatthama #scifi",
@@ -823,18 +888,6 @@
    "slot": "2026-11-13T16:00:00+05:30",
    "music": "sw_closeeyes.mp3",
    "hook": "Judy Hopps goes undercover"
-  },
-  "JvOSI6pQn-U": {
-   "title": "Ranbir Kapoor enters the room and changes everything #animal #ranbirkapoor #bollywood",
-   "published": "2026-11-18T03:30:45Z",
-   "views": 1037,
-   "likes": 9,
-   "comments": 0,
-   "duration": "PT24S",
-   "queue_id": "20261118-0900-vinlandsaga2",
-   "slot": "2026-11-18T09:00:00+05:30",
-   "music": "sw_phonkmusicarchiveultimat2.mp3",
-   "hook": "He does not play by rules"
   },
   "yIA2JnjZTYU": {
    "title": "Elle Fanning realizes she is the prey #predator #ellefanning #scifi",
@@ -895,7 +948,7 @@
   "2FfOgsno8hY": {
    "title": "The moment Elphaba chose her own path #wicked #elphaba #fantasy",
    "published": "2026-11-17T08:01:44Z",
-   "views": 1018,
+   "views": 1019,
    "likes": 15,
    "comments": 0,
    "duration": "PT25S",
@@ -931,7 +984,7 @@
   "OsYhY7CV4EA": {
    "title": "Dai Miyamoto transforms the stage #bluegiant #daimiyamoto #anime",
    "published": "2026-11-17T17:01:02Z",
-   "views": 1007,
+   "views": 1010,
    "likes": 11,
    "comments": 0,
    "duration": "PT22S",
@@ -943,7 +996,7 @@
   "9aGlUg4M9Iw": {
    "title": "Ranbir Kapoor walking in to end them #animal #ranbirkapoor #bollywood",
    "published": "2026-11-18T13:19:09Z",
-   "views": 982,
+   "views": 983,
    "likes": 16,
    "comments": 0,
    "duration": "PT24S",
@@ -955,7 +1008,7 @@
   "yiIO8GQept4": {
    "title": "The reason why Raja Saab sabko hypnotise kar deta hai 💀 | Prabhas as the exorcist | #edit",
    "published": "2026-11-12T07:39:25Z",
-   "views": 972,
+   "views": 973,
    "likes": 13,
    "comments": 0,
    "duration": "PT32S"
@@ -963,7 +1016,7 @@
   "3-4_i9Z0VvQ": {
    "title": "Why he regrets his creation 💀 | The Trinity Test | #edit",
    "published": "2026-11-24T05:18:50Z",
-   "views": 946,
+   "views": 947,
    "likes": 7,
    "comments": 0,
    "duration": "PT25S",
@@ -975,7 +1028,7 @@
   "iqSNV0dDNfA": {
    "title": "Nobody expected this level of dominance #animal #ranbirkapoor #bollywood",
    "published": "2026-11-18T10:30:35Z",
-   "views": 938,
+   "views": 939,
    "likes": 14,
    "comments": 0,
    "duration": "PT25S",
@@ -987,7 +1040,7 @@
   "TW-9EobIW9U": {
    "title": "Ranvijay makes a scene for milk #animal #ranbirkapoor #bollywood",
    "published": "2026-11-18T08:48:36Z",
-   "views": 928,
+   "views": 933,
    "likes": 10,
    "comments": 0,
    "duration": "PT25S",
@@ -999,7 +1052,7 @@
   "ZiVz6pGFNr4": {
    "title": "Ranvijay Singh ends the meeting #animal #ranbirkapoor #action",
    "published": "2026-11-19T01:11:38Z",
-   "views": 825,
+   "views": 826,
    "likes": 8,
    "comments": 0,
    "duration": "PT25S",
@@ -1007,18 +1060,6 @@
    "slot": "2026-11-19T06:30:00+05:30",
    "music": "pr_montagemsantafe2.mp3",
    "hook": "When he gives the final warning"
-  },
-  "TkBPV0DFNmE": {
-   "title": "Jinx was never alone in there | Arcane | #edit",
-   "published": "2026-11-30T08:00:18Z",
-   "views": 823,
-   "likes": 30,
-   "comments": 0,
-   "duration": "PT21S",
-   "queue_id": "20261130-1330-arcane",
-   "slot": "2026-11-30T13:30:00+05:30",
-   "music": "pr_velasnegrasslowed2ndmoonx.mp3",
-   "hook": "Jinx was never alone in there"
   },
   "62xoH80wh9M": {
    "title": "Robert De Niro Has Something To Say | MUSK",
@@ -1028,10 +1069,22 @@
    "comments": 2,
    "duration": "PT34S"
   },
+  "TDB1HPeTIz4": {
+   "title": "They never saw the fleet coming | Battleship | #edit",
+   "published": "2026-11-30T06:00:29Z",
+   "views": 646,
+   "likes": 9,
+   "comments": 0,
+   "duration": "PT25S",
+   "queue_id": "20261130-1130-battleship",
+   "slot": "2026-11-30T11:30:00+05:30",
+   "music": "pr_montagemsenhora.mp3",
+   "hook": "They never saw the fleet coming"
+  },
   "2hD-EGEWOqc": {
    "title": "Why Ashitaka cannot let her go #princessmononoke #ashitaka #ghibli",
    "published": "2026-11-22T05:58:32Z",
-   "views": 530,
+   "views": 536,
    "likes": 3,
    "comments": 0,
    "duration": "PT25S",
@@ -1039,6 +1092,18 @@
    "slot": "2026-11-22T11:30:00+05:30",
    "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
    "hook": "He could not look away"
+  },
+  "-VINy8sj4GU": {
+   "title": "When Murad Finally Snaps Back #gullyboy #ranveersingh #drama",
+   "published": "2026-11-30T17:00:10Z",
+   "views": 435,
+   "likes": 5,
+   "comments": 0,
+   "duration": "PT24S",
+   "queue_id": "20261130-2230-interstellardocking",
+   "slot": "2026-11-30T22:30:00+05:30",
+   "music": "pr_montagemestragoslowed.mp3",
+   "hook": "Silence Followed His Words"
   },
   "Z1hjyneotRo": {
    "title": "Nobody suspected Pushpa was this dangerous #pushpa2 #alluarjun #tollywood",
@@ -1060,23 +1125,11 @@
    "comments": 1,
    "duration": "PT26S"
   },
-  "TDB1HPeTIz4": {
-   "title": "They never saw the fleet coming | Battleship | #edit",
-   "published": "2026-11-30T06:00:29Z",
-   "views": 349,
-   "likes": 6,
-   "comments": 0,
-   "duration": "PT25S",
-   "queue_id": "20261130-1130-battleship",
-   "slot": "2026-11-30T11:30:00+05:30",
-   "music": "pr_montagemsenhora.mp3",
-   "hook": "They never saw the fleet coming"
-  },
   "EXjIeYyZleA": {
    "title": "When The Ice Hits The Hull #titanic #leonardodicaprio #disaster",
    "published": "2026-11-30T03:30:03Z",
-   "views": 230,
-   "likes": 4,
+   "views": 358,
+   "likes": 7,
    "comments": 0,
    "duration": "PT25S",
    "queue_id": "20261130-0900-titanic",
@@ -1087,15 +1140,27 @@
   "L9BoPqyEkeE": {
    "title": "To Me and My Ex-girlfriend 💀",
    "published": "2026-11-26T03:06:57Z",
-   "views": 148,
+   "views": 153,
    "likes": 5,
    "comments": 1,
    "duration": "PT34S"
   },
+  "I5eK91r7cPg": {
+   "title": "When Glen Powell Finds His Match | Twisters Edit #twisters #glenpowell #action",
+   "published": "2026-12-01T08:00:23Z",
+   "views": 147,
+   "likes": 1,
+   "comments": 0,
+   "duration": "PT19S",
+   "queue_id": "20261201-1330-twisters",
+   "slot": "2026-12-01T13:30:00+05:30",
+   "music": "pr_montagemdune.mp3",
+   "hook": "Storms Always Demand Payment"
+  },
   "gz57_Wn8dCo": {
    "title": "Maximus Never Leaves A Witness #gladiator #maximus #epic",
    "published": "2026-11-26T20:06:45Z",
-   "views": 134,
+   "views": 139,
    "likes": 2,
    "comments": 0,
    "duration": "PT25S",
@@ -1103,6 +1168,18 @@
    "slot": "2026-11-26T22:30:00+05:30",
    "music": "pr_montagemredeno.mp3",
    "hook": "Rome Demands Everything"
+  },
+  "XecQyrj1uho": {
+   "title": "Glen Powell entering Twisters was pure adrenaline #twisters #glenpowell #action",
+   "published": "2026-11-30T10:30:27Z",
+   "views": 79,
+   "likes": 3,
+   "comments": 0,
+   "duration": "PT22S",
+   "queue_id": "20261130-1600-twisters",
+   "slot": "2026-11-30T16:00:00+05:30",
+   "music": "pr_inthechaos.mp3",
+   "hook": "Chaos Favors The Fearless"
   },
   "ieltf77ofiA": {
    "title": "Vice City Doesn't Forgive | GTA 6 Edit",
@@ -1135,22 +1212,10 @@
   "0J2cRGRyLE0": {
    "title": "The reason why Lucy couldn't do the math on love 💀 | The matchmaker meets her match | #edit",
    "published": "2026-11-10T12:10:05Z",
-   "views": 16,
+   "views": 17,
    "likes": 1,
    "comments": 1,
    "duration": "PT33S"
-  },
-  "XecQyrj1uho": {
-   "title": "Glen Powell entering Twisters was pure adrenaline #twisters #glenpowell #action",
-   "published": "2026-11-30T10:30:27Z",
-   "views": 9,
-   "likes": 1,
-   "comments": 0,
-   "duration": "PT22S",
-   "queue_id": "20261130-1600-twisters",
-   "slot": "2026-11-30T16:00:00+05:30",
-   "music": "pr_inthechaos.mp3",
-   "hook": "Chaos Favors The Fearless"
   },
   "AAxB0wYqaBA": {
    "title": "Name That Movie... | CONCESSIONS",
