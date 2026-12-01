@@ -312,8 +312,11 @@
       "market": "US/UK",
       "source_url": "https://www.youtube.com/watch?v=wyiadjaRhAs",
       "fallback_asset": "demonslayer_trailer_h264.mp4",
-      "content_kind": "fight scene",
-      "category": "anime"
+      "content_kind": "best scene",
+      "category": "anime",
+      "scene_assets": [
+        "demonslayer_scene1_h264.mp4"
+      ]
     },
     {
       "slug": "blackclover",
