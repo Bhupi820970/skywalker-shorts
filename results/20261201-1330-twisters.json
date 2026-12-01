@@ -1,0 +1,868 @@
+{
+  "id": "20261201-1330-twisters",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (assigned from stock-twisters-07)",
+  "at": "2026-12-01 12:46 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46454752126",
+  "slot": "2026-12-01T13:30:00+05:30",
+  "title": "When Glen Powell Finds His Match | Twisters Edit #twisters #glenpowell #action",
+  "hook": "Storms Always Demand Payment",
+  "description": "Storms Always Demand Payment. A tense confrontation between storm chasers exploring the dangerous cost of their obsession with the elements. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#twisters #glenpowell #action #shorts #edit",
+  "tags": [
+    "twisters",
+    "glenpowell",
+    "action",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "The sky turned against them",
+    "title": "The sky turned against them | Twisters | #edit",
+    "description": "The sky turned against them. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #twisters",
+    "tags": [
+      "twisters",
+      "glenpowell",
+      "action",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage flat statement",
+  "title_candidates": [
+    {
+      "title": "When Glen Powell Finds His Match | Twisters Edit",
+      "click_score": 88.0
+    },
+    {
+      "title": "Nobody Walks Away From This Storm",
+      "click_score": 82.0
+    },
+    {
+      "title": "Daisy Edgar-Jones Is Not Backing Down",
+      "click_score": 79.0
+    },
+    {
+      "title": "Glen Powell Knows Exactly What Is Coming",
+      "click_score": 75.0
+    },
+    {
+      "title": "The Price Of Chasing Every Storm",
+      "click_score": 72.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 7.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 6.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.7,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 6.0,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 2.0,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 3.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 2.1,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-twisters",
+  "stock": true,
+  "stock_topic": "backup-twisters",
+  "spare": true,
+  "words": "TWISTERS",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 1,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene5_h264.mp4",
+      "music": "pr_montagemdune.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-twisters-07.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 13.98,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene5_h264.mp4",
+  "music": "pr_montagemdune.mp3",
+  "music_credit": "Song: Phonk Time - MONTAGEM DUNE\nOfficial link: https://www.youtube.com/watch?v=Vfsh6klaYSs",
+  "description_final": "Storms Always Demand Payment. A tense confrontation between storm chasers exploring the dangerous cost of their obsession with the elements. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#twisters #glenpowell #action #shorts #edit\n\nMusic:\nSong: Phonk Time - MONTAGEM DUNE\nOfficial link: https://www.youtube.com/watch?v=Vfsh6klaYSs",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-twisters-07-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 18.05,
+      "audio": true
+    },
+    "lufs": -12.4,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 13.87,
+      "act1_frac": 0.772,
+      "act1_voice_dbfs": -20.4,
+      "bed_under_voice_dbfs": -32.4,
+      "voice_over_bed_db": 12.0,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -12.1,
+      "speech_segments": 8,
+      "bed_gain_db": -18.5
+    },
+    "subtitle_cues": 36,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 37
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 452,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 13.98,
+    "energy": true,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.78,
+        "box": [
+          552,
+          881,
+          485,
+          84
+        ],
+        "zone": "right",
+        "text": "CAN'T TELL IF",
+        "faces": [
+          [
+            354,
+            811,
+            152,
+            224
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 0.78,
+        "t1": 1.26,
+        "box": [
+          544,
+          884,
+          493,
+          78
+        ],
+        "zone": "right",
+        "text": "YOU'RE JOKING OR",
+        "faces": [
+          [
+            354,
+            811,
+            152,
+            224
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.26,
+        "t1": 1.913,
+        "box": [
+          566,
+          877,
+          191,
+          91
+        ],
+        "zone": "right",
+        "text": "NOT",
+        "faces": [
+          [
+            354,
+            811,
+            152,
+            224
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.913,
+        "t1": 2.753,
+        "box": [
+          43,
+          932,
+          412,
+          58
+        ],
+        "zone": "left",
+        "text": "MAYBE IF YOU FEEL",
+        "faces": [
+          [
+            509,
+            835,
+            200,
+            253
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 2.753,
+        "t1": 3.38,
+        "box": [
+          314,
+          917,
+          115,
+          88
+        ],
+        "zone": "left",
+        "text": "IT",
+        "faces": [
+          [
+            509,
+            835,
+            200,
+            253
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 3.38,
+        "t1": 4.2,
+        "box": [
+          462,
+          790,
+          575,
+          68
+        ],
+        "zone": "right",
+        "text": "LET ME KNOW HOW IT",
+        "faces": [
+          [
+            268,
+            796,
+            203,
+            281
+          ],
+          [
+            -16,
+            679,
+            319,
+            471
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 4.2,
+        "t1": 4.913,
+        "box": [
+          662,
+          778,
+          230,
+          91
+        ],
+        "zone": "right",
+        "text": "GOES",
+        "faces": [
+          [
+            268,
+            796,
+            203,
+            281
+          ],
+          [
+            -16,
+            679,
+            319,
+            471
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 4.913,
+        "t1": 5.893,
+        "box": [
+          393,
+          777,
+          471,
+          58
+        ],
+        "zone": "above",
+        "text": "YOU GOT A MOVIE CAR",
+        "faces": [
+          [
+            584,
+            847,
+            89,
+            109
+          ],
+          [
+            782,
+            870,
+            39,
+            69
+          ],
+          [
+            233,
+            850,
+            64,
+            124
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 6.013,
+        "t1": 7.58,
+        "box": [
+          387,
+          871,
+          650,
+          87
+        ],
+        "zone": "right",
+        "text": "WHAT'S GOING ON?",
+        "faces": [
+          [
+            232,
+            824,
+            138,
+            181
+          ],
+          [
+            493,
+            803,
+            15,
+            19
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 7.58,
+        "t1": 8.98,
+        "box": [
+          433,
+          898,
+          604,
+          74
+        ],
+        "zone": "right",
+        "text": "I'M SORRY FOR WHAT",
+        "faces": [
+          [
+            214,
+            803,
+            185,
+            265
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 8.98,
+        "t1": 9.713,
+        "box": [
+          473,
+          891,
+          415,
+          88
+        ],
+        "zone": "right",
+        "text": "HAPPENED",
+        "faces": [
+          [
+            214,
+            803,
+            185,
+            265
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 9.713,
+        "t1": 10.453,
+        "box": [
+          452,
+          901,
+          585,
+          68
+        ],
+        "zone": "right",
+        "text": "BUT HOW MUCH MORE",
+        "faces": [
+          [
+            219,
+            800,
+            184,
+            271
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 10.453,
+        "t1": 10.813,
+        "box": [
+          444,
+          898,
+          593,
+          74
+        ],
+        "zone": "right",
+        "text": "ARE YOU GONNA LET",
+        "faces": [
+          [
+            219,
+            800,
+            184,
+            271
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 10.813,
+        "t1": 11.373,
+        "box": [
+          441,
+          893,
+          596,
+          83
+        ],
+        "zone": "right",
+        "text": "THIS THING TAKE",
+        "faces": [
+          [
+            219,
+            800,
+            184,
+            271
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 11.373,
+        "t1": 12.213,
+        "box": [
+          476,
+          886,
+          441,
+          97
+        ],
+        "zone": "right",
+        "text": "FROM YOU?",
+        "faces": [
+          [
+            219,
+            800,
+            184,
+            271
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 12.213,
+        "t1": 12.893,
+        "box": [
+          43,
+          807,
+          507,
+          65
+        ],
+        "zone": "left",
+        "text": "I DON'T WANT TO MISS",
+        "faces": [
+          [
+            578,
+            797,
+            209,
+            284
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 12.893,
+        "t1": 13.253,
+        "box": [
+          43,
+          792,
+          491,
+          94
+        ],
+        "zone": "left",
+        "text": "ANY STORMS",
+        "faces": [
+          [
+            578,
+            797,
+            209,
+            284
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 13.253,
+        "t1": 13.867,
+        "box": [
+          43,
+          789,
+          513,
+          100
+        ],
+        "zone": "left",
+        "text": "TOMORROW",
+        "faces": [
+          [
+            578,
+            797,
+            209,
+            284
+          ]
+        ],
+        "style": "RefSerif"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 18,
+      "text": "CAN'T TELL IF / YOU'RE JOKING OR / NOT / MAYBE IF YOU FEEL / IT / LET ME KNOW HOW IT / GOES / YOU GOT A MOVIE CAR / WHAT'S GOING ON? / I'M SORRY FOR WHAT / HAPPENED / BUT HOW MUCH MORE / ARE YOU GONNA LET / THIS THING TAKE / FROM YOU? / I DON'T WANT TO MISS / ANY STORMS / TOMORROW",
+      "style": "riyio ref glow (Playfair)"
+    },
+    "caption_y": 1214,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        1.54
+      ],
+      [
+        1.853,
+        2.993
+      ],
+      [
+        3.32,
+        4.52
+      ],
+      [
+        4.733,
+        5.453
+      ],
+      [
+        5.953,
+        7.193
+      ],
+      [
+        7.52,
+        9.34
+      ],
+      [
+        9.653,
+        11.833
+      ],
+      [
+        12.153,
+        13.653
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 5,
+      "src_start": 9.49,
+      "dur": 1.76,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 6,
+      "src_start": 13.9,
+      "dur": 1.48,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 8,
+      "src_start": 26.23,
+      "dur": 1.54,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 10,
+      "src_start": 32.69,
+      "dur": 1.1,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 14,
+      "src_start": 58.23,
+      "dur": 1.58,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 36,
+      "src_start": 116.86,
+      "dur": 2.16,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 36,
+      "src_start": 122.03,
+      "dur": 2.52,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 37,
+      "src_start": 136.82,
+      "dur": 1.84,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 24,
+      "src_start": 76.347,
+      "dur": 0.418,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 21,
+      "src_start": 71.898,
+      "dur": 0.348,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 32,
+      "src_start": 100.363,
+      "dur": 0.348,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 27,
+      "src_start": 90.015,
+      "dur": 0.441,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 29,
+      "src_start": 93.936,
+      "dur": 0.441,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 17,
+      "src_start": 65.949,
+      "dur": 0.441,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 26,
+      "src_start": 83.905,
+      "dur": 0.441,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 19,
+      "src_start": 68.849,
+      "dur": 0.441,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    }
+  ],
+  "qc_status": "pass",
+  "stock_id": "stock-twisters-07",
+  "assigned_from_stock": true
+}
