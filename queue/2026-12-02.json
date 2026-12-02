@@ -172,38 +172,71 @@
  {
   "id": "20261202-1830-witchhatatelier",
   "slot": "2026-12-02T18:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
   "template": "whitebar",
-  "hook": "Coco drew her first spell",
-  "words": "WITCH HAT ATELIER",
-  "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
-  "description": "Coco drew her first spell. From official Witch Hat Atelier clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #witchhatatelier",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "SAKAMOTO DAYS",
+  "hook": "Retired assassin still hits hardest",
+  "title": "Retired assassin still hits hardest | Sakamoto Days | #edit",
+  "description": "Retired assassin still hits hardest. From official Sakamoto Days clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #sakamotodays",
   "tags": [
-   "witchhatatelier",
+   "sakamotodays",
    "anime",
    "animeedit",
    "edit",
    "shorts",
    "trending",
-   "coco"
+   "sakamoto"
   ],
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene3_h264.mp4"
-  ],
+  "source_url": "https://www.youtube.com/watch?v=05EIB6kOu6Y",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
+  ],
+  "fallback_asset": "sakamotodays_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "witchhatatelier_scene1_h264.mp4"
+  "scene_assets": [
+   "sakamotodays_scene1_h264.mp4",
+   "sakamotodays_scene2_h264.mp4",
+   "sakamotodays_scene3_h264.mp4",
+   "sakamotodays_scene4_h264.mp4",
+   "sakamotodays_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "sakamotodays",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "witchhatatelier",
+    "from_words": "WITCH HAT ATELIER",
+    "to": "sakamotodays",
+    "to_words": "SAKAMOTO DAYS",
+    "reason": "queue_repair: witchhatatelier had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "witchhatatelier",
+  "swapped_to": "sakamotodays"
  },
  {
   "id": "20261202-2030-squidgame",
