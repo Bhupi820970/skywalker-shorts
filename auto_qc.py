@@ -451,6 +451,11 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
     dupes = check_duplicate_shots(path, layout, dur)
     if dupes:
         issues.append(f"{len(dupes)} near-duplicate shot pair(s) in the output")
+        # Punch the later copy so the pipeline re-slices with another shot instead of failing the
+        # whole source (Interstellar Dec 2: 1 dup pair -> 36 min lost, slot missed).
+        for d in dupes:
+            if d.get("t_j") is not None:
+                blacklist.append({"t": float(d["t_j"]), "reasons": ["near_duplicate"]})
     # Dialogue must be audible during speech windows.
     speech_vols = []
     if speech_wins:
