@@ -30,9 +30,9 @@ REPO = Path(__file__).resolve().parent.parent
 IST = timezone(timedelta(hours=5, minutes=30))
 MANIFEST = "config/backup_stock.json"
 STOCK_RE = re.compile(r"^stock-(.+)-(\d{2})$")
-TARGET = 20
+TARGET = 30
 REFILL_AT = 8
-ALERT_AT = 7
+ALERT_AT = 2
 MAX_REFILL = 2
 MAX_IN_FLIGHT = 4
 MIN_READY = REFILL_AT
@@ -747,7 +747,7 @@ def _cfg(man: dict, key: str, default: int) -> int:
 
 
 def update_refill_flag(man: dict) -> bool:
-    """Hysteresis: start refilling when ready < refill_at (8), stop once ready >= target (20)."""
+    """Hysteresis: start refilling when ready < refill_at (8), stop once ready >= target (30)."""
     ready = len(ready_entries(man))
     if ready < _cfg(man, "refill_at", REFILL_AT):
         man["refilling"] = True
@@ -1086,7 +1086,7 @@ def next_refill_ids(root: Path | None = None, limit: int | None = None,
     ready = ready_entries(man)
     pending = pending_entries(man)
     # Refill only once ready < refill_at (8), then keep going (capped per run, few in
-    # flight) until the target (20) is ready again.
+    # flight) until the target (30) is ready again.
     need = refill_need(man)
     if need <= 0 or cap <= 0:
         return []

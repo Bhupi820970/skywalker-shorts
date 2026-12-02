@@ -334,8 +334,9 @@ def is_curated_edit_song(t: dict, *, mood: str | None = None) -> bool:
 MUSIC_CATS = ("action", "love", "cinematic", "hiphop")
 # Which song categories fit an edit format (first = best).
 FORMAT_CATS = {
-    "action": ("action", "hiphop"),
-    "gta6": ("action", "hiphop"),
+    # No rap/hip-hop on action or GTA edits (user 2 Dec): popular action/phonk/cinematic tracks only.
+    "action": ("action", "cinematic"),
+    "gta6": ("action", "cinematic"),
     "love": ("love",),
     "romance": ("love",),
     "cinematic": ("cinematic",),
@@ -390,7 +391,7 @@ def cats_for(mood: str | None) -> tuple[str, ...]:
     g = forced_genre()
     if g:
         return (g,)
-    return FORMAT_CATS.get((mood or "action").strip().lower(), ("action", "hiphop"))
+    return FORMAT_CATS.get((mood or "action").strip().lower(), ("action", "cinematic"))
 
 
 def curated_tracks(tracks: list[dict], *, mood: str | None = None) -> list[dict]:
