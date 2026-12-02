@@ -1,115 +1,80 @@
 {
   "id": "20261202-0900-pathaan",
-  "status": "retry_queued",
-  "detail": "all 5 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-  "at": "2026-12-02 04:33 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46753983717",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok (title auto-swap to KAIJU NO. 8)",
+  "at": "2026-12-02 09:13 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46799319213",
   "slot": "2026-12-02T09:00:00+05:30",
-  "title": "When all three heads woke up | King of the Monsters | #edit",
-  "hook": "When all three heads woke up",
-  "description": "When all three heads woke up. From official King Ghidorah clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ghidorah #godzilla #kingofthemonsters",
+  "title": "Nobody suspected Kafka was this dangerous #kaijuno8 #kafka #animeedit",
+  "hook": "A Monster Works Here",
+  "description": "A Monster Works Here. Kafka Hibino tries to maintain a quiet life while concealing the massive power of Kaiju No. 8 inside him. From the official Kaiju No. 8 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kaijuno8 #kafka #animeedit #shorts #edit",
   "tags": [
-    "ghidorah",
-    "godzilla",
-    "kingofthemonsters",
-    "hollywood",
+    "kaijuno8",
+    "kafka",
+    "animeedit",
+    "kaiju8s2",
+    "anime",
     "edit",
     "shorts",
-    "aura"
+    "trending"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Kafka cannot control it anymore",
+    "title": "Kafka cannot control it anymore | Kaiju No. 8 | #edit",
+    "description": "Kafka cannot control it anymore. From official Kaiju No. 8 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #kaiju8s2",
+    "tags": [
+      "kaiju8s2",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "kafka"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "dialogue edit",
+  "title_candidates": [
+    {
+      "title": "Nobody suspected Kafka was this dangerous",
+      "click_score": 95.0
+    },
+    {
+      "title": "The moment Kafka tried living a normal life",
+      "click_score": 91.0
+    },
+    {
+      "title": "Kafka did not expect his secret to unravel like this",
+      "click_score": 87.0
+    },
+    {
+      "title": "Why Kafka cannot hide the Kaiju within him anymore",
+      "click_score": 84.0
+    },
+    {
+      "title": "Watch the last two seconds of Kafka",
+      "click_score": 80.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 94.8,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 38.4,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 78.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 47.3,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 83.7,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "s": 8.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
@@ -122,40 +87,72 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 1.6,
+      "s": 38.4,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash",
       "key": "key4",
-      "s": 4.8,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 2.2,
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 34.2,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
       "key": "key4",
-      "s": 3.9,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 30.1,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 22.1,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 36.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 25.8,
       "ok": true
     }
   ],
@@ -163,41 +160,20 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "KING GHIDORAH",
+  "words": "KAIJU NO. 8",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "pathaan",
       "from_words": "PATHAAN",
-      "to": "infinitywar",
-      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: pathaan_scene1_h264.mp4, pathaan_scene2_h264.mp4, pathaan_scene3_h264.mp4, pathaan_scene4_h264.mp4"
-    },
-    {
-      "from": "infinitywar",
-      "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "gta5",
-      "to_words": "GTA V",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "gta5",
-      "from_words": "GTA V",
-      "to": "uri",
-      "to_words": "URI THE SURGICAL STRIKE VIHAAN SPEECH",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "uri",
-      "from_words": "URI THE SURGICAL STRIKE VIHAAN SPEECH",
-      "to": "ghidorah",
-      "to_words": "KING GHIDORAH",
+      "to": "kaiju8s2",
+      "to_words": "KAIJU NO. 8",
       "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: pathaan_scene1_h264.mp4, pathaan_scene2_h264.mp4, pathaan_scene3_h264.mp4, pathaan_scene4_h264.mp4"
     }
   ],
-  "swapped_from": "uri",
-  "swapped_to": "ghidorah",
-  "auto_retries": 0,
+  "swapped_from": "pathaan",
+  "swapped_to": "kaiju8s2",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -210,48 +186,255 @@
     },
     {
       "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: pathaan_scene1_h264.mp4, pathaan_scene2_h264.mp4, pathaan_scene3_h264.mp4, pathaan_scene4_h264.mp4",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene3_h264.mp4",
-      "music": "pr_montagemguerreiroslowed.mp3",
-      "qc_status": null
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kaiju8s2_scene2_h264.mp4",
+      "music": "pr_montagemsantafe2.mp3",
+      "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-  "source_attempts": [
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261202-0900-pathaan",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261202-0900-pathaan/render-20261202-0900-pathaan.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 16.602,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kaiju8s2_scene2_h264.mp4",
+  "music": "pr_montagemsantafe2.mp3",
+  "music_credit": "Song: qaraqshy - Topic - MONTAGEM SANTA FE 2\nOfficial link: https://www.youtube.com/watch?v=31mfKG8uOm8",
+  "description_final": "A Monster Works Here. Kafka Hibino tries to maintain a quiet life while concealing the massive power of Kaiju No. 8 inside him. From the official Kaiju No. 8 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kaijuno8 #kafka #animeedit #shorts #edit\n\nMusic:\nSong: qaraqshy - Topic - MONTAGEM SANTA FE 2\nOfficial link: https://www.youtube.com/watch?v=31mfKG8uOm8",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261202-0900-pathaan/render-20261202-0900-pathaan-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 25.879,
+      "audio": true
+    },
+    "lufs": -13.6,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.8,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 53
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 7.0,
+        "title": 8.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 9.0,
+        "layout": 9.0,
+        "clean_footage": 10.0,
+        "captions": 9.0,
+        "post_worthy": 8.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 16.602,
+    "energy": true,
+    "story_captions": {
+      "pattern": "P05",
+      "name": "Stepping up beside",
+      "count": 4
+    },
+    "story_caption_boxes": [
+      {
+        "t0": 1.393,
+        "t1": 2.763,
+        "box": [
+          27,
+          838,
+          888,
+          88
+        ],
+        "text": "A Monster Works",
+        "faces": []
+      },
+      {
+        "t0": 3.46,
+        "t1": 4.853,
+        "box": [
+          614,
+          787,
+          327,
+          102
+        ],
+        "text": "Here",
+        "faces": []
+      },
+      {
+        "t0": 5.526,
+        "t1": 6.92,
+        "box": [
+          27,
+          757,
+          1023,
+          75
+        ],
+        "text": "Kafka cannot control",
+        "faces": []
+      },
+      {
+        "t0": 7.732,
+        "t1": 9.172,
+        "box": [
+          409,
+          829,
+          644,
+          105
+        ],
+        "text": "it anymore",
+        "faces": [
+          [
+            581,
+            1023,
+            38,
+            44
+          ],
+          [
+            236,
+            823,
+            32,
+            40
+          ]
+        ]
+      }
+    ],
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 800], 'plate': [1080, 450], 'letterbox_rows_black': False, 'frame_corr_median': 0.858, 'edge_corr_median': 0.979, 'shift_px_median': 1.71, 'pairs': 6}",
-      "at": "2026-12-02 04:00 IST"
+      "id": 37,
+      "src_start": 129.504,
+      "dur": 1.5
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "at": "2026-12-02 04:33 IST"
+      "id": 9,
+      "src_start": 30.113,
+      "dur": 2.656,
+      "gemini_score": 7.2,
+      "reason": "gemini score 7.2"
+    },
+    {
+      "id": 11,
+      "src_start": 35.452,
+      "dur": 2.067,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 18,
+      "src_start": 69.653,
+      "dur": 2.206,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 21,
+      "src_start": 86.837,
+      "dur": 2.879,
+      "gemini_score": 4.0,
+      "reason": "gemini score 4.0"
+    },
+    {
+      "id": 19,
+      "src_start": 76.618,
+      "dur": 2.995,
+      "gemini_score": 6.2,
+      "reason": "gemini score 6.2"
+    },
+    {
+      "id": 17,
+      "src_start": 63.188,
+      "dur": 2.299,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 5,
+      "src_start": 10.719,
+      "dur": 1.628,
+      "gemini_score": 3.0,
+      "reason": "gemini score 3.0"
+    },
+    {
+      "id": 2,
+      "src_start": 3.587,
+      "dur": 2.254,
+      "gemini_score": 3.0,
+      "reason": "gemini score 3.0"
+    },
+    {
+      "id": 30,
+      "src_start": 120.287,
+      "dur": 0.961,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 40,
+      "src_start": 137.763,
+      "dur": 1.044,
+      "gemini_score": 8.8,
+      "reason": "gemini score 8.8"
+    },
+    {
+      "id": 26,
+      "src_start": 113.488,
+      "dur": 0.836,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 15,
+      "src_start": 54.596,
+      "dur": 1.086,
+      "gemini_score": 4.0,
+      "reason": "gemini score 4.0"
     }
-  ]
+  ],
+  "qc_status": "pass"
 }

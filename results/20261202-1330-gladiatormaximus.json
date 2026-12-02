@@ -1,0 +1,430 @@
+{
+  "id": "20261202-1330-gladiatormaximus",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-12-02 08:51 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46799319213",
+  "slot": "2026-12-02T13:30:00+05:30",
+  "title": "Nobody expected Maximus to conquer Rome like this #gladiator #maximus #movieedit",
+  "hook": "He Owns The Arena",
+  "description": "He Owns The Arena. Maximus stands victorious in the provincial arena, defying the cheering crowd after effortlessly slaying his opponents. From the official Gladiator trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#gladiator #maximus #movieedit #shorts #edit",
+  "tags": [
+    "gladiator",
+    "maximus",
+    "movieedit",
+    "rome",
+    "history",
+    "action",
+    "epic"
+  ],
+  "queue_meta": {
+    "hook": "He asked if they were entertained",
+    "title": "He asked if they were entertained | Gladiator | #edit",
+    "description": "Why Maximus is the greatest gladiator. From official Gladiator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gladiator #maximus #rome",
+    "tags": [
+      "gladiator",
+      "maximus",
+      "rome",
+      "history",
+      "movieedit",
+      "action",
+      "epic"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Cold flat statement with attitude",
+  "title_candidates": [
+    {
+      "title": "Nobody expected Maximus to conquer Rome like this",
+      "click_score": 94.0
+    },
+    {
+      "title": "The moment Maximus challenged the entire arena",
+      "click_score": 89.0
+    },
+    {
+      "title": "Why Rome could never break General Maximus",
+      "click_score": 86.0
+    },
+    {
+      "title": "Maximus entering the gladiatorial arena was pure defiance",
+      "click_score": 82.0
+    },
+    {
+      "title": "Proximo did not expect Maximus to do this",
+      "click_score": 78.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 8.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 12.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 3.6,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 10.3,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 5.2,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 6.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 7.8,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "GLADIATOR",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gladiatormaximus_scene3_h264.mp4",
+      "music": "pr_montagemguerreiroslowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261202-1330-gladiatormaximus",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261202-1330-gladiatormaximus/render-20261202-1330-gladiatormaximus.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gladiatormaximus_scene3_h264.mp4",
+  "music": "pr_montagemguerreiroslowed.mp3",
+  "music_credit": "Song: Avenxir - MONTAGEM GUERREIRO (Slowed)\nOfficial link: https://www.youtube.com/watch?v=vJA3bHNjX0M",
+  "description_final": "He Owns The Arena. Maximus stands victorious in the provincial arena, defying the cheering crowd after effortlessly slaying his opponents. From the official Gladiator trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#gladiator #maximus #movieedit #shorts #edit\n\nMusic:\nSong: Avenxir - MONTAGEM GUERREIRO (Slowed)\nOfficial link: https://www.youtube.com/watch?v=vJA3bHNjX0M",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261202-1330-gladiatormaximus/render-20261202-1330-gladiatormaximus-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.684,
+      "audio": true
+    },
+    "lufs": -14.5,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.9,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 51
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 730,
+    "bar_h": 0,
+    "plate_y": 730,
+    "video_y": 730,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 460,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "story_captions": {
+      "pattern": "P02",
+      "name": "Beside-upper",
+      "count": 4
+    },
+    "story_caption_boxes": [
+      {
+        "t0": 1.811,
+        "t1": 3.042,
+        "box": [
+          405,
+          757,
+          405,
+          70
+        ],
+        "text": "He Owns The",
+        "faces": [
+          [
+            285,
+            766,
+            86,
+            118
+          ]
+        ]
+      },
+      {
+        "t0": 3.669,
+        "t1": 4.876,
+        "box": [
+          172,
+          757,
+          214,
+          57
+        ],
+        "text": "Arena",
+        "faces": [
+          [
+            461,
+            788,
+            186,
+            299
+          ],
+          [
+            893,
+            734,
+            120,
+            214
+          ],
+          [
+            322,
+            815,
+            67,
+            89
+          ]
+        ]
+      },
+      {
+        "t0": 5.48,
+        "t1": 6.711,
+        "box": [
+          484,
+          794,
+          406,
+          70
+        ],
+        "text": "He asked if",
+        "faces": [
+          [
+            346,
+            850,
+            99,
+            136
+          ]
+        ]
+      },
+      {
+        "t0": 7.338,
+        "t1": 8.568,
+        "box": [
+          88,
+          888,
+          780,
+          67
+        ],
+        "text": "they were entertained",
+        "faces": [
+          [
+            871,
+            923,
+            7,
+            8
+          ]
+        ]
+      }
+    ],
+    "caption_y": 1218,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 52,
+      "src_start": 98.807,
+      "dur": 1.5,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 56,
+      "src_start": 113.989,
+      "dur": 2.169,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 40,
+      "src_start": 76.034,
+      "dur": 1.753,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 44,
+      "src_start": 81.456,
+      "dur": 1.916,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 46,
+      "src_start": 85.627,
+      "dur": 2.438,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 50,
+      "src_start": 94.011,
+      "dur": 2.296,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 4,
+      "src_start": 21.188,
+      "dur": 2.0,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 9,
+      "src_start": 32.574,
+      "dur": 1.545
+    },
+    {
+      "id": 11,
+      "src_start": 37.246,
+      "dur": 2.045
+    },
+    {
+      "id": 3,
+      "src_start": 15.515,
+      "dur": 1.5
+    },
+    {
+      "id": 58,
+      "src_start": 118.994,
+      "dur": 1.226,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 1,
+      "src_start": 3.0,
+      "dur": 0.922,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 16,
+      "src_start": 44.628,
+      "dur": 0.669
+    },
+    {
+      "id": 38,
+      "src_start": 72.281,
+      "dur": 1.295
+    },
+    {
+      "id": 19,
+      "src_start": 50.592,
+      "dur": 1.128
+    }
+  ],
+  "qc_status": "pass"
+}
