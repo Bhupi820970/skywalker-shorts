@@ -1,117 +1,10 @@
 {
- "generated_at": "2026-12-02 16:52 IST",
+ "generated_at": "2026-12-02 21:40 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 366,
+ "release_scene_clips": 379,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "blackcloverasta",
-   "slot": "2026-12-02T11:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261202-1130-blackcloverasta",
-   "pillar": "anime",
-   "words": "BLACK CLOVER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "BLACK CLOVER fight scene official clip",
-    "BLACK CLOVER best scene official clip",
-    "BLACK CLOVER official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=zhsAd5ORk1Y",
-   "missing_assets": [],
-   "on_release": [
-    "blackcloverasta_scene2_h264.mp4"
-   ],
-   "hook": "Why Asta keeps breaking his limits",
-   "title": "Why Asta keeps breaking his limits 💀 | Asta vs Ladros | #edit",
-   "tags": [
-    "blackclover",
-    "asta",
-    "animeedit",
-    "shonen",
-    "anime",
-    "animetiktok",
-    "blackbulls"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "interstellarcooper",
-   "slot": "2026-12-02T16:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261202-1600-interstellarcooper",
-   "pillar": "hollywood",
-   "words": "INTERSTELLAR",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "INTERSTELLAR fight scene official clip",
-    "INTERSTELLAR best scene official clip",
-    "INTERSTELLAR official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=c7dTavaNXYQ",
-   "missing_assets": [],
-   "on_release": [
-    "interstellarcooper_scene2_h264.mp4"
-   ],
-   "hook": "Why Cooper never gave up hope",
-   "title": "Why Cooper never gave up hope 💀 | Docking sequence | #edit",
-   "tags": [
-    "interstellar",
-    "cooper",
-    "nolan",
-    "scifi",
-    "movieedit",
-    "space",
-    "cinema"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "rrr",
-   "slot": "2026-12-03T13:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261203-1330-dhoom2",
-   "pillar": "south",
-   "words": "RRR",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "RRR fight scene official clip",
-    "RRR best scene official clip",
-    "RRR official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=DDAHHPGcLzo",
-   "missing_assets": [],
-   "on_release": [
-    "rrr_scene4_h264.mp4"
-   ],
-   "hook": "Why Bheem unleashed the wild beasts",
-   "title": "Why Bheem unleashed the wild beasts 💀 | Bheem palace entry | #edit",
-   "tags": [
-    "rrr",
-    "jrntr",
-    "ramcharan",
-    "ssrajamouli",
-    "southedit",
-    "tollywood"
-   ],
-   "market": "IN"
-  },
   {
    "slug": "zootopia",
    "slot": "2026-12-03T16:00:00+05:30",
@@ -1507,44 +1400,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "spiritedaway",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-spiritedaway",
-   "pillar": "anime",
-   "words": "SPIRITED AWAY",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "SPIRITED AWAY fight scene official clip",
-    "SPIRITED AWAY best scene official clip",
-    "SPIRITED AWAY official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll Store Australia",
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=70NhEBzLKU8",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Chihiro had to forget her name",
-   "title": "Chihiro had to forget her name | Spirited Away | #edit",
-   "tags": [
-    "spiritedaway",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "chihiro"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "spyxfamily3",
    "slot": "9999",
    "for": "backup_pool",
@@ -1722,7 +1577,9 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "witchhatatelier_scene2_h264.mp4"
+   ],
    "hook": "Coco drew her first spell",
    "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
    "tags": [
