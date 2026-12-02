@@ -183,41 +183,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "IN",
-  "words": "RRR",
-  "hook": "Why Bheem unleashed the wild beasts",
-  "title": "Why Bheem unleashed the wild beasts 💀 | Bheem palace entry | #edit",
-  "description": "Why Bheem unleashed the wild beasts. From official Rrr clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #rrr #jrntr #ramcharan",
-  "tags": [
-   "rrr",
-   "jrntr",
-   "ramcharan",
-   "ssrajamouli",
-   "southedit",
-   "tollywood"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=DDAHHPGcLzo",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene4_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/rrr_scene4_h264.mp4"
-  ],
-  "scene_assets": [
-   "rrr_scene1_h264.mp4",
-   "rrr_scene2_h264.mp4",
-   "rrr_scene3_h264.mp4",
-   "rrr_scene4_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "south",
-  "slug": "rrr",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -226,10 +191,67 @@
     "to": "rrr",
     "to_words": "RRR",
     "reason": "queue_repair: dhoom2 had 1 fresh clips"
+   },
+   {
+    "from": "rrr",
+    "from_words": "RRR",
+    "to": "spiritedaway",
+    "to_words": "SPIRITED AWAY",
+    "reason": "queue_repair: rrr had 1 fresh clips"
    }
   ],
-  "swapped_from": "dhoom2",
-  "swapped_to": "rrr"
+  "swapped_from": "rrr",
+  "swapped_to": "spiritedaway",
+  "words": "SPIRITED AWAY",
+  "hook": "Chihiro had to forget her name",
+  "title": "Chihiro had to forget her name | Spirited Away | #edit",
+  "description": "Chihiro had to forget her name. From official Spirited Away clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #spiritedaway",
+  "tags": [
+   "spiritedaway",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "chihiro"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=70NhEBzLKU8",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=70NhEBzLKU8",
+   "https://www.youtube.com/watch?v=20hcTad8EWk",
+   "https://www.youtube.com/watch?v=ByXuk9QqQkk",
+   "https://www.youtube.com/watch?v=fDUFP7EeXLE",
+   "https://www.youtube.com/watch?v=k6HzOTKfkxQ"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=70NhEBzLKU8",
+   "https://www.youtube.com/watch?v=20hcTad8EWk",
+   "https://www.youtube.com/watch?v=ByXuk9QqQkk",
+   "https://www.youtube.com/watch?v=fDUFP7EeXLE",
+   "https://www.youtube.com/watch?v=k6HzOTKfkxQ"
+  ],
+  "fallback_asset": "spiritedaway_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "official_channels": [
+   "Crunchyroll Store Australia",
+   "GKIDS Films",
+   "Netflix Anime"
+  ],
+  "scene_assets": [
+   "spiritedaway_scene1_h264.mp4",
+   "spiritedaway_scene2_h264.mp4",
+   "spiritedaway_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "spiritedaway",
+  "edit_format": "action"
  },
  {
   "id": "20261203-1600-warmovie",
