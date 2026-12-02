@@ -238,47 +238,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "IN",
-  "words": "PUSHPA THE RISE",
-  "hook": "Why Pushpa Raj never bowed down",
-  "title": "Why Pushpa Raj never bowed down | Pushpa Raj police station scene | #edit",
-  "description": "Why Pushpa Raj never bowed down. From official Pushpa The Rise clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pushpa #alluarjun #pushparaj",
-  "tags": [
-   "pushpa",
-   "alluarjun",
-   "pushparaj",
-   "southedit",
-   "telugumovies",
-   "mythrimoviemakers",
-   "massedit"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=T6IVOvy1KZo",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene5_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene5_h264.mp4"
-  ],
-  "fallback_asset": "pushpa_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "pushpa_scene1_h264.mp4",
-   "pushpa_scene2_h264.mp4",
-   "pushpa_scene3_h264.mp4",
-   "pushpa_scene4_h264.mp4",
-   "pushpa_scene5_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "south",
-  "slug": "pushpa",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -287,10 +246,49 @@
     "to": "pushpa",
     "to_words": "PUSHPA THE RISE",
     "reason": "queue_repair: warmovie had 0 fresh clips"
+   },
+   {
+    "from": "pushpa",
+    "from_words": "PUSHPA THE RISE",
+    "to": "zootopia",
+    "to_words": "ZOOTOPIA",
+    "reason": "queue_repair: pushpa had 1 fresh clips"
    }
   ],
-  "swapped_from": "warmovie",
-  "swapped_to": "pushpa"
+  "swapped_from": "pushpa",
+  "swapped_to": "zootopia",
+  "words": "ZOOTOPIA",
+  "hook": "Why Nick never trusted anyone",
+  "title": "Why Nick never trusted anyone | Zootopia | #edit",
+  "description": "Why Nick never trusted anyone. From official Zootopia clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #zootopia #anime #edit",
+  "tags": [
+   "zootopia",
+   "anime",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  ],
+  "fallback_asset": "zootopia_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "zootopia_scene1_h264.mp4",
+   "zootopia_scene2_h264.mp4",
+   "zootopia_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "zootopia",
+  "edit_format": "action"
  },
  {
   "id": "20261203-1830-kgf",
