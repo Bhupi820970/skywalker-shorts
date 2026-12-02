@@ -1,20 +1,21 @@
 {
   "id": "stock-jjk-13",
-  "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
-  "at": "2026-12-02 03:18 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46742799814",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering; only 15.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+  "at": "2026-12-02 12:01 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46809252273",
   "slot": null,
-  "title": "Why Don surrendered himself to police 💀 | Don prison break | #edit",
-  "hook": "Why Don surrendered himself to police",
-  "description": "Why Don surrendered himself to police. From official Don 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #don2 #shahrukhkhan #srk",
+  "title": "Ichigo was born for this war | Bleach | #edit",
+  "hook": "Ichigo was born for this war",
+  "description": "Ichigo was born for this war. From official Bleach clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #bleachtybw",
   "tags": [
-    "don2",
-    "shahrukhkhan",
-    "srk",
-    "don",
-    "bollywoodedit",
-    "bollywood"
+    "bleachtybw",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "ichigo"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -22,6 +23,76 @@
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 6.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 6.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 8.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 1.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
@@ -44,53 +115,40 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 22.6,
+      "key": "key5",
+      "s": 1.4,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 4.3,
+      "key": "key5",
+      "s": 4.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key5",
+      "s": 4.6,
       "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 7.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 8.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "s": 5.1,
+      "key": "key5",
+      "s": 41.7,
       "ok": true
     }
   ],
@@ -98,27 +156,34 @@
   "stock": true,
   "stock_topic": "backup-jjk",
   "spare": true,
-  "words": "DON 2",
+  "words": "BLEACH",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "jujutsukaisen",
       "from_words": "JUJUTSU KAISEN",
+      "to": "jawanazad",
+      "to_words": "JAWAN",
+      "reason": "download failed: no official scene clips for this topic"
+    },
+    {
+      "from": "jawanazad",
+      "from_words": "JAWAN",
       "to": "infinitywar",
       "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "reason": "download failed: no official scene clips for this topic"
+      "reason": "pipeline/QA failed (exit 1): No usable scenes after filtering"
     },
     {
       "from": "infinitywar",
       "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "don2",
-      "to_words": "DON 2",
+      "to": "bleachtybw",
+      "to_words": "BLEACH",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
   "swapped_from": "infinitywar",
-  "swapped_to": "don2",
-  "auto_retries": 0,
+  "swapped_to": "bleachtybw",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -132,6 +197,14 @@
     {
       "attempt": 1,
       "ok": false,
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jawanazad_scene2_h264.mp4",
+      "music": "pr_turanastxr.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
       "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
@@ -140,23 +213,23 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene2_h264.mp4",
-      "music": "pr_semescapar.mp3",
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering; only 15.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/bleachtybw_scene2_h264.mp4",
+      "music": "pr_pyre.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering; only 15.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 9.0s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-02 02:47 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jawanazad_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-02 11:21 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "at": "2026-12-02 03:18 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/bleachtybw_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering; only 15.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-02 12:01 IST"
     }
   ]
 }

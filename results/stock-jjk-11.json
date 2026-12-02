@@ -1,168 +1,287 @@
 {
   "id": "stock-jjk-11",
-  "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-  "at": "2026-12-01 18:45 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46643396176",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "at": "2026-12-02 11:39 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46809252273",
   "slot": null,
-  "title": "Why Faizal is a menace 💀 | The legend enters | #edit",
-  "hook": "Why Faizal is a menace",
-  "description": "Why Faizal is a menace. From official Gangs Of Wasseypur clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gangsofwasseypur #faizalkhan #bollywood",
+  "title": "Why Pushpa Raj never bowed down | Pushpa Raj police station scene | #edit",
+  "hook": "Why Pushpa Raj never bowed down",
+  "description": "Why Pushpa Raj never bowed down. From official Pushpa The Rise clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pushpa #alluarjun #pushparaj",
   "tags": [
-    "gangsofwasseypur",
-    "faizalkhan",
-    "bollywood",
-    "edit",
-    "phonk",
-    "aura",
-    "classic"
+    "pushpa",
+    "alluarjun",
+    "pushparaj",
+    "southedit",
+    "telugumovies",
+    "mythrimoviemakers",
+    "massedit"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Why Pushpa Raj never bowed down",
+    "title": "Why Pushpa Raj never bowed down | Pushpa Raj police station scene | #edit",
+    "description": "Why Pushpa Raj never bowed down. From official Pushpa The Rise clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pushpa #alluarjun #pushparaj",
+    "tags": [
+      "pushpa",
+      "alluarjun",
+      "pushparaj",
+      "southedit",
+      "telugumovies",
+      "mythrimoviemakers",
+      "massedit"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Savage statement of power",
+  "title_candidates": [
+    {
+      "title": "When Ghidorah Decided To Wake Up",
+      "click_score": 92.0
+    },
+    {
+      "title": "Nobody Is Surviving This Storm",
+      "click_score": 88.0
+    },
+    {
+      "title": "The Moment Ghidorah Claimed The Throne",
+      "click_score": 85.0
+    },
+    {
+      "title": "Ghidorah Proved Why He Is King",
+      "click_score": 82.0
+    },
+    {
+      "title": "Godzilla Met His Final Match",
+      "click_score": 79.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "TimeoutError"
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 26.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 43.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 135.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "err": "TimeoutError"
+      "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key6",
+      "s": 6.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key6",
+      "s": 6.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 5.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 8.8,
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 2.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.6,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 3.1,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 1.4,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 2.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 3.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 18.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 7.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 4.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 12.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 7.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key2",
+      "s": 6.7,
       "ok": true
     }
   ],
@@ -170,33 +289,84 @@
   "stock": true,
   "stock_topic": "backup-jjk",
   "spare": true,
-  "words": "GANGS OF WASSEYPUR",
+  "words": "PUSHPA THE RISE",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "jujutsukaisen",
       "from_words": "JUJUTSU KAISEN",
+      "to": "jawanazad",
+      "to_words": "JAWAN",
+      "reason": "download failed: no official scene clips for this topic"
+    },
+    {
+      "from": "jawanazad",
+      "from_words": "JAWAN",
       "to": "infinitywar",
       "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "reason": "download failed: no official scene clips for this topic"
+      "reason": "pipeline/QA failed (exit 1): No usable scenes after filtering"
     },
     {
       "from": "infinitywar",
       "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "gangsofwasseypur",
-      "to_words": "GANGS OF WASSEYPUR",
+      "to": "kaiju8s2",
+      "to_words": "KAIJU NO. 8",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "kaiju8s2",
+      "from_words": "KAIJU NO. 8",
+      "to": "topgunmaverick",
+      "to_words": "TOP GUN MAVERICK",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "topgunmaverick",
+      "from_words": "TOP GUN MAVERICK",
+      "to": "rrr",
+      "to_words": "RRR",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene3_h264.mp4, topgunmaverick_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "rrr",
+      "from_words": "RRR",
+      "to": "ghidorah",
+      "to_words": "KING GHIDORAH",
+      "reason": "download failed: no official scene clips for this topic"
+    },
+    {
+      "from": "ghidorah",
+      "from_words": "KING GHIDORAH",
+      "to": "pushpa",
+      "to_words": "PUSHPA THE RISE",
+      "reason": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/overlay\", \"2.04s burned-in text/overlay\", \"3.04s burned-in text/overlay\", \"3.54s burned-in text/overlay\", \"4.04s burned-in text/overlay\", \"4.54s burned-in text/overlay\", \"5.04s burned-in text/overlay\", \"5.54s burned-in text/overlay\", \"6.04s burned-in text/overlay\", \""
     }
   ],
-  "swapped_from": "infinitywar",
-  "swapped_to": "gangsofwasseypur",
-  "auto_retries": 0,
+  "swapped_from": "ghidorah",
+  "swapped_to": "pushpa",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
       "error": "download failed: no official scene clips for this topic",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jawanazad_scene2_h264.mp4",
+      "music": "pr_montagemalquimiaslowedh6itamn7san7osmcme.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -212,23 +382,57 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene5_h264.mp4",
-      "music": "pr_gl6beebcuu.mp3",
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene3_h264.mp4, topgunmaverick_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/overlay\", \"2.04s burned-in text/overlay\", \"3.04s burned-in text/overlay\", \"3.54s burned-in text/overlay\", \"4.04s burned-in text/overlay\", \"4.54s burned-in text/overlay\", \"5.04s burned-in text/overlay\", \"5.54s burned-in text/overlay\", \"6.04s burned-in text/overlay\", \"",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene2_h264.mp4",
+      "music": "pr_funkpowerultraslowed.mp3",
+      "qc_status": "pass"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene5_h264.mp4",
+      "music": "pr_montagemalquimiaslowedh6itamn7san7osmcme.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene2_h264.mp4",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jawanazad_scene2_h264.mp4",
       "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "at": "2026-12-01 18:07 IST"
+      "at": "2026-12-02 10:53 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-01 18:45 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ghidorah_scene2_h264.mp4",
+      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text/overlay\", \"2.04s burned-in text/overlay\", \"3.04s burned-in text/overlay\", \"3.54s burned-in text/overlay\", \"4.04s burned-in text/overlay\", \"4.54s burned-in text/overlay\", \"5.04s burned-in text/overlay\", \"5.54s burned-in text/overlay\", \"",
+      "at": "2026-12-02 11:08 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-02 11:24 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pushpa_scene5_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-02 11:39 IST"
     }
   ]
 }
