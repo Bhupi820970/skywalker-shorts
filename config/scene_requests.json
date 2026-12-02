@@ -1,41 +1,10 @@
 {
- "generated_at": "2026-12-02 03:24 IST",
+ "generated_at": "2026-12-02 09:51 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 361,
+ "release_scene_clips": 364,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "zootopia",
-   "slot": "2026-12-01T22:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261201-2230-zootopia",
-   "pillar": "anime",
-   "words": "ZOOTOPIA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ZOOTOPIA fight scene official clip",
-    "ZOOTOPIA best scene official clip",
-    "ZOOTOPIA official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Why Nick never trusted anyone",
-   "title": "Why Nick never trusted anyone | Zootopia | #edit",
-   "tags": [
-    "zootopia",
-    "anime",
-    "edit",
-    "shorts"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "shahrukhkhan",
    "slot": "2026-12-02T06:30:00+05:30",
@@ -103,6 +72,42 @@
     "bollywood"
    ],
    "market": "IN"
+  },
+  {
+   "slug": "blackcloverasta",
+   "slot": "2026-12-02T11:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261202-1130-blackcloverasta",
+   "pillar": "anime",
+   "words": "BLACK CLOVER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "BLACK CLOVER fight scene official clip",
+    "BLACK CLOVER best scene official clip",
+    "BLACK CLOVER official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=zhsAd5ORk1Y",
+   "missing_assets": [],
+   "on_release": [
+    "blackcloverasta_scene1_h264.mp4"
+   ],
+   "hook": "Why Asta keeps breaking his limits",
+   "title": "Why Asta keeps breaking his limits 💀 | Asta vs Ladros | #edit",
+   "tags": [
+    "blackclover",
+    "asta",
+    "animeedit",
+    "shonen",
+    "anime",
+    "animetiktok",
+    "blackbulls"
+   ],
+   "market": "US/UK"
   },
   {
    "slug": "witchhatatelier",
@@ -290,76 +295,6 @@
     "action"
    ],
    "market": "IN"
-  },
-  {
-   "slug": "dune2",
-   "slot": "2026-12-03T20:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261203-2030-dune2",
-   "pillar": "movie",
-   "words": "DUNE PART TWO",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DUNE PART TWO fight scene official clip",
-    "DUNE PART TWO best scene official clip",
-    "DUNE PART TWO official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Way9Dexny3w",
-   "missing_assets": [],
-   "on_release": [
-    "dune2_scene1_h264.mp4"
-   ],
-   "hook": "Paul Atreides became something else",
-   "title": "Paul Atreides became something else | the desert answers | #edit",
-   "tags": [
-    "dune",
-    "duneparttwo",
-    "timotheechalamet",
-    "edit",
-    "shorts",
-    "trending"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "johnwick",
-   "slot": "2026-12-03T22:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261203-2230-johnwick",
-   "pillar": "hollywood",
-   "words": "JOHN WICK",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JOHN WICK fight scene official clip",
-    "JOHN WICK best scene official clip",
-    "JOHN WICK official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=01nJH1Mek6I",
-   "missing_assets": [],
-   "on_release": [
-    "johnwick_scene1_h264.mp4"
-   ],
-   "hook": "Why everyone feared the Baba Yaga",
-   "title": "Why everyone feared the Baba Yaga | John Wick nightclub rampage | #edit",
-   "tags": [
-    "johnwick",
-    "keanureeves",
-    "action",
-    "hollywood",
-    "johnwickedit",
-    "movieclips"
-   ],
-   "market": "US/UK"
   },
   {
    "slug": "aotfinal",
@@ -1710,42 +1645,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "topgunmaverick",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-topgunmaverick",
-   "pillar": "hollywood",
-   "words": "TOP GUN MAVERICK",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "TOP GUN MAVERICK fight scene official clip",
-    "TOP GUN MAVERICK best scene official clip",
-    "TOP GUN MAVERICK official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=KElCq5eCegE",
-   "missing_assets": [],
-   "on_release": [
-    "topgunmaverick_scene2_h264.mp4"
-   ],
-   "hook": "Why Maverick is the greatest pilot",
-   "title": "Why Maverick is the greatest pilot | The final training run | #edit",
-   "tags": [
-    "topgun",
-    "maverick",
-    "tomcruise",
-    "movieedit",
-    "phonk",
-    "aviation",
-    "action"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "vinlandsagathorfinn",
    "slot": "9999",
    "for": "backup_pool",
@@ -1820,6 +1719,37 @@
     "shorts",
     "trending",
     "taki"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "zootopia",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-zootopia",
+   "pillar": "anime",
+   "words": "ZOOTOPIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "tags": [
+    "zootopia",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   }
