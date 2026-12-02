@@ -1073,6 +1073,12 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
                               "qc_pending": True, "qc_status": "skipped",
                               "source": used, "music": credit.get("file"), "qa": checks})
                 return False, extra
+            _t = (item.get("title") or "").strip()
+            if len(_t) > 100:  # clamp at a word boundary instead of failing the gate
+                _cut = _t[:100]
+                _cut = _cut[:_cut.rfind(" ")] if " " in _cut else _cut
+                item["title"] = _cut.rstrip(" |-,")
+                print(f"  title clamped {len(_t)} -> {len(item['title'])} chars", flush=True)
             g = gate.run_gate(final, qa_obj=qa, checks=checks, item=item, work=work, gemini_qc=gem_qc, out_res=OUT_RES)
             print("publish gate:", json.dumps(g, ensure_ascii=False, default=str))
             if not g["ok"] and g.get("logo_pending_only"):

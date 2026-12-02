@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Swap upcoming queue items whose topic has no fresh footage BEFORE they render (2 Dec 2026).
+
+Why: footage_refill.py already listed `queue_topics_without_fresh_clips` (pathaan, twisters, zootopia,
+...) but nothing acted on it, so those slots burned the whole render time budget on "No usable
+scenes after filtering" / "no unused official source left" and went empty. This runs from
+slot-guardian every 15 min: any movable queued item (rebalance_queue.movable: no result yet, >= 3 h away) whose topic has fewer
+than CLIPS_PER_VIDEO fresh (unposted, unquarantined) scene clips gets the next official same-format
+title that does have them (title_swap.apply_title_swap keeps id/slot). Idempotent, never touches an
+item that is rendering/done/published, never schedules the same topic twice in the window.
+
+  python3 scripts/queue_repair.py [--days 3] [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO), str(REPO / "scripts")]
+
+import footage_refill as FR  # noqa: E402
+import title_swap  # noqa: E402
+import rebalance_queue as RQ  # noqa: E402
+import variety  # noqa: E402
+
+LEAD_H = 6.0
+
+
+
+def slot_dt(item: dict) -> datetime | None:
+    try:
+        return datetime.strptime(str(item["id"])[:13], "%Y%m%d-%H%M").replace(tzinfo=FR.IST)
+    except Exception:
+        return None
+
+
+def pick_candidate(item: dict, root: Path, inv: dict[str, int], scheduled: set[str],
+                   need: int, day_franchises: set[str] | None = None) -> dict | None:
+    """One pass over the official pool (next_fallback_item costs ~5 s per call): same format first."""
+    blocked = set(scheduled) | title_swap.item_keys(item)
+    try:
+        blocked |= title_swap.recently_used_slugs(root)
+    except Exception:
+        pass
+    pool = [c for c in title_swap._load_pool(root)
+            if inv.get(title_swap.title_slug(c), 0) >= need and not (title_swap.item_keys(c) & blocked)]
+    day_franchises = {f for f in (day_franchises or set()) if f}
+    pool = [c for c in pool if variety.franchise(c) not in day_franchises]  # HARD: one franchise per IST day
+    if not pool:
+        return None
+    fmt = title_swap.item_format(item, root=root)
+    same = [c for c in pool if title_swap.item_format(c, root=root) == fmt]
+    cands = same or [c for c in pool if title_swap.item_format(c, root=root) != "gta6"] or pool
+    try:
+        cands.sort(key=title_swap.variety_ranker(item, root))
+    except Exception:
+        pass
+    cands.sort(key=lambda c: -inv.get(title_swap.title_slug(c), 0)) if not same else None
+    return cands[0]
+
+
+def repair(root: Path, inv: dict[str, int], days: int = 3, now: datetime | None = None,
+           need: int = FR.CLIPS_PER_VIDEO) -> list[dict]:
+    now = now or FR.now_ist()
+    files = [root / "queue" / f"{(now + timedelta(days=i)).strftime('%Y-%m-%d')}.json" for i in range(days)]
+    loaded = {f: FR._load(f, []) for f in files if f.exists()}
+    scheduled: set[str] = set()
+    for items in loaded.values():
+        for it in items if isinstance(items, list) else []:
+            if isinstance(it, dict):
+                scheduled |= title_swap.item_keys(it)
+    changes = []
+    for f, items in loaded.items():
+        if not isinstance(items, list):
+            continue
+        dirty = False
+        for it in items:
+            # same rule as rebalance_queue: queued, no results/<id>.json (never rendered, not rendering),
+            # slot >= now + 3h, not a demo -> never touches anything in flight
+            if not RQ.movable(root, it, now):
+                continue
+            dt = slot_dt(it)
+            # render.yml picks slots up to ~4 h early and commits results/ only when the run ends,
+            # so a slot < LEAD_H away may be mid-render with no result file yet: leave it alone.
+            if dt is None or dt < now + timedelta(hours=LEAD_H):
+                continue
+            slug = title_swap.title_slug(it)
+            if inv.get(slug, 0) >= need:
+                continue
+            day_fr = {variety.franchise(x) for x in items if isinstance(x, dict) and x is not it}
+            cand = pick_candidate(it, root, inv, scheduled, need, day_fr)
+            if not cand:
+                changes.append({"id": it["id"], "from": slug, "to": None, "fresh": inv.get(slug, 0)})
+                continue
+            title_swap.apply_title_swap(it, cand, reason=f"queue_repair: {slug} had {inv.get(slug, 0)} fresh clips")
+            new = title_swap.title_slug(it)
+            scheduled |= title_swap.item_keys(it)
+            changes.append({"id": it["id"], "from": slug, "to": new, "fresh": inv.get(new, 0)})
+            dirty = True
+        if dirty:
+            f.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
+    return changes
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=3)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    assets = FR.release_assets()
+    if assets is None:
+        print("queue_repair: release asset list unavailable -> no changes")
+        return 0
+    inv = FR.inventory(FR.fresh_assets(assets, REPO))
+    if a.dry_run:
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            shutil.copytree(REPO / "queue", Path(td) / "queue")
+            for sub in ("config", "results", "data"):
+                if (REPO / sub).exists():
+                    (Path(td) / sub).symlink_to(REPO / sub)
+            ch = repair(Path(td), inv, a.days)
+    else:
+        ch = repair(REPO, inv, a.days)
+    print(json.dumps({"queue_repair": ch}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
