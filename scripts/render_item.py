@@ -977,6 +977,15 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
                     "source": used, "music": None}
             continue
         tried.append(used)
+        try:  # ~10 s: a source with burned-in subtitles always ends in "No usable scenes" after ~30 min
+            import scene_precheck
+            subs, why = scene_precheck.subtitled(src)
+        except Exception as e:
+            subs, why = False, f"precheck error {type(e).__name__}"
+        if subs:
+            print(f"  skip source before render ({why}): {used}", flush=True)
+            last = {"attempt": n, "ok": False, "error": f"source rejected: {why}", "source": used, "music": None}
+            continue
         src_i += 1
         print(f"  source {src_i}: {used}", flush=True)
 

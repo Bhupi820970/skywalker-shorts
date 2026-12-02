@@ -17,6 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 import overlay_guard  # noqa: E402
+import scene_precheck  # noqa: E402
 import sourcing  # noqa: E402
 
 GH_REPO = "Bhupi820970/skywalker-shorts"
@@ -470,6 +471,14 @@ def main() -> int:
                 why = overlay_guard.clip_reason(dest)
                 if why:
                     log(f"{slug}: reject {c['id']} ({why}); skip, do not crop")
+                    done_ids.add(c["id"])
+                    continue
+                try:
+                    good, sinfo = scene_precheck.check(dest)
+                except Exception as e:  # checker crash must not block fetching; render QA still guards
+                    good, sinfo = True, {"reason": f"precheck error {type(e).__name__}"}
+                if not good:
+                    log(f"{slug}: reject {c['id']} ({sinfo['reason']}); next source")
                     done_ids.add(c["id"])
                     continue
                 if not retry(lambda: upload(dest), 3, 10):
