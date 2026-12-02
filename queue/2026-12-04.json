@@ -79,50 +79,60 @@
  {
   "id": "20261204-1130-dandadanevil",
   "slot": "2026-12-04T11:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
   "template": "whitebar",
-  "hook": "Evil Eye was a lonely kid",
-  "words": "DAN DA DAN",
-  "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
-  "description": "Evil Eye was a lonely kid. From official Dan Da Dan Evil Eye clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #dandadanevil",
-  "tags": [
-   "dandadanevil",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "okarun"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene7_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4"
+  "words": "KANTARA",
+  "hook": "The second the deity answered him",
+  "title": "The second the deity answered him | Shiva awakens the Daiva | #edit",
+  "description": "The second the deity answered him. From official Kantara clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kantara #rishabshetty #hombalefilms",
+  "tags": [
+   "kantara",
+   "rishabshetty",
+   "hombalefilms",
+   "guligadaiva",
+   "kannada",
+   "southmovie",
+   "massentry"
   ],
+  "source_url": "https://www.youtube.com/watch?v=GUWUB1gSgss",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene7_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kantarashiva_scene4_h264.mp4"
+  ],
+  "fallback_asset": "kantarashiva_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "dandadanevil_scene1_h264.mp4"
+  "scene_assets": [
+   "kantarashiva_scene1_h264.mp4",
+   "kantarashiva_scene2_h264.mp4",
+   "kantarashiva_scene3_h264.mp4",
+   "kantarashiva_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "south",
+  "slug": "kantarashiva",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "dandadanevil",
+    "from_words": "DAN DA DAN",
+    "to": "kantarashiva",
+    "to_words": "KANTARA",
+    "reason": "queue_repair: dandadanevil had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "dandadanevil",
+  "swapped_to": "kantarashiva"
  },
  {
   "id": "20261204-1330-kgfchapter1",
@@ -165,34 +175,71 @@
  {
   "id": "20261204-1600-bajiraomastani",
   "slot": "2026-12-04T16:00:00+05:30",
-  "pillar": "bollywood",
-  "source_url": "https://www.youtube.com/watch?v=RFw842uWcbY",
   "template": "whitebar",
-  "hook": "Why Bajirao never lost a single battle",
-  "words": "BAJIRAO MASTANI",
-  "title": "Why Bajirao never lost a single battle | Bajirao battlefield entrance | #edit",
-  "description": "Why Bajirao never lost a single battle. From official Bajirao Mastani clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #bajiraomastani #ranveersingh #bollywood",
-  "tags": [
-   "bajiraomastani",
-   "ranveersingh",
-   "bollywood",
-   "historical",
-   "indiancinema",
-   "massedit",
-   "bajirao"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "IN",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/bajiraomastani_scene1_h264.mp4"
+  "words": "SAKAMOTO DAYS",
+  "hook": "Retired assassin still hits hardest",
+  "title": "Retired assassin still hits hardest | Sakamoto Days | #edit",
+  "description": "Retired assassin still hits hardest. From official Sakamoto Days clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #sakamotodays",
+  "tags": [
+   "sakamotodays",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "sakamoto"
   ],
+  "source_url": "https://www.youtube.com/watch?v=05EIB6kOu6Y",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/bajiraomastani_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
+  ],
+  "fallback_asset": "sakamotodays_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "bajiraomastani_scene1_h264.mp4"
+  "scene_assets": [
+   "sakamotodays_scene1_h264.mp4",
+   "sakamotodays_scene2_h264.mp4",
+   "sakamotodays_scene3_h264.mp4",
+   "sakamotodays_scene4_h264.mp4",
+   "sakamotodays_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "sakamotodays",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "bajiraomastani",
+    "from_words": "BAJIRAO MASTANI",
+    "to": "sakamotodays",
+    "to_words": "SAKAMOTO DAYS",
+    "reason": "queue_repair: bajiraomastani had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "bajiraomastani",
+  "swapped_to": "sakamotodays"
  },
  {
   "id": "20261204-1830-dhoom3",
@@ -235,44 +282,57 @@
  {
   "id": "20261204-2030-arcane2",
   "slot": "2026-12-04T20:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
   "template": "whitebar",
-  "hook": "Jinx never wanted this war",
-  "words": "ARCANE",
-  "title": "Jinx never wanted this war | Arcane | #edit",
-  "description": "Jinx never wanted this war. From official Arcane clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #arcane2",
-  "tags": [
-   "arcane2",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "jinx"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene6_h264.mp4"
+  "words": "PULP FICTION",
+  "hook": "Why Vincent Vega defines the 90s",
+  "title": "Why Vincent Vega defines the 90s 💀 | Dance scene | #edit",
+  "description": "Why Vincent Vega defines the 90s. From official Pulp Fiction clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pulpfiction #tarantino #vincentvega",
+  "tags": [
+   "pulpfiction",
+   "tarantino",
+   "vincentvega",
+   "90s",
+   "classic",
+   "movieedit",
+   "aura"
   ],
+  "source_url": "https://www.youtube.com/watch?v=idV4GQRflHM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene6_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene3_h264.mp4"
+  ],
+  "fallback_asset": "pulpvincent_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "arcane2_scene1_h264.mp4"
+  "scene_assets": [
+   "pulpvincent_scene1_h264.mp4",
+   "pulpvincent_scene2_h264.mp4",
+   "pulpvincent_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "pulpvincent",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "arcane2",
+    "from_words": "ARCANE",
+    "to": "pulpvincent",
+    "to_words": "PULP FICTION",
+    "reason": "queue_repair: arcane2 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "arcane2",
+  "swapped_to": "pulpvincent"
  },
  {
   "id": "20261204-2230-violetevergarden",
