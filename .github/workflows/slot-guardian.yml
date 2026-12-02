@@ -46,6 +46,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/slot_guardian.py || true
+      - name: Swap far queue items whose topic has no fresh clips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          timeout 240 python3 scripts/queue_repair.py || true
       - name: Commit assignments
         if: always()
         run: |
