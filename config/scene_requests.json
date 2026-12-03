@@ -1,10 +1,48 @@
 {
- "generated_at": "2026-12-03 10:19 IST",
+ "generated_at": "2026-12-03 18:48 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 379,
  "max_clips_per_title": 3,
  "requests": [
+  {
+   "slug": "witchhatatelier",
+   "slot": "2026-12-04T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261204-2230-violetevergarden",
+   "pillar": "romance",
+   "words": "WITCH HAT ATELIER",
+   "scene_types": [
+    "romantic",
+    "emotional",
+    "confession"
+   ],
+   "search_queries": [
+    "WITCH HAT ATELIER romantic scene",
+    "WITCH HAT ATELIER emotional scene",
+    "WITCH HAT ATELIER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Coco drew her first spell",
+   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+   "tags": [
+    "witchhatatelier",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "coco"
+   ],
+   "market": "US/UK"
+  },
   {
    "slug": "leomovie",
    "slot": "2026-12-05T09:00:00+05:30",
@@ -37,6 +75,114 @@
     "southcinema",
     "leoedit",
     "kollywood"
+   ],
+   "market": "IN"
+  },
+  {
+   "slug": "godofwar",
+   "slot": "2026-12-05T11:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261205-1130-godofwar",
+   "pillar": "hollywood",
+   "words": "GOD OF WAR RAGNAROK",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "GOD OF WAR RAGNAROK fight scene official clip",
+    "GOD OF WAR RAGNAROK best scene official clip",
+    "GOD OF WAR RAGNAROK official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=ZjucT-UZzgg",
+   "missing_assets": [],
+   "on_release": [
+    "godofwar_scene3_h264.mp4"
+   ],
+   "hook": "Why Kratos finally forgave his past",
+   "title": "Why Kratos finally forgave his past | God Of War Ragnarok | #edit",
+   "tags": [
+    "godofwar",
+    "kratos",
+    "atreus",
+    "godofwarragnarok",
+    "playstation",
+    "gameedit"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "haikyuudumpster",
+   "slot": "2026-12-05T13:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261205-1330-haikyuudumpster",
+   "pillar": "anime",
+   "words": "HAIKYU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "HAIKYU fight scene official clip",
+    "HAIKYU best scene official clip",
+    "HAIKYU official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Sony Pictures New Zealand Official",
+    "TOHO animation チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "The rematch everyone waited for",
+   "title": "The rematch everyone waited for | Haikyu | #edit",
+   "tags": [
+    "haikyuudumpster",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "hinata"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "rrr",
+   "slot": "2026-12-05T16:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261205-1600-rrr",
+   "pillar": "south",
+   "words": "RRR",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "RRR fight scene official clip",
+    "RRR best scene official clip",
+    "RRR official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=DDAHHPGcLzo",
+   "missing_assets": [],
+   "on_release": [
+    "rrr_scene4_h264.mp4"
+   ],
+   "hook": "Why Bheem unleashed the wild beasts",
+   "title": "Why Bheem unleashed the wild beasts 💀 | Bheem palace entry | #edit",
+   "tags": [
+    "rrr",
+    "jrntr",
+    "ramcharan",
+    "ssrajamouli",
+    "southedit",
+    "tollywood"
    ],
    "market": "IN"
   },
@@ -371,7 +517,7 @@
    "source_url": "https://www.youtube.com/watch?v=bV1Unml2PuM",
    "missing_assets": [],
    "on_release": [
-    "dune2_scene3_h264.mp4"
+    "dune2_scene1_h264.mp4"
    ],
    "hook": "Paul Atreides became something else",
    "title": "Paul Atreides became something else | the desert answers | #edit",
@@ -584,79 +730,6 @@
     "shorts",
     "trending",
     "rudo"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "godofwar",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-godofwar",
-   "pillar": "hollywood",
-   "words": "GOD OF WAR RAGNAROK",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "GOD OF WAR RAGNAROK fight scene official clip",
-    "GOD OF WAR RAGNAROK best scene official clip",
-    "GOD OF WAR RAGNAROK official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=ZjucT-UZzgg",
-   "missing_assets": [],
-   "on_release": [
-    "godofwar_scene3_h264.mp4"
-   ],
-   "hook": "Why Kratos finally forgave his past",
-   "title": "Why Kratos finally forgave his past | God Of War Ragnarok | #edit",
-   "tags": [
-    "godofwar",
-    "kratos",
-    "atreus",
-    "godofwarragnarok",
-    "playstation",
-    "gameedit"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "haikyuudumpster",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-haikyuudumpster",
-   "pillar": "anime",
-   "words": "HAIKYU",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "HAIKYU fight scene official clip",
-    "HAIKYU best scene official clip",
-    "HAIKYU official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Sony Pictures New Zealand Official",
-    "TOHO animation チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "The rematch everyone waited for",
-   "title": "The rematch everyone waited for | Haikyu | #edit",
-   "tags": [
-    "haikyuudumpster",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "hinata"
    ],
    "market": "US/UK"
   },
@@ -1557,46 +1630,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "witchhatatelier",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-witchhatatelier",
-   "pillar": "anime",
-   "words": "WITCH HAT ATELIER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WITCH HAT ATELIER fight scene official clip",
-    "WITCH HAT ATELIER best scene official clip",
-    "WITCH HAT ATELIER official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "missing_assets": [],
-   "on_release": [
-    "witchhatatelier_scene2_h264.mp4"
-   ],
-   "hook": "Coco drew her first spell",
-   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
-   "tags": [
-    "witchhatatelier",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "coco"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "yourname",
    "slot": "9999",
    "for": "backup_pool",
@@ -1635,39 +1668,6 @@
     "shorts",
     "trending",
     "taki"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "zootopia",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-zootopia",
-   "pillar": "anime",
-   "words": "ZOOTOPIA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ZOOTOPIA fight scene official clip",
-    "ZOOTOPIA best scene official clip",
-    "ZOOTOPIA official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
-   "missing_assets": [],
-   "on_release": [
-    "zootopia_scene2_h264.mp4"
-   ],
-   "hook": "Why Nick never trusted anyone",
-   "title": "Why Nick never trusted anyone | Zootopia | #edit",
-   "tags": [
-    "zootopia",
-    "anime",
-    "edit",
-    "shorts"
    ],
    "market": "US/UK"
   }

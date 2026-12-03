@@ -1,38 +1,28 @@
 {
-  "at": "2026-12-03 10:19 IST",
+  "at": "2026-12-03 18:48 IST",
   "slots_checked": 9,
-  "ready": [
-    {
-      "slot": "2026-12-03T09:00:00+05:30",
-      "id": "20261203-0900-mhafinal",
-      "how": "done"
-    },
-    {
-      "slot": "2026-12-03T11:30:00+05:30",
-      "id": "20261203-1130-mashle",
-      "how": "done"
-    },
-    {
-      "slot": "2026-12-03T13:30:00+05:30",
-      "id": "20261203-1330-dhoom2",
-      "how": "done"
-    }
-  ],
+  "ready": [],
   "short": [
-    "2026-12-03T16:00:00+05:30",
     "2026-12-03T18:30:00+05:30",
     "2026-12-03T20:30:00+05:30",
     "2026-12-03T22:30:00+05:30",
     "2026-12-04T06:30:00+05:30",
-    "2026-12-04T09:00:00+05:30"
+    "2026-12-04T09:00:00+05:30",
+    "2026-12-04T11:30:00+05:30",
+    "2026-12-04T13:30:00+05:30",
+    "2026-12-04T16:00:00+05:30",
+    "2026-12-04T18:30:00+05:30"
   ],
   "need_render": [
-    "20261203-1600-warmovie",
     "20261203-1830-kgf",
     "20261203-2030-dune2",
     "20261203-2230-johnwick",
     "20261204-0630-taarezameenpar",
-    "20261204-0900-fightclub"
+    "20261204-0900-fightclub",
+    "20261204-1130-dandadanevil",
+    "20261204-1330-kgfchapter1",
+    "20261204-1600-bajiraomastani",
+    "20261204-1830-dhoom3"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -106,6 +96,7 @@
     "stock-cyberpunkedgerunners-01",
     "stock-twisters-03",
     "stock-dune2-01",
+    "stock-jjk-15",
     "20261119-0900-bluegiant",
     "stock-mashle-02",
     "stock-deadpool3-01",
@@ -209,6 +200,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "6 slot(s) in the next 24h without a finished video"
+    "9 slot(s) in the next 24h without a finished video"
   ]
 }
