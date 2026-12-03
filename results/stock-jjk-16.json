@@ -1,21 +1,19 @@
 {
   "id": "stock-jjk-16",
-  "status": "retry_queued",
-  "detail": "all 2 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.895, 'edge_corr_median': 0.929, 'shift_px_median': 5.73, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-  "at": "2026-12-02 22:34 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46923122955",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 20.77s; missing frame at 20.80s",
+  "at": "2026-12-03 09:57 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47030478919",
   "slot": null,
-  "title": "Why Cooper never gave up hope 💀 | Docking sequence | #edit",
-  "hook": "Why Cooper never gave up hope",
-  "description": "Why Cooper never gave up hope. From official Interstellar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #interstellar #cooper #nolan",
+  "title": "The moment Murad proved them wrong | Murad final rap battle | #edit",
+  "hook": "The moment Murad proved them wrong",
+  "description": "The moment Murad proved them wrong. From official Gully Boy clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gullyboy #ranveersingh #apnatimeaayega",
   "tags": [
-    "interstellar",
-    "cooper",
-    "nolan",
-    "scifi",
-    "movieedit",
-    "space",
-    "cinema"
+    "gullyboy",
+    "ranveersingh",
+    "apnatimeaayega",
+    "bollywood",
+    "bollywoodedit"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -27,158 +25,7 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 4.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
@@ -189,39 +36,8 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 86.7,
-      "ok": true
+      "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
@@ -233,25 +49,7 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
@@ -268,196 +66,96 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key5",
+      "key": "key4",
       "err": "HTTP 503"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-flash-latest",
       "key": "key4",
       "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key4",
+      "s": 2.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key4",
+      "s": 4.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key4",
+      "s": 1.3,
+      "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.1-flash-lite",
       "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
+      "s": 2.4,
+      "ok": true
     },
     {
       "purpose": "hook",
       "model": "gemini-3.1-flash-lite",
       "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "TimeoutError"
+      "s": 1.9,
+      "ok": true
     }
   ],
   "backup_item": "backup-jjk",
   "stock": true,
   "stock_topic": "backup-jjk",
   "spare": true,
-  "words": "INTERSTELLAR",
+  "words": "GULLY BOY",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "jujutsukaisen",
       "from_words": "JUJUTSU KAISEN",
-      "to": "interstellarcooper",
-      "to_words": "INTERSTELLAR",
+      "to": "madmaxfuryroad",
+      "to_words": "MAD MAX FURY ROAD",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: jjk_scene5_h264.mp4"
+    },
+    {
+      "from": "madmaxfuryroad",
+      "from_words": "MAD MAX FURY ROAD",
+      "to": "gangsofwasseypur",
+      "to_words": "GANGS OF WASSEYPUR",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: madmaxfuryroad_scene1_h264.mp4, madmaxfuryroad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "gangsofwasseypur",
+      "from_words": "GANGS OF WASSEYPUR",
+      "to": "jawanazad",
+      "to_words": "JAWAN",
+      "reason": "source rejected: burned-in subtitles on 85% of sampled frames"
+    },
+    {
+      "from": "jawanazad",
+      "from_words": "JAWAN",
+      "to": "gullyboy",
+      "to_words": "GULLY BOY",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: jawanazad_scene1_h264.mp4, jawanazad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "jujutsukaisen",
-  "swapped_to": "interstellarcooper",
-  "auto_retries": 0,
+  "swapped_from": "jawanazad",
+  "swapped_to": "gullyboy",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -471,18 +169,42 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.895, 'edge_corr_median': 0.929, 'shift_px_median': 5.73, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-      "music": "pr_fp0uwqgravy.mp3",
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: madmaxfuryroad_scene1_h264.mp4, madmaxfuryroad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source rejected: burned-in subtitles on 85% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gangsofwasseypur_scene2_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: jawanazad_scene1_h264.mp4, jawanazad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 20.77s; missing frame at 20.80s",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene7_h264.mp4",
+      "music": "pr_zoqepcmd7zk.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.895, 'edge_corr_median': 0.929, 'shift_px_median': 5.73, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 20.77s; missing frame at 20.80s",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 1080], 'plate': [1080, 608], 'letterbox_rows_black': True, 'frame_corr_median': 0.895, 'edge_corr_median': 0.929, 'shift_px_median': 5.73, 'pairs': 6}; auto_qc: 1 frame(s) failed empty-dark",
-      "at": "2026-12-02 22:34 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene7_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 20.77s; missing frame at 20.80s",
+      "at": "2026-12-03 09:57 IST"
     }
   ]
 }
