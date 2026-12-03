@@ -1,0 +1,375 @@
+{
+  "id": "20261203-0900-mhafinal",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to MAD MAX FURY ROAD)",
+  "at": "2026-12-03 08:40 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47021442000",
+  "slot": "2026-12-03T09:00:00+05:30",
+  "title": "When Max Finally Stops Running #madmax #furyroad #tomhardy",
+  "hook": "Survival Demands Every Drop",
+  "description": "Survival Demands Every Drop. In the unforgiving wasteland, Max and Furiosa collide in a brutal struggle for dominance and survival. From the official Mad Max Fury Road trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#madmax #furyroad #tomhardy #shorts #edit",
+  "tags": [
+    "madmax",
+    "furyroad",
+    "tomhardy",
+    "charlizetheron",
+    "hollywood",
+    "action",
+    "movieedit"
+  ],
+  "queue_meta": {
+    "hook": "Why Furiosa never surrendered in the wasteland",
+    "title": "Why Furiosa never surrendered in the wasteland | Sandstorm chase scene | #edit",
+    "description": "Why Furiosa never surrendered in the wasteland. From official Mad Max Fury Road clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #madmax #furyroad #tomhardy",
+    "tags": [
+      "madmax",
+      "furyroad",
+      "tomhardy",
+      "charlizetheron",
+      "hollywood",
+      "action",
+      "movieedit"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Savage statement",
+  "title_candidates": [
+    {
+      "title": "When Max Finally Stops Running",
+      "click_score": 92.0
+    },
+    {
+      "title": "Furiosa Fights For Her Life",
+      "click_score": 88.0
+    },
+    {
+      "title": "Max Rockatansky Has No Mercy",
+      "click_score": 85.0
+    },
+    {
+      "title": "The Desert Does Not Forgive",
+      "click_score": 82.0
+    },
+    {
+      "title": "Nobody Walks Away Unscathed",
+      "click_score": 79.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 1.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.3,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.9,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 4.4,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 3.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 3.9,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "MAD MAX FURY ROAD",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "mhafinal",
+      "from_words": "MY HERO ACADEMIA",
+      "to": "madmaxfuryroad",
+      "to_words": "MAD MAX FURY ROAD",
+      "reason": "queue_repair: mhafinal had 1 fresh clips"
+    }
+  ],
+  "swapped_from": "mhafinal",
+  "swapped_to": "madmaxfuryroad",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene3_h264.mp4",
+      "music": "pr_pyre.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261203-0900-mhafinal",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261203-0900-mhafinal/render-20261203-0900-mhafinal.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene3_h264.mp4",
+  "music": "pr_pyre.mp3",
+  "music_credit": "Song: Zonuk - PYRE\nOfficial link: https://www.youtube.com/watch?v=sqTt23EXVOM",
+  "description_final": "Survival Demands Every Drop. In the unforgiving wasteland, Max and Furiosa collide in a brutal struggle for dominance and survival. From the official Mad Max Fury Road trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#madmax #furyroad #tomhardy #shorts #edit\n\nMusic:\nSong: Zonuk - PYRE\nOfficial link: https://www.youtube.com/watch?v=sqTt23EXVOM",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261203-0900-mhafinal/render-20261203-0900-mhafinal-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.666667,
+      "audio": true
+    },
+    "lufs": -14.2,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.9,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 51
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 450,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1212,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 20,
+      "src_start": 52.76,
+      "dur": 1.5,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 15,
+      "src_start": 31.12,
+      "dur": 2.099,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 17,
+      "src_start": 44.28,
+      "dur": 1.788
+    },
+    {
+      "id": 4,
+      "src_start": 8.04,
+      "dur": 1.52
+    },
+    {
+      "id": 13,
+      "src_start": 24.2,
+      "dur": 1.64
+    },
+    {
+      "id": 7,
+      "src_start": 12.36,
+      "dur": 2.227
+    },
+    {
+      "id": 2,
+      "src_start": 3.0,
+      "dur": 2.415
+    },
+    {
+      "id": 46,
+      "src_start": 83.892,
+      "dur": 1.548
+    },
+    {
+      "id": 38,
+      "src_start": 73.92,
+      "dur": 0.96,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 96,
+      "src_start": 163.76,
+      "dur": 1.2,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 57,
+      "src_start": 104.24,
+      "dur": 0.92,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 82,
+      "src_start": 140.96,
+      "dur": 1.36,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 65,
+      "src_start": 113.36,
+      "dur": 0.96,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 69,
+      "src_start": 123.42,
+      "dur": 1.36,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 25,
+      "src_start": 60.76,
+      "dur": 1.44,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 31,
+      "src_start": 67.96,
+      "dur": 0.68,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    }
+  ],
+  "qc_status": "pass"
+}

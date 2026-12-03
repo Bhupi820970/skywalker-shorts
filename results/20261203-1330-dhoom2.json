@@ -1,0 +1,348 @@
+{
+  "id": "20261203-1330-dhoom2",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to SPIRITED AWAY)",
+  "at": "2026-12-03 08:43 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47021442000",
+  "slot": "2026-12-03T13:30:00+05:30",
+  "title": "Haku Risked Everything For Her #spiritedaway #studioghibli #anime",
+  "hook": "Spirits Never Sleep Alone",
+  "description": "Spirits Never Sleep Alone. Chihiro is guided through the treacherous spirit world by Haku as they attempt to evade the mysterious entities inhabiting the bathhouse. From the official Spirited Away trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#spiritedaway #studioghibli #anime #shorts #edit",
+  "tags": [
+    "spiritedaway",
+    "studioghibli",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "chihiro"
+  ],
+  "queue_meta": {
+    "hook": "Chihiro had to forget her name",
+    "title": "Chihiro had to forget her name | Spirited Away | #edit",
+    "description": "Chihiro had to forget her name. From official Spirited Away clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #spiritedaway",
+    "tags": [
+      "spiritedaway",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "chihiro"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Cold flat statement of tension",
+  "title_candidates": [
+    {
+      "title": "Haku Risked Everything For Her",
+      "click_score": 92.0
+    },
+    {
+      "title": "Nobody Enters The Spirit Realm Alone",
+      "click_score": 88.0
+    },
+    {
+      "title": "Chihiro Found Her Only Protector",
+      "click_score": 85.0
+    },
+    {
+      "title": "When The Spirits Start Hunting",
+      "click_score": 82.0
+    },
+    {
+      "title": "Haku Knows The Cost Of Survival",
+      "click_score": 79.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.6,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.7,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.4,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 2.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 3.2,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "SPIRITED AWAY",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "dhoom2",
+      "from_words": "DHOOM 2",
+      "to": "rrr",
+      "to_words": "RRR",
+      "reason": "queue_repair: dhoom2 had 1 fresh clips"
+    },
+    {
+      "from": "rrr",
+      "from_words": "RRR",
+      "to": "spiritedaway",
+      "to_words": "SPIRITED AWAY",
+      "reason": "queue_repair: rrr had 1 fresh clips"
+    }
+  ],
+  "swapped_from": "rrr",
+  "swapped_to": "spiritedaway",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene1_h264.mp4",
+      "music": "pr_pyre.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261203-1330-dhoom2",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261203-1330-dhoom2/render-20261203-1330-dhoom2.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 16.91,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene1_h264.mp4",
+  "music": "pr_pyre.mp3",
+  "music_credit": "Song: Zonuk - PYRE\nOfficial link: https://www.youtube.com/watch?v=sqTt23EXVOM",
+  "description_final": "Spirits Never Sleep Alone. Chihiro is guided through the treacherous spirit world by Haku as they attempt to evade the mysterious entities inhabiting the bathhouse. From the official Spirited Away trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#spiritedaway #studioghibli #anime #shorts #edit\n\nMusic:\nSong: Zonuk - PYRE\nOfficial link: https://www.youtube.com/watch?v=sqTt23EXVOM",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261203-1330-dhoom2/render-20261203-1330-dhoom2-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 25.933333,
+      "audio": true
+    },
+    "lufs": -13.3,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.1,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 53
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 668,
+    "bar_h": 0,
+    "plate_y": 668,
+    "video_y": 668,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 582,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 16.91,
+    "energy": true,
+    "caption_y": 1278,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 3,
+      "src_start": 6.715,
+      "dur": 0.703,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 11,
+      "src_start": 47.798,
+      "dur": 1.811,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 13,
+      "src_start": 56.014,
+      "dur": 1.811,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 5,
+      "src_start": 21.542,
+      "dur": 1.788,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 26,
+      "src_start": 113.113,
+      "dur": 2.392,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 4,
+      "src_start": 17.017,
+      "dur": 1.811,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 20,
+      "src_start": 68.527,
+      "dur": 2.392,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 25,
+      "src_start": 109.026,
+      "dur": 1.811,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 27,
+      "src_start": 118.994,
+      "dur": 2.392,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 7,
+      "src_start": 30.113,
+      "dur": 3.019,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 6,
+      "src_start": 26.61,
+      "dur": 1.5,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 12,
+      "src_start": 51.885,
+      "dur": 1.5,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 8,
+      "src_start": 36.203,
+      "dur": 1.571,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    }
+  ],
+  "qc_status": "pass"
+}
