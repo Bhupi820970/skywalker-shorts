@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-02 11:38 IST",
+ "generated_at": "2026-12-03 13:42 IST",
  "max_clips_per_title": 4,
  "min_height": 1080,
- "deficit_videos": 7,
+ "deficit_videos": 15,
  "requests": [
   {
    "slug": "apothecarydiaries",
@@ -193,42 +193,147 @@
    "known_topic": true
   },
   {
-   "slug": "suzume",
+   "slug": "spyxfamily",
    "pillar": "anime",
-   "words": "SUZUME",
+   "words": "SPY X FAMILY",
    "characters": [
-    "Suzume",
-    "Souta"
+    "Loid",
+    "Yor",
+    "Anya"
    ],
    "scene_types": [
     "romance",
     "emotional"
    ],
    "search_queries": [
-    "Suzume official clip english",
-    "Suzume Souta scene clip"
+    "Spy x Family Code White clip english",
+    "Spy x Family Loid Yor scene official clip"
    ],
    "official_channels": [
-    "TOHO",
-    "GKIDS Films"
+    "TOHO animation"
    ],
    "links": [],
-   "hook": "Why Suzume would not let him go",
-   "title": "She keeps closing doors alone | Suzume | #edit",
+   "hook": "Why Loid cannot read Yor",
+   "title": "Why Loid cannot read Yor | Spy X Family | #edit",
    "tags": [
-    "suzume",
+    "spyxfamily",
     "anime",
-    "animeedit",
     "edit",
-    "shorts",
-    "trending",
-    "suzume"
+    "shorts"
    ],
    "market": "US/UK",
    "refill": true,
    "category": "anime",
    "prefer_english": true,
-   "known_topic": true
+   "known_topic": false
+  },
+  {
+   "slug": "interstellar",
+   "pillar": "anime",
+   "words": "INTERSTELLAR",
+   "characters": [
+    "Cooper",
+    "Murph"
+   ],
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "Interstellar official clip",
+    "Interstellar Cooper messages scene clip"
+   ],
+   "official_channels": [
+    "Paramount Pictures",
+    "Movieclips"
+   ],
+   "links": [],
+   "hook": "Why Cooper could not look away",
+   "title": "Why Cooper could not look away | Interstellar | #edit",
+   "tags": [
+    "interstellar",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK",
+   "refill": true,
+   "category": "movie",
+   "prefer_english": true,
+   "known_topic": false
+  },
+  {
+   "slug": "kungfupanda",
+   "pillar": "anime",
+   "words": "KUNG FU PANDA",
+   "characters": [
+    "Po",
+    "Tai Lung"
+   ],
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "Kung Fu Panda official clip DreamWorks",
+    "Kung Fu Panda Po vs Tai Lung clip"
+   ],
+   "official_channels": [
+    "DreamWorks Animation",
+    "Universal Pictures"
+   ],
+   "links": [],
+   "hook": "Why Tai Lung feared Po",
+   "title": "Why Tai Lung feared Po | Kung Fu Panda | #edit",
+   "tags": [
+    "kungfupanda",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK",
+   "refill": true,
+   "category": "cartoon",
+   "prefer_english": true,
+   "known_topic": false
+  },
+  {
+   "slug": "eldenring",
+   "pillar": "anime",
+   "words": "ELDEN RING",
+   "characters": [
+    "Tarnished",
+    "Malenia"
+   ],
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ELDEN RING official gameplay",
+    "ELDEN RING Shadow of the Erdtree official gameplay reveal"
+   ],
+   "official_channels": [
+    "ELDEN RING",
+    "BANDAI NAMCO Entertainment America"
+   ],
+   "links": [],
+   "hook": "Why nobody beats Malenia first try",
+   "title": "Why nobody beats Malenia first try | Elden Ring | #edit",
+   "tags": [
+    "eldenring",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK",
+   "refill": true,
+   "category": "game",
+   "prefer_english": true,
+   "known_topic": false
   }
  ]
 }
