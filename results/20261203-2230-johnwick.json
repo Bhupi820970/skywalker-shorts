@@ -1,164 +1,34 @@
 {
   "id": "20261203-2230-johnwick",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: gemini QC reject: logo seen: YRF logo; Studio watermark/logo visible in the lower right corner of the video frame.",
-  "at": "2026-12-03 19:53 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47114323559",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+  "at": "2026-12-04 01:10 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47180670907",
   "slot": "2026-12-03T22:30:00+05:30",
-  "title": "Hrithik Roshan entering the dance floor is peak energy #hrithikroshan #bollywoodedit #danceedit",
-  "hook": "Nobody Takes His Crown",
-  "description": "Nobody Takes His Crown. Hrithik Roshan ignites the festival celebration with an unforgettable, high-energy dance sequence. From the official Agneepath trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#hrithikroshan #bollywoodedit #danceedit #shorts #edit",
+  "title": "He returned to finish his battle | Vijay arrives in Mandwa | #edit",
+  "hook": "He returned to finish his battle",
+  "description": "He returned to finish his battle. From official Agneepath clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #agneepath #hrithikroshan #dharmaproductions",
   "tags": [
-    "hrithikroshan",
-    "bollywoodedit",
-    "danceedit",
     "agneepath",
+    "hrithikroshan",
     "dharmaproductions",
     "kanchacheena",
+    "bollywoodedit",
     "mass",
     "revenge"
   ],
-  "queue_meta": {
-    "hook": "He returned to finish his battle",
-    "title": "He returned to finish his battle | Vijay arrives in Mandwa | #edit",
-    "description": "He returned to finish his battle. From official Agneepath clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #agneepath #hrithikroshan #dharmaproductions",
-    "tags": [
-      "agneepath",
-      "hrithikroshan",
-      "dharmaproductions",
-      "kanchacheena",
-      "bollywoodedit",
-      "mass",
-      "revenge"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "gemini",
-  "hook_style": "Character-specific scene hook",
-  "title_candidates": [
-    {
-      "title": "Hrithik Roshan entering the dance floor is peak energy",
-      "click_score": 92.0
-    },
-    {
-      "title": "Watch the last two seconds of Hrithik's dance move",
-      "click_score": 91.0
-    },
-    {
-      "title": "Nobody expected Hrithik Roshan to dominate like this",
-      "click_score": 89.0
-    },
-    {
-      "title": "The moment Hrithik Roshan turned this scene into magic",
-      "click_score": 86.0
-    },
-    {
-      "title": "Why Hrithik Roshan remains unmatched on the stage",
-      "click_score": 84.0
-    }
-  ],
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
+  "hook_style": null,
+  "title_candidates": null,
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "TimeoutError"
+      "s": 79.6,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
@@ -167,139 +37,52 @@
       "err": "TimeoutError"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 42.2,
-      "ok": true
+      "err": "HTTP 503"
     },
     {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 61.5,
-      "ok": true
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
       "key": "key1",
-      "err": "HTTP 429"
+      "err": "HTTP 503"
     },
     {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 10.3,
-      "ok": true
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key1",
+      "err": "HTTP 503"
     },
     {
-      "purpose": "logo_final",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 128.1,
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "s": 9.1,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
+      "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
+      "key": "key2",
       "err": "HTTP 503"
     },
     {
@@ -312,145 +95,32 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
       "err": "HTTP 503"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-flash-latest",
-      "key": "key6",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
       "err": "HTTP 503"
     },
     {
-      "purpose": "qc",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "qc",
+      "purpose": "logo_scenes",
       "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "err": "HTTP 503"
+      "key": "key3",
+      "s": 10.1,
+      "ok": true
     },
     {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "s": 143.6,
+      "purpose": "logo_scenes",
+      "model": "gemini-3.1-flash-lite",
+      "key": "key3",
+      "s": 5.0,
       "ok": true
     }
   ],
@@ -471,29 +141,24 @@
   ],
   "swapped_from": "johnwick",
   "swapped_to": "agneepathvijay",
-  "auto_retries": 0,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: gemini QC reject: logo seen: YRF logo; Studio watermark/logo visible in the lower right corner of the video frame.",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene3_h264.mp4",
-      "music": "pr_xy0zyu6tgeq.mp3",
-      "qc_status": "fail"
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene2_h264.mp4",
+      "music": "pr_6sndsbwxrui.mp3",
+      "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: gemini QC reject: logo seen: YRF logo; Studio watermark/logo visible in the lower right corner of the video frame.",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene2_h264.mp4",
-      "error": "publish gate failed: logo scan: {\"final\": [\"0.04s channel watermark\", \"0.54s channel watermark\", \"1.04s channel watermark\", \"1.54s channel watermark\", \"2.04s channel watermark\", \"2.54s channel watermark\", \"3.04s channel watermark\", \"3.54s channel watermark\", \"4.04s channel watermark\", \"4.54s channel",
-      "at": "2026-12-03 19:27 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene3_h264.mp4",
-      "error": "gemini QC reject: logo seen: YRF logo; Studio watermark/logo visible in the lower right corner of the video frame.",
-      "at": "2026-12-03 19:53 IST"
+      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
+      "at": "2026-12-04 01:10 IST"
     }
   ]
 }
