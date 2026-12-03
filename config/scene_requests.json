@@ -1,74 +1,42 @@
 {
- "generated_at": "2026-12-02 22:53 IST",
+ "generated_at": "2026-12-03 09:18 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 379,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "zootopia",
-   "slot": "2026-12-03T16:00:00+05:30",
+   "slug": "leomovie",
+   "slot": "2026-12-05T09:00:00+05:30",
    "for": "slot",
-   "item_id": "20261203-1600-warmovie",
-   "pillar": "anime",
-   "words": "ZOOTOPIA",
+   "item_id": "20261205-0900-leomovie",
+   "pillar": "south",
+   "words": "LEO",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "ZOOTOPIA fight scene official clip",
-    "ZOOTOPIA best scene official clip",
-    "ZOOTOPIA official clip"
+    "LEO fight scene official clip",
+    "LEO best scene official clip",
+    "LEO official clip"
    ],
    "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "source_url": "https://www.youtube.com/watch?v=TtX8DNALc3I",
    "missing_assets": [],
    "on_release": [
-    "zootopia_scene2_h264.mp4"
+    "leomovie_scene2_h264.mp4"
    ],
-   "hook": "Why Nick never trusted anyone",
-   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "hook": "Why Leo hid his true identity",
+   "title": "Why Leo hid his true identity | Leo Vijay cafe fight | #edit",
    "tags": [
-    "zootopia",
-    "anime",
-    "edit",
-    "shorts"
-   ],
-   "market": "IN"
-  },
-  {
-   "slug": "bajiraomastani",
-   "slot": "2026-12-04T16:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261204-1600-bajiraomastani",
-   "pillar": "bollywood",
-   "words": "BAJIRAO MASTANI",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "BAJIRAO MASTANI fight scene official clip",
-    "BAJIRAO MASTANI best scene official clip",
-    "BAJIRAO MASTANI official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=RFw842uWcbY",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Why Bajirao never lost a single battle",
-   "title": "Why Bajirao never lost a single battle | Bajirao battlefield entrance | #edit",
-   "tags": [
-    "bajiraomastani",
-    "ranveersingh",
-    "bollywood",
-    "historical",
-    "indiancinema",
-    "massedit",
-    "bajirao"
+    "leo",
+    "thalapathyvijay",
+    "lokeshkanagaraj",
+    "southcinema",
+    "leoedit",
+    "kollywood"
    ],
    "market": "IN"
   },
@@ -1480,6 +1448,39 @@
    "market": "US/UK"
   },
   {
+   "slug": "squidgame",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-squidgame",
+   "pillar": "anime",
+   "words": "SQUID GAME",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SQUID GAME fight scene official clip",
+    "SQUID GAME best scene official clip",
+    "SQUID GAME official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=_rs3OAp2SFM",
+   "missing_assets": [],
+   "on_release": [
+    "squidgame_scene1_h264.mp4"
+   ],
+   "hook": "Why Gi-hun went back in",
+   "title": "Why Gi-hun went back in | Squid Game | #edit",
+   "tags": [
+    "squidgame",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "suzume",
    "slot": "9999",
    "for": "backup_pool",
@@ -1503,7 +1504,9 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "suzume_scene2_h264.mp4"
+   ],
    "hook": "She keeps closing doors alone",
    "title": "She keeps closing doors alone | Suzume | #edit",
    "tags": [
@@ -1632,6 +1635,39 @@
     "shorts",
     "trending",
     "taki"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "zootopia",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-zootopia",
+   "pillar": "anime",
+   "words": "ZOOTOPIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "missing_assets": [],
+   "on_release": [
+    "zootopia_scene2_h264.mp4"
+   ],
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "tags": [
+    "zootopia",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   }

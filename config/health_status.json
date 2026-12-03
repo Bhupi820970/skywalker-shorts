@@ -1,27 +1,38 @@
 {
-  "at": "2026-12-02 22:53 IST",
+  "at": "2026-12-03 09:18 IST",
   "slots_checked": 9,
-  "ready": [],
+  "ready": [
+    {
+      "slot": "2026-12-03T09:00:00+05:30",
+      "id": "20261203-0900-mhafinal",
+      "how": "done"
+    },
+    {
+      "slot": "2026-12-03T11:30:00+05:30",
+      "id": "20261203-1130-mashle",
+      "how": "done"
+    },
+    {
+      "slot": "2026-12-03T13:30:00+05:30",
+      "id": "20261203-1330-dhoom2",
+      "how": "done"
+    }
+  ],
   "short": [
-    "2026-12-02T22:30:00+05:30",
-    "2026-12-03T06:30:00+05:30",
-    "2026-12-03T09:00:00+05:30",
-    "2026-12-03T11:30:00+05:30",
-    "2026-12-03T13:30:00+05:30",
     "2026-12-03T16:00:00+05:30",
     "2026-12-03T18:30:00+05:30",
     "2026-12-03T20:30:00+05:30",
-    "2026-12-03T22:30:00+05:30"
+    "2026-12-03T22:30:00+05:30",
+    "2026-12-04T06:30:00+05:30",
+    "2026-12-04T09:00:00+05:30"
   ],
   "need_render": [
-    "20261203-0630-mononoke",
-    "20261203-0900-mhafinal",
-    "20261203-1130-mashle",
-    "20261203-1330-dhoom2",
     "20261203-1600-warmovie",
     "20261203-1830-kgf",
     "20261203-2030-dune2",
-    "20261203-2230-johnwick"
+    "20261203-2230-johnwick",
+    "20261204-0630-taarezameenpar",
+    "20261204-0900-fightclub"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -198,6 +209,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "9 slot(s) in the next 24h without a finished video"
+    "6 slot(s) in the next 24h without a finished video"
   ]
 }
