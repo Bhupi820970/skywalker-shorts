@@ -1,10 +1,44 @@
 {
- "generated_at": "2026-12-03 19:24 IST",
+ "generated_at": "2026-12-04 00:32 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 379,
  "max_clips_per_title": 3,
  "requests": [
+  {
+   "slug": "salaardeva",
+   "slot": "2026-12-03T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261203-2030-dune2",
+   "pillar": "south",
+   "words": "SALAAR",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SALAAR fight scene official clip",
+    "SALAAR best scene official clip",
+    "SALAAR official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=UJTRunuVXhM",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Why Deva is the ultimate weapon",
+   "title": "Why Deva is the ultimate weapon 💀 | Deva enters | #edit",
+   "tags": [
+    "salaar",
+    "prabhas",
+    "southindia",
+    "action",
+    "mass",
+    "edit",
+    "deva"
+   ],
+   "market": "US/UK"
+  },
   {
    "slug": "witchhatatelier",
    "slot": "2026-12-04T22:30:00+05:30",
@@ -185,6 +219,44 @@
     "tollywood"
    ],
    "market": "IN"
+  },
+  {
+   "slug": "jjk0",
+   "slot": "2026-12-05T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261205-2230-jjk0",
+   "pillar": "romance",
+   "words": "JUJUTSU KAISEN 0",
+   "scene_types": [
+    "romantic",
+    "emotional",
+    "confession"
+   ],
+   "search_queries": [
+    "JUJUTSU KAISEN 0 romantic scene",
+    "JUJUTSU KAISEN 0 emotional scene",
+    "JUJUTSU KAISEN 0 official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Crunchyroll Store Australia",
+    "Prime Video India"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=9xnSDHDW5QQ",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Yuta only fights for her",
+   "title": "Yuta only fights for her | Jujutsu Kaisen 0 | #edit",
+   "tags": [
+    "jjk0",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "yuta"
+   ],
+   "market": "US/UK"
   },
   {
    "slug": "aotfinal",
@@ -461,42 +533,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "dune",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-dune",
-   "pillar": "anime",
-   "words": "DUNE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DUNE fight scene official clip",
-    "DUNE best scene official clip",
-    "DUNE official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=2HSKZhb3J_M",
-   "missing_assets": [
-    "dune_scene4_h264.mp4"
-   ],
-   "on_release": [
-    "dune_scene1_h264.mp4",
-    "dune_scene3_h264.mp4"
-   ],
-   "hook": "Why Paul stopped being human",
-   "title": "Why Paul stopped being human | Dune | #edit",
-   "tags": [
-    "dune",
-    "anime",
-    "edit",
-    "shorts"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "dune2",
    "slot": "9999",
    "for": "backup_pool",
@@ -766,44 +802,6 @@
     "shorts",
     "trending",
     "gabimaru"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "jjk0",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-jjk0",
-   "pillar": "anime",
-   "words": "JUJUTSU KAISEN 0",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JUJUTSU KAISEN 0 fight scene official clip",
-    "JUJUTSU KAISEN 0 best scene official clip",
-    "JUJUTSU KAISEN 0 official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll Store Australia",
-    "Prime Video India"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=9xnSDHDW5QQ",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Yuta only fights for her",
-   "title": "Yuta only fights for her | Jujutsu Kaisen 0 | #edit",
-   "tags": [
-    "jjk0",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "yuta"
    ],
    "market": "US/UK"
   },
@@ -1406,41 +1404,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "spiderverse",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-spiderverse",
-   "pillar": "hollywood",
-   "words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "SPIDER-MAN: ACROSS THE SPIDER-VERSE fight scene official clip",
-    "SPIDER-MAN: ACROSS THE SPIDER-VERSE best scene official clip",
-    "SPIDER-MAN: ACROSS THE SPIDER-VERSE official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=GPitD0-mkYA",
-   "missing_assets": [],
-   "on_release": [
-    "spiderverse_scene1_h264.mp4"
-   ],
-   "hook": "Why did every Spider-Man chase him here?",
-   "title": "Why did every Spider-Man chase him here? | Spider-Man: Across The Spider-Verse | #edit",
-   "tags": [
-    "spiderverse",
-    "milesmorales",
-    "spiderman",
-    "animation",
-    "sony",
-    "spiderverseedit"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "spyxfamily3",
    "slot": "9999",
    "for": "backup_pool",
@@ -1668,6 +1631,37 @@
     "shorts",
     "trending",
     "taki"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "zootopia",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-zootopia",
+   "pillar": "anime",
+   "words": "ZOOTOPIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "tags": [
+    "zootopia",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   }
