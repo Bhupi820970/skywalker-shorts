@@ -87,6 +87,42 @@
   "swapped_to": "zootopia"
  },
  {
+  "id": "20261206-1130-madmaxfuryroad",
+  "slot": "2026-12-06T11:30:00+05:30",
+  "pillar": "hollywood",
+  "source_url": "https://www.youtube.com/watch?v=W28kNzz50pw",
+  "template": "whitebar",
+  "hook": "Why Furiosa never surrendered in the wasteland",
+  "words": "MAD MAX FURY ROAD",
+  "title": "Why Furiosa never surrendered in the wasteland | Sandstorm chase scene | #edit",
+  "description": "Why Furiosa never surrendered in the wasteland. From official Mad Max Fury Road clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #madmax #furyroad #tomhardy",
+  "tags": [
+   "madmax",
+   "furyroad",
+   "tomhardy",
+   "charlizetheron",
+   "hollywood",
+   "action",
+   "movieedit"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene4_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/madmaxfuryroad_scene4_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "madmaxfuryroad_scene1_h264.mp4"
+ },
+ {
   "id": "20261206-1330-thedarkknight",
   "slot": "2026-12-06T13:30:00+05:30",
   "pillar": "hollywood",
@@ -122,6 +158,69 @@
   ],
   "fallback_release": "sources",
   "fallback_asset": "thedarkknight_scene1_h264.mp4"
+ },
+ {
+  "id": "20261206-1600-johnwick",
+  "slot": "2026-12-06T16:00:00+05:30",
+  "pillar": "hollywood",
+  "source_url": "https://www.youtube.com/watch?v=01nJH1Mek6I",
+  "template": "whitebar",
+  "hook": "Why everyone feared the Baba Yaga",
+  "words": "JOHN WICK",
+  "title": "Why everyone feared the Baba Yaga | John Wick nightclub rampage | #edit",
+  "description": "Why everyone feared the Baba Yaga. From official John Wick clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #johnwick #keanureeves #action",
+  "tags": [
+   "johnwick",
+   "keanureeves",
+   "action",
+   "hollywood",
+   "johnwickedit",
+   "movieclips"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/johnwick_scene2_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/johnwick_scene2_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "johnwick_scene2_h264.mp4"
+ },
+ {
+  "id": "20261206-1830-mashle",
+  "slot": "2026-12-06T18:30:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://www.youtube.com/watch?v=_z6rvtx3tps",
+  "template": "whitebar",
+  "hook": "Mash breaks magic with muscles",
+  "words": "MASHLE",
+  "title": "Mash breaks magic with muscles | Mashle | #edit",
+  "description": "Mash breaks magic with muscles. From official Mashle clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #mashle",
+  "tags": [
+   "mashle",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "mash"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mashle_scene1_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mashle_scene1_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "mashle_scene1_h264.mp4"
  },
  {
   "id": "20261206-2030-chainsawman",
