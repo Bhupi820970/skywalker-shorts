@@ -2,70 +2,126 @@
  {
   "id": "20261206-0630-animal",
   "slot": "2026-12-06T06:30:00+05:30",
-  "pillar": "bollywood",
-  "source_url": "https://www.youtube.com/watch?v=Y9XqnjKXgTs",
   "template": "whitebar",
-  "hook": "Why he is the villain",
-  "words": "ANIMAL",
-  "title": "Why he is the villain 💀 | Hallway massacre | #edit",
-  "description": "Why he is the villain. From official Animal clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #animal #ranbirkapoor #bollywood",
-  "tags": [
-   "animal",
-   "ranbirkapoor",
-   "bollywood",
-   "edit",
-   "phonk",
-   "aura",
-   "action"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "IN",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene4_h264.mp4"
+  "words": "WITCH HAT ATELIER",
+  "hook": "Coco drew her first spell",
+  "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+  "description": "Coco drew her first spell. From official Witch Hat Atelier clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #witchhatatelier",
+  "tags": [
+   "witchhatatelier",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "coco"
   ],
+  "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/animal_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "https://www.youtube.com/watch?v=YR6UqlVdJFY",
+   "https://www.youtube.com/watch?v=kcXgCtylzbA",
+   "https://www.youtube.com/watch?v=QrCd-oNLGmY",
+   "https://www.youtube.com/watch?v=d1reryPOMX0",
+   "https://www.youtube.com/watch?v=rc26AwBXlUE"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "https://www.youtube.com/watch?v=YR6UqlVdJFY",
+   "https://www.youtube.com/watch?v=kcXgCtylzbA",
+   "https://www.youtube.com/watch?v=QrCd-oNLGmY",
+   "https://www.youtube.com/watch?v=d1reryPOMX0",
+   "https://www.youtube.com/watch?v=rc26AwBXlUE"
+  ],
+  "fallback_asset": "witchhatatelier_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "animal_scene2_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Netflix Anime",
+   "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+  ],
+  "scene_assets": [
+   "witchhatatelier_scene1_h264.mp4",
+   "witchhatatelier_scene2_h264.mp4",
+   "witchhatatelier_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "witchhatatelier",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "animal",
+    "from_words": "ANIMAL",
+    "to": "witchhatatelier",
+    "to_words": "WITCH HAT ATELIER",
+    "reason": "queue_repair: animal had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "animal",
+  "swapped_to": "witchhatatelier"
  },
  {
   "id": "20261206-0900-nightcrawler",
   "slot": "2026-12-06T09:00:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=5EBEiQVgj5o",
   "template": "whitebar",
-  "hook": "Why Lou Bloom lost his humanity",
-  "words": "NIGHTCRAWLER",
-  "title": "Why Lou Bloom lost his humanity | Lou mirror breakdown | #edit",
-  "description": "Why Lou Bloom lost his humanity. From official Nightcrawler clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #nightcrawler #loubloom #jakegyllenhaal",
-  "tags": [
-   "nightcrawler",
-   "loubloom",
-   "jakegyllenhaal",
-   "thriller",
-   "movieedit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4"
+  "words": "ZOOTOPIA",
+  "hook": "Why Nick never trusted anyone",
+  "title": "Why Nick never trusted anyone | Zootopia | #edit",
+  "description": "Why Nick never trusted anyone. From official Zootopia clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #zootopia #anime #edit",
+  "tags": [
+   "zootopia",
+   "anime",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  ],
+  "fallback_asset": "zootopia_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "nightcrawler_scene1_h264.mp4"
+  "scene_assets": [
+   "zootopia_scene1_h264.mp4",
+   "zootopia_scene2_h264.mp4",
+   "zootopia_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "zootopia",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "nightcrawler",
+    "from_words": "NIGHTCRAWLER",
+    "to": "zootopia",
+    "to_words": "ZOOTOPIA",
+    "reason": "queue_repair: nightcrawler had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "nightcrawler",
+  "swapped_to": "zootopia"
  },
  {
   "id": "20261206-1130-dasara",
