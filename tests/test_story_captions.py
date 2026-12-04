@@ -35,10 +35,10 @@ def test_ass_look_and_safe_placement(tmp_path):
     beats = [i * 0.5 for i in range(80)]
     out = sc.build(item=ITEM, item_id=ITEM["id"], hook="Why she never cried", beats=beats, dur=28.0, lay=LAY,
                    video_for_faces=None, out_ass=tmp_path / "s.ass")
-    assert out and out["pattern"] in CP.BY_ID
+    assert out and out["pattern"]
     txt = (tmp_path / "s.ass").read_text()
-    assert "Playfair Display" in txt and r"\fscx120\fscy120\t(0,200,\fscx100\fscy100)" in txt
-    assert "&H00C42EFF&" in txt or out["pattern"] not in ("P01",)  # hot pink present in palettes
+    import caption_rotation as CR
+    assert "Playfair" not in txt and out["pattern"] in CR.ROTATION and out["typo"]["style"] != "R00"
     assert sc.qa(out["boxes"], LAY) == []
     for b in out["boxes"]:
         assert b["t0"] >= 1.3 and b["t1"] <= 28.0 - 1.0

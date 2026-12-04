@@ -352,69 +352,46 @@ def _shot_key(t: float, shots: list | None) -> int:
 
 
 def build(words: list[dict], end_s: float, lay: dict, faces_at=None, out_ass: Path | None = None,
-          shots: list | None = None) -> dict | None:
+          shots: list | None = None, style: dict | None = None, mood: str = "", seed: str = "",
+          results_dir: Path | None = None) -> dict | None:
     """words: mapped dialogue words on the output timeline ({t0, t1, word}); end_s = dialogue act end.
     faces_at(t) -> [(x, y, w, h)] in 1080x1920 coords. shots: [(t0, t1), ...] keeps placement stable inside a
-    shot. Returns {boxes, ass, text} or None."""
-    groups = group_words(words, end_s)
-    if not groups:
+    shot. Captions use riyio's 15 typography styles (typo_caps / caption_rotation; R00 Playfair glow is retired).
+    Writes caption_events.json (Remotion overlay) next to out_ass plus a same-font ASS fallback at out_ass.
+    Returns {boxes, ass, text, typo: {style, name, font, look, events, events_path}} or None."""
+    import caption_rotation as CR
+    import typo_caps as TC
+    raw = group_words(words, end_s)
+    if not raw:
         return None
-    events, boxes, locked = [], [], {}
-    for gi, g in enumerate(groups):
-        t0 = float(g[0]["t0"])
-        nxt = float(groups[gi + 1][0]["t0"]) if gi + 1 < len(groups) else end_s
-        t1 = min(nxt, float(g[-1]["t1"]) + TAIL_S, end_s)
-        if t1 - t0 < 0.15:
-            t1 = min(end_s, t0 + 0.15)
-        if t1 <= t0:
-            continue
-        items = style_group(g, gi, is_last=gi == len(groups) - 1)
-        sk = _shot_key((t0 + t1) / 2, shots)
-        if sk in locked:
-            faces = locked[sk]["faces"]
-        else:
-            faces = []
-            if faces_at:
-                try:
-                    faces = list(faces_at((t0 + t1) / 2) or [])
-                except Exception:
-                    faces = []
-        zone = "left"
-        x = y = bw = bh = 0
-        if faces:
-            fx, fy, fw, fh = max(faces, key=lambda f: f[2] * f[3])
-            mm = int(0.04 * int(lay["plate_w"]))
-            room = max(fx - (int(lay["plate_x"]) + mm), (int(lay["plate_x"]) + int(lay["plate_w"]) - mm) - (fx + fw))
-        else:
-            room = int(lay["plate_w"]) - 2 * int(0.04 * int(lay["plate_w"]))
-        for sc in (1.0, 0.92, 0.84, 0.76, 0.68, 0.60, 0.52, 0.44, 0.38):
-            items_s = [dict(it, size=max(28, int(it["size"] * sc))) for it in items]
-            tw, th = measure(items_s)
-            if tw > max(32, room - 12) and sc > 0.38:
+    pat = style or CR.pick_style(mood, seed, CR.state_from_results(results_dir) if results_dir else None)
+    if pat.get("id") in CR.BANNED_STYLES:       # never R00, whatever the caller passed
+        pat = CR.STYLES[CR.ROTATION[0]]
+    groups = []
+    for gi, g in enumerate(raw):
+        nxt = float(raw[gi + 1][0]["t0"]) if gi + 1 < len(raw) else end_s
+        for ci, ch in enumerate(TC.chunk(g, pat.get("words", 3))):
+            t0 = float(ch[0]["t0"])
+            later = TC.chunk(g, pat.get("words", 3))
+            t_next = float(later[ci + 1][0]["t0"]) if ci + 1 < len(later) else nxt
+            t1 = min(t_next, float(ch[-1]["t1"]) + TAIL_S, end_s)
+            if t1 - t0 < 0.15:
+                t1 = min(end_s, t0 + 0.15)
+            if t1 <= t0:
                 continue
-            (x, y, bw, bh), zone = place(tw, th, lay, faces, locked=locked.get(sk))
-            if all(_overlap(_hit_box((x, y, bw, bh)), tuple(f)) <= 0 for f in faces):
-                items = items_s
-                break
-        else:
-            items = items_s
-        if sk not in locked:
-            locked[sk] = {"zone": zone, "cy": y + bh / 2, "cx": x + bw / 2, "faces": faces}
-        style = "RefSerif" if items[0].get("drama") else "RefSans"
-        glow_txt, crisp_txt = _layers(items, t0, t1)
-        pos = r"\an5\pos(%d,%d)\shad0\fscx120\fscy120\t(0,200,\fscx100\fscy100)\fad(40,90)" % (x + bw // 2, y + bh // 2)
-        events.append(f"Dialogue: 0,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,"
-                      + "{" + pos + r"\bord%d\blur%d" % (GLOW_BORD, GLOW_BLUR) + "}" + glow_txt)
-        events.append(f"Dialogue: 1,{_ts(t0)},{_ts(t1)},{style},,0,0,0,,"
-                      + "{" + pos + r"\blur0.6" + "}" + crisp_txt)
-        boxes.append({"t0": round(t0, 3), "t1": round(t1, 3), "box": [x, y, bw, bh], "zone": zone,
-                      "text": " ".join(it["t"] for it in items), "faces": [list(f) for f in faces],
-                      "style": style})
+            groups.append({"start": t0, "end": t1,
+                           "words": [{"word": clean(w["word"]), "s": float(w["t0"]), "e": float(w["t1"])} for w in ch]})
+    events = TC.make_events(groups, pat, lay, faces_at, shots, place=place)
     if not events:
         return None
+    work = Path(out_ass).parent if out_ass else None
+    ev_path = TC.save(events, pat, work) if work else None
     if out_ass:
-        Path(out_ass).write_text(ass_header() + "\n".join(events) + "\n", encoding="utf-8")
-    return {"boxes": boxes, "ass": str(out_ass) if out_ass else "", "text": " / ".join(b["text"] for b in boxes)}
+        TC.write_ass(events, pat, Path(out_ass))
+    bx = TC.boxes(events, pat)
+    return {"boxes": bx, "ass": str(out_ass) if out_ass else "", "text": " / ".join(b["text"] for b in bx),
+            "typo": {"style": pat["id"], "name": pat.get("name"), "font": pat["font"], "look": pat["look"],
+                     "events": events, "events_path": str(ev_path) if ev_path else ""}}
 
 
 def qa(boxes: list[dict], lay: dict) -> list[str]:

@@ -188,15 +188,15 @@ def fetch_music_library():
 
 
 def recent_music(window=None):
-    """Songs used in the last 3 days (plus same-title copies) so a track is not repeated."""
+    """Songs used in the last MUSIC_COOLDOWN_DAYS days (plus same-title copies) so a track is not repeated."""
     import music_lib
-    days = 3
+    days = music_lib.MUSIC_COOLDOWN_DAYS
     if window:
         # legacy arg: treat a small window as days if it looks like a day count
         try:
-            days = int(window) if int(window) <= 14 else 3
+            days = int(window) if int(window) <= 14 else music_lib.MUSIC_COOLDOWN_DAYS
         except Exception:
-            days = 3
+            days = music_lib.MUSIC_COOLDOWN_DAYS
     return music_lib.recent_excludes(RES, REPO, days=days, exclude_id=iid)
 
 
@@ -692,10 +692,13 @@ def publish(final, fw, fh, up, used, qa, credit, qa_obj):
         out["cover_url"] = cover_url
     try:
         lays = sorted(OUT.glob(f"work_{iid}*/layout.json"), key=lambda q: q.stat().st_mtime)
-        sc = json.loads(lays[-1].read_text()).get("story_captions") if lays else None
+        _lay = json.loads(lays[-1].read_text()) if lays else {}
+        sc = _lay.get("story_captions")
         if sc:
             out["caption_pattern"] = sc.get("pattern")
-            out["caption_style"] = "neon"
+        if _lay.get("typo_style"):
+            out["typo_style"] = _lay["typo_style"]          # riyio typography rotation (caption_rotation)
+            out["caption_style"] = _lay["typo_style"]
     except Exception:
         pass
     return out
@@ -1162,7 +1165,7 @@ def _budget_left_for(next_est_s: float) -> bool:
 RESULT_KEYS = (
     "release_url", "asset_url", "cover_url", "qa", "drop_t", "energy", "source",
     "music", "music_credit", "description_final", "gate", "no_publish",
-    "scenes_picked", "qc_status", "layout",
+    "scenes_picked", "qc_status", "layout", "typo_style", "caption_style", "caption_pattern",
 )
 
 
@@ -1276,7 +1279,7 @@ def main():
     fetch_music_library()
     recent = recent_music()
     if recent:
-        print("music: skipping songs used in the last 3 days:", recent)
+        print("music: skipping recently used songs:", recent)
     # Hook bar/title are written inside the pipeline from the chosen clip (sky_ai.clip_hook_meta).
     global AVOID_OPENERS
     AVOID_OPENERS = sky_ai.recent_openers(REPO, iid)

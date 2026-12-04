@@ -170,30 +170,38 @@ def test_build_keeps_side_and_y_inside_a_shot(tmp_path):
     assert not DC.qa(res["boxes"], LAY)
 
 
-def test_build_writes_reference_ass(tmp_path):
+def test_build_writes_riyio_typography(tmp_path):
+    import caption_rotation as CR
     res = DC.build(WORDS, 6.0, LAY, lambda t: [(452, 700, 200, 260)], tmp_path / "lowerthirds.ass")
     txt = (tmp_path / "lowerthirds.ass").read_text()
-    assert "Playfair Display" in txt and r"\fscx120\fscy120\t(0,200,\fscx100\fscy100)" in txt
-    assert txt.count("Dialogue:") == 2 * len(res["boxes"]) and len(res["boxes"]) >= 3   # glow layer + crisp layer
-    assert all(b["t1"] <= 6.0 for b in res["boxes"]) and not DC.qa(res["boxes"], LAY)
-    assert "KING" in res["text"]
+    ty = res["typo"]
+    assert ty["style"] in CR.ROTATION and ty["style"] != "R00"
+    assert "Playfair" not in txt and "Playfair" not in json.dumps(ty["events"])        # R00 retired for good
+    assert (tmp_path / "caption_events.json").exists()
+    ev = json.loads((tmp_path / "caption_events.json").read_text())
+    assert ev["font"] == CR.STYLES[ty["style"]]["font"] and ev["look"] == CR.STYLES[ty["style"]]["look"]
+    assert len(res["boxes"]) >= 3 and all(b["t1"] <= 6.0 for b in res["boxes"]) and not DC.qa(res["boxes"], LAY)
+    assert "KING" in res["text"].upper()
     bad = [{"box": [1000, 700, 300, 80], "text": "x", "faces": []}]
     assert DC.qa(bad, LAY)
 
 
 @pytest.mark.skipif(not FF, reason="ffmpeg missing")
-def test_ass_renders_with_playfair(tmp_path):
+def test_ass_fallback_renders_in_style_font(tmp_path):
     res = DC.build(WORDS[:4], 3.0, LAY, None, tmp_path / "c.ass")
     x, y, w, h = res["boxes"][0]["box"]
     png = tmp_path / "f.png"
+    import caption_rotation as CR
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:d=2",
-                        "-vf", f"ass={tmp_path / 'c.ass'}:fontsdir={ROOT / 'fonts'}", "-ss", "1.4",
+                        "-vf", f"ass={tmp_path / 'c.ass'}:fontsdir={CR.FONT_DIR}", "-ss", "1.4",
                         "-frames:v", "1", str(png)], capture_output=True)
     if r.returncode != 0:
         pytest.skip("ffmpeg without libass")
     from PIL import Image
     im = np.array(Image.open(png).convert("L"), np.float32)
-    assert im[y:y + h, x:x + w].max() > 200 and im[:y - 40].max() < 10       # text only inside its box
+    assert im.max() > 150
+    ys, xs = np.nonzero(im > 60)
+    assert ys.min() >= y - 60 and ys.max() <= y + h + 60       # text only around its box
 
 
 def test_lyrics_guard_ported():

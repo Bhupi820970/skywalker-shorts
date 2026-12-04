@@ -271,54 +271,40 @@ def _ts(t: float) -> str:
 
 
 def build(*, item: dict, item_id: str, hook: str, beats: list[float], dur: float, lay: dict,
-          video_for_faces: Path | None, out_ass: Path, results_dir: Path | None = None) -> dict | None:
-    """Write the ASS file; return {pattern, boxes, ass} (boxes in 1080x1920 coords) or None."""
-    pat = pick_pattern(item_id, results_dir, forced=(item or {}).get("caption_pattern"))
+          video_for_faces: Path | None, out_ass: Path, results_dir: Path | None = None, mood: str = "") -> dict | None:
+    """Story beats on the music in one of riyio's 15 typography styles (typo_caps; Playfair glow R00 retired).
+    Writes caption_events.json (Remotion overlay) next to out_ass and a same-font ASS fallback at out_ass.
+    Returns {pattern, pattern_name, boxes, ass, typo} (boxes in 1080x1920 coords) or None."""
+    import caption_rotation as CR
+    import dialogue_caps
+    import typo_caps as TC
+    forced = str((item or {}).get("caption_style") or "").upper()
+    if forced in CR.STYLES and forced not in CR.BANNED_STYLES:
+        pat = CR.STYLES[forced]
+    else:
+        pat = CR.pick_style(mood, item_id or "x", CR.state_from_results(results_dir))
     lines = story_lines(hook, (item or {}).get("title") or "", (item or {}).get("description") or "",
                         (item or {}).get("words") or "")
-    groups = chunks(lines, int(pat["words"]))
+    groups = chunks(lines, int(pat.get("words") or 3))
     if not groups:
         return None
     slots = beat_slots(beats, dur, len(groups))
-    events, boxes, k = [], [], 0
-    for i, (grp, (t0, t1)) in enumerate(zip(groups, slots)):
-        faces = detect_faces(video_for_faces, (t0 + t1) / 2, lay) if video_for_faces else []
-        pl = place(grp, pat, lay, faces, i)
-        if not pl:
-            continue  # never cover a face: drop this beat
-        x, y, w, h = pl["box"]
-        parts = []
-        for wd in grp:
-            if is_key(wd):
-                col = pat["keys"][k % len(pat["keys"])]
-                k += 1
-                parts.append(r"{\fs%d\c%s}%s" % (pl["key_px"], _ass_color(col), wd.upper()))
-            else:
-                parts.append(r"{\fs%d\c&H00FFFFFF&}%s" % (pl["fil_px"], wd.upper()))
-        pos = r"{\an5\pos(%d,%d)\fscx120\fscy120\t(0,200,\fscx100\fscy100)\shad0}" % (x + w // 2, y + h // 2)
-        body = " ".join(parts)
-        events.append(f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Neon,,0,0,0,," + pos + r"{\bord8\blur12\1a&HFF&}" + body)
-        events.append(f"Dialogue: 1,{_ts(t0)},{_ts(t1)},Neon,,0,0,0,," + pos + r"{\bord2\blur0.6}" + body)
-        boxes.append({"t0": t0, "t1": t1, "box": [x, y, w, h], "text": " ".join(grp),
-                      "faces": [list(f) for f in faces]})
+    tg = []
+    for grp, (t0, t1) in zip(groups, slots):
+        step = (t1 - t0) / max(1, len(grp))
+        tg.append({"start": t0, "end": t1,
+                   "words": [{"word": wd, "s": t0 + j * step * 0.6, "e": t0 + (j + 1) * step * 0.6}
+                             for j, wd in enumerate(grp)]})
+    faces_at = (lambda t: detect_faces(video_for_faces, t, lay)) if video_for_faces else None
+    events = TC.make_events(tg, pat, lay, faces_at, None, place=dialogue_caps.place)
     if not events:
         return None
-    hdr = f"""[Script Info]
-ScriptType: v4.00+
-PlayResX: {W}
-PlayResY: {H}
-WrapStyle: 2
-ScaledBorderAndShadow: yes
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Neon,Playfair Display,84,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,5,0,0,0,1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    Path(out_ass).write_text(hdr + "\n".join(events) + "\n", encoding="utf-8")
-    return {"pattern": pat["id"], "pattern_name": pat["name"], "boxes": boxes, "ass": str(out_ass)}
+    TC.save(events, pat, Path(out_ass).parent)
+    TC.write_ass(events, pat, Path(out_ass))
+    boxes = TC.boxes(events, pat)
+    return {"pattern": pat["id"], "pattern_name": pat.get("name"), "boxes": boxes, "ass": str(out_ass),
+            "typo": {"style": pat["id"], "name": pat.get("name"), "font": pat["font"], "look": pat["look"],
+                     "events": events}}
 
 
 def qa(boxes: list[dict], lay: dict) -> list[str]:

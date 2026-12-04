@@ -510,6 +510,17 @@ Return JSON: {{"shots": [{{"i": int, "score": number, "card": bool}}], "act1": [
             pass
     if mode == "dialogue_drop":
         parse_dialogue_plan(out, spoken, arr)
+        arr["lead"] = str(out.get("lead") or "")[:60]
+        arr["lead_shots"] = []
+        if arr["lead"]:
+            for x in out.get("lead_shots") or []:
+                try:
+                    s3 = kept[int(x)]
+                    k3 = f"{float(s3['start']):.2f}-{float(s3['end']):.2f}"
+                    if k3 not in arr["lead_shots"]:
+                        arr["lead_shots"].append(k3)
+                except Exception:
+                    pass
     ranks["_arrangement"] = arr
     if cache:
         cache.write_text(json.dumps({"key": key, "ranks": ranks}))
@@ -578,7 +589,11 @@ action, no shouting crowd, no narration, no song lyrics), every line a complete 
 strongest short line (the PUNCH line, 2-8 words) - the drop hits right after it.
 Candidate spoken lines (id: source time, text):
 {ls}
-act1 = 2-8 line ids in play order (about {act1_target:.0f}s of speech) from ONE tense exchange, the punch line LAST.
+act1 = 2-8 line ids in play order (about {act1_target:.0f}s of speech) from 1 or 2 REAL conversations of this
+source (a 3rd only if it truly exists), each conversation one continuous sitting kept whole and in story order
+(never invent a scene, never split one sitting into two, the picture must match the spoken line), the punch line LAST.
+lead = the name of the main character of these conversations (the named lead), or "" if there is none.
+lead_shots = contact-sheet shot indexes where ONLY that lead is on screen (no other actor in frame); [] if none.
 punch_line = the id of that last line.
 act2 = 12-30 montage hero shot indexes from the contact sheet (the same title: iconic faces, heroes, action,
 reveals, no talking heads, no cards), best first; the first one hits on the drop.
@@ -592,7 +607,8 @@ blue, love / loss -> pink. Fillers (the, you, a, is...) are never accents; a lin
 def _dialogue_json(mode: str) -> str:
     if mode != "dialogue_drop":
         return ""
-    return (',\n"punch_line": line id, "captions": [{"line": id, "reveal": "pop"|"typewriter", '
+    return (',\n"punch_line": line id, "lead": str, "lead_shots": [shot indexes], '
+            '"captions": [{"line": id, "reveal": "pop"|"typewriter", '
             '"accent": [{"word": str, "color": str}]}]')
 
 

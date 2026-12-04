@@ -183,8 +183,8 @@ def search(req: dict, youtube: bool) -> list[dict]:
                     continue
                 if TRAILER.search(title) or sourcing.is_trailer_source(title):
                     continue  # never download trailers/teasers
-                if dur and not (20 <= dur <= 480):
-                    continue
+                if dur and not (20 <= dur <= LONG_MAX_S):
+                    continue  # long 30-40 min sources are split into <12 min parts after download
                 if not is_official(e, chans):
                     continue
                 ch = e.get("channel") or e.get("uploader") or ""
@@ -200,6 +200,39 @@ def search(req: dict, youtube: bool) -> list[dict]:
     rest.sort(key=lambda c: (sourcing.channel_preference(c.get("channel") or ""),
                              0 if not eng or ENGLISH.search(c.get("title") or "") else 1))
     return head + rest
+
+
+PART_MAX_S = 11 * 60 + 30   # each part stays under 12 min
+LONG_MAX_S = 45 * 60         # 30-40 min videos become 3-4 parts
+
+
+def part_plan(dur: float, part_max: float | None = None) -> list[tuple[float, float]]:
+    """Equal (start, length) parts, each < 12 min. Nothing is dropped: parts cover the whole video."""
+    part_max = part_max or PART_MAX_S
+    if dur <= part_max:
+        return [(0.0, dur)]
+    n = int(-(-dur // part_max))
+    step = dur / n
+    return [(round(i * step, 3), round(step if i < n - 1 else dur - i * step, 3)) for i in range(n)]
+
+
+def split_long(src: Path, dur: float, names: list[str]) -> list[Path]:
+    """Stream-copy a long source into parts (no re-encode, no crop). Returns part paths."""
+    plan = part_plan(dur)
+    if len(plan) == 1:
+        return [src]
+    full = src.with_name(src.stem + ".full" + src.suffix)  # part 1 may reuse the source's name
+    src.replace(full)
+    out = []
+    for (st, ln), name in zip(plan, names):
+        dst = src.parent / name
+        r = run(["ffmpeg", "-y", "-v", "error", "-ss", f"{st:.3f}", "-i", str(full), "-t", f"{ln:.3f}",
+                 "-map", "0:v:0", "-map", "0:a?", "-c", "copy", "-avoid_negative_ts", "make_zero",
+                 "-movflags", "+faststart", str(dst)], timeout=900)
+        if r.returncode == 0 and dst.exists() and dst.stat().st_size > 0:
+            out.append(dst)
+    full.unlink(missing_ok=True)
+    return out
 
 
 def probe(p: Path) -> dict:
@@ -256,7 +289,7 @@ def download(url: str, dest: Path) -> bool:
     cmd = ["yt-dlp", "--no-playlist", "--remote-components", "ejs:github", "-f", FMT, "-S", SORT,
            "--merge-output-format", "mp4", "-o", str(dest), "--no-warnings", "--no-part",
            *js_runtime_args(), *browser_cookie_args(), url]
-    r = run(cmd, timeout=900)
+    r = run(cmd, timeout=2400)  # long 30-40 min sources need time
     ok = r.returncode == 0 and dest.exists() and dest.stat().st_size > 1_000_000
     if not ok and RATE_LIMIT.search((r.stderr or "") + (r.stdout or "")):
         _RL["hits"] += 1  # YouTube/X throttled this IP: stop hammering (it only gets worse)
@@ -457,46 +490,57 @@ def main() -> int:
                 n += 1
             asset = f"{slug}_scene{n}_h264.mp4"
             dest = WORK / asset
+            stems = [Path(asset).stem]
             try:
                 ok = retry(lambda: download(c["url"], dest), 2, 15)
                 if not ok:
                     log(f"{slug}: download failed {c['id']}; next source")
                     continue
-                m = probe(dest)
-                bad = quality_ok(m)
-                if bad:
-                    log(f"{slug}: reject {c['id']} ({bad})")
-                    done_ids.add(c["id"])
-                    continue
-                why = overlay_guard.clip_reason(dest)
-                if why:
-                    log(f"{slug}: reject {c['id']} ({why}); skip, do not crop")
-                    done_ids.add(c["id"])
-                    continue
-                try:
-                    good, sinfo = scene_precheck.check(dest)
-                except Exception as e:  # checker crash must not block fetching; render QA still guards
-                    good, sinfo = True, {"reason": f"precheck error {type(e).__name__}"}
-                if not good:
-                    log(f"{slug}: reject {c['id']} ({sinfo['reason']}); next source")
-                    done_ids.add(c["id"])
-                    continue
-                if not retry(lambda: upload(dest), 3, 10):
-                    log(f"{slug}: upload failed {asset}; next source")
-                    continue
-                have.add(asset)
+                m0 = probe(dest)
+                names, k = [], n
+                for _ in part_plan(m0["dur"]):
+                    while f"{slug}_scene{k}_h264.mp4" in have or f"{slug}_scene{k}_h264.mp4" in names:
+                        k += 1
+                    names.append(f"{slug}_scene{k}_h264.mp4")
+                stems = [Path(x).stem for x in names] + stems
+                parts = split_long(dest, m0["dur"], names) if len(names) > 1 else [dest]
+                if len(parts) > 1:
+                    log(f"{slug}: long source {m0['dur'] / 60:.0f} min split into {len(parts)} parts (<12 min each)")
+                up = 0
+                for part in parts:
+                    m = probe(part) if part != dest else m0
+                    bad = quality_ok(m)
+                    if not bad:
+                        bad = overlay_guard.clip_reason(part)
+                        bad = f"{bad}; skip, do not crop" if bad else None
+                    if not bad:
+                        try:
+                            good, sinfo = scene_precheck.check(part)
+                        except Exception as e:  # checker crash must not block fetching; render QA still guards
+                            good, sinfo = True, {"reason": f"precheck error {type(e).__name__}"}
+                        bad = None if good else sinfo["reason"]
+                    if bad:
+                        log(f"{slug}: reject {c['id']} {part.name} ({bad})")
+                        continue
+                    if not retry(lambda: upload(part), 3, 10):
+                        log(f"{slug}: upload failed {part.name}; next part")
+                        continue
+                    have.add(part.name)
+                    up += 1
+                    records.append({"req": req, "id": c["id"], "url": c["url"], "title": c["title"][:120],
+                                    "channel": c["channel"], "kind": c["kind"], "asset": part.name,
+                                    "res": f"{m['w']}x{m['h']}", "kbps": m["kbps"]})
+                    log(f"{slug}: uploaded {part.name} {m['w']}x{m['h']} {m['codec']} {m['kbps']}kbps [{c['kind']}] {c['channel']}: {c['title'][:60]}")
                 done_ids.add(c["id"])
-                records.append({"req": req, "id": c["id"], "url": c["url"], "title": c["title"][:120],
-                                "channel": c["channel"], "kind": c["kind"], "asset": asset,
-                                "res": f"{m['w']}x{m['h']}", "kbps": m["kbps"]})
-                got += 1
-                scenes += c["kind"] == "scene"
-                log(f"{slug}: uploaded {asset} {m['w']}x{m['h']} {m['codec']} {m['kbps']}kbps [{c['kind']}] {c['channel']}: {c['title'][:60]}")
+                if up:
+                    got += 1
+                    scenes += c["kind"] == "scene"
             except Exception as e:
                 log(f"{slug}: error {type(e).__name__} on {c['id']}; next source")
             finally:
-                for f in WORK.glob(Path(asset).stem + "*"):
-                    f.unlink(missing_ok=True)
+                for stem in set(stems):
+                    for f in WORK.glob(stem + "*"):
+                        f.unlink(missing_ok=True)
         if records:
             commit(records, who, [], push=not a.no_push)
             total += len(records)

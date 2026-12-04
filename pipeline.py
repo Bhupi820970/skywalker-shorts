@@ -1314,6 +1314,47 @@ def act1_candidates(scenes: list[dict], transcript: dict | None) -> list[dict]:
     return out
 
 
+LEAD_TAIL_S = 6.0     # riyio: the last ~6 s of the montage show only the named lead (not counted as a scene)
+CONV_GAP_S = 6.0      # riyio: a new conversation only after a real jump in the source (>6 s of story skipped)
+MAX_CONVS = 2         # 1 or 2 conversations; a 3rd only when it is a genuinely separate sitting (see split_convs)
+
+
+def split_convs(lines: list[dict], gap: float = CONV_GAP_S, max_convs: int = 3) -> list[dict]:
+    """Label act-1 lines (play order) with their conversation index (riyio find_conversations rule).
+    Lines that follow each other in the source within `gap` s are ONE sitting and are never split; a jump
+    back in time or more than `gap` s forward starts a new conversation. A 3rd conversation is kept only when
+    it has at least 2 lines (a real exchange); anything past the allowed count is dropped, never re-ordered."""
+    out, conv, prev_end = [], 0, None
+    for c in lines:
+        a = float(c.get("a", c.get("start", 0.0)))
+        if prev_end is not None and (a < prev_end - 0.3 or a - prev_end > gap):
+            conv += 1
+        prev_end = a + float(c.get("vis") or (float(c.get("end", a)) - a))
+        out.append(dict(c, conv=conv))
+    n = (max(c["conv"] for c in out) + 1) if out else 0
+    keep = MAX_CONVS
+    if n >= 3 and max_convs >= 3 and sum(1 for c in out if c["conv"] == 2) >= 2:
+        keep = 3
+    return [c for c in out if c["conv"] < keep]
+
+
+def conv_starts(edl: list[dict] | None) -> list[float]:
+    """Output times where conversation 2 (and 3) begin: the scene-change flash + whoosh go here."""
+    seen, out = set(), []
+    for it in edl or []:
+        cv = it.get("conv")
+        if it.get("act") == 1 and cv not in (None, 0) and cv not in seen:
+            seen.add(cv)
+            out.append(float(it["t0"]))
+    return out
+
+
+def conv_prev_speech_end(edl: list[dict] | None, t: float) -> float:
+    """End of the last act-1 shot before t (the whoosh never starts before the previous conversation ends)."""
+    return max([float(it["t1"]) for it in (edl or []) if it.get("act") == 1 and float(it["t1"]) <= t + 1e-3]
+               or [0.0])
+
+
 def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> list[dict]:
     """Pick act-1 lines: Gemini's order if it chose (arrangement.json), else a deterministic story pick."""
     import similarity as sim
@@ -1375,6 +1416,9 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
                 return None
         except Exception as e:
             print(f"  lyrics guard skipped: {e}")
+    if DIALOGUE_EDIT and act1:
+        act1 = split_convs(act1)
+        print(f"  conversations: {1 + max(c['conv'] for c in act1) if act1 else 0}")
     a1 = sum(c["vis"] for c in act1)
     if a1 < ACT1_MIN_S:
         print(f"  two-act: only {a1:.1f}s of clean dialogue lines; classic edit")
@@ -1404,6 +1448,14 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
                      if (WORK / "arrangement.json").exists() else [])
     gem2 = set(gem2_list)
     gem2_rank = {k: i for i, k in enumerate(gem2_list)}   # Gemini's montage hero shots, best first
+    lead_set = set()
+    try:   # riyio ending: the last ~6 s show ONLY the named lead (Gemini lead_shots: shots with no other actor)
+        lead_set = set((json.loads((WORK / "arrangement.json").read_text()).get("lead_shots") or [])
+                       if (WORK / "arrangement.json").exists() else [])
+    except Exception:
+        lead_set = set()
+    lead_on = bool(DIALOGUE_EDIT and len(lead_set) >= 2)
+    lead_n = 0
     slots = [(c["vis"], next(s for s in scenes if s["id"] == c["scene"]), c["a"], 1) for c in act1]
     body = float(target)
     t, k, prev = T, 0, None
@@ -1439,11 +1491,14 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         if remaining - vis < (DLG_SHOT_MIN if DIALOGUE_EDIT else 0.6):
             vis = remaining
         best, best_key = None, -1e9
+        in_tail = lead_on and t >= body - LEAD_TAIL_S
         for s in usable:
             if s["id"] in used_ids or float(s["dur"]) < vis + 0.04:
                 continue
             if float(s.get("speech") or 0) > 0.18:
                 continue  # act 2 is song + action only; leftover dialogue fails Gemini QC
+            if in_tail and f"{float(s['start']):.2f}-{float(s['end']):.2f}" not in lead_set:
+                continue  # named-lead-only ending: no other actor in the last ~6 s
             a = float(s["start"]) + max(0.0, (float(s["dur"]) - vis) / 2.0)
             if sim.range_blocked(a, a + vis, used_ranges) or sim.similar_to_used(s, used_scenes):
                 continue
@@ -1457,8 +1512,13 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
                 key -= 90.0
             if key > best_key:
                 best, best_key, best_a = s, key, a
+        if best is None and in_tail:
+            lead_on = False      # ran out of lead-only shots: the rest stays a same-title montage
+            continue
         if best is None:
             break
+        if in_tail:
+            lead_n += 1
         slots.append((vis, best, best_a, 2))
         if want_hero and vis >= HERO_SHOT_MIN:
             heroes += 1
@@ -1479,8 +1539,12 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             "phash": int(sc.get("phash") or 0), "hist": list(sc.get("hist") or []),
             "speech": round(float(sc.get("speech") or 0), 2), "act": act,
         })
+        if act == 1 and i < len(act1) and "conv" in act1[i]:
+            edl[-1]["conv"] = int(act1[i]["conv"])
         acc += float(vis)
     music["drop_rel"] = round(T, 3)
+    if lead_n:
+        print(f"  lead-only ending: last {lead_n} montage shot(s) show only the named lead")
     print(f"  TWO-ACT: act 1 dialogue 0.00-{T:.2f}s ({len(act1)} line(s)), act 2 song from its drop "
           f"{d:.2f}s at {T:.2f}s, {len(slots) - len(act1)} beat-cut shot(s) (every {step} beat(s))")
     for c in act1:
@@ -3423,6 +3487,30 @@ def _song_title(music: dict) -> str:
         return ""
 
 
+def CR_style(sid: str) -> dict:
+    import caption_rotation as CR
+    return CR.STYLES[sid]
+
+
+def _caption_mood(music: dict | None) -> str:
+    """riyio caption-style mood: the song's mood when it is one of riyio's, else love -> emotional_romance."""
+    import caption_rotation as CR
+    m = str((music or {}).get("mood") or "").strip().lower()
+    if m in CR.BY_MOOD:
+        return m
+    return "emotional_romance" if (globals().get("EDIT_FORMAT") or "") in ("love", "romance") else ""
+
+
+def _item_id_for_caps() -> str:
+    try:
+        ip = os.environ.get("SKY_ITEM_JSON")
+        if ip and Path(ip).exists():
+            return str((json.loads(Path(ip).read_text()).get("item") or {}).get("id") or "")
+    except Exception:
+        pass
+    return str(globals().get("ITEM_ID") or "")
+
+
 def _reference_captions(edl: list[dict], tr: dict, lay: dict, video: Path, music: dict) -> dict | None:
     """riyio ref captions for the dialogue act (fail-safe -> None = old lower-thirds). Character words only:
     sky_lyrics drops sung / music-marked / song-title words and anything after the drop; a lyric-looking act
@@ -3461,7 +3549,9 @@ def _reference_captions(edl: list[dict], tr: dict, lay: dict, video: Path, music
             shots = [(float(c["t0"]), float(c["t1"])) for c in (edl or []) if "t0" in c and "t1" in c]
         except Exception:
             shots = []
-        res = dialogue_caps.build(kept, T, lay, faces_at, WORK / "lowerthirds.ass", shots=shots or None)
+        res = dialogue_caps.build(kept, T, lay, faces_at, WORK / "lowerthirds.ass", shots=shots or None,
+                                  mood=_caption_mood(music), seed=_item_id_for_caps(),
+                                  results_dir=AE / "results")
         if res:
             bad = dialogue_caps.qa(res["boxes"], lay)
             if bad:
@@ -3638,7 +3728,8 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
         mplan = sky_fx.motion_plan(edl or [], DROP_T, _beats_out(music, edl),
                                    punches=bool(DROP_T is not None and (ENERGY or is_two_act(edl))))
         silent = sky_fx.apply_plate_fx(silent, DROP_T, FPS, mplan,
-                                       ref_flash=bool(DIALOGUE_EDIT and is_two_act(edl)))
+                                       ref_flash=bool(DIALOGUE_EDIT and is_two_act(edl)),
+                                       scene_flashes=conv_starts(edl) if DIALOGUE_EDIT else [])
         if Path(silent).stem.endswith("_fx"):
             (WORK / "motion_fx.json").write_text(json.dumps(mplan))
     except Exception as e:
@@ -3672,6 +3763,14 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
         audio = sky_fx.apply_drop_sfx(Path(audio), DROP_T, WORK, whoosh=not pre_drop)
     except Exception as e:
         print(f"  drop sfx skipped: {e}")
+    try:   # riyio: one whoosh into every new conversation, never over the previous conversation's words
+        import sky_fx
+        if DIALOGUE_EDIT:
+            _cs = conv_starts(edl)
+            if _cs:
+                audio = sky_fx.apply_scene_whooshes(Path(audio), [(t, conv_prev_speech_end(edl, t)) for t in _cs], WORK)
+    except Exception as e:
+        print(f"  scene whoosh skipped: {e}")
     enc = [
         "-c:v", "libx264", "-preset", "fast", "-crf", "17",
         "-pix_fmt", "yuv420p", "-r", str(FPS),
@@ -3752,6 +3851,7 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
     ass_extra = ""
     fontsdir = AE / "fonts"
     story_ass = None
+    typo_burn = None
     try:
         import captions as capmod
         import dialogue as dmod
@@ -3804,10 +3904,18 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
                 letter_spacing=cap_sp, keyword_highlight=cap_kw,
             )
         if dlg_caps:
-            story_ass = WORK / "lowerthirds.ass"
+            import typo_caps as _tc
+            _ty = dlg_caps.get("typo") or {}
+            if _ty and _tc.remotion_ready():
+                typo_burn = _ty            # riyio Remotion captions laid on after the mux
+            else:
+                story_ass = WORK / "lowerthirds.ass"   # same style font as ASS (never Playfair)
             layout["story_caption_boxes"] = dlg_caps["boxes"]      # auto_qc masks intended captions
             layout["dialogue_captions"] = {"count": len(dlg_caps["boxes"]), "text": dlg_caps["text"][:1500],
-                                           "style": "riyio ref glow (Playfair)"}
+                                           "style": _ty.get("style"), "name": _ty.get("name"),
+                                           "font": _ty.get("font"), "look": _ty.get("look"),
+                                           "renderer": "remotion" if typo_burn else "ass"}
+            layout["typo_style"] = _ty.get("style")
             print(f"  reference dialogue captions: {len(dlg_caps['boxes'])} groups under the speaker")
         if is_music_only(edl) and not caps:
             # Optional pro-edit neon story captions (~1 in 3 videos): our story beats on the music, never lyrics.
@@ -3823,10 +3931,17 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
                     _beats = (_bs.detect_beats(audio) or {}).get("beats") or []
                     sc = scap.build(item=_it, item_id=_iid, hook=str(HOOK_TEXT or ""), beats=_beats, dur=float(dur),
                                     lay=lay, video_for_faces=Path(silent), out_ass=WORK / "storycaps.ass",
-                                    results_dir=AE / "results")
+                                    results_dir=AE / "results", mood=_caption_mood(music))
                     bad = scap.qa(sc["boxes"], lay) if sc else []
                     if sc and not bad:
-                        story_ass = WORK / "storycaps.ass"
+                        import typo_caps as _tc
+                        if sc.get("typo") and _tc.remotion_ready():
+                            typo_burn = sc["typo"]
+                            layout["dialogue_captions"] = {"count": len(sc["boxes"]), "style": sc["pattern"],
+                                                           "renderer": "remotion"}
+                        else:
+                            story_ass = WORK / "storycaps.ass"
+                        layout["typo_style"] = sc["pattern"]
                         layout["story_captions"] = {"pattern": sc["pattern"], "name": sc["pattern_name"],
                                                     "count": len(sc["boxes"])}
                         layout["story_caption_boxes"] = sc["boxes"]
@@ -3928,6 +4043,14 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
             pass
     if not used_chunks:
         run(cmd)
+    if typo_burn:
+        import typo_caps as _tc
+        _dst, _how = _tc.burn(Path(out), typo_burn["events"], CR_style(typo_burn["style"]), float(dur), WORK)
+        print(f"  typography captions {typo_burn['style']} ({typo_burn.get('name')}): {_how}", flush=True)
+        if _how == "failed":
+            raise RuntimeError("typography captions failed to burn")
+        layout["dialogue_captions"]["renderer"] = _how
+        (WORK / "layout.json").write_text(json.dumps(layout, default=str))
     # No end still and no last-frame hold: a 0.5s xfade of the opener onto the tail
     # also looked like a hang, so the video ends on moving footage with only an audio fade.
     try:
@@ -4425,13 +4548,44 @@ def qa_extra(out: Path, mezz: Path, src: Path, crop, edl: list[dict]) -> dict:
 
 
 
+def _ringtone_song(tr: dict) -> str:
+    """riyio song_quality.ringtone_like on the chosen song (cached in config/song_tags.json). '' = fine."""
+    try:
+        import song_quality
+        f = str(tr.get("file") or Path(str(tr.get("path") or "")).name)
+        cache_p = REPO / "config" / "song_tags.json"
+        cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+        if f in cache and "ringtone" in cache[f]:
+            return f"score {cache[f].get('score')}" if cache[f]["ringtone"] else ""
+        bad, sc = song_quality.ringtone_like(Path(tr["path"]))
+        cache.setdefault(f, {}).update({"ringtone": bool(bad), "score": sc})
+        try:
+            cache_p.parent.mkdir(parents=True, exist_ok=True)
+            cache_p.write_text(json.dumps(cache, indent=1, sort_keys=True))
+        except Exception:
+            pass
+        return f"score {sc}" if bad else ""
+    except Exception as e:
+        print(f"  ringtone check skipped ({type(e).__name__})")
+        return ""
+
+
 def apply_auto_music(args, *, prefer: str | None = None, prefer_alts: list[str] | None = None) -> Path:
     """Pick a library track (Gemini choice first, hash fallback) and record credit + drop hint."""
     global MUSIC_DROP_HINT
     excl = [x.strip() for x in (args.exclude_music or "").split(",") if x.strip()]
-    tr = pick_music(args.pillar, args.item_id, exclude=excl, salt=args.music_salt or "",
-                    prefer=prefer, prefer_alts=prefer_alts,
-                    text=" ".join([getattr(args, "hook", "") or "", str(globals().get("HOOK_TEXT") or "")]))
+    for _try in range(4):
+        tr = pick_music(args.pillar, args.item_id, exclude=excl, salt=args.music_salt or "",
+                        prefer=prefer, prefer_alts=prefer_alts,
+                        text=" ".join([getattr(args, "hook", "") or "", str(globals().get("HOOK_TEXT") or "")]))
+        bad = _ringtone_song(tr)
+        if not bad:
+            break
+        print(f"  song {tr.get('file')} sounds like a ringtone ({bad}); next song", flush=True)
+        excl.append(str(tr.get("file") or ""))
+        if prefer == tr.get("file"):
+            prefer = None
+        prefer_alts = [a for a in (prefer_alts or []) if a != tr.get("file")]
     args.music = tr["path"]
     WORK.mkdir(parents=True, exist_ok=True)
     try:

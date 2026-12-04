@@ -217,6 +217,12 @@ def is_denied_track(t: dict | None, AE: Path | None = None) -> bool:
         return False
     if is_non_music_track(t):
         return True
+    try:   # riyio song_quality: meme / ringtone / sound-effect titles are not songs (never offered, never picked)
+        import song_quality
+        if song_quality.meme_title(t):
+            return True
+    except Exception:
+        pass
     if is_blocked_track(t, AE):
         return True
     entries = denylist_entries(AE)
@@ -461,7 +467,7 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
 
     If Gemini named a file (`prefer`, then `prefer_alts`) and it is in the library and not in
     the last-N exclude list, that track is used. Otherwise a deterministic hash pick among
-    near-best scores (pillar/genre/market/trends). Same song never repeats within a 3-day window (results history).
+    near-best scores (pillar/genre/market/trends). Same song never repeats within MUSIC_COOLDOWN_DAYS (results history).
     Returns None to fall back to credits.json.
     """
     import hashlib
@@ -602,7 +608,7 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
     return finish(top[h % len(top)], "hash")
 
 
-MUSIC_COOLDOWN_DAYS = 3
+MUSIC_COOLDOWN_DAYS = 14   # BiBi Dec 4: songs must not repeat (was 3 days)
 
 
 def _parse_result_when(r: dict):

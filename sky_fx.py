@@ -90,14 +90,14 @@ def _run(cmd, timeout=600):
     return r
 
 
-def apply_drop_video_fx(silent: Path, drop_t, fps: int) -> Path:
+def apply_drop_video_fx(silent: Path, drop_t, fps: int, extra_vf: str = "") -> Path:
     """Soft flash + RGB split at the drop on the plate-only footage. Returns the new file or `silent` on error."""
     if drop_t is None:
         return silent
     try:
         silent = Path(silent)
         out = silent.with_name(silent.stem + "_dropfx.mp4")
-        _run(["ffmpeg", "-y", "-i", str(silent), "-vf", drop_video_filter(float(drop_t), fps),
+        _run(["ffmpeg", "-y", "-i", str(silent), "-vf", (extra_vf + "," if extra_vf else "") + drop_video_filter(float(drop_t), fps),
               "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(fps),
               "-an", "-video_track_timescale", str(fps * 256), str(out)])
         if out.exists() and out.stat().st_size > 1000:
@@ -152,6 +152,41 @@ def apply_drop_sfx(audio: Path, drop_t, work: Path, whoosh: bool = True) -> Path
             return out
     except Exception as e:
         print(f"  drop sfx skipped ({type(e).__name__}: {str(e)[:160]})", flush=True)
+    return audio
+
+
+WHOOSH_LEAD_S = 0.42      # the whoosh ends on the scene-change flash (riyio WHOOSH_LEAD_F)
+
+
+def whoosh_starts(changes: list[tuple[float, float]]) -> list[float]:
+    """[(flash_t, previous conversation end)] -> whoosh start times: ending on the flash, never before the
+    previous conversation's last word (riyio sfx_frames)."""
+    return [round(min(t, max(t - WHOOSH_LEAD_S, prev_end)), 3) for t, prev_end in changes]
+
+
+def apply_scene_whooshes(audio: Path, changes: list[tuple[float, float]], work: Path) -> Path:
+    """One whoosh into every new conversation. Returns `audio` unchanged on error or with nothing to add."""
+    starts = whoosh_starts(changes)
+    if not starts:
+        return audio
+    try:
+        audio = Path(audio)
+        _, whoosh = make_sfx(Path(work) / "sfx")
+        out = audio.with_name(audio.stem + "_sw.wav")
+        fc, ins = [], ["-i", str(audio)]
+        for k, t in enumerate(starts):
+            ins += ["-i", str(whoosh)]
+            d = max(0, int(round(t * 1000)))
+            fc.append(f"[{k + 1}:a]volume={WHOOSH_GAIN},adelay={d}|{d}[w{k}]")
+        mix = "[0:a]" + "".join(f"[w{k}]" for k in range(len(starts)))
+        fc.append(f"{mix}amix=inputs={len(starts) + 1}:duration=first:normalize=0,alimiter=limit=0.95[a]")
+        _run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[a]", "-ar", "48000", "-ac", "2",
+              str(out)], timeout=180)
+        if out.exists() and out.stat().st_size > 1000:
+            print(f"  scene whoosh x{len(starts)} @ {starts}", flush=True)
+            return out
+    except Exception as e:
+        print(f"  scene whoosh skipped ({type(e).__name__}: {str(e)[:160]})", flush=True)
     return audio
 
 
@@ -410,15 +445,26 @@ def _probe_wh(path: Path) -> tuple[int, int]:
     return w, h
 
 
-def apply_plate_fx(silent: Path, drop_t, fps: int, plan: dict | None = None, ref_flash: bool = False) -> Path:
-    """ONE pass over the plate: motion (slow zoom + beat punches) then the soft drop flash / RGB split.
-    Falls back to the drop-only pass, then to the untouched plate, on any error."""
+def scene_flash_filter(times: list[float] | None, fps: int) -> str:
+    """riyio: a white scene-change flash where conversation 2 (and 3) begins (same ramp as the drop flash)."""
+    parts = [ref_flash_filter(float(t), fps) for t in (times or []) if t and float(t) > 0.3]
+    parts = [p for p in parts if p and p != "null"]
+    return ",".join(parts)
+
+
+def apply_plate_fx(silent: Path, drop_t, fps: int, plan: dict | None = None, ref_flash: bool = False,
+                   scene_flashes: list[float] | None = None) -> Path:
+    """ONE pass over the plate: motion (slow zoom + beat punches) then the soft drop flash / RGB split, plus a
+    scene-change flash into every new conversation. Falls back to the drop-only pass, then the untouched plate."""
+    sf = scene_flash_filter(scene_flashes, fps)
     if not plan or not (plan.get("zooms") or plan.get("punches") or plan.get("pushes")):
-        return apply_drop_video_fx(silent, drop_t, fps)
+        return apply_drop_video_fx(silent, drop_t, fps, sf)
     try:
         silent = Path(silent)
         w, h = _probe_wh(silent)
         vf = motion_filter(plan, w, h)
+        if sf:
+            vf += "," + sf
         if drop_t is not None:
             vf += "," + drop_video_filter(float(drop_t), fps, ref_flash)
         else:
@@ -435,7 +481,7 @@ def apply_plate_fx(silent: Path, drop_t, fps: int, plan: dict | None = None, ref
             return out
     except Exception as e:
         print(f"  plate motion fx skipped ({type(e).__name__}: {str(e)[:160]}); drop fx only", flush=True)
-    return apply_drop_video_fx(silent, drop_t, fps)
+    return apply_drop_video_fx(silent, drop_t, fps, sf)
 
 
 # ---------------------------------------------------------------- pre-drop silence + sub-bass riser

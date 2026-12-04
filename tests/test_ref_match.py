@@ -1,3 +1,4 @@
+import json
 """BiBi Nov 24 2026 "ek ek baariki dekh kr vasa kr": Skywalker tuned to the values measured on ref1 / ref2, Gemini
 plans the dialogue edit (scenes, punch line, montage, caption accents / reveals), savage hook bar line, and ONE switch
 (SKY_DIALOGUE_EDIT=1) for dialogue-first edits with a song-only fallback."""
@@ -94,25 +95,40 @@ def test_bed_level_solved_like_refs(tmp_path, monkeypatch):
 
 
 # ------------------------------------------------------------------ captions measured on the refs
-def test_caption_fonts_are_static_bold():
+def test_caption_fonts_are_riyio_typography_fonts():
     from PIL import ImageFont
-    for f in (DC.FONT_SANS, DC.FONT_SERIF):
-        assert f.exists() and (ROOT / "fonts" / f"OFL-{f.stem.split('-')[0]}.txt").exists()
+    import caption_rotation as CR
+    assert len(CR.ROTATION) == 15 and "R00" not in CR.STYLES and "R00" in CR.BANNED_STYLES
+    fams = set()
+    for sid in CR.ROTATION:
+        f = CR.FONTS[CR.STYLES[sid]["font"]]
+        assert f.exists() and "playfair" not in f.name.lower()
         ImageFont.truetype(str(f), 40)
-    assert DC.SANS_NAME == "Playfair Display" and DC.SERIF_NAME == "Playfair Display"   # approved v2 riyio glow
-    assert 80 <= DC.SIZE_TALK <= 96 and 95 <= DC.SIZE_DRAMA <= 112                      # v2: slightly bigger
+        fams.add(CR.STYLES[sid]["font"])
+    assert len(fams) >= 10                                    # real typography, not one font recoloured
+    assert len({CR.STYLES[s]["look"] for s in CR.ROTATION}) == 15
+    assert 80 <= DC.SIZE_TALK <= 96 and 95 <= DC.SIZE_DRAMA <= 112
 
 
-def test_typewriter_and_outline_lines(tmp_path):
+def test_style_rotation_never_repeats_inside_a_cycle(tmp_path):
+    import caption_rotation as CR
+    st, seen = {"cycle": [], "history": []}, []
+    for i in range(15):
+        sid = CR.next_style_id("", st, f"v{i}")
+        assert sid not in seen
+        seen.append(sid)
+        st = CR.advance(st, sid)
+    for i, sid in enumerate(seen):
+        (tmp_path / f"r{i}.json").write_text(json.dumps({"at": f"2026-12-0{1 + i // 10}T{i % 10:02d}:00", "typo_style": sid}))
+    rebuilt = CR.state_from_results(tmp_path)
+    assert rebuilt["history"][-15:] == seen[-15:] or set(rebuilt["history"]) == set(seen)
+
+
+def test_typography_lines_inside_picture(tmp_path):
     words = [{"t0": 0.2 + i * 0.3, "t1": 0.45 + i * 0.3, "word": w, "src_start": 10 + i * 0.3}
              for i, w in enumerate("You have a lot of money. Winter came.".split())]
     res = DC.build(words, 4.0, LAY, None, tmp_path / "c.ass")
-    txt = (tmp_path / "c.ass").read_text()
-    serif = [ln for ln in txt.splitlines() if ",RefSerif," in ln]
-    sans = [ln for ln in txt.splitlines() if ",RefSans," in ln]
-    assert serif and sans
-    assert max(ln.count(r"\t(") for ln in serif) >= len("WINTER")             # typed letter by letter
-    assert r"\1a&HFF&\bord2" in txt                                              # outline-only impact word
+    assert res and "Playfair" not in (tmp_path / "c.ass").read_text()
     assert all(0 <= b["box"][0] and b["box"][0] + b["box"][2] <= 1080 for b in res["boxes"])   # inside the picture
 
 
