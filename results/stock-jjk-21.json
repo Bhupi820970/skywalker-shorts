@@ -1,373 +1,95 @@
 {
   "id": "stock-jjk-21",
-  "status": "retry_queued",
-  "detail": "all 4 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 9.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-  "at": "2026-12-04 00:54 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47174091522",
+  "status": "failed",
+  "detail": "no usable official source left; next backup takes the slot: download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+  "at": "2026-12-04 20:04 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47346623640",
   "slot": null,
-  "title": "Okarun was never ready for this | Dandadan | #edit",
-  "hook": "Okarun was never ready for this",
-  "description": "Okarun was never ready for this. From official Dandadan clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #dandadan",
+  "title": "One touch changed his life | Undead Unluck | #edit",
+  "hook": "One touch changed his life",
+  "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
   "tags": [
-    "dandadan",
+    "undeadunluck",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "okarun"
+    "andy"
   ],
   "queue_meta": null,
   "gemini_meta": false,
   "hook_source": null,
   "hook_style": null,
   "title_candidates": null,
-  "gemini_calls": [
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 31.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 20.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 16.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 27.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 35.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 13.6,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key6",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key6",
-      "err": "HTTP 503"
-    }
-  ],
+  "gemini_calls": [],
   "backup_item": "backup-jjk",
   "stock": true,
   "stock_topic": "backup-jjk",
   "spare": true,
-  "words": "DAN DA DAN",
+  "words": "UNDEAD UNLUCK",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "jujutsukaisen",
       "from_words": "JUJUTSU KAISEN",
-      "to": "kgf",
-      "to_words": "KGF CHAPTER 2",
+      "to": "thebatman",
+      "to_words": "THE BATMAN",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: jjk_scene5_h264.mp4"
     },
     {
-      "from": "kgf",
-      "from_words": "KGF CHAPTER 2",
-      "to": "agneepathvijay",
-      "to_words": "AGNEEPATH",
-      "reason": "download failed: no official scene clips for this topic"
+      "from": "thebatman",
+      "from_words": "THE BATMAN",
+      "to": "fightclub",
+      "to_words": "FIGHT CLUB",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thebatman_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "agneepathvijay",
-      "from_words": "AGNEEPATH",
-      "to": "dandadan",
-      "to_words": "DAN DA DAN",
-      "reason": "pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+      "from": "fightclub",
+      "from_words": "FIGHT CLUB",
+      "to": "sakamotodays",
+      "to_words": "SAKAMOTO DAYS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: fightclub_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "sakamotodays",
+      "from_words": "SAKAMOTO DAYS",
+      "to": "kgfchapter1",
+      "to_words": "KGF CHAPTER 1",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: sakamotodays_scene2_h264.mp4, sakamotodays_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "kgfchapter1",
+      "from_words": "KGF CHAPTER 1",
+      "to": "dhoom3",
+      "to_words": "DHOOM 3",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: kgfchapter1_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "dhoom3",
+      "from_words": "DHOOM 3",
+      "to": "kantarashiva",
+      "to_words": "KANTARA",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dhoom3_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "kantarashiva",
+      "from_words": "KANTARA",
+      "to": "thematrixneo",
+      "to_words": "THE MATRIX",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thematrixneo",
+      "from_words": "THE MATRIX",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "agneepathvijay",
-  "swapped_to": "dandadan",
-  "auto_retries": 0,
+  "swapped_from": "thematrixneo",
+  "swapped_to": "undeadunluck",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -381,7 +103,7 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: no official scene clips for this topic",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thebatman_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -389,31 +111,60 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene2_h264.mp4",
-      "music": "pr_funkabnormalslowed.mp3",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: fightclub_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 9.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan_scene5_h264.mp4",
-      "music": "pr_funkabnormalslowed.mp3",
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: sakamotodays_scene2_h264.mp4, sakamotodays_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: kgfchapter1_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dhoom3_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 9.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-  "source_attempts": [
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 00:31 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 1.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 9.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 00:54 IST"
-    }
-  ]
+  "last_error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+  "source_unrecoverable": true
 }
