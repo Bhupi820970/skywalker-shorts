@@ -722,6 +722,10 @@ def run_pipeline(src, out, qa_json, work, *, relax=False, alt_scenes=False, excl
         cmd += ["--exclude-music", ",".join(excl_all)]
     if music_salt:
         cmd += ["--music-salt", music_salt]
+    if item.get("dialogue_edit") or item.get("no_stabilize"):
+        # Dialogue edits use official, already-steady film scenes: vidstab only adds a 3-4px translation that
+        # fails QA no_crop on dark footage (demo-v20 runs 47359901886 / 47370333627) and costs ~1 min per scene.
+        cmd += ["--no-stabilize"]
     # Owner rule: no dialogue anywhere; every format is song-only.
     mode = "music_only"
     item["edit_mode"] = mode
