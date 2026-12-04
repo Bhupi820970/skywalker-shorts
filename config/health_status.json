@@ -1,26 +1,28 @@
 {
-  "at": "2026-12-04 11:09 IST",
-  "slots_checked": 8,
+  "at": "2026-12-04 13:38 IST",
+  "slots_checked": 9,
   "ready": [],
   "short": [
-    "2026-12-04T11:30:00+05:30",
     "2026-12-04T13:30:00+05:30",
     "2026-12-04T16:00:00+05:30",
     "2026-12-04T18:30:00+05:30",
     "2026-12-04T20:30:00+05:30",
     "2026-12-04T22:30:00+05:30",
     "2026-12-05T06:30:00+05:30",
-    "2026-12-05T09:00:00+05:30"
+    "2026-12-05T09:00:00+05:30",
+    "2026-12-05T11:30:00+05:30",
+    "2026-12-05T13:30:00+05:30"
   ],
   "need_render": [
-    "20261204-1130-dandadanevil",
     "20261204-1330-kgfchapter1",
     "20261204-1600-bajiraomastani",
     "20261204-1830-dhoom3",
     "20261204-2030-arcane2",
     "20261204-2230-violetevergarden",
     "20261205-0630-weatheringwithyou",
-    "20261205-0900-leomovie"
+    "20261205-0900-leomovie",
+    "20261205-1130-godofwar",
+    "20261205-1330-haikyuudumpster"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -186,7 +188,7 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 0,
-  "stock_pending": 3,
+  "stock_pending": 2,
   "stock_used": 57,
   "stock_target": 30,
   "stock_need_refill": true,
@@ -198,6 +200,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "9 slot(s) in the next 24h without a finished video"
   ]
 }
