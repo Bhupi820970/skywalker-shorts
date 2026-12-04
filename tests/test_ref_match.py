@@ -98,7 +98,11 @@ def test_bed_level_solved_like_refs(tmp_path, monkeypatch):
 def test_caption_fonts_are_riyio_typography_fonts():
     from PIL import ImageFont
     import caption_rotation as CR
-    assert len(CR.ROTATION) == 15 and "R00" not in CR.STYLES and "R00" in CR.BANNED_STYLES
+    assert len(CR.ROTATION) == 11 and "R00" not in CR.STYLES and "R00" in CR.BANNED_STYLES
+    # BiBi Dec 4: red word pills, white comic bubble and every box-behind-text look never ship
+    assert {"P06", "P13", "P11", "P15"} <= CR.BANNED_STYLES and not {"pill", "comic", "marker", "bar"} & {
+        CR.STYLES[s]["look"] for s in CR.ROTATION}
+    assert all(x in CR.ROTATION for v in CR.BY_MOOD.values() for x in v)
     fams = set()
     for sid in CR.ROTATION:
         f = CR.FONTS[CR.STYLES[sid]["font"]]
@@ -106,14 +110,14 @@ def test_caption_fonts_are_riyio_typography_fonts():
         ImageFont.truetype(str(f), 40)
         fams.add(CR.STYLES[sid]["font"])
     assert len(fams) >= 10                                    # real typography, not one font recoloured
-    assert len({CR.STYLES[s]["look"] for s in CR.ROTATION}) == 15
+    assert len({CR.STYLES[s]["look"] for s in CR.ROTATION}) == len(CR.ROTATION)
     assert 80 <= DC.SIZE_TALK <= 96 and 95 <= DC.SIZE_DRAMA <= 112
 
 
 def test_style_rotation_never_repeats_inside_a_cycle(tmp_path):
     import caption_rotation as CR
     st, seen = {"cycle": [], "history": []}, []
-    for i in range(15):
+    for i in range(len(CR.ROTATION)):
         sid = CR.next_style_id("", st, f"v{i}")
         assert sid not in seen
         seen.append(sid)
@@ -121,7 +125,7 @@ def test_style_rotation_never_repeats_inside_a_cycle(tmp_path):
     for i, sid in enumerate(seen):
         (tmp_path / f"r{i}.json").write_text(json.dumps({"at": f"2026-12-0{1 + i // 10}T{i % 10:02d}:00", "typo_style": sid}))
     rebuilt = CR.state_from_results(tmp_path)
-    assert rebuilt["history"][-15:] == seen[-15:] or set(rebuilt["history"]) == set(seen)
+    assert rebuilt["history"][-len(seen):] == seen or set(rebuilt["history"]) == set(seen)
 
 
 def test_typography_lines_inside_picture(tmp_path):

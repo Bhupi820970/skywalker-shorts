@@ -71,10 +71,10 @@ for _p in CP.PATTERNS:
 # fitting styles per Gemini mood; the run rotates inside the list (all 15 styles P01-P15 are used, never R00)
 BY_MOOD = {
     "dark_hype": ["P10", "P08", "P14"],
-    "cold_sigma": ["P01", "P09", "P06"],
-    "epic_cinematic": ["P04", "P12", "P07", "P11"],
-    "emotional_romance": ["P03", "P15", "P13"],
-    "hype": ["P05", "P02", "P11", "P06"],
+    "cold_sigma": ["P01", "P09", "P02"],
+    "epic_cinematic": ["P04", "P12", "P07"],
+    "emotional_romance": ["P03", "P09", "P04"],
+    "hype": ["P05", "P02", "P10", "P01"],
 }
 
 
@@ -87,8 +87,10 @@ BY_MOOD = {
 # CAPTION_STYLE=<id> still forces one style (debug only).
 # BiBi Dec 4 14:3x (t611u): "Isko hata ye na aana chaye" -> R00 (serif glow) must NEVER be picked again. Its definition
 # stays only so old plans still load; nothing can select it (rotation, mood lists, old history, CAPTION_STYLE force).
-BANNED_STYLES = frozenset({"R00"})
-ROTATION = [p["id"] for p in CP.PATTERNS if p["id"] not in BANNED_STYLES]     # P01-P15 = 15 styles
+# BiBi Dec 4 16:05 (t95u): word pills (red box) and the white comic bubble "chutiya lagta hai" -> never again.
+# Highlighter + subtitle bar also paint a box behind the words (Skywalker rule: nothing behind captions) -> out too.
+BANNED_STYLES = frozenset({"R00", "P06", "P13", "P11", "P15"})
+ROTATION = [p["id"] for p in CP.PATTERNS if p["id"] not in BANNED_STYLES]     # 11 styles (P06/P11/P13/P15 banned)
 USED_STYLES = Path(__file__).resolve().parent / "config" / "used_caption_styles.json"
 USED_STYLES_KEEP = 200
 
