@@ -1,0 +1,1562 @@
+{
+  "id": "demo-v22-darkknight",
+  "status": "retry_queued",
+  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-12-04 23:21 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47387363243",
+  "slot": null,
+  "title": "Joker plays mind games | The Dark Knight | #edit",
+  "hook": "Joker plays mind games",
+  "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+  "tags": [
+    "thedarkknight",
+    "joker",
+    "batman",
+    "edit",
+    "shorts",
+    "test"
+  ],
+  "queue_meta": {
+    "hook": "Joker plays mind games",
+    "title": "Joker plays mind games | The Dark Knight | #edit",
+    "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+    "tags": [
+      "thedarkknight",
+      "joker",
+      "batman",
+      "edit",
+      "shorts",
+      "test"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "THE DARK KNIGHT",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/test-renders",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/test-renders/test-demo-v22-darkknight.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 31.18,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/darkknight_scene1_h264.mp4",
+  "music": "pr_montagemxuechinesefunkphonkdjvgk10hex.mp3",
+  "music_credit": "Song: Phonk Time - MONTAGEM XUE (Chinese Funk + Phonk) DJ VGK1, 0hex\nOfficial link: https://www.youtube.com/watch?v=yqFfDbaVf8g",
+  "description_final": "DEMO (not published). Riyio-style Skywalker edit test.\n\nMusic:\nSong: Phonk Time - MONTAGEM XUE (Chinese Funk + Phonk) DJ VGK1, 0hex\nOfficial link: https://www.youtube.com/watch?v=yqFfDbaVf8g",
+  "no_publish": true,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/test-renders/test-demo-v22-darkknight-cover.jpg",
+  "typo_style": "P09",
+  "caption_style": "P09",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "layout": {
+    "bar_y": 700,
+    "bar_h": 0,
+    "plate_y": 700,
+    "video_y": 700,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 518,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 31.18,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.74,
+        "box": [
+          43,
+          875,
+          273,
+          184
+        ],
+        "zone": "left",
+        "text": "victim gets",
+        "faces": [
+          [
+            439,
+            794,
+            321,
+            347
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 0.74,
+        "t1": 1.0,
+        "box": [
+          204,
+          924,
+          106,
+          85
+        ],
+        "zone": "left",
+        "text": "all",
+        "faces": [
+          [
+            439,
+            794,
+            321,
+            347
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 1.0,
+        "t1": 1.98,
+        "box": [
+          46,
+          903,
+          264,
+          127
+        ],
+        "zone": "left",
+        "text": "fuzzy",
+        "faces": [
+          [
+            439,
+            794,
+            321,
+            347
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 1.98,
+        "t1": 2.42,
+        "box": [
+          155,
+          750,
+          293,
+          107
+        ],
+        "zone": "left",
+        "text": "he can't",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 2.42,
+        "t1": 2.78,
+        "box": [
+          165,
+          750,
+          273,
+          106
+        ],
+        "zone": "left",
+        "text": "feel the",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 2.78,
+        "t1": 3.413,
+        "box": [
+          181,
+          748,
+          240,
+          111
+        ],
+        "zone": "left",
+        "text": "neck",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 3.413,
+        "t1": 3.893,
+        "box": [
+          100,
+          750,
+          404,
+          107
+        ],
+        "zone": "left",
+        "text": "you wanted",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 3.893,
+        "t1": 4.613,
+        "box": [
+          243,
+          761,
+          117,
+          84
+        ],
+        "zone": "left",
+        "text": "me",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 4.613,
+        "t1": 4.873,
+        "box": [
+          289,
+          898,
+          206,
+          88
+        ],
+        "zone": "left",
+        "text": "and you",
+        "faces": [
+          [
+            589,
+            772,
+            235,
+            341
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 4.873,
+        "t1": 5.233,
+        "box": [
+          215,
+          886,
+          280,
+          112
+        ],
+        "zone": "left",
+        "text": "didn't",
+        "faces": [
+          [
+            589,
+            772,
+            235,
+            341
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 5.233,
+        "t1": 6.213,
+        "box": [
+          85,
+          885,
+          410,
+          114
+        ],
+        "zone": "left",
+        "text": "disappoint",
+        "faces": [
+          [
+            589,
+            772,
+            235,
+            341
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 7.147,
+        "t1": 7.587,
+        "box": [
+          175,
+          914,
+          238,
+          106
+        ],
+        "zone": "left",
+        "text": "you let",
+        "faces": [
+          [
+            520,
+            770,
+            266,
+            394
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 7.587,
+        "t1": 8.347,
+        "box": [
+          108,
+          875,
+          305,
+          183
+        ],
+        "zone": "left",
+        "text": "five people",
+        "faces": [
+          [
+            520,
+            770,
+            266,
+            394
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 8.347,
+        "t1": 9.213,
+        "box": [
+          239,
+          911,
+          174,
+          112
+        ],
+        "zone": "left",
+        "text": "die",
+        "faces": [
+          [
+            520,
+            770,
+            266,
+            394
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 9.213,
+        "t1": 10.333,
+        "box": [
+          179,
+          926,
+          222,
+          88
+        ],
+        "zone": "left",
+        "text": "then you",
+        "faces": [
+          [
+            517,
+            786,
+            289,
+            369
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 10.333,
+        "t1": 10.853,
+        "box": [
+          135,
+          917,
+          266,
+          106
+        ],
+        "zone": "left",
+        "text": "let them",
+        "faces": [
+          [
+            517,
+            786,
+            289,
+            369
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 10.853,
+        "t1": 11.513,
+        "box": [
+          89,
+          916,
+          312,
+          107
+        ],
+        "zone": "left",
+        "text": "take your",
+        "faces": [
+          [
+            517,
+            786,
+            289,
+            369
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 11.513,
+        "t1": 12.513,
+        "box": [
+          129,
+          907,
+          272,
+          125
+        ],
+        "zone": "left",
+        "text": "place",
+        "faces": [
+          [
+            517,
+            786,
+            289,
+            369
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 12.68,
+        "t1": 13.4,
+        "box": [
+          208,
+          898,
+          281,
+          106
+        ],
+        "zone": "left",
+        "text": "even to",
+        "faces": [
+          [
+            607,
+            773,
+            293,
+            356
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 13.4,
+        "t1": 13.58,
+        "box": [
+          267,
+          890,
+          222,
+          121
+        ],
+        "zone": "left",
+        "text": "a guy",
+        "faces": [
+          [
+            607,
+            773,
+            293,
+            356
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 13.58,
+        "t1": 13.8,
+        "box": [
+          295,
+          895,
+          194,
+          111
+        ],
+        "zone": "left",
+        "text": "like",
+        "faces": [
+          [
+            607,
+            773,
+            293,
+            356
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 13.8,
+        "t1": 14.08,
+        "box": [
+          372,
+          909,
+          117,
+          84
+        ],
+        "zone": "left",
+        "text": "me",
+        "faces": [
+          [
+            607,
+            773,
+            293,
+            356
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 14.08,
+        "t1": 14.72,
+        "box": [
+          59,
+          897,
+          430,
+          107
+        ],
+        "zone": "left",
+        "text": "that's cold",
+        "faces": [
+          [
+            607,
+            773,
+            293,
+            356
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 14.72,
+        "t1": 15.813,
+        "box": [
+          159,
+          865,
+          330,
+          171
+        ],
+        "zone": "left",
+        "text": "where's dent?",
+        "faces": [
+          [
+            607,
+            773,
+            293,
+            356
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 15.813,
+        "t1": 16.313,
+        "box": [
+          134,
+          750,
+          335,
+          106
+        ],
+        "zone": "left",
+        "text": "those mob",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 16.313,
+        "t1": 16.553,
+        "box": [
+          176,
+          747,
+          251,
+          111
+        ],
+        "zone": "left",
+        "text": "fools",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 16.553,
+        "t1": 16.893,
+        "box": [
+          146,
+          749,
+          311,
+          107
+        ],
+        "zone": "left",
+        "text": "want you",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 16.893,
+        "t1": 17.473,
+        "box": [
+          155,
+          743,
+          293,
+          120
+        ],
+        "zone": "left",
+        "text": "gone so",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 17.473,
+        "t1": 17.733,
+        "box": [
+          192,
+          759,
+          218,
+          88
+        ],
+        "zone": "left",
+        "text": "they can",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 17.733,
+        "t1": 18.133,
+        "box": [
+          149,
+          749,
+          304,
+          107
+        ],
+        "zone": "left",
+        "text": "get back",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 18.133,
+        "t1": 18.293,
+        "box": [
+          254,
+          761,
+          94,
+          84
+        ],
+        "zone": "left",
+        "text": "to",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 18.293,
+        "t1": 18.533,
+        "box": [
+          165,
+          743,
+          272,
+          121
+        ],
+        "zone": "left",
+        "text": "the way",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 18.533,
+        "t1": 18.893,
+        "box": [
+          152,
+          743,
+          298,
+          126
+        ],
+        "zone": "left",
+        "text": "things",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 18.893,
+        "t1": 19.733,
+        "box": [
+          222,
+          761,
+          158,
+          84
+        ],
+        "zone": "left",
+        "text": "were",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 20.747,
+        "t1": 21.387,
+        "box": [
+          694,
+          893,
+          137,
+          81
+        ],
+        "zone": "right",
+        "text": "but i",
+        "faces": [
+          [
+            293,
+            749,
+            287,
+            370
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 21.387,
+        "t1": 21.687,
+        "box": [
+          694,
+          880,
+          319,
+          106
+        ],
+        "zone": "right",
+        "text": "know the",
+        "faces": [
+          [
+            293,
+            749,
+            287,
+            370
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 21.687,
+        "t1": 22.507,
+        "box": [
+          694,
+          877,
+          246,
+          112
+        ],
+        "zone": "right",
+        "text": "truth",
+        "faces": [
+          [
+            293,
+            749,
+            287,
+            370
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 22.647,
+        "t1": 23.007,
+        "box": [
+          671,
+          775,
+          366,
+          106
+        ],
+        "zone": "right",
+        "text": "there's no",
+        "faces": [
+          [
+            328,
+            773,
+            302,
+            368
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 23.007,
+        "t1": 23.227,
+        "box": [
+          750,
+          765,
+          276,
+          126
+        ],
+        "zone": "right",
+        "text": "going",
+        "faces": [
+          [
+            328,
+            773,
+            302,
+            368
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 23.227,
+        "t1": 24.047,
+        "box": [
+          750,
+          772,
+          240,
+          112
+        ],
+        "zone": "right",
+        "text": "back",
+        "faces": [
+          [
+            328,
+            773,
+            302,
+            368
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 24.047,
+        "t1": 24.707,
+        "box": [
+          674,
+          743,
+          363,
+          199
+        ],
+        "zone": "right",
+        "text": "you've changed",
+        "faces": [
+          [
+            318,
+            757,
+            305,
+            382
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 24.707,
+        "t1": 25.647,
+        "box": [
+          739,
+          779,
+          298,
+          126
+        ],
+        "zone": "right",
+        "text": "things",
+        "faces": [
+          [
+            318,
+            757,
+            305,
+            382
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 25.647,
+        "t1": 25.947,
+        "box": [
+          187,
+          759,
+          229,
+          88
+        ],
+        "zone": "left",
+        "text": "then why",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 25.947,
+        "t1": 26.167,
+        "box": [
+          210,
+          759,
+          182,
+          88
+        ],
+        "zone": "left",
+        "text": "do you",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 26.167,
+        "t1": 26.317,
+        "box": [
+          181,
+          747,
+          240,
+          112
+        ],
+        "zone": "left",
+        "text": "want",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 26.287,
+        "t1": 26.587,
+        "box": [
+          191,
+          750,
+          220,
+          106
+        ],
+        "zone": "left",
+        "text": "to kill",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 26.587,
+        "t1": 27.28,
+        "box": [
+          231,
+          761,
+          140,
+          84
+        ],
+        "zone": "left",
+        "text": "me?",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 27.28,
+        "t1": 27.84,
+        "box": [
+          199,
+          972,
+          263,
+          107
+        ],
+        "zone": "left",
+        "text": "i don't",
+        "faces": [
+          [
+            569,
+            853,
+            267,
+            346
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 27.84,
+        "t1": 28.06,
+        "box": [
+          183,
+          972,
+          279,
+          107
+        ],
+        "zone": "left",
+        "text": "want to",
+        "faces": [
+          [
+            569,
+            853,
+            267,
+            346
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 28.06,
+        "t1": 28.38,
+        "box": [
+          287,
+          970,
+          175,
+          111
+        ],
+        "zone": "left",
+        "text": "kill",
+        "faces": [
+          [
+            569,
+            853,
+            267,
+            346
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 28.38,
+        "t1": 29.24,
+        "box": [
+          307,
+          979,
+          155,
+          93
+        ],
+        "zone": "left",
+        "text": "you?",
+        "faces": [
+          [
+            569,
+            853,
+            267,
+            346
+          ]
+        ],
+        "style": "P09"
+      },
+      {
+        "t0": 29.28,
+        "t1": 29.84,
+        "box": [
+          163,
+          763,
+          278,
+          81
+        ],
+        "zone": "left",
+        "text": "what would",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 29.84,
+        "t1": 30.1,
+        "box": [
+          242,
+          763,
+          120,
+          81
+        ],
+        "zone": "left",
+        "text": "i do",
+        "faces": [],
+        "style": "P09"
+      },
+      {
+        "t0": 30.1,
+        "t1": 30.967,
+        "box": [
+          106,
+          743,
+          392,
+          167
+        ],
+        "zone": "left",
+        "text": "without you?",
+        "faces": [],
+        "style": "P09"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 54,
+      "text": "victim gets / all / fuzzy / he can't / feel the / neck / you wanted / me / and you / didn't / disappoint / you let / five people / die / then you / let them / take your / place / even to / a guy / like / me / that's cold / where's dent? / those mob / fools / want you / gone so / they can / get back / to / the way / things / were / but i / know the / truth / there's no / going / back / you've changed / things / then why / do you / want / to kill / me? / i don't / want to / kill / you? / what would / i do / without you?",
+      "style": "P09",
+      "name": "Thin modern",
+      "font": "raleway",
+      "look": "thin",
+      "renderer": "remotion"
+    },
+    "typo_style": "P09",
+    "caption_y": 1246,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        3.04
+      ],
+      [
+        3.353,
+        4.233
+      ],
+      [
+        4.553,
+        5.773
+      ],
+      [
+        7.087,
+        8.827
+      ],
+      [
+        9.153,
+        12.073
+      ],
+      [
+        12.62,
+        19.293
+      ],
+      [
+        20.687,
+        22.067
+      ],
+      [
+        22.587,
+        23.627
+      ],
+      [
+        23.987,
+        25.247
+      ],
+      [
+        25.587,
+        26.907
+      ],
+      [
+        27.22,
+        28.8
+      ],
+      [
+        29.22,
+        30.967
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 10,
+      "src_start": 27.51,
+      "dur": 1.82
+    },
+    {
+      "id": 11,
+      "src_start": 29.13,
+      "dur": 1.46
+    },
+    {
+      "id": 14,
+      "src_start": 34.54,
+      "dur": 1.22
+    },
+    {
+      "id": 16,
+      "src_start": 40.79,
+      "dur": 2.56
+    },
+    {
+      "id": 16,
+      "src_start": 43.35,
+      "dur": 2.08
+    },
+    {
+      "id": 16,
+      "src_start": 47.24,
+      "dur": 3.48
+    },
+    {
+      "id": 16,
+      "src_start": 50.72,
+      "dur": 3.14
+    },
+    {
+      "id": 17,
+      "src_start": 53.86,
+      "dur": 4.94
+    },
+    {
+      "id": 18,
+      "src_start": 58.8,
+      "dur": 1.92
+    },
+    {
+      "id": 18,
+      "src_start": 60.72,
+      "dur": 1.4
+    },
+    {
+      "id": 18,
+      "src_start": 62.12,
+      "dur": 1.6
+    },
+    {
+      "id": 19,
+      "src_start": 65.14,
+      "dur": 1.66
+    },
+    {
+      "id": 20,
+      "src_start": 69.16,
+      "dur": 2.02
+    },
+    {
+      "id": 21,
+      "src_start": 71.18,
+      "dur": 1.88
+    },
+    {
+      "id": 31,
+      "src_start": 125.717,
+      "dur": 0.441
+    },
+    {
+      "id": 9,
+      "src_start": 25.034,
+      "dur": 0.441
+    }
+  ],
+  "qc_status": "skipped",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/darkknight_scene1_h264.mp4",
+      "music": "pr_montagemxuechinesefunkphonkdjvgk10hex.mp3",
+      "qc_status": "skipped"
+    }
+  ],
+  "last_error": "gemini QC skipped",
+  "qc_pending": true,
+  "logo_pending": false
+}
