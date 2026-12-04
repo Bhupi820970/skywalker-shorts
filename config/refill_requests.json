@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-04 21:32 IST",
+ "generated_at": "2026-12-04 22:55 IST",
  "max_clips_per_title": 4,
  "min_height": 1080,
- "deficit_videos": 16,
+ "deficit_videos": 19,
  "requests": [
   {
    "slug": "apothecarydiaries",
@@ -332,6 +332,41 @@
    "category": "game",
    "prefer_english": true,
    "known_topic": false
+  },
+  {
+   "slug": "squidgame",
+   "pillar": "anime",
+   "words": "SQUID GAME",
+   "characters": [
+    "Gi-hun",
+    "Front Man"
+   ],
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "Squid Game official clip Netflix",
+    "Squid Game season 2 clip Netflix"
+   ],
+   "official_channels": [
+    "Netflix"
+   ],
+   "links": [],
+   "hook": "Why Gi-hun went back in",
+   "title": "Why Gi-hun went back in | Squid Game | #edit",
+   "tags": [
+    "squidgame",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK",
+   "refill": true,
+   "category": "tv",
+   "prefer_english": true,
+   "known_topic": true
   }
  ]
 }
