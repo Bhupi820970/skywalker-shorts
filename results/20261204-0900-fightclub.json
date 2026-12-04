@@ -1,123 +1,110 @@
 {
   "id": "20261204-0900-fightclub",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 2 near-duplicate shot pair(s) in the output",
-  "at": "2026-12-04 10:13 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47260523596",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok",
+  "at": "2026-12-04 14:02 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47295060777",
   "slot": "2026-12-04T09:00:00+05:30",
-  "title": "Why Tyler Durden became an icon | Tyler Durden speech | #edit",
-  "hook": "Why Tyler Durden became an icon",
-  "description": "Why Tyler Durden became an icon. From official Fight Club clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fightclub #tylerdurden #bradpitt",
+  "title": "The moment the Narrator lost his grip on reality #fightclub #edwardnorton #movieedit",
+  "hook": "Everything Is A Copy",
+  "description": "Everything Is A Copy. The Narrator descends into severe insomnia as his perception of reality slowly turns into a blurred copy of a copy. From the official Fight Club trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#fightclub #edwardnorton #movieedit #shorts #edit",
   "tags": [
     "fightclub",
+    "edwardnorton",
+    "movieedit",
     "tylerdurden",
     "bradpitt",
     "hollywood",
     "cinematic",
-    "movieedit",
     "sigma"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Why Tyler Durden became an icon",
+    "title": "Why Tyler Durden became an icon | Tyler Durden speech | #edit",
+    "description": "Why Tyler Durden became an icon. From official Fight Club clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fightclub #tylerdurden #bradpitt",
+    "tags": [
+      "fightclub",
+      "tylerdurden",
+      "bradpitt",
+      "hollywood",
+      "cinematic",
+      "movieedit",
+      "sigma"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Savage Flat Statement",
+  "title_candidates": [
+    {
+      "title": "The moment the Narrator lost his grip on reality",
+      "click_score": 94.0
+    },
+    {
+      "title": "Why the Narrator could not escape his own mind",
+      "click_score": 91.0
+    },
+    {
+      "title": "Nobody suspected Edward Norton was this broken",
+      "click_score": 89.0
+    },
+    {
+      "title": "The exact moment the Narrator surrendered to insomnia",
+      "click_score": 88.0
+    },
+    {
+      "title": "Fight Club predicted modern isolation perfectly",
+      "click_score": 85.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 38.7,
+      "s": 5.7,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "key": "key1",
+      "s": 5.9,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key6",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
       "key": "key1",
-      "s": 1.6,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 2.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 1.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 8.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 2.0,
+      "s": 3.6,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 4.7,
+      "s": 14.4,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 7.5,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 8.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 12.8,
       "ok": true
     }
   ],
@@ -130,29 +117,706 @@
   "title_swaps": null,
   "swapped_from": null,
   "swapped_to": null,
-  "auto_retries": 0,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 2 near-duplicate shot pair(s) in the output",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene2_h264.mp4",
-      "music": "pr_montagemredeno.mp3",
-      "qc_status": null
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene3_h264.mp4",
+      "music": "pr_xy0zyu6tgeq.mp3",
+      "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 2 near-duplicate shot pair(s) in the output",
-  "source_attempts": [
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261204-0900-fightclub",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261204-0900-fightclub/render-20261204-0900-fightclub.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 17.724,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene3_h264.mp4",
+  "music": "pr_xy0zyu6tgeq.mp3",
+  "music_credit": "Song: Zericxxn - Raya (Slowed)\nOfficial link: https://www.youtube.com/watch?v=xY0ZyU6TGeQ",
+  "description_final": "Everything Is A Copy. The Narrator descends into severe insomnia as his perception of reality slowly turns into a blurred copy of a copy. From the official Fight Club trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#fightclub #edwardnorton #movieedit #shorts #edit\n\nMusic:\nSong: Zericxxn - Raya (Slowed)\nOfficial link: https://www.youtube.com/watch?v=xY0ZyU6TGeQ",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261204-0900-fightclub/render-20261204-0900-fightclub-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 23.033008,
+      "audio": true
+    },
+    "lufs": -11.5,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 17.57,
+      "act1_frac": 0.765,
+      "act1_voice_dbfs": -22.5,
+      "bed_under_voice_dbfs": -34.7,
+      "voice_over_bed_db": 12.2,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -8.6,
+      "speech_segments": 7,
+      "bed_gain_db": -25.9
+    },
+    "subtitle_cues": 34,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 47
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 17.724,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.2,
+        "box": [
+          43,
+          732,
+          642,
+          91
+        ],
+        "zone": "left",
+        "text": "I'D LIKE TO SAY A",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.2,
+        "t1": 1.8,
+        "box": [
+          43,
+          732,
+          795,
+          91
+        ],
+        "zone": "left",
+        "text": "FEW WORDS TO MARK",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 1.8,
+        "t1": 2.713,
+        "box": [
+          80,
+          732,
+          568,
+          91
+        ],
+        "zone": "left",
+        "text": "THE OCCASION",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 2.713,
+        "t1": 4.047,
+        "box": [
+          43,
+          732,
+          798,
+          91
+        ],
+        "zone": "left",
+        "text": "IT WORKS BOTH WAYS",
+        "faces": [],
+        "style": "RefSans"
+      },
+      {
+        "t0": 4.047,
+        "t1": 5.713,
+        "box": [
+          688,
+          765,
+          349,
+          49
+        ],
+        "zone": "right",
+        "text": "BOB HAD PITCHED IT",
+        "faces": [
+          [
+            321,
+            716,
+            336,
+            490
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 5.713,
+        "t1": 6.913,
+        "box": [
+          209,
+          878,
+          634,
+          91
+        ],
+        "zone": "right",
+        "text": "THE BIG MOOSEY",
+        "faces": [
+          [
+            181,
+            912,
+            20,
+            23
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 6.913,
+        "t1": 7.553,
+        "box": [
+          209,
+          878,
+          630,
+          91
+        ],
+        "zone": "right",
+        "text": "SLOBBERING ALL",
+        "faces": [
+          [
+            181,
+            912,
+            20,
+            23
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 7.553,
+        "t1": 8.447,
+        "box": [
+          209,
+          878,
+          355,
+          91
+        ],
+        "zone": "right",
+        "text": "OVER ME",
+        "faces": [
+          [
+            181,
+            912,
+            20,
+            23
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 8.447,
+        "t1": 10.287,
+        "box": [
+          43,
+          716,
+          399,
+          53
+        ],
+        "zone": "left",
+        "text": "MEN IS WHAT WE ARE",
+        "faces": [
+          [
+            462,
+            685,
+            292,
+            385
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 10.287,
+        "t1": 11.0,
+        "box": [
+          84,
+          699,
+          261,
+          91
+        ],
+        "zone": "left",
+        "text": "EIGHT",
+        "faces": [
+          [
+            462,
+            685,
+            292,
+            385
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 11.0,
+        "t1": 11.55,
+        "box": [
+          505,
+          873,
+          532,
+          91
+        ],
+        "zone": "right",
+        "text": "LET ME START",
+        "faces": [
+          [
+            305,
+            807,
+            168,
+            224
+          ],
+          [
+            122,
+            844,
+            74,
+            97
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 11.55,
+        "t1": 12.313,
+        "box": [
+          540,
+          874,
+          337,
+          89
+        ],
+        "zone": "right",
+        "text": "EARLIER",
+        "faces": [
+          [
+            305,
+            807,
+            168,
+            224
+          ],
+          [
+            122,
+            844,
+            74,
+            97
+          ]
+        ],
+        "style": "RefSans"
+      },
+      {
+        "t0": 12.313,
+        "t1": 12.893,
+        "box": [
+          666,
+          794,
+          371,
+          89
+        ],
+        "zone": "right",
+        "text": "INSOMNIA",
+        "faces": [
+          [
+            438,
+            796,
+            203,
+            289
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 12.893,
+        "t1": 14.146,
+        "box": [
+          709,
+          809,
+          328,
+          58
+        ],
+        "zone": "right",
+        "text": "NOTHING'S REAL",
+        "faces": [
+          [
+            438,
+            796,
+            203,
+            289
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 14.146,
+        "t1": 14.886,
+        "box": [
+          43,
+          792,
+          569,
+          89
+        ],
+        "zone": "between",
+        "text": "EVERYTHING'S A",
+        "faces": [
+          [
+            658,
+            858,
+            34,
+            51
+          ],
+          [
+            680,
+            902,
+            25,
+            32
+          ],
+          [
+            978,
+            961,
+            19,
+            24
+          ],
+          [
+            518,
+            898,
+            15,
+            20
+          ],
+          [
+            172,
+            887,
+            24,
+            31
+          ],
+          [
+            47,
+            890,
+            14,
+            17
+          ],
+          [
+            745,
+            874,
+            20,
+            26
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 14.886,
+        "t1": 16.866,
+        "box": [
+          48,
+          798,
+          558,
+          76
+        ],
+        "zone": "between",
+        "text": "COPY OF A COPY OF",
+        "faces": [
+          [
+            658,
+            858,
+            34,
+            51
+          ],
+          [
+            680,
+            902,
+            25,
+            32
+          ],
+          [
+            978,
+            961,
+            19,
+            24
+          ],
+          [
+            518,
+            898,
+            15,
+            20
+          ],
+          [
+            172,
+            887,
+            24,
+            31
+          ],
+          [
+            47,
+            890,
+            14,
+            17
+          ],
+          [
+            745,
+            874,
+            20,
+            26
+          ]
+        ],
+        "style": "RefSerif"
+      },
+      {
+        "t0": 16.866,
+        "t1": 17.566,
+        "box": [
+          165,
+          786,
+          325,
+          100
+        ],
+        "zone": "between",
+        "text": "A COPY",
+        "faces": [
+          [
+            658,
+            858,
+            34,
+            51
+          ],
+          [
+            680,
+            902,
+            25,
+            32
+          ],
+          [
+            978,
+            961,
+            19,
+            24
+          ],
+          [
+            518,
+            898,
+            15,
+            20
+          ],
+          [
+            172,
+            887,
+            24,
+            31
+          ],
+          [
+            47,
+            890,
+            14,
+            17
+          ],
+          [
+            745,
+            874,
+            20,
+            26
+          ]
+        ],
+        "style": "RefSerif"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 17,
+      "text": "I'D LIKE TO SAY A / FEW WORDS TO MARK / THE OCCASION / IT WORKS BOTH WAYS / BOB HAD PITCHED IT / THE BIG MOOSEY / SLOBBERING ALL / OVER ME / MEN IS WHAT WE ARE / EIGHT / LET ME START / EARLIER / INSOMNIA / NOTHING'S REAL / EVERYTHING'S A / COPY OF A COPY OF / A COPY",
+      "style": "riyio ref glow (Playfair)"
+    },
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        2.34
+      ],
+      [
+        2.533,
+        3.673
+      ],
+      [
+        3.987,
+        5.347
+      ],
+      [
+        5.653,
+        8.266
+      ],
+      [
+        8.387,
+        11.93
+      ],
+      [
+        12.133,
+        13.753
+      ],
+      [
+        14.086,
+        17.366
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 800], 'plate': [1080, 450], 'letterbox_rows_black': False, 'frame_corr_median': 0.981, 'edge_corr_median': 0.987, 'shift_px_median': 1.73, 'pairs': 6}",
-      "at": "2026-12-04 09:36 IST"
+      "id": 2,
+      "src_start": 11.06,
+      "dur": 2.56,
+      "gemini_score": 9.8,
+      "reason": "gemini score 9.8"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): auto_qc: 2 near-duplicate shot pair(s) in the output",
-      "at": "2026-12-04 10:13 IST"
+      "id": 5,
+      "src_start": 31.92,
+      "dur": 1.36,
+      "gemini_score": 8.1,
+      "reason": "gemini score 8.1"
+    },
+    {
+      "id": 17,
+      "src_start": 70.6,
+      "dur": 1.7,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 19,
+      "src_start": 76.64,
+      "dur": 2.74,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 20,
+      "src_start": 84.4,
+      "dur": 2.754,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 26101,
+      "src_start": 111.63,
+      "dur": 1.15,
+      "gemini_score": 7.6,
+      "reason": "gemini score 7.6"
+    },
+    {
+      "id": 29,
+      "src_start": 118.9,
+      "dur": 1.84,
+      "gemini_score": 8.7,
+      "reason": "gemini score 8.7"
+    },
+    {
+      "id": 30,
+      "src_start": 124.06,
+      "dur": 3.62,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 1001,
+      "src_start": 5.936,
+      "dur": 0.627,
+      "gemini_score": 8.8,
+      "reason": "gemini score 8.8"
+    },
+    {
+      "id": 13,
+      "src_start": 53.068,
+      "dur": 0.604,
+      "gemini_score": 7.2,
+      "reason": "gemini score 7.2"
+    },
+    {
+      "id": 15,
+      "src_start": 60.709,
+      "dur": 0.604,
+      "gemini_score": 6.8,
+      "reason": "gemini score 6.8"
+    },
+    {
+      "id": 4,
+      "src_start": 16.74,
+      "dur": 0.627,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 37,
+      "src_start": 163.603,
+      "dur": 0.604,
+      "gemini_score": 7.8,
+      "reason": "gemini score 7.8"
+    },
+    {
+      "id": 25,
+      "src_start": 108.307,
+      "dur": 0.604,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 8,
+      "src_start": 40.31,
+      "dur": 0.627,
+      "gemini_score": 4.5,
+      "reason": "gemini score 4.5"
+    },
+    {
+      "id": 33,
+      "src_start": 150.507,
+      "dur": 0.604,
+      "gemini_score": 4.0,
+      "reason": "gemini score 4.0"
     }
-  ]
+  ],
+  "qc_status": "pass"
 }
