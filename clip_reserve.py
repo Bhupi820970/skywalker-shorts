@@ -55,6 +55,11 @@ def base_id(sid: str) -> str:
     return base if base.endswith(".mp4") else low
 
 
+def is_demo_video(video) -> bool:
+    """Demo / test renders never post, so they never use up a clip (Dec 4: demo-v19 locked Nightcrawler)."""
+    return str(video or "").startswith(("demo-", "test-"))
+
+
 def _now() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
@@ -176,6 +181,8 @@ class Reservations:
         if not isinstance(e, dict):
             return False
         if e.get("state") == "used":
+            if is_demo_video(e.get("video")):
+                return False
             return not (self.video and e.get("video") == self.video)
         return self._live(e, now) and e.get("owner") != self.owner
 
@@ -194,7 +201,8 @@ class Reservations:
             doc, _ = self.backend.read()
         except Exception:
             return set()
-        return {k for k, e in (doc.get("clips") or {}).items() if isinstance(e, dict) and e.get("state") == "used"}
+        return {k for k, e in (doc.get("clips") or {}).items() if isinstance(e, dict) and e.get("state") == "used"
+                and not is_demo_video(e.get("video"))}
 
     def _update(self, fn, msg: str):
         """Read-modify-write with retry on conflict. fn(doc) -> result (mutates doc; None = no write)."""
@@ -242,7 +250,7 @@ class Reservations:
 
     def confirm(self, ids, video: str) -> None:
         keep = {base_id(i) for i in ids if base_id(i)}
-        if not keep:
+        if not keep or is_demo_video(video):
             return
         now = _now().isoformat(timespec="seconds")
 
@@ -286,7 +294,7 @@ def ledger_taken(exclude_videos=(), backend=None) -> set[str]:
         if not isinstance(e, dict):
             continue
         if e.get("state") == "used":
-            if e.get("video") not in skip:
+            if e.get("video") not in skip and not is_demo_video(e.get("video")):
                 out.add(k)
         elif Reservations._live(e, now):
             out.add(k)

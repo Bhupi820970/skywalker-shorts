@@ -134,3 +134,21 @@ def test_render_item_wires_the_ledger():
     src = (ROOT / "scripts" / "render_item.py").read_text()
     assert "RESERVE.reserve(u)" in src and "_settle_reservations(r)" in src
     assert "blocked_clips(REPO, exclude_ids={iid}, reserved=True)" in src
+
+
+def test_demo_render_never_uses_up_a_clip(be):
+    """Dec 4: demo-v19 confirmed the Nightcrawler clips as used, so the next demo and the real
+    Dec 6 Nightcrawler Short could no longer get them."""
+    d = _r("run-9-demo-v19-riyio", be, video="demo-v19-riyio")
+    assert d.reserve(REL + "nightcrawler_scene2_h264.mp4")
+    d.confirm([REL + "nightcrawler_scene2_h264.mp4"], video="demo-v19-riyio")
+    d.release()
+    real = _r("run-10-real", be, video="20261206-nightcrawler")
+    assert "nightcrawler_scene2_h264.mp4" not in real.taken_ids()
+    assert real.reserve(REL + "nightcrawler_scene2_h264.mp4")
+    # an old ledger entry written by a demo is ignored too
+    doc, sha = be.read()
+    doc["clips"]["topgunmaverick_scene3_h264.mp4"] = {"state": "used", "video": "demo-v18-riyio",
+                                                      "owner": "x", "at": "2026-12-04T11:13:07+00:00"}
+    be.write(doc, sha, "t")
+    assert "topgunmaverick_scene3_h264.mp4" not in cr.ledger_taken(backend=be)
