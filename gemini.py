@@ -264,33 +264,6 @@ def _log(purpose: str, model: str, slot: str, **kw) -> None:
 
 def generate_json(prompt: str, images: list | None = None, *, purpose: str = "",
                   temperature: float = 0.6, timeout: float = 90.0) -> dict | list | None:
-    """Gemini first; if every key/model fails (429/503/budget), GitHub Models fallback (BiBi Dec 4)."""
-    out = _gemini_json(prompt, images, purpose=purpose, temperature=temperature, timeout=timeout)
-    if out is not None:
-        return out
-    return _fallback_json(prompt, images, purpose, temperature, timeout)
-
-
-def _fallback_json(prompt, images, purpose, temperature, timeout):
-    try:
-        import ghmodels
-    except Exception:
-        return None
-    if not ghmodels.available():
-        return None
-    has_video = any(str(p).lower().endswith(".mp4") for p in (images or []))
-    if has_video:
-        print(f"  gemini[{purpose}]: fallback skipped (video input needs Gemini)")
-        return None
-    print(f"  gemini[{purpose}]: no Gemini answer; trying GitHub Models fallback")
-    out = ghmodels.generate_json(prompt, images, purpose=purpose, temperature=temperature, timeout=timeout)
-    if out is not None:
-        _log(purpose, "ghmodels", "gh", ok=True)
-    return out
-
-
-def _gemini_json(prompt: str, images: list | None = None, *, purpose: str = "",
-                 temperature: float = 0.6, timeout: float = 90.0) -> dict | list | None:
     """One logical call. Returns parsed JSON or None (never raises).
 
     Budgets are per pool (main / logo / qc). One logical call is also capped
@@ -419,20 +392,6 @@ def load_trends(repo: Path) -> dict:
 
 
 def generate_text(prompt: str, *, purpose: str = "", search: bool = False, timeout: float = 90.0) -> str | None:
-    """Free-text call; GitHub Models fallback when Gemini gives nothing (no live search there)."""
-    out = _gemini_text(prompt, purpose=purpose, search=search, timeout=timeout)
-    if out:
-        return out
-    try:
-        import ghmodels
-        if ghmodels.available():
-            return ghmodels.generate_text(prompt, purpose=purpose, timeout=timeout)
-    except Exception:
-        pass
-    return None
-
-
-def _gemini_text(prompt: str, *, purpose: str = "", search: bool = False, timeout: float = 90.0) -> str | None:
     """Free-text call, optionally grounded with Google Search (used by the trends job). Never raises."""
     if not available():
         return None
