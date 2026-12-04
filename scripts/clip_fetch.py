@@ -320,7 +320,13 @@ def posted_blocked() -> set[str] | None:
 
 def release_assets() -> set[str]:
     r = run(["gh", "api", "--paginate", f"repos/{GH_REPO}/releases/tags/sources", "-q", ".assets[].name"], timeout=120)
-    return set(r.stdout.split()) if r.returncode == 0 else set()
+    if r.returncode != 0:
+        return set()
+    try:   # BiBi t115u: posted clips deleted from the release stay "taken" (name never reused, never re-fetched)
+        dead = set(json.loads((REPO / "config" / "deleted_sources.json").read_text()).get("assets") or [])
+    except Exception:
+        dead = set()
+    return set(r.stdout.split()) | dead
 
 
 def upload(p: Path) -> bool:

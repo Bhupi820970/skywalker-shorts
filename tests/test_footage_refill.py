@@ -147,3 +147,24 @@ def test_clip_pool_above_50_needs_nothing(tmp_path, monkeypatch):
     assets = {f"t{i}_scene{j}_h264.mp4" for i in range(17) for j in range(1, 4)}   # 51 fresh clips
     st = fr.build_plan(root, assets, use_gemini=False)
     assert st["fresh_clips"] == 51 and st["deficit_clips"] == 0 and st["deficit_videos"] == 0
+
+
+def test_prune_deletes_only_posted_unheld_scene_clips(tmp_path, monkeypatch):
+    import types, posted_history, clip_reserve
+    monkeypatch.setattr(posted_history, "iter_results", lambda root=None: [])
+    monkeypatch.setattr(posted_history, "index", lambda root=None, rows=None: {
+        "clip:a_scene1_h264.mp4": "v1", "clip:b_scene2_h264.mp4": "v2", "clip:c_scene1_h264.mp4": "v3"})
+    monkeypatch.setattr(posted_history, "reserved_clips", lambda rows, ready_ids=None: {"b_scene2_h264.mp4"})
+    monkeypatch.setattr(posted_history, "_ready_stock_ids", lambda root=None: set())
+    led = {"clips": {"c_scene1_h264.mp4": {"state": "used", "video": "unposted-x"}}}
+    monkeypatch.setattr(clip_reserve, "default_backend", lambda: types.SimpleNamespace(read=lambda: (led, None)))
+    assets = {"a_scene1_h264.mp4", "b_scene2_h264.mp4", "c_scene1_h264.mp4", "d_scene1_h264.mp4"}
+    assert fr.posted_deletable(tmp_path, assets) == ["a_scene1_h264.mp4"]   # b held, c in unposted video, d fresh
+    calls = []
+    import subprocess
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **k: calls.append(cmd) or types.SimpleNamespace(returncode=0, stderr=""))
+    (tmp_path / "config").mkdir(exist_ok=True)
+    assert fr.prune_posted(tmp_path, assets) == ["a_scene1_h264.mp4"]
+    assert "a_scene1_h264.mp4" not in assets and len(calls) == 1
+    import json
+    assert json.loads((tmp_path / "config" / "deleted_sources.json").read_text())["assets"] == ["a_scene1_h264.mp4"]

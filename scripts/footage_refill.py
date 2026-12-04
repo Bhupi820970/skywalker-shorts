@@ -420,6 +420,62 @@ def build_plan(root: Path, assets: set[str] | None, *, force: bool = False, max_
     return status
 
 
+DELETED_OUT = "config/deleted_sources.json"
+SCENE_RE = re.compile(r"^[a-z0-9_-]+_scene\d+_h264\.mp4$")
+
+
+def posted_deletable(root: Path, assets: set[str] | None) -> list[str]:
+    """BiBi t115u: scene clips already in a POSTED Short are dead (posted_history blocks them for every new
+    render, backup and re-render). Delete those, but never one still held by an unposted ready/queued
+    render or the live clip ledger."""
+    if not assets:
+        return []
+    import posted_history
+    rows = posted_history.iter_results(root)
+    idx = posted_history.index(root, rows)
+    posted = {k[5:] for k in idx if k.startswith("clip:")}
+    posted_videos = set(idx.values())
+    held = posted_history.reserved_clips(rows, ready_ids=posted_history._ready_stock_ids(root))
+    try:   # live reservations, and clips used by a video that has NOT posted yet, stay
+        import clip_reserve
+        doc, _ = clip_reserve.default_backend().read()
+        now = clip_reserve._now()
+        for k, e in (doc.get("clips") or {}).items():
+            if not isinstance(e, dict):
+                continue
+            if e.get("state") == "used" and e.get("video") not in posted_videos:
+                held.add(k)
+            elif e.get("state") != "used" and clip_reserve.Reservations._live(e, now):
+                held.add(k)
+    except Exception:
+        return []   # ledger unreadable: delete nothing
+    return sorted(a for a in assets & posted if a not in held and SCENE_RE.match(a))
+
+
+def prune_posted(root: Path, assets: set[str] | None, limit: int = 200) -> list[str]:
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY", "Bhupi820970/skywalker-shorts")
+    f = root / DELETED_OUT
+    try:
+        doc = json.loads(f.read_text())
+    except Exception:
+        doc = {"note": "posted scene clips deleted from the sources release (BiBi t115u); names stay taken",
+               "assets": []}
+    gone = []
+    for a in posted_deletable(root, assets)[:limit]:
+        r = subprocess.run(["gh", "release", "delete-asset", "sources", a, "-R", repo, "-y"],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode == 0 or "not found" in (r.stderr or "").lower():
+            gone.append(a)
+    if gone:
+        doc["assets"] = sorted(set(doc.get("assets") or []) | set(gone))
+        f.write_text(json.dumps(doc, indent=1) + "\n")
+        if assets is not None:
+            assets -= set(gone)
+    print(f"prune: deleted {len(gone)} posted scene clip(s) from the release")
+    return gone
+
+
 def release_assets() -> set[str] | None:
     try:
         import sourcing
@@ -435,7 +491,13 @@ def main(argv=None) -> int:
     ap.add_argument("--max-titles", type=int, default=MAX_TITLES)
     ap.add_argument("--no-gemini", action="store_true")
     a = ap.parse_args(argv)
-    st = build_plan(REPO, release_assets(), force=a.force,
+    assets = release_assets()
+    if a.cmd == "plan" and os.environ.get("PRUNE_POSTED", "1") == "1":
+        try:
+            prune_posted(REPO, assets)
+        except Exception as e:
+            print("prune skipped:", repr(e)[:160])
+    st = build_plan(REPO, assets, force=a.force,
                     max_titles=a.max_titles, use_gemini=not a.no_gemini and a.cmd == "plan")
     doc = st.pop("doc", None)
     if a.cmd == "plan":

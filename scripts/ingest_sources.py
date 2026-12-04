@@ -127,6 +127,11 @@ _ASSETS: set[str] | None = None
 
 def release_has(asset: str) -> bool:
     global _ASSETS
+    try:   # BiBi t115u: a posted clip deleted after use counts as present, so it is never re-ingested
+        if asset in set(json.loads((Path(__file__).resolve().parents[1] / "config" / "deleted_sources.json").read_text()).get("assets") or []):
+            return True
+    except Exception:
+        pass
     if _ASSETS is None:
         repo = os.environ.get("GITHUB_REPOSITORY", "Bhupi820970/skywalker-shorts")
         r = subprocess.run(
