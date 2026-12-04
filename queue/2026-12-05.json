@@ -354,39 +354,71 @@
  {
   "id": "20261205-2030-dune",
   "slot": "2026-12-05T20:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=2HSKZhb3J_M",
   "template": "whitebar",
-  "hook": "Why Paul stopped being human",
-  "words": "DUNE",
-  "title": "Why Paul stopped being human | Dune | #edit",
-  "description": "Why Paul stopped being human. From official Dune clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dune #anime #edit",
-  "tags": [
-   "dune",
-   "anime",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene5_h264.mp4"
+  "words": "YOUR NAME",
+  "hook": "He forgot her name again",
+  "title": "He forgot her name again | Your Name | #edit",
+  "description": "He forgot her name again. From official Your Name clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #yourname",
+  "tags": [
+   "yourname",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "taki"
   ],
+  "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene5_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "https://www.youtube.com/watch?v=RuyHIkXdYf8"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "https://www.youtube.com/watch?v=RuyHIkXdYf8"
+  ],
+  "fallback_asset": "yourname_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "dune_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll India",
+   "GKIDS Films",
+   "TOHO animation",
+   "TOHO",
+   "CoMix Wave Films"
+  ],
+  "scene_assets": [
+   "yourname_scene1_h264.mp4",
+   "yourname_scene2_h264.mp4",
+   "yourname_scene3_h264.mp4",
+   "yourname_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "edit_format": "love",
+  "slug": "yourname",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "dune",
+    "from_words": "DUNE",
+    "to": "yourname",
+    "to_words": "YOUR NAME",
+    "reason": "queue_repair: dune had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "dune",
+  "swapped_to": "yourname"
  },
  {
   "id": "20261205-2230-jjk0",
