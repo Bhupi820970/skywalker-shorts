@@ -912,9 +912,7 @@ def last_gemini_key() -> str | None:
 
 def run_gemini_qc(out, work) -> dict | None:
     """Run Gemini QC, rotating to the next key when a reserved retry was requested."""
-    if not gemini.available():
-        return None
-    try:
+    try:  # no early return when Gemini is out: generate_json falls back to OpenRouter/Groq (BiBi Dec 5)
         return sky_ai.qc_judge(out, work, item.get("hook", ""), item.get("title", ""),
                                item.get("description", ""))
     except Exception as e:

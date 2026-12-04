@@ -17,7 +17,7 @@ from pathlib import Path
 
 OR_URL = "https://openrouter.ai/api/v1/chat/completions"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-OR_MODELS = [m for m in os.environ.get("SKY_OR_MODELS", "google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free").split(",") if m]
+OR_MODELS = [m for m in os.environ.get("SKY_OR_MODELS", "google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free").split(",") if m]
 GROQ_MODELS = [m for m in os.environ.get("SKY_GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").split(",") if m]
 MAX_HTTP = int(os.environ.get("SKY_BACKUP_MAX_HTTP", "60"))
 _http = 0
@@ -27,7 +27,7 @@ _cool: dict[str, float] = {}
 
 def _keys(prefix: str) -> list[tuple[str, str]]:
     out = []
-    for name in (prefix, prefix + "_2", prefix + "_3"):
+    for name in (prefix, prefix + "_2", prefix + "_3", prefix + "_4"):
         v = (os.environ.get(name) or "").strip()
         if v:
             out.append((name, v))
@@ -125,11 +125,24 @@ def _parse_json(txt: str):
 
 
 def generate_json(prompt: str, images=None, *, purpose: str = "", temperature: float = 0.6, timeout: float = 90.0):
-    if any(str(p).lower().endswith(".mp4") for p in (images or [])):
-        print(f"  backup[{purpose}]: video input needs Gemini; skipped")
-        return None
+    vids = [p for p in (images or []) if str(p).lower().endswith((".mp4", ".mov", ".webm", ".mkv"))]
+    if vids:
+        # Backup models cannot watch video: send the frame sheet(s) instead (BiBi Dec 5, 2026: never stall on QC).
+        images = [p for p in images if p not in vids]
+        if not _image_parts(images):
+            print(f"  backup[{purpose}]: video-only input and no frames; skipped")
+            return None
+        prompt += ("\n\nNOTE: you cannot play the video or hear audio. You get a contact sheet of frames from it; "
+                   "judge everything visible from the frames and the subtitle text above, and score audio criteria "
+                   "neutrally (7) unless the text shows a problem.")
+        print(f"  backup[{purpose}]: video dropped, judging from frame sheet")
     for _ in range(2):
         txt = _chat(prompt, images, json_mode=True, temperature=temperature, timeout=timeout, purpose=purpose)
+        if not txt:
+            # every backup model busy (free-tier 429): wait once and try again before giving up
+            time.sleep(int(os.environ.get("SKY_BACKUP_RETRY_WAIT", "25")))
+            _cool.clear()
+            txt = _chat(prompt, images, json_mode=True, temperature=temperature, timeout=timeout, purpose=purpose)
         if not txt:
             return None
         out = _parse_json(txt)
