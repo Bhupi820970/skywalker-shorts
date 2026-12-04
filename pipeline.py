@@ -104,7 +104,7 @@ DROP_T = None              # output time of the music drop / reveal (set by appl
 # reference captions under the speaker. Only queue items with "dialogue_edit": true (or SKY_DIALOGUE_EDIT=1).
 DIALOGUE_EDIT = False
 DLG_ACT1_FRAC, DLG_ACT1_MAX_FRAC, DLG_ACT1_MIN_S = 0.62, 0.72, 10.0   # owner Dec 4: one full conversation, then a real beat-drop ending
-DLG_LINE_GAP_S = 2.5    # owner Dec 4: one sitting = lines that follow within 2.5 s; no jumping between moments
+DLG_LINE_GAP_S = 6.0    # one sitting = clean lines within 6 s (2.5 s left only 4.4 s on demo-v20: filtered lines leave gaps)
 DLG_FILL_GAP_S = 1.2    # pauses up to this long between lines play as-is, so the talk breathes
 DLG_DEFAULT_TOTAL = 46.0   # dialogue edits run like the refs (46-60 s) unless the item asks for more than 32 s
 SONG_TARGET_DUR = None     # song-only body target, used when a dialogue edit falls back (no usable dialogue)
@@ -1419,9 +1419,15 @@ def one_conversation(cands: list[dict], q, scenes: list[dict], want: float, cap:
                 win = run[i:j + 1]
                 prev_ok = i == 0 or run[i - 1]["complete"]
                 key = (sum(q(c) for c in win) + 4.0 * min(tot, want) / max(want, 0.1)
+                       - (100.0 if tot < ACT1_MIN_S else 0.0)
                        + (1.5 if prev_ok else 0.0) + (1.5 if run[j]["complete"] else 0.0))
                 if best_key is None or key > best_key:
                     best, best_key = win, key
+    got = sum(float(c["vis"]) for c in best)
+    if got < max(ACT1_MIN_S, 0.6 * want) and gap < 12.0:
+        wider = one_conversation(cands, q, scenes, want, cap, gap=12.0, fill=fill)
+        if sum(float(c["vis"]) for c in wider) > got:
+            return wider
     for c in best:
         c["conv"] = 0
     if best:
