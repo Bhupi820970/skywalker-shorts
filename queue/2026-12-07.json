@@ -2,104 +2,175 @@
  {
   "id": "20261207-0630-titanic",
   "slot": "2026-12-07T06:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=3q0mxPLg39I",
   "template": "whitebar",
-  "hook": "Iceberg, right ahead",
-  "words": "TITANIC",
-  "title": "Iceberg, right ahead | Titanic | #edit",
-  "description": "Iceberg, right ahead. From official Titanic clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #titanic #hollywood #leonardodicaprio",
-  "tags": [
-   "titanic",
-   "hollywood",
-   "leonardodicaprio",
-   "edit",
-   "shorts",
-   "aura"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene4_h264.mp4"
+  "words": "AGNEEPATH",
+  "hook": "He returned to finish his battle",
+  "title": "He returned to finish his battle | Vijay arrives in Mandwa | #edit",
+  "description": "He returned to finish his battle. From official Agneepath clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #agneepath #hrithikroshan #dharmaproductions",
+  "tags": [
+   "agneepath",
+   "hrithikroshan",
+   "dharmaproductions",
+   "kanchacheena",
+   "bollywoodedit",
+   "mass",
+   "revenge"
   ],
+  "source_url": "https://www.youtube.com/watch?v=D83qCubYIuA",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene3_h264.mp4"
+  ],
+  "fallback_asset": "agneepathvijay_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "titanic_scene2_h264.mp4"
+  "scene_assets": [
+   "agneepathvijay_scene1_h264.mp4",
+   "agneepathvijay_scene2_h264.mp4",
+   "agneepathvijay_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "bollywood",
+  "slug": "agneepathvijay",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "titanic",
+    "from_words": "TITANIC",
+    "to": "agneepathvijay",
+    "to_words": "AGNEEPATH",
+    "reason": "queue_repair: titanic had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "titanic",
+  "swapped_to": "agneepathvijay"
  },
  {
   "id": "20261207-0900-dune2",
   "slot": "2026-12-07T09:00:00+05:30",
-  "pillar": "movie",
-  "source_url": "https://www.youtube.com/watch?v=Way9Dexny3w",
   "template": "whitebar",
-  "hook": "Paul Atreides became something else",
-  "words": "DUNE PART TWO",
-  "title": "Paul Atreides became something else | the desert answers | #edit",
-  "description": "Paul Atreides became something else. The desert answers from the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dune",
-  "tags": [
-   "dune",
-   "duneparttwo",
-   "timotheechalamet",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene3_h264.mp4"
+  "words": "TAARE ZAMEEN PAR",
+  "hook": "Why he felt so alone",
+  "title": "Why he felt so alone 💀 | The painting scene | #edit",
+  "description": "Why he felt so alone. From official Taare Zameen Par clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #taarezameenpar #ishaan #bollywood",
+  "tags": [
+   "taarezameenpar",
+   "ishaan",
+   "bollywood",
+   "edit",
+   "phonk",
+   "emotional",
+   "aura"
   ],
+  "source_url": "https://www.youtube.com/watch?v=1oiRkOT4Z_4",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "taarezameenpar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "dune2_scene1_h264.mp4"
+  "scene_assets": [
+   "taarezameenpar_scene1_h264.mp4",
+   "taarezameenpar_scene2_h264.mp4",
+   "taarezameenpar_scene3_h264.mp4",
+   "taarezameenpar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "bollywood",
+  "slug": "taarezameenpar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "dune2",
+    "from_words": "DUNE PART TWO",
+    "to": "taarezameenpar",
+    "to_words": "TAARE ZAMEEN PAR",
+    "reason": "queue_repair: dune2 had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "dune2",
+  "swapped_to": "taarezameenpar"
  },
  {
   "id": "20261207-1130-mhafinal",
   "slot": "2026-12-07T11:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=3BgfbZt2GXY",
   "template": "whitebar",
-  "hook": "Bakugo finally understood Deku",
-  "words": "MY HERO ACADEMIA",
-  "title": "Bakugo finally understood Deku | My Hero Academia | #edit",
-  "description": "Bakugo finally understood Deku. From official My Hero Academia clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #mhafinal",
-  "tags": [
-   "mhafinal",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "deku"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mhafinal_scene1_h264.mp4"
+  "words": "DHOOM 2",
+  "hook": "Why Mr A never got caught",
+  "title": "Why Mr A never got caught 💀 | Train disguise heist | #edit",
+  "description": "Why Mr A never got caught. From official Dhoom 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dhoom2 #hrithikroshan #mra",
+  "tags": [
+   "dhoom2",
+   "hrithikroshan",
+   "mra",
+   "yrf",
+   "bollywoodedit",
+   "bollywood"
   ],
+  "source_url": "https://www.youtube.com/watch?v=fmKWuAVt1vI",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mhafinal_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dhoom2_scene5_h264.mp4"
+  ],
+  "fallback_asset": "dhoom2_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "mhafinal_scene1_h264.mp4"
+  "scene_assets": [
+   "dhoom2_scene1_h264.mp4",
+   "dhoom2_scene2_h264.mp4",
+   "dhoom2_scene3_h264.mp4",
+   "dhoom2_scene4_h264.mp4",
+   "dhoom2_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "bollywood",
+  "slug": "dhoom2",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "mhafinal",
+    "from_words": "MY HERO ACADEMIA",
+    "to": "dhoom2",
+    "to_words": "DHOOM 2",
+    "reason": "queue_repair: mhafinal had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "mhafinal",
+  "swapped_to": "dhoom2"
  },
  {
   "id": "20261207-1330-thematrixneo",

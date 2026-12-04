@@ -2,70 +2,127 @@
  {
   "id": "20261205-0630-furyroad",
   "slot": "2026-12-05T06:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=vhVDbJl8nBo",
   "template": "whitebar",
-  "hook": "Why Nux drove straight into the storm",
-  "words": "MAD MAX FURY ROAD SANDSTORM CHASE",
-  "title": "Why Nux drove straight into the storm 💀 | Sandstorm chase scene | #edit",
-  "description": "Why Nux drove straight into the storm. From official Mad Max Fury Road Sandstorm Chase clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #madmax #furyroad #tomhardy",
-  "tags": [
-   "madmax",
-   "furyroad",
-   "tomhardy",
-   "charlizetheron",
-   "action",
-   "movieedit",
-   "hollywood"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene3_h264.mp4"
+  "words": "KGF CHAPTER 2",
+  "hook": "Why Rocky owns the city",
+  "title": "Why Rocky owns the city 💀 | The entry | #edit",
+  "description": "Why Rocky owns the city. From official Kgf Chapter 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kgf2 #rockybhai #south",
+  "tags": [
+   "kgf2",
+   "rockybhai",
+   "south",
+   "edit",
+   "phonk",
+   "aura",
+   "action"
   ],
+  "source_url": "https://www.youtube.com/watch?v=HYfycqyIuEk",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene3_h264.mp4"
   ],
-  "fallback_release": "sources",
-  "fallback_asset": "furyroad_scene1_h264.mp4"
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene3_h264.mp4"
+  ],
+  "scene_assets": [
+   "kgf_scene1_h264.mp4",
+   "kgf_scene2_h264.mp4",
+   "kgf_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "south",
+  "slug": "kgf",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "furyroad",
+    "from_words": "MAD MAX FURY ROAD SANDSTORM CHASE",
+    "to": "kgf",
+    "to_words": "KGF CHAPTER 2",
+    "reason": "queue_repair: furyroad had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "furyroad",
+  "swapped_to": "kgf"
  },
  {
   "id": "20261205-0900-jujutsukaisencullinggame",
   "slot": "2026-12-05T09:00:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
   "template": "whitebar",
-  "hook": "Yuji has nothing left to lose",
-  "words": "JUJUTSU KAISEN",
-  "title": "Yuji has nothing left to lose | Jujutsu Kaisen | #edit",
-  "description": "Yuji has nothing left to lose. From official Jujutsu Kaisen clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #jujutsukaisencullinggame",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "ONE PIECE",
+  "hook": "Luffy laughs while gods fall",
+  "title": "Luffy laughs while gods fall | One Piece | #edit",
+  "description": "Luffy laughs while gods fall. From official One Piece clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #onepieceegghead",
   "tags": [
-   "jujutsukaisencullinggame",
+   "onepieceegghead",
    "anime",
    "animeedit",
    "edit",
    "shorts",
    "trending",
-   "yuji"
+   "luffy"
   ],
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jujutsukaisencullinggame_scene2_h264.mp4"
-  ],
+  "source_url": "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jujutsukaisencullinggame_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/onepieceegghead_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/onepieceegghead_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/onepieceegghead_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
+   "https://www.youtube.com/watch?v=5L_Ek_CcREc",
+   "https://www.youtube.com/watch?v=REXhLXvN-bE",
+   "https://www.youtube.com/watch?v=3NUizzImhig",
+   "https://www.youtube.com/watch?v=2QjJMT554Bc",
+   "https://www.youtube.com/watch?v=BG89ff1tjLU"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/onepieceegghead_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/onepieceegghead_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/onepieceegghead_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
+   "https://www.youtube.com/watch?v=5L_Ek_CcREc",
+   "https://www.youtube.com/watch?v=REXhLXvN-bE",
+   "https://www.youtube.com/watch?v=3NUizzImhig",
+   "https://www.youtube.com/watch?v=2QjJMT554Bc",
+   "https://www.youtube.com/watch?v=BG89ff1tjLU"
+  ],
+  "fallback_asset": "onepieceegghead_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "jujutsukaisencullinggame_scene2_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Netflix Anime",
+   "ONE PIECE Official - ENG"
+  ],
+  "scene_assets": [
+   "onepieceegghead_scene1_h264.mp4",
+   "onepieceegghead_scene2_h264.mp4",
+   "onepieceegghead_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "onepieceegghead",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "jujutsukaisencullinggame",
+    "from_words": "JUJUTSU KAISEN",
+    "to": "onepieceegghead",
+    "to_words": "ONE PIECE",
+    "reason": "queue_repair: jujutsukaisencullinggame had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "jujutsukaisencullinggame",
+  "swapped_to": "onepieceegghead"
  },
  {
   "id": "20261205-1130-witchhatatelier",
@@ -189,70 +246,114 @@
  {
   "id": "20261205-1600-interstellarcooper",
   "slot": "2026-12-05T16:00:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=c7dTavaNXYQ",
   "template": "whitebar",
-  "hook": "Why Cooper never gave up hope",
-  "words": "INTERSTELLAR",
-  "title": "Why Cooper never gave up hope 💀 | Docking sequence | #edit",
-  "description": "Why Cooper never gave up hope. From official Interstellar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #interstellar #cooper #nolan",
-  "tags": [
-   "interstellar",
-   "cooper",
-   "nolan",
-   "scifi",
-   "movieedit",
-   "space",
-   "cinema"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene2_h264.mp4"
+  "words": "DON 2",
+  "hook": "Why Don surrendered himself to police",
+  "title": "Why Don surrendered himself to police 💀 | Don prison break | #edit",
+  "description": "Why Don surrendered himself to police. From official Don 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #don2 #shahrukhkhan #srk",
+  "tags": [
+   "don2",
+   "shahrukhkhan",
+   "srk",
+   "don",
+   "bollywoodedit",
+   "bollywood"
   ],
+  "source_url": "https://www.youtube.com/watch?v=Q4Tr7giZaXM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene4_h264.mp4"
+  ],
+  "fallback_asset": "don2_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "interstellarcooper_scene1_h264.mp4"
+  "scene_assets": [
+   "don2_scene1_h264.mp4",
+   "don2_scene2_h264.mp4",
+   "don2_scene3_h264.mp4",
+   "don2_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "bollywood",
+  "slug": "don2",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "interstellarcooper",
+    "from_words": "INTERSTELLAR",
+    "to": "don2",
+    "to_words": "DON 2",
+    "reason": "queue_repair: interstellarcooper had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "interstellarcooper",
+  "swapped_to": "don2"
  },
  {
   "id": "20261205-1830-deathnote",
   "slot": "2026-12-05T18:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=Z1mcQ6CzXo8",
   "template": "whitebar",
-  "hook": "Why Light thought he outsmarted everyone",
-  "words": "DEATH NOTE",
-  "title": "Why Light thought he outsmarted everyone | Light potato chip scene | #edit",
-  "description": "Why Light thought he outsmarted everyone. From official Death Note clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #deathnote #lightyagami #llawliet",
-  "tags": [
-   "deathnote",
-   "lightyagami",
-   "llawliet",
-   "animeedit",
-   "kira",
-   "deathnoteedit",
-   "psychological"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4"
+  "words": "WAR",
+  "hook": "Why Kabir was unmatched in battle",
+  "title": "Why Kabir was unmatched in battle | Hrithik Roshan entry scene | #edit",
+  "description": "Why Kabir was unmatched in battle. From official War clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #war #hrithikroshan #tigerseghal",
+  "tags": [
+   "war",
+   "hrithikroshan",
+   "tigerseghal",
+   "yrf",
+   "bollywood",
+   "waredit",
+   "action"
   ],
+  "source_url": "https://www.youtube.com/watch?v=-RuSqMYcQK0",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/warmovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/warmovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/warmovie_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/warmovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/warmovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/warmovie_scene3_h264.mp4"
+  ],
+  "fallback_asset": "warmovie_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "deathnote_scene1_h264.mp4"
+  "scene_assets": [
+   "warmovie_scene1_h264.mp4",
+   "warmovie_scene2_h264.mp4",
+   "warmovie_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "bollywood",
+  "slug": "warmovie",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "deathnote",
+    "from_words": "DEATH NOTE",
+    "to": "warmovie",
+    "to_words": "WAR",
+    "reason": "queue_repair: deathnote had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "deathnote",
+  "swapped_to": "warmovie"
  },
  {
   "id": "20261205-2030-dune",
@@ -326,38 +427,59 @@
  {
   "id": "20261205-2230-godofwar",
   "slot": "2026-12-05T22:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=ZjucT-UZzgg",
   "template": "whitebar",
-  "hook": "Why Kratos finally forgave his past",
-  "words": "GOD OF WAR RAGNAROK",
-  "title": "Why Kratos finally forgave his past | God Of War Ragnarok | #edit",
-  "description": "Why Kratos finally forgave his past. From official God Of War Ragnarok clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #godofwar #kratos #atreus",
-  "tags": [
-   "godofwar",
-   "kratos",
-   "atreus",
-   "godofwarragnarok",
-   "playstation",
-   "gameedit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene4_h264.mp4"
+  "words": "SALAAR",
+  "hook": "Why Deva is the ultimate weapon",
+  "title": "Why Deva is the ultimate weapon 💀 | Deva enters | #edit",
+  "description": "Why Deva is the ultimate weapon. From official Salaar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #salaar #prabhas #southindia",
+  "tags": [
+   "salaar",
+   "prabhas",
+   "southindia",
+   "action",
+   "mass",
+   "edit",
+   "deva"
   ],
+  "source_url": "https://www.youtube.com/watch?v=UJTRunuVXhM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene4_h264.mp4"
+  ],
+  "fallback_asset": "salaardeva_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "godofwar_scene1_h264.mp4"
+  "scene_assets": [
+   "salaardeva_scene1_h264.mp4",
+   "salaardeva_scene2_h264.mp4",
+   "salaardeva_scene3_h264.mp4",
+   "salaardeva_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "south",
+  "slug": "salaardeva",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "godofwar",
+    "from_words": "GOD OF WAR RAGNAROK",
+    "to": "salaardeva",
+    "to_words": "SALAAR",
+    "reason": "queue_repair: godofwar had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "godofwar",
+  "swapped_to": "salaardeva"
  }
 ]
