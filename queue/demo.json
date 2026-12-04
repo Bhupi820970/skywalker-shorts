@@ -1584,5 +1584,40 @@
   "content_kind": "best scene",
   "dialogue_edit": true,
   "note": "Dec 4 demo: riyio system port (conversations, flash+whoosh, lead-only tail, typography captions). no_publish: never Buffer/YouTube."
+ },
+ {
+  "id": "demo-v19-riyio",
+  "pillar": "hollywood",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene1_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Lou Bloom never loses a deal",
+  "words": "NIGHTCRAWLER",
+  "title": "Lou Bloom never loses a deal | Nightcrawler | #edit",
+  "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+  "tags": [
+   "nightcrawler",
+   "loubloom",
+   "jakegyllenhaal",
+   "edit",
+   "shorts",
+   "test"
+  ],
+  "target_dur": 45,
+  "status": "queued",
+  "market": "US/UK",
+  "demo": true,
+  "no_publish": true,
+  "fallback_release": "sources",
+  "fallback_asset": "nightcrawler_scene2_h264.mp4",
+  "content_kind": "best scene",
+  "dialogue_edit": true,
+  "note": "Dec 4 demo v19: riyio dialogue edit on Nightcrawler (scene2 = bike deal, 442 spoken words). demo: no title swap, no song-only fallback. no_publish."
  }
 ]

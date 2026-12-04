@@ -1223,6 +1223,10 @@ def drop_footage_caches():
 def _try_title_swap(reason, tried) -> bool:
     """Replace the current topic with the next official same-format title."""
     global item
+    if item.get("demo"):
+        # BiBi Dec 4: demo-v18 (Dark Knight) swapped to a Top Gun trailer. A demo shows the chosen scene or fails.
+        print("  demo item: no title swap / backup fallthrough - the demo keeps its own scenes", flush=True)
+        return False
     if not title_swap.should_swap(reason):
         return False
     nxt = title_swap.next_eligible_title(item, exclude=tried, root=REPO)
@@ -1247,6 +1251,10 @@ def _try_title_swap(reason, tried) -> bool:
 def _try_backup(reason, tried) -> bool:
     """Last rung: any remaining official backup/pool title."""
     global item
+    if item.get("demo"):
+        # BiBi Dec 4: demo-v18 (Dark Knight) swapped to a Top Gun trailer. A demo shows the chosen scene or fails.
+        print("  demo item: no title swap / backup fallthrough - the demo keeps its own scenes", flush=True)
+        return False
     nxt = title_swap.next_fallback_item(item, exclude=tried, root=REPO, same_format_only=False)
     if not nxt:
         print("  backup fallthrough: no official backup/pool title left", flush=True)

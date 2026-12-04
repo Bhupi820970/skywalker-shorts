@@ -1571,9 +1571,16 @@ def _set_two_act_drop(edl: list[dict] | None) -> None:
         DROP_T = None
 
 
+DIALOGUE_STRICT = False   # demo + dialogue_edit item: no song-only fallback
+
+
 def _dialogue_fallback() -> float:
     """No usable dialogue in this source: the item becomes the normal song-only edit (32 s rules, song-only QC)."""
     global DIALOGUE_EDIT, EDIT_MODE, ACT1_FRAC, ACT1_MAX_FRAC, ACT1_MIN_S, MAX_TOTAL_DUR, TARGET_DUR
+    if DIALOGUE_STRICT:
+        # BiBi Dec 4 (demo-v18 came out song-only): a dialogue demo never silently turns into a montage.
+        raise SystemExit("DIALOGUE DEMO: no real conversation found in this source - not making a song-only "
+                         "video. Pick a scene with clear spoken dialogue.")
     DIALOGUE_EDIT = False
     EDIT_MODE = "music_only"
     MAX_TOTAL_DUR = 32.0
@@ -4685,7 +4692,7 @@ def main():
     args = ap.parse_args()
     global END_STILL, ENERGY, RELAX, ALT_SCENES, MEZZ_FOR_SHAKE, TRAILER_OPEN_SKIP, TRAILER_END_SKIP, OUT_RES
     global EDIT_MODE, FORCED_EDIT_MODE, EDIT_FORMAT
-    global DIALOGUE_EDIT, ACT1_FRAC, ACT1_MAX_FRAC, ACT1_MIN_S, SONG_TARGET_DUR
+    global DIALOGUE_EDIT, DIALOGUE_STRICT, ACT1_FRAC, ACT1_MAX_FRAC, ACT1_MIN_S, SONG_TARGET_DUR
     global MIN_SHOT_LEN, HERO_SHOT_MIN, HERO_SHOT_MAX, MAX_FLASH_SHOTS, MAX_HERO_SHOTS
     ENERGY = bool(args.energy or (args.pillar or "").lower() in ("anime", "movie"))
     EDIT_FORMAT = "action"
@@ -4726,6 +4733,7 @@ def main():
         if _ip and Path(_ip).exists():
             _ib = json.loads(Path(_ip).read_text()).get("item") or {}
         DIALOGUE_EDIT = _em.dialogue_edit_wanted(_ib, os.environ.get("SKY_DIALOGUE_EDIT"))
+        DIALOGUE_STRICT = bool(DIALOGUE_EDIT and _ib.get("demo") and _ib.get("dialogue_edit"))
     except Exception as e:
         print(f"  dialogue-edit check skipped: {e}")
         DIALOGUE_EDIT = False
