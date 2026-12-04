@@ -1,0 +1,19 @@
+name: ghmodels-check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  models: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping GitHub Models (no secrets printed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -o out.json -w "http=%{http_code}\n" https://models.github.ai/inference/chat/completions \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" \
+            -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Return JSON {\"hook\": \"4 word hook for The Dark Knight\"}"}],"response_format":{"type":"json_object"}}'
+          python3 -c "import json;d=json.load(open('out.json'));print(d.get('choices',[{}])[0].get('message',{}).get('content') or str(d)[:300])"
