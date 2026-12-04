@@ -75,7 +75,7 @@ jobs:
         run: |
           git config user.name "skywalker-refill"
           git config user.email "actions@users.noreply.github.com"
-          git add config/refill_requests.json config/refill_status.json 2>/dev/null || true
+          git add config/refill_requests.json config/refill_status.json config/deleted_sources.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "refill: plan $(date -u +%FT%H%MZ)"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*7)); done
