@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 105
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2   # BiBi Dec 4: max 2 parallel renders (GitHub block safety)
       matrix:
         id: ${{ fromJSON(needs.plan.outputs.ids) }}
     steps:
