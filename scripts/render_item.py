@@ -437,6 +437,79 @@ MAX_SCENE_CLIPS = 5
 LAST_BUNDLE = []  # clips merged into the last downloaded bundle
 
 
+# 1st pre-cut (BiBi Dec 4, t122u/t128u): the box whisper-scans every `sources` clip once and uploads
+# <stem>.speech.json to the `precut` release. Dialogue edits put the clip with the most real conversation first
+# and low-speech (action) clips after it, and the render reuses the transcript instead of running whisper again.
+PRECUT_BASE = ("https://github.com/" + (os.environ.get("GITHUB_REPOSITORY") or "Bhupi820970/skywalker-shorts")
+               + "/releases/download/precut/")
+PRECUT_TALK_S = 20.0
+_SPEECH: dict = {}
+BUNDLE_PARTS: list = []     # (asset name, seconds in the bundle) in bundle order
+PRECUT_TRANSCRIPT: dict = {}
+
+
+def _speech_info(u):
+    name = (u or "").rsplit("/", 1)[-1]
+    if not name.endswith(".mp4") or "/releases/download/sources/" not in (u or ""):
+        return None
+    if name in _SPEECH:
+        return _SPEECH[name]
+    d = None
+    try:
+        import urllib.request
+        req = urllib.request.Request(PRECUT_BASE + name[:-4] + ".speech.json", headers={"User-Agent": "skywalker-render"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read().decode())
+        if not isinstance(d, dict) or d.get("ok") is not True or d.get("words") is None:
+            d = None
+    except Exception:
+        d = None
+    _SPEECH[name] = d
+    return d
+
+
+def _precut_order(urls):
+    """Dialogue edit: best-talking clip first, then the quietest (action) clips, unknown clips keep their rank."""
+    info = {u: _speech_info(u) for u in urls}
+    known = [u for u in urls if info[u]]
+    if not known:
+        return urls
+    talk = sorted([u for u in known if float(info[u].get("speech_s") or 0) >= PRECUT_TALK_S],
+                  key=lambda u: -float(info[u].get("speech_s") or 0))
+    quiet = sorted([u for u in known if u not in talk], key=lambda u: float(info[u].get("speech_s") or 0))
+    unknown = [u for u in urls if u not in known]
+    out = talk[:1] + quiet + unknown + talk[1:]
+    print("  precut order: " + ", ".join(f"{u.rsplit('/', 1)[-1]}={float(info[u].get('speech_s') or 0):.0f}s talk"
+                                         for u in out if info.get(u))[:600], flush=True)
+    if not talk:
+        print("  precut: no clip of this title has a real conversation (>= 20s speech)", flush=True)
+    return out
+
+
+def _build_precut_transcript(src):
+    """Join per-clip transcripts with their bundle offsets; empty if any part was never scanned."""
+    PRECUT_TRANSCRIPT.clear()
+    if not BUNDLE_PARTS or not all(_SPEECH.get(n) for n, _d in BUNDLE_PARTS):
+        return
+    total = sourcing._probe_duration(Path(src)) or sum(d for _n, d in BUNDLE_PARTS)
+    words, segs, off, langs, models = [], [], 0.0, set(), set()
+    for n, d in BUNDLE_PARTS:
+        j = _SPEECH[n]
+        langs.add(j.get("language") or ""); models.add(j.get("model") or "")
+        for w in j.get("words") or []:
+            if float(w["end"]) <= d + 0.02 and off + float(w["end"]) <= total:
+                words.append({**w, "start": round(off + float(w["start"]), 3), "end": round(off + float(w["end"]), 3)})
+        for sg in j.get("segments") or []:
+            if float(sg["end"]) <= d and off + float(sg["end"]) <= total:
+                segs.append({**sg, "start": round(off + float(sg["start"]), 3), "end": round(off + float(sg["end"]), 3)})
+        off += float(d)
+    if len(models) != 1:
+        return
+    PRECUT_TRANSCRIPT.update({"ok": True, "error": None, "language": sorted(langs)[-1], "duration": float(total),
+                              "words": words, "segments": segs, "source": str(Path(src).resolve()),
+                              "model": models.pop(), "precut": [n for n, _d in BUNDLE_PARTS]})
+
+
 def download_scene_bundle(src, skip=None):
     """Download up to 5 official scene clips of this topic and merge them.
 
@@ -494,6 +567,12 @@ def download_scene_bundle(src, skip=None):
     if held:
         errors.append(f"{len(held)} clip(s) already used or held by another render")
         urls = [u for u in urls if u not in held]
+    if item.get("dialogue_edit") and os.environ.get("SKY_PRECUT", "1") != "0":
+        try:
+            urls = _precut_order(urls)
+        except Exception as e:
+            print(f"  precut order skipped: {e}", flush=True)
+    BUNDLE_PARTS.clear()
     paths, useds = [], []
     for u in urls:
         if len(paths) >= MAX_SCENE_CLIPS:
@@ -540,6 +619,7 @@ def download_scene_bundle(src, skip=None):
             continue
         sourcing.trim_source_length(part)
         print(f"  scene clip {len(paths)+1}: {info}", flush=True)
+        BUNDLE_PARTS.append(((u or "").rsplit("/", 1)[-1], sourcing._probe_duration(part)))
         paths.append(part)
         useds.append(info)
         BUNDLE_KEYS.extend(k for k in {clip_reserve.base_id(u), clip_reserve.base_id(info)} if k)
@@ -558,6 +638,11 @@ def download_scene_bundle(src, skip=None):
     # cap (the cap only stops adding a third file). Hard-trim the merge.
     if sourcing.trim_source_length(src, 210.0):
         print(f"  trimmed merged scene bundle to 210s", flush=True)
+    try:
+        _build_precut_transcript(src)
+    except Exception as e:
+        PRECUT_TRANSCRIPT.clear()
+        print(f"  precut transcript skipped: {e}", flush=True)
     return useds[0], errors
 
 
@@ -757,6 +842,12 @@ def run_pipeline(src, out, qa_json, work, *, relax=False, alt_scenes=False, excl
         import shutil
         shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
+    if (PRECUT_TRANSCRIPT.get("source") == str(Path(src).resolve())
+            and PRECUT_TRANSCRIPT.get("model") == env.get("SKY_WHISPER_MODEL", "small")
+            and not env.get("SKY_WHISPER_LANG")):
+        # Box already transcribed these clips (same whisper model): the pipeline reuses it, no whisper pass.
+        (work / "transcript.json").write_text(json.dumps(PRECUT_TRANSCRIPT, ensure_ascii=False))
+        print(f"  precut transcript reused: {len(PRECUT_TRANSCRIPT.get('words') or [])} words", flush=True)
     rc = subprocess.call(cmd, env=env)
     qa = json.loads(qa_json.read_text()) if qa_json.exists() else {}
     credit = {}
