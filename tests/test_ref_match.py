@@ -212,7 +212,7 @@ def test_fallback_and_targets_wired():
               "SONG_TARGET_DUR = max(MIN_UNIQUE_DUR + 0.5, min(_raw_target, 32.0) - END_CARD - 1.5)",
               "_raw_target = DLG_DEFAULT_TOTAL", 'mode=("dialogue_drop" if DIALOGUE_EDIT and EDIT_MODE == "two_act"',
               "dialogue_caps.apply_caption_plan(kept, _plan)", "ref_flash=bool(DIALOGUE_EDIT and is_two_act(edl))",
-              "DLG_SHOT_MIN, DLG_SHOT_MAX = 0.28, 0.65", "gem2_rank"):
+              "DLG_SHOT_MIN, DLG_SHOT_MAX = 1.5, 3.0", "gem2_rank"):
         assert s in PIPE, s
 
 

@@ -108,8 +108,9 @@ DLG_LINE_GAP_S = 6.0    # one sitting = clean lines within 6 s (2.5 s left only 
 DLG_FILL_GAP_S = 1.2    # pauses up to this long between lines play as-is, so the talk breathes
 DLG_DEFAULT_TOTAL = 46.0   # dialogue edits run like the refs (46-60 s) unless the item asks for more than 32 s
 SONG_TARGET_DUR = None     # song-only body target, used when a dialogue edit falls back (no usable dialogue)
-DLG_SHOT_MIN, DLG_SHOT_MAX = 0.28, 0.65   # ref montage shots 0.13-0.63 s (median ~0.45 s), every cut on a kick
-DLG_MAX_TOTAL = 58.0
+DLG_SHOT_MIN, DLG_SHOT_MAX = 1.5, 3.0   # owner Dec 4 (t126u/t127u): no millisecond flashes; act-2 shots show the character/flashback 1.5-3 s, beat-snapped
+DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S = 7.0, 10.0   # owner Dec 4 (t127u): song ending shows the character 6-7 s+; less footage -> no two-act video
+DLG_MAX_TOTAL = 78.0   # owner Dec 4 (t127u): dialogue edit never longer than 1.3 min; dialogue may be any length inside it
 PILLAR_MOOD = {"anime": "anime", "movie": "movie", "celeb": "anime", "romance": "romance", "funny": "funny"}
 # No fixed opening/ending time lock: the best story scenes may come from
 # anywhere in the trailer. Logo/title/dark/red cards are still rejected
@@ -1443,6 +1444,8 @@ def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> li
     if not cands:
         return []
     want, cap = ACT1_FRAC * total, ACT1_MAX_FRAC * total
+    if DIALOGUE_EDIT:   # t127u: a long good conversation may run; video total still <= DLG_MAX_TOTAL
+        cap = max(cap, DLG_MAX_TOTAL - 1.5 - DLG_ACT2_TARGET_S)
     by_id = {c["id"]: c for c in cands}
     arr = {}
     try:
@@ -1519,7 +1522,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         step = 1
     if DIALOGUE_EDIT:
         # ref1/ref2 montage: a cut on every kick, shots 0.13-0.63 s (median ~0.45 s), no long hero shots
-        step = max(1, int(round(0.45 / max(ibi, 0.1))))
+        step = max(1, int(round(2.0 / max(ibi, 0.1))))
         while step > 1 and step * ibi > DLG_SHOT_MAX:
             step -= 1
         while step * ibi < DLG_SHOT_MIN:
@@ -1541,6 +1544,8 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
     lead_n = 0
     slots = [(c["vis"], next(s for s in scenes if s["id"] == c["scene"]), c["a"], 1) for c in act1]
     body = float(target)
+    if DIALOGUE_EDIT:   # the song part always gets ~10 s after the conversation, total capped at 1.3 min
+        body = min(max(body, T + DLG_ACT2_TARGET_S), DLG_MAX_TOTAL - 1.5)
     t, k, prev = T, 0, None
     flashes = heroes = 0
     while t < body - 0.45:
@@ -1555,7 +1560,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         want_hero = (heroes < MAX_HERO_SHOTS and hero_ok and t >= T + 0.12 * max(0.1, body - T)
                      and not DIALOGUE_EDIT)
         if DIALOGUE_EDIT:
-            vis = max(DLG_SHOT_MIN, min(vis, 2 * DLG_SHOT_MAX, remaining))
+            vis = max(DLG_SHOT_MIN, min(vis, DLG_SHOT_MAX, remaining))
         elif want_hero:
             hero_beats = 6 if step <= 2 else 3
             nxt_h = min(len(grid) - 1, k + max(step, hero_beats))
@@ -1611,6 +1616,10 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         prev = best
         t += vis
         k = int(np.searchsorted(grid, t - 1e-3))
+    act2_s = sum(v for v, _sc, _a, act in slots if act == 2)
+    if DIALOGUE_EDIT and act2_s < DLG_ACT2_MIN_S:
+        raise RuntimeError(f"act 2 montage only {act2_s:.1f}s (< {DLG_ACT2_MIN_S:.0f}s): not enough clean "
+                           f"non-dialogue footage; add action clips of this title")
     edl, acc = [], 0.0
     for i, (vis, sc, a, act) in enumerate(slots):
         edl.append({
