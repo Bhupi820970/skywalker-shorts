@@ -1,9 +1,8 @@
 {
-  "at": "2026-12-04 20:22 IST",
+  "at": "2026-12-04 21:24 IST",
   "slots_checked": 9,
   "ready": [],
   "short": [
-    "2026-12-04T18:30:00+05:30",
     "2026-12-04T20:30:00+05:30",
     "2026-12-04T22:30:00+05:30",
     "2026-12-05T06:30:00+05:30",
@@ -11,7 +10,8 @@
     "2026-12-05T11:30:00+05:30",
     "2026-12-05T13:30:00+05:30",
     "2026-12-05T16:00:00+05:30",
-    "2026-12-05T18:30:00+05:30"
+    "2026-12-05T18:30:00+05:30",
+    "2026-12-05T20:30:00+05:30"
   ],
   "need_render": [
     "20261205-0630-weatheringwithyou",
@@ -19,7 +19,8 @@
     "20261205-1130-godofwar",
     "20261205-1330-haikyuudumpster",
     "20261205-1600-rrr",
-    "20261205-1830-jailer"
+    "20261205-1830-jailer",
+    "20261205-2030-dune"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -185,10 +186,10 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 0,
-  "stock_pending": 2,
+  "stock_pending": 4,
   "stock_used": 57,
   "stock_target": 30,
-  "stock_need_refill": true,
+  "stock_need_refill": false,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,

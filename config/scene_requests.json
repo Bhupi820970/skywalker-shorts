@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04 20:22 IST",
+ "generated_at": "2026-12-04 21:24 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 379,
@@ -35,6 +35,42 @@
     "batman",
     "movieedit",
     "hollywood"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "chainsawman",
+   "slot": "2026-12-06T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261206-2030-chainsawman",
+   "pillar": "anime",
+   "words": "CHAINSAW MAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "CHAINSAW MAN fight scene official clip",
+    "CHAINSAW MAN best scene official clip",
+    "CHAINSAW MAN official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=ymQ3wEIq84Y",
+   "missing_assets": [],
+   "on_release": [
+    "chainsawman_scene1_h264.mp4"
+   ],
+   "hook": "Why Makima commands total obedience",
+   "title": "Why Makima commands total obedience | Makima shrine scene | #edit",
+   "tags": [
+    "chainsawman",
+    "denji",
+    "makima",
+    "anime",
+    "animedit",
+    "csm",
+    "animeedit"
    ],
    "market": "US/UK"
   },
@@ -1331,39 +1367,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "squidgame",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-squidgame",
-   "pillar": "anime",
-   "words": "SQUID GAME",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "SQUID GAME fight scene official clip",
-    "SQUID GAME best scene official clip",
-    "SQUID GAME official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=_rs3OAp2SFM",
-   "missing_assets": [],
-   "on_release": [
-    "squidgame_scene1_h264.mp4"
-   ],
-   "hook": "Why Gi-hun went back in",
-   "title": "Why Gi-hun went back in | Squid Game | #edit",
-   "tags": [
-    "squidgame",
-    "anime",
-    "edit",
-    "shorts"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "suzume",
    "slot": "9999",
    "for": "backup_pool",
@@ -1436,77 +1439,6 @@
     "vinland",
     "anime",
     "ihavenoenemies"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "witchhatatelier",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-witchhatatelier",
-   "pillar": "anime",
-   "words": "WITCH HAT ATELIER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WITCH HAT ATELIER fight scene official clip",
-    "WITCH HAT ATELIER best scene official clip",
-    "WITCH HAT ATELIER official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Coco drew her first spell",
-   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
-   "tags": [
-    "witchhatatelier",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "coco"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "zootopia",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-zootopia",
-   "pillar": "anime",
-   "words": "ZOOTOPIA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ZOOTOPIA fight scene official clip",
-    "ZOOTOPIA best scene official clip",
-    "ZOOTOPIA official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
-   "missing_assets": [],
-   "on_release": [
-    "zootopia_scene1_h264.mp4"
-   ],
-   "hook": "Why Nick never trusted anyone",
-   "title": "Why Nick never trusted anyone | Zootopia | #edit",
-   "tags": [
-    "zootopia",
-    "anime",
-    "edit",
-    "shorts"
    ],
    "market": "US/UK"
   }
