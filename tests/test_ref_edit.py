@@ -267,7 +267,7 @@ def test_pipeline_wiring():
               "_set_two_act_drop(edl)", "_sfx.zoom_at(t_out, mplan)", "_sfx.in_punch(", "DLG_ACT1_FRAC",
               'layout["edit_mode"] = "dialogue_drop"', "MAX_TOTAL_DUR = DLG_MAX_TOTAL if DIALOGUE_EDIT else 32.0"):
         assert s in PIPE, s
-    assert "DLG_ACT1_FRAC, DLG_ACT1_MAX_FRAC, DLG_ACT1_MIN_S = 0.68, 0.85, 10.0" in PIPE
+    assert "DLG_ACT1_FRAC, DLG_ACT1_MAX_FRAC, DLG_ACT1_MIN_S = 0.62, 0.72, 10.0" in PIPE
 
 
 @pytest.mark.skipif(not FF, reason="ffmpeg missing")

@@ -103,7 +103,9 @@ DROP_T = None              # output time of the music drop / reveal (set by appl
 # Opt-in riyio-style dialogue edit (BiBi Nov 24 2026): dialogue act (~20-40s) -> silence + drop -> beat-cut montage,
 # reference captions under the speaker. Only queue items with "dialogue_edit": true (or SKY_DIALOGUE_EDIT=1).
 DIALOGUE_EDIT = False
-DLG_ACT1_FRAC, DLG_ACT1_MAX_FRAC, DLG_ACT1_MIN_S = 0.68, 0.85, 10.0   # ref1 0.91, ref2 0.61 of the runtime
+DLG_ACT1_FRAC, DLG_ACT1_MAX_FRAC, DLG_ACT1_MIN_S = 0.62, 0.72, 10.0   # owner Dec 4: one full conversation, then a real beat-drop ending
+DLG_LINE_GAP_S = 2.5    # owner Dec 4: one sitting = lines that follow within 2.5 s; no jumping between moments
+DLG_FILL_GAP_S = 1.2    # pauses up to this long between lines play as-is, so the talk breathes
 DLG_DEFAULT_TOTAL = 46.0   # dialogue edits run like the refs (46-60 s) unless the item asks for more than 32 s
 SONG_TARGET_DUR = None     # song-only body target, used when a dialogue edit falls back (no usable dialogue)
 DLG_SHOT_MIN, DLG_SHOT_MAX = 0.28, 0.65   # ref montage shots 0.13-0.63 s (median ~0.45 s), every cut on a kick
@@ -1375,6 +1377,59 @@ def conversation_order(cands: list[dict], q, gap: float = CONV_GAP_S, keep: int 
     return [c for r in best for c in r]
 
 
+def one_conversation(cands: list[dict], q, scenes: list[dict], want: float, cap: float,
+                     gap: float = DLG_LINE_GAP_S, fill: float = DLG_FILL_GAP_S) -> list[dict]:
+    """Owner Dec 4, 2026: act 1 is ONE continuous conversation the viewer can follow, never the best
+    scattered lines from 3 moments. Lines within `gap` s are one sitting; inside the best sitting take the best
+    run of CONSECUTIVE lines (no line skipped) that fits `cap`, preferring a run that starts and ends on a
+    finished sentence and fills `want`. Short pauses (<= `fill` s, all clean footage) play as-is."""
+    runs, cur, prev_end = [], [], None
+    for c in sorted(cands, key=lambda c: float(c["a"])):
+        a = float(c["a"])
+        if cur and (a - prev_end > gap or a < prev_end - 0.3):
+            runs.append(cur)
+            cur = []
+        cur.append(c)
+        prev_end = a + float(c["vis"])
+    if cur:
+        runs.append(cur)
+    dirty = [(float(x["start"]), float(x["end"])) for x in scenes if x.get("skip")]
+
+    def filled(run):
+        out = []
+        for i, c in enumerate(run):
+            c = dict(c)
+            if i + 1 < len(run):
+                nxt = float(run[i + 1]["a"])
+                end = float(c["a"]) + float(c["vis"])
+                if 0.0 < nxt - end <= fill and not any(e > end and s < nxt for s, e in dirty):
+                    c["vis"] = round(nxt - float(c["a"]), 3)
+            out.append(c)
+        return out
+
+    best, best_key = [], None
+    for run in runs:
+        run = filled(run)
+        for i in range(len(run)):
+            tot = 0.0
+            for j in range(i, len(run)):
+                tot += float(run[j]["vis"])
+                if tot > cap:
+                    break
+                win = run[i:j + 1]
+                prev_ok = i == 0 or run[i - 1]["complete"]
+                key = (sum(q(c) for c in win) + 4.0 * min(tot, want) / max(want, 0.1)
+                       + (1.5 if prev_ok else 0.0) + (1.5 if run[j]["complete"] else 0.0))
+                if best_key is None or key > best_key:
+                    best, best_key = win, key
+    for c in best:
+        c["conv"] = 0
+    if best:
+        print(f"  one conversation: {len(best)} consecutive line(s), {sum(c['vis'] for c in best):.1f}s "
+              f"from source {best[0]['a']:.1f}s")
+    return best
+
+
 def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> list[dict]:
     """Pick act-1 lines: Gemini's order if it chose (arrangement.json), else a deterministic story pick."""
     import similarity as sim
@@ -1397,6 +1452,8 @@ def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> li
     def q(c):
         g = next((float(s.get("gemini") or 5) for s in scenes if s["id"] == c["scene"]), 5.0)
         return (2.0 if c["complete"] else 0.0) + min(c["words"], 12) * 0.25 + g * 0.4
+    if DIALOGUE_EDIT:
+        return one_conversation(cands, q, scenes, want, cap)
     ranked = conversation_order(cands, q)
     if gem and sum(c["vis"] for c in gem) >= 0.7 * want:
         order, ordered_by_gemini = gem, True
