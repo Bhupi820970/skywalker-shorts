@@ -96,6 +96,8 @@ def test_no_crop_alignment_ok_allows_small_stab_shift_when_corr_is_high():
 
 
 def test_no_crop_alignment_dark_scene_small_stab_shift_ok_but_crop_still_fails():
+    import pytest
+    pytest.importorskip("cv2")   # light CI has no OpenCV; full suite runs it
     import pipeline
     assert pipeline.no_crop_alignment_ok(0.771, 0.898, 3.65) is True    # run 47359901886 false fail
     assert pipeline.no_crop_alignment_ok(0.771, 0.898, 8.0) is False    # bigger shift = real misalignment
