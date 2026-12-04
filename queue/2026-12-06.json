@@ -360,54 +360,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "GULLY BOY",
-  "hook": "The moment Murad proved them wrong",
-  "title": "The moment Murad proved them wrong | Murad final rap battle | #edit",
-  "description": "The moment Murad proved them wrong. From official Gully Boy clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gullyboy #ranveersingh #apnatimeaayega",
-  "tags": [
-   "gullyboy",
-   "ranveersingh",
-   "apnatimeaayega",
-   "bollywood",
-   "bollywoodedit"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=jFGKJBPFdUA",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene7_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene8_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene7_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gullyboy_scene8_h264.mp4"
-  ],
-  "fallback_asset": "gullyboy_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "gullyboy_scene1_h264.mp4",
-   "gullyboy_scene2_h264.mp4",
-   "gullyboy_scene3_h264.mp4",
-   "gullyboy_scene4_h264.mp4",
-   "gullyboy_scene5_h264.mp4",
-   "gullyboy_scene6_h264.mp4",
-   "gullyboy_scene7_h264.mp4",
-   "gullyboy_scene8_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "bollywood",
-  "slug": "gullyboy",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -416,10 +368,55 @@
     "to": "gullyboy",
     "to_words": "GULLY BOY",
     "reason": "queue_repair: chainsawman had 1 fresh clips"
+   },
+   {
+    "from": "gullyboy",
+    "from_words": "GULLY BOY",
+    "to": "fighther",
+    "to_words": "FIGHTER",
+    "reason": "queue_repair: gullyboy had 1 fresh clips"
    }
   ],
-  "swapped_from": "chainsawman",
-  "swapped_to": "gullyboy"
+  "swapped_from": "gullyboy",
+  "swapped_to": "fighther",
+  "words": "FIGHTER",
+  "hook": "Why he dominates the sky",
+  "title": "Why he dominates the sky | Hrithik's aerial combat | #edit",
+  "description": "Why he dominates the sky. From official Fighter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fighter #hrithikroshan #bollywood",
+  "tags": [
+   "fighter",
+   "hrithikroshan",
+   "bollywood",
+   "movieedit",
+   "phonk",
+   "action",
+   "edit"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=eifvzpMt_lE",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene4_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fighther_scene4_h264.mp4"
+  ],
+  "fallback_asset": "fighther_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "fighther_scene1_h264.mp4",
+   "fighther_scene2_h264.mp4",
+   "fighther_scene3_h264.mp4",
+   "fighther_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "bollywood",
+  "slug": "fighther",
+  "edit_format": "action"
  },
  {
   "id": "20261206-2230-princessmononoke",
