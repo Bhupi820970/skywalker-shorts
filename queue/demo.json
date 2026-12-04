@@ -1689,5 +1689,39 @@
     "dialogue_edit": true,
     "note": "Dec 4 demo v21: riyio dialogue edit on a bright Top Gun Maverick scene (user asked for a topic other than Nightcrawler). no_publish.",
     "out_res": 1080
+  },
+  {
+    "id": "demo-v22-darkknight",
+    "pillar": "hollywood",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/darkknight_scene1_h264.mp4",
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/darkknight_scene1_h264.mp4"
+    ],
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/darkknight_scene1_h264.mp4"
+    ],
+    "template": "whitebar",
+    "hook": "Joker plays mind games",
+    "words": "THE DARK KNIGHT",
+    "title": "Joker plays mind games | The Dark Knight | #edit",
+    "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+    "tags": [
+      "thedarkknight",
+      "joker",
+      "batman",
+      "edit",
+      "shorts",
+      "test"
+    ],
+    "target_dur": 45,
+    "market": "US/UK",
+    "demo": true,
+    "no_publish": true,
+    "fallback_release": "sources",
+    "fallback_asset": "darkknight_scene1_h264.mp4",
+    "content_kind": "best scene",
+    "dialogue_edit": true,
+    "note": "Dec 4 demo v22: dialogue edit on Dark Knight interrogation scene (box whisper check: 126s speech of 151s). no_publish.",
+    "out_res": 1080
   }
 ]
