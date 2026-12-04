@@ -1550,6 +1550,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
     t, k, prev = T, 0, None
     flashes = heroes = 0
     sp_lim = 0.18
+    sim_on = True
     while t < body - 0.45:
         nxt_i = min(len(grid) - 1, k + step)
         vis = float(grid[nxt_i] - t) if nxt_i > k else step * ibi
@@ -1590,7 +1591,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             if in_tail and f"{float(s['start']):.2f}-{float(s['end']):.2f}" not in lead_set:
                 continue  # named-lead-only ending: no other actor in the last ~6 s
             a = float(s["start"]) + max(0.0, (float(s["dur"]) - vis) / 2.0)
-            if sim.range_blocked(a, a + vis, used_ranges) or sim.similar_to_used(s, used_scenes):
+            if sim.range_blocked(a, a + vis, used_ranges) or (sim_on and sim.similar_to_used(s, used_scenes)):
                 continue
             key = (float(s.get("spectacle") or 0) + 8.0 * (float(s.get("gemini") or 5) - 5)
                    + 0.3 * float(s.get("motion") or 0) - 1.5 * float(s.get("speech") or 0)
@@ -1610,6 +1611,16 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             # The song replaces the audio, so no dialogue is heard in act 2.
             sp_lim = DLG_ACT2_SPEECH_RELAX
             print(f"  act 2: out of silent shots at {t - T:.1f}s -> flashback shots of the same character", flush=True)
+            continue
+        if best is None and DIALOGUE_EDIT and sim_on:
+            # Dark Knight v24: one interrogation clip, every other shot looks like the conversation set, so the
+            # look-alike check left 0.0s. Other (non-overlapping) moments of the same scene are fine as flashbacks.
+            sim_on = False
+            print(f"  act 2: only look-alike shots left at {t - T:.1f}s -> allowing other moments of the same scene", flush=True)
+            continue
+        if best is None and DIALOGUE_EDIT and sp_lim < 1.01:
+            sp_lim = 1.01   # last resort: any clean shot of this title (the song replaces its audio)
+            print(f"  act 2: still short at {t - T:.1f}s -> any non-overlapping shot of the title", flush=True)
             continue
         if best is None:
             break
