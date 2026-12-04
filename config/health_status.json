@@ -1,9 +1,8 @@
 {
-  "at": "2026-12-05 00:29 IST",
-  "slots_checked": 9,
+  "at": "2026-12-05 00:30 IST",
+  "slots_checked": 8,
   "ready": [],
   "short": [
-    "2026-12-04T22:30:00+05:30",
     "2026-12-05T06:30:00+05:30",
     "2026-12-05T09:00:00+05:30",
     "2026-12-05T11:30:00+05:30",
@@ -199,6 +198,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "9 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
