@@ -1,94 +1,95 @@
 {
   "id": "20261204-0630-taarezameenpar",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: gemini QC reject: logo seen: T-Series logo, Ananduu watermark; Footage contains a studio corner logo (T-Series) and a channel watermark ('Ananduu').",
-  "at": "2026-12-04 01:17 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47180670907",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to WEDNESDAY)",
+  "at": "2026-12-04 10:17 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47260523596",
   "slot": "2026-12-04T06:30:00+05:30",
-  "title": "Why he felt so alone 💀 | The painting scene | #edit",
-  "hook": "Why he felt so alone",
-  "description": "Why he felt so alone. From official Taare Zameen Par clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #taarezameenpar #ishaan #bollywood",
+  "title": "The moment Wednesday took over the dance floor #wednesday #wednesdayaddams #jennaortega",
+  "hook": "She Stole The Night",
+  "description": "She Stole The Night. Wednesday Addams commands the entire room with her iconic dance at the Rave'N ball. From the official Wednesday trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#wednesday #wednesdayaddams #jennaortega #shorts #edit",
   "tags": [
-    "taarezameenpar",
-    "ishaan",
-    "bollywood",
+    "wednesday",
+    "wednesdayaddams",
+    "jennaortega",
+    "anime",
     "edit",
-    "phonk",
-    "emotional",
-    "aura"
+    "shorts"
   ],
   "queue_meta": {
-    "hook": "Why he felt so alone",
-    "title": "Why he felt so alone 💀 | The painting scene | #edit",
-    "description": "Why he felt so alone. From official Taare Zameen Par clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #taarezameenpar #ishaan #bollywood",
+    "hook": "Why Wednesday never smiles",
+    "title": "Why Wednesday never smiles | Wednesday | #edit",
+    "description": "Why Wednesday never smiles. From official Wednesday clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #wednesday #anime #edit",
     "tags": [
-      "taarezameenpar",
-      "ishaan",
-      "bollywood",
+      "wednesday",
+      "anime",
       "edit",
-      "phonk",
-      "emotional",
-      "aura"
+      "shorts"
     ]
   },
   "gemini_meta": true,
-  "hook_source": "queue",
-  "hook_style": null,
-  "title_candidates": null,
+  "hook_source": "gemini",
+  "hook_style": "savage statement",
+  "title_candidates": [
+    {
+      "title": "The moment Wednesday took over the dance floor",
+      "click_score": 92.0
+    },
+    {
+      "title": "Principal Weems could not look away from Wednesday",
+      "click_score": 90.0
+    },
+    {
+      "title": "Nobody expected Wednesday Addams to move like this",
+      "click_score": 88.0
+    },
+    {
+      "title": "Watch the last two seconds of Wednesday dancing",
+      "click_score": 87.0
+    },
+    {
+      "title": "Wednesday entering the dance floor in pure black",
+      "click_score": 85.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 39.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
       "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 148.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
@@ -100,181 +101,92 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 503"
+      "s": 24.3,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
       "key": "key5",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 22.7,
+      "ok": true
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key5",
-      "err": "HTTP 503"
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 32.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 9.7,
+      "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 503"
+      "key": "key6",
+      "s": 21.1,
+      "ok": true
     },
     {
       "purpose": "hook",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
+      "key": "key6",
+      "s": 21.4,
+      "ok": true
     },
     {
       "purpose": "qc",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
+      "key": "key6",
+      "s": 26.4,
+      "ok": true
     },
     {
-      "purpose": "qc",
+      "purpose": "logo_final",
       "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "key": "key6",
+      "err": "HTTP 503"
     },
     {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 8.1,
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 66.1,
       "ok": true
     }
   ],
@@ -282,29 +194,215 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "TAARE ZAMEEN PAR",
-  "edit_format": "love",
-  "title_swaps": null,
-  "swapped_from": null,
-  "swapped_to": null,
-  "auto_retries": 0,
+  "words": "WEDNESDAY",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "taarezameenpar",
+      "from_words": "TAARE ZAMEEN PAR",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "pipeline/QA failed (exit 1): only 0.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+    }
+  ],
+  "swapped_from": "taarezameenpar",
+  "swapped_to": "wednesday",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: gemini QC reject: logo seen: T-Series logo, Ananduu watermark; Footage contains a studio corner logo (T-Series) and a channel watermark ('Ananduu').",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 0.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene3_h264.mp4",
       "music": "pr_ytsearch1yirumariverflowsinyou.mp3",
-      "qc_status": "fail"
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wednesday_scene1_h264.mp4",
+      "music": "pr_nt4ef9ysynm.mp3",
+      "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: gemini QC reject: logo seen: T-Series logo, Ananduu watermark; Footage contains a studio corner logo (T-Series) and a channel watermark ('Ananduu').",
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261204-0630-taarezameenpar",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261204-0630-taarezameenpar/render-20261204-0630-taarezameenpar.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 16.95,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wednesday_scene1_h264.mp4",
+  "music": "pr_nt4ef9ysynm.mp3",
+  "music_credit": "Song: ATLXS - PASSO BEM SOLTO (Slowed)\nOfficial link: https://www.youtube.com/watch?v=NT4eF9YsYnM",
+  "description_final": "She Stole The Night. Wednesday Addams commands the entire room with her iconic dance at the Rave'N ball. From the official Wednesday trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#wednesday #wednesdayaddams #jennaortega #shorts #edit\n\nMusic:\nSong: ATLXS - PASSO BEM SOLTO (Slowed)\nOfficial link: https://www.youtube.com/watch?v=NT4eF9YsYnM",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261204-0630-taarezameenpar/render-20261204-0630-taarezameenpar-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 19.433333,
+      "audio": true
+    },
+    "lufs": -13.8,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.9,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 40
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 16.95,
+    "energy": true,
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 63,
+      "src_start": 140.367,
+      "dur": 1.5,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 57,
+      "src_start": 129.867,
+      "dur": 1.611,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 38,
+      "src_start": 91.467,
+      "dur": 1.556,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 60,
+      "src_start": 134.033,
+      "dur": 1.556,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 36,
+      "src_start": 84.222,
+      "dur": 2.067,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 52,
+      "src_start": 121.6,
+      "dur": 1.556,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 49,
+      "src_start": 115.133,
+      "dur": 2.06,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 40,
+      "src_start": 96.067,
+      "dur": 1.562,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 48,
+      "src_start": 110.2,
+      "dur": 2.09,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 67,
+      "src_start": 150.033,
+      "dur": 1.393,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 45,
+      "src_start": 106.067,
+      "dur": 1.127,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 41,
+      "src_start": 99.933,
+      "dur": 1.193,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    }
+  ],
+  "qc_status": "pass",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene2_h264.mp4",
-      "error": "gemini QC reject: logo seen: T-Series logo, Ananduu watermark; Footage contains a studio corner logo (T-Series) and a channel watermark ('Ananduu').",
-      "at": "2026-12-04 01:17 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 0.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-04 09:37 IST"
     }
   ]
 }
