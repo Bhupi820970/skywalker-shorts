@@ -130,13 +130,15 @@ def test_refill_workflow_is_isolated_from_renders():
 
 
 
-def test_clip_pool_refills_at_50_or_below(tmp_path, monkeypatch):
+def test_clip_pool_refills_at_28_or_below(tmp_path, monkeypatch):
     root = _root(tmp_path, [])
     monkeypatch.setattr(fr, "threshold", lambda *a, **k: 2)          # video rule satisfied
-    assets = {f"t{i}_scene{j}_h264.mp4" for i in range(25) for j in range(1, 3)}   # 50 fresh clips
+    assets = {f"t{i}_scene{j}_h264.mp4" for i in range(14) for j in range(1, 3)}   # 28 fresh clips
     st = fr.build_plan(root, assets, use_gemini=False)
-    assert st["fresh_clips"] == 50 and st["deficit_clips"] == 50
-    assert st["deficit_videos"] == 25 and st["requests"]
+    assert st["fresh_clips"] == 28 and st["deficit_clips"] == 72
+    assert st["requests"]
+    more = {f"t{i}_scene{j}_h264.mp4" for i in range(15) for j in range(1, 3)}     # 30 fresh: no clip refill
+    assert fr.build_plan(root, more, use_gemini=False)["deficit_clips"] == 0
 
 
 def test_clip_pool_above_50_needs_nothing(tmp_path, monkeypatch):

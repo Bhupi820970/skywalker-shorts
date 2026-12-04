@@ -35,9 +35,9 @@ REQ_OUT = "config/refill_requests.json"
 STATUS_OUT = "config/refill_status.json"
 DAYS = int(os.environ.get("REFILL_DAYS", "7"))
 BACKUP_TOPICS = int(os.environ.get("REFILL_BACKUP_TOPICS", "10"))
-# Clip pool rule (BiBi 26 Nov): refill as soon as fresh usable clips drop to REFILL_MIN_CLIPS (50) or
+# Clip pool rule (BiBi 26 Nov): refill as soon as fresh usable clips drop to REFILL_MIN_CLIPS (28; was 50) or
 # below, and ask for enough titles to get back to ~REFILL_TARGET_CLIPS (100).
-MIN_CLIPS = int(os.environ.get("REFILL_MIN_CLIPS", "50"))
+MIN_CLIPS = int(os.environ.get("REFILL_MIN_CLIPS", "28"))   # BiBi Dec 4 (t113u): refill at 28
 TARGET_CLIPS = int(os.environ.get("REFILL_TARGET_CLIPS", "100"))
 CLIPS_PER_VIDEO = 2          # render merges same-topic clips; QA wants >=18 s unique shots
 MAX_TITLES = 12
