@@ -673,6 +673,8 @@ def release_asset_health(root: Path | None = None, *, days: int = CLIP_HEALTH_DA
             when = datetime.fromtimestamp(p.stat().st_mtime, IST)
         if when < start:
             continue
+        if str(r.get("id") or p.stem).startswith("demo-"):
+            continue  # demo renders test new code; their failures never quarantine a real clip
         per_src = [a for a in r.get("source_attempts") or [] if isinstance(a, dict)]
         logged = {(str(a.get("source")), str(a.get("error") or "")[:120]) for a in per_src}
         rows = per_src + [a for a in r.get("attempts") or [] if isinstance(a, dict)
