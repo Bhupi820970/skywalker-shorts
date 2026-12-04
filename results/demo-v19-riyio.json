@@ -1,13 +1,13 @@
 {
   "id": "demo-v19-riyio",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
-  "at": "2026-12-04 17:44 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47325017992",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok [no-publish]",
+  "at": "2026-12-04 18:31 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47334952152",
   "slot": null,
-  "title": "Lou Bloom never loses a deal | Nightcrawler | #edit",
-  "hook": "Lou Bloom never loses a deal",
-  "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+  "title": "Nobody expected Lou Bloom to take it this far #nightcrawler #loubloom #jakegyllenhaal",
+  "hook": "Traded Metal For Power",
+  "description": "Traded Metal For Power. Lou Bloom trades stolen goods for a cheap camera and scanner to start his ruthless nightcrawler career. From the official Nightcrawler trailer. Edit by Skywalker.\nSource: official trailer (https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4). All rights to the film/series belong to their owners; short commentary edit.\n#nightcrawler #loubloom #jakegyllenhaal #shorts #edit",
   "tags": [
     "nightcrawler",
     "loubloom",
@@ -16,11 +16,44 @@
     "shorts",
     "test"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Lou Bloom never loses a deal",
+    "title": "Lou Bloom never loses a deal | Nightcrawler | #edit",
+    "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+    "tags": [
+      "nightcrawler",
+      "loubloom",
+      "jakegyllenhaal",
+      "edit",
+      "shorts",
+      "test"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage statement",
+  "title_candidates": [
+    {
+      "title": "Nobody expected Lou Bloom to take it this far",
+      "click_score": 94.0
+    },
+    {
+      "title": "The moment Lou Bloom traded a bike for an empire",
+      "click_score": 91.0
+    },
+    {
+      "title": "Jake Gyllenhaal played the ultimate psychopath",
+      "click_score": 88.0
+    },
+    {
+      "title": "When someone tried to intimidate Lou Bloom",
+      "click_score": 85.0
+    },
+    {
+      "title": "Nobody suspected how unhinged Lou Bloom really was",
+      "click_score": 82.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
@@ -32,58 +65,6 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 13.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 28.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 7.1,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 16.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
@@ -102,28 +83,68 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 33.4,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 6.4,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 7.8,
+      "key": "key7",
+      "s": 6.9,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 10.2,
+      "key": "key7",
+      "s": 31.5,
       "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 13.2,
+      "key": "key7",
+      "s": 15.5,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 8.9,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 7.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 15.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 12.9,
       "ok": true
     }
   ],
@@ -136,29 +157,954 @@
   "title_swaps": null,
   "swapped_from": null,
   "swapped_to": null,
-  "auto_retries": 0,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene1_h264.mp4",
-      "music": "pr_turanastxr.mp3",
-      "qc_status": null
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4",
+      "music": "pr_montagempegadoraslowed.mp3",
+      "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
-  "source_attempts": [
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/test-renders",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/test-renders/test-demo-v19-riyio.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 18.736,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4",
+  "music": "pr_montagempegadoraslowed.mp3",
+  "music_credit": "Song: Rubikdice - MONTAGEM PEGADORA (Slowed)\nOfficial link: https://www.youtube.com/watch?v=4E4VaL5krv8",
+  "description_final": "Traded Metal For Power. Lou Bloom trades stolen goods for a cheap camera and scanner to start his ruthless nightcrawler career. From the official Nightcrawler trailer. Edit by Skywalker.\nSource: official trailer (https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4). All rights to the film/series belong to their owners; short commentary edit.\n#nightcrawler #loubloom #jakegyllenhaal #shorts #edit\n\nMusic:\nSong: Rubikdice - MONTAGEM PEGADORA (Slowed)\nOfficial link: https://www.youtube.com/watch?v=4E4VaL5krv8",
+  "no_publish": true,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/test-renders/test-demo-v19-riyio-cover.jpg",
+  "typo_style": "P08",
+  "caption_style": "P08",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 27.18,
+      "audio": true
+    },
+    "lufs": -11.9,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 18.63,
+      "act1_frac": 0.688,
+      "act1_voice_dbfs": -19.0,
+      "bed_under_voice_dbfs": -31.2,
+      "voice_over_bed_db": 12.2,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -11.7,
+      "speech_segments": 2,
+      "bed_gain_db": -21.0
+    },
+    "subtitle_cues": 34,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 56
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 452,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 18.736,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.68,
+        "box": [
+          513,
+          808,
+          289,
+          192
+        ],
+        "zone": "right",
+        "text": "NO BIKE'S",
+        "faces": [
+          [
+            397,
+            852,
+            83,
+            105
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 0.68,
+        "t1": 1.3,
+        "box": [
+          513,
+          855,
+          180,
+          98
+        ],
+        "zone": "right",
+        "text": "GOT 37",
+        "faces": [
+          [
+            397,
+            852,
+            83,
+            105
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 1.3,
+        "t1": 2.18,
+        "box": [
+          513,
+          825,
+          317,
+          157
+        ],
+        "zone": "right",
+        "text": "GEARS",
+        "faces": [
+          [
+            397,
+            852,
+            83,
+            105
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 2.18,
+        "t1": 2.64,
+        "box": [
+          511,
+          789,
+          172,
+          191
+        ],
+        "zone": "right",
+        "text": "I'M THE",
+        "faces": [
+          [
+            402,
+            836,
+            78,
+            98
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 2.64,
+        "t1": 3.28,
+        "box": [
+          511,
+          806,
+          340,
+          157
+        ],
+        "zone": "right",
+        "text": "OWNER",
+        "faces": [
+          [
+            402,
+            836,
+            78,
+            98
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 3.28,
+        "t1": 3.64,
+        "box": [
+          268,
+          812,
+          301,
+          192
+        ],
+        "zone": "left",
+        "text": "HOW ABOUT",
+        "faces": [
+          [
+            623,
+            822,
+            133,
+            173
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 3.64,
+        "t1": 3.79,
+        "box": [
+          274,
+          829,
+          295,
+          157
+        ],
+        "zone": "left",
+        "text": "EIGHT",
+        "faces": [
+          [
+            623,
+            822,
+            133,
+            173
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 3.76,
+        "t1": 4.08,
+        "box": [
+          190,
+          812,
+          379,
+          192
+        ],
+        "zone": "left",
+        "text": "HUNDRED AND",
+        "faces": [
+          [
+            623,
+            822,
+            133,
+            173
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 4.08,
+        "t1": 4.28,
+        "box": [
+          255,
+          829,
+          314,
+          157
+        ],
+        "zone": "left",
+        "text": "STORE",
+        "faces": [
+          [
+            623,
+            822,
+            133,
+            173
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 4.28,
+        "t1": 5.013,
+        "box": [
+          178,
+          829,
+          391,
+          157
+        ],
+        "zone": "left",
+        "text": "CREDIT?",
+        "faces": [
+          [
+            623,
+            822,
+            133,
+            173
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 5.013,
+        "t1": 5.973,
+        "box": [
+          136,
+          782,
+          398,
+          177
+        ],
+        "zone": "left",
+        "text": "A CAMCORDER",
+        "faces": [
+          [
+            591,
+            803,
+            141,
+            194
+          ],
+          [
+            304,
+            984,
+            74,
+            111
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 5.973,
+        "t1": 6.273,
+        "box": [
+          367,
+          821,
+          167,
+          98
+        ],
+        "zone": "left",
+        "text": "AND A",
+        "faces": [
+          [
+            591,
+            803,
+            141,
+            194
+          ],
+          [
+            304,
+            984,
+            74,
+            111
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 6.273,
+        "t1": 7.147,
+        "box": [
+          240,
+          777,
+          294,
+          194
+        ],
+        "zone": "left",
+        "text": "POLICE SCANNER",
+        "faces": [
+          [
+            591,
+            803,
+            141,
+            194
+          ],
+          [
+            304,
+            984,
+            74,
+            111
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 7.147,
+        "t1": 7.967,
+        "box": [
+          439,
+          777,
+          292,
+          139
+        ],
+        "zone": "between",
+        "text": "DOING?",
+        "faces": [
+          [
+            358,
+            797,
+            69,
+            100
+          ],
+          [
+            744,
+            776,
+            112,
+            182
+          ],
+          [
+            967,
+            783,
+            55,
+            83
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 7.987,
+        "t1": 8.847,
+        "box": [
+          429,
+          777,
+          312,
+          179
+        ],
+        "zone": "between",
+        "text": "FILMING FOR",
+        "faces": [
+          [
+            358,
+            797,
+            69,
+            100
+          ],
+          [
+            744,
+            776,
+            112,
+            182
+          ],
+          [
+            967,
+            783,
+            55,
+            83
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 8.847,
+        "t1": 9.613,
+        "box": [
+          528,
+          795,
+          114,
+          102
+        ],
+        "zone": "between",
+        "text": "TV",
+        "faces": [
+          [
+            358,
+            797,
+            69,
+            100
+          ],
+          [
+            744,
+            776,
+            112,
+            182
+          ],
+          [
+            967,
+            783,
+            55,
+            83
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 9.613,
+        "t1": 9.893,
+        "box": [
+          181,
+          812,
+          231,
+          192
+        ],
+        "zone": "right",
+        "text": "I SAID",
+        "faces": [
+          [
+            109,
+            871,
+            52,
+            75
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 9.893,
+        "t1": 10.293,
+        "box": [
+          181,
+          787,
+          344,
+          242
+        ],
+        "zone": "right",
+        "text": "TURN AROUND",
+        "faces": [
+          [
+            109,
+            871,
+            52,
+            75
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 10.293,
+        "t1": 11.08,
+        "box": [
+          181,
+          812,
+          285,
+          191
+        ],
+        "zone": "right",
+        "text": "AND LEAVE",
+        "faces": [
+          [
+            109,
+            871,
+            52,
+            75
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 11.08,
+        "t1": 12.313,
+        "box": [
+          316,
+          801,
+          230,
+          191
+        ],
+        "zone": "right",
+        "text": "FILM WHAT?",
+        "faces": [
+          [
+            234,
+            848,
+            59,
+            97
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 12.313,
+        "t1": 13.253,
+        "box": [
+          51,
+          888,
+          346,
+          192
+        ],
+        "zone": "left",
+        "text": "YES OFFICER",
+        "faces": [
+          [
+            511,
+            762,
+            285,
+            444
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 13.253,
+        "t1": 13.996,
+        "box": [
+          102,
+          888,
+          295,
+          192
+        ],
+        "zone": "left",
+        "text": "HURRY UP",
+        "faces": [
+          [
+            511,
+            762,
+            285,
+            444
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 13.996,
+        "t1": 14.436,
+        "box": [
+          156,
+          777,
+          291,
+          157
+        ],
+        "zone": "left",
+        "text": "BLOW",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 14.436,
+        "t1": 14.716,
+        "box": [
+          156,
+          777,
+          291,
+          157
+        ],
+        "zone": "left",
+        "text": "BLOW",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 14.716,
+        "t1": 15.316,
+        "box": [
+          156,
+          777,
+          291,
+          157
+        ],
+        "zone": "left",
+        "text": "BLOW",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 15.316,
+        "t1": 15.466,
+        "box": [
+          156,
+          777,
+          291,
+          157
+        ],
+        "zone": "left",
+        "text": "BLOW",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 15.336,
+        "t1": 15.767,
+        "box": [
+          156,
+          777,
+          291,
+          157
+        ],
+        "zone": "left",
+        "text": "BLOW",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 15.767,
+        "t1": 15.947,
+        "box": [
+          181,
+          777,
+          241,
+          156
+        ],
+        "zone": "left",
+        "text": "MAN",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 15.947,
+        "t1": 16.127,
+        "box": [
+          135,
+          777,
+          332,
+          191
+        ],
+        "zone": "left",
+        "text": "YOU BETTER",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 16.127,
+        "t1": 17.113,
+        "box": [
+          174,
+          777,
+          255,
+          192
+        ],
+        "zone": "left",
+        "text": "BACK UP",
+        "faces": [],
+        "style": "P08"
+      },
+      {
+        "t0": 17.113,
+        "t1": 17.633,
+        "box": [
+          293,
+          843,
+          180,
+          98
+        ],
+        "zone": "left",
+        "text": "DO YOU",
+        "faces": [
+          [
+            522,
+            805,
+            122,
+            174
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 17.633,
+        "t1": 17.853,
+        "box": [
+          190,
+          777,
+          283,
+          240
+        ],
+        "zone": "left",
+        "text": "THINK I'M",
+        "faces": [
+          [
+            522,
+            805,
+            122,
+            174
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 17.853,
+        "t1": 18.213,
+        "box": [
+          43,
+          785,
+          433,
+          214
+        ],
+        "zone": "left",
+        "text": "PLAYING WITH",
+        "faces": [
+          [
+            522,
+            805,
+            122,
+            174
+          ]
+        ],
+        "style": "P08"
+      },
+      {
+        "t0": 18.213,
+        "t1": 18.633,
+        "box": [
+          320,
+          841,
+          153,
+          102
+        ],
+        "zone": "left",
+        "text": "YOU?",
+        "faces": [
+          [
+            522,
+            805,
+            122,
+            174
+          ]
+        ],
+        "style": "P08"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 34,
+      "text": "NO BIKE'S / GOT 37 / GEARS / I'M THE / OWNER / HOW ABOUT / EIGHT / HUNDRED AND / STORE / CREDIT? / A CAMCORDER / AND A / POLICE SCANNER / DOING? / FILMING FOR / TV / I SAID / TURN AROUND / AND LEAVE / FILM WHAT? / YES OFFICER / HURRY UP / BLOW / BLOW / BLOW / BLOW / BLOW / MAN / YOU BETTER / BACK UP / DO YOU / THINK I'M / PLAYING WITH / YOU?",
+      "style": "P08",
+      "name": "Italic dramatic",
+      "font": "barlow",
+      "look": "italic",
+      "renderer": "remotion"
+    },
+    "typo_style": "P08",
+    "caption_y": 1214,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        12.133
+      ],
+      [
+        12.253,
+        18.413
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
-      "at": "2026-12-04 17:22 IST"
+      "id": 7,
+      "src_start": 35.82,
+      "dur": 2.0,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/nightcrawler_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
-      "at": "2026-12-04 17:44 IST"
+      "id": 10,
+      "src_start": 45.08,
+      "dur": 1.1,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 12,
+      "src_start": 50.06,
+      "dur": 1.74,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 14,
+      "src_start": 54.28,
+      "dur": 2.14,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 34,
+      "src_start": 107.99,
+      "dur": 2.48,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 36001,
+      "src_start": 113.49,
+      "dur": 1.48,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 37,
+      "src_start": 117.33,
+      "dur": 1.26,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 40,
+      "src_start": 123.05,
+      "dur": 1.78
+    },
+    {
+      "id": 42,
+      "src_start": 127.454,
+      "dur": 1.876,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 43,
+      "src_start": 132.09,
+      "dur": 1.18,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 45,
+      "src_start": 135.39,
+      "dur": 1.7,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 54,
+      "src_start": 160.27,
+      "dur": 0.627,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 19,
+      "src_start": 75.905,
+      "dur": 0.557,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 53,
+      "src_start": 153.537,
+      "dur": 0.627,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 49,
+      "src_start": 144.648,
+      "dur": 0.604,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 28,
+      "src_start": 100.499,
+      "dur": 0.604,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
     }
-  ]
+  ],
+  "qc_status": "pass"
 }
