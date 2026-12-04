@@ -30,7 +30,6 @@ on:
 permissions:
   contents: write
   actions: write
-  models: read
 
 # Forced dispatches (explicit ids) get their own group so a long forced render never blocks the
 # hourly/push planner; push+schedule share one group (a newer pending planner run replaces an older
