@@ -749,7 +749,7 @@ def _cfg(man: dict, key: str, default: int) -> int:
 def update_refill_flag(man: dict) -> bool:
     """Hysteresis: start refilling when ready < refill_at (8), stop once ready >= target (30)."""
     ready = len(ready_entries(man))
-    if ready < _cfg(man, "refill_at", REFILL_AT):
+    if ready <= _cfg(man, "refill_at", REFILL_AT):   # BiBi Dec 4: refill starts AT 8
         man["refilling"] = True
     elif ready >= _cfg(man, "target", TARGET):
         man["refilling"] = False
@@ -1236,7 +1236,7 @@ def status_summary(root: Path | None = None, now: datetime | None = None) -> dic
     retired = sorted(retired_slugs(root, man))
     refill_at = _cfg(man, "refill_at", REFILL_AT)
     alert_at = _cfg(man, "alert_at", ALERT_AT)
-    below = len(ready) < refill_at
+    below = len(ready) <= refill_at
     need = refill_need(man)
     return {
         "ready": len(ready),
