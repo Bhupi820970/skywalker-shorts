@@ -179,6 +179,15 @@ jobs:
             ~/.cache/torch/hub
             ~/.cache/huggingface/hub/models--adefossez--HTDemucs
           key: demucs-htdemucs-v2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Remotion caption renderer (riyio typography)
+        run: |
+          cd remotion && npm ci --no-audit --no-fund --ignore-scripts=false
+          npx remotion browser ensure || echo "remotion browser ensure failed; ASS fallback in the same style font"
       - uses: actions/cache@v4
         with:
           path: music/lib
