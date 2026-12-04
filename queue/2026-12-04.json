@@ -341,58 +341,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "WITCH HAT ATELIER",
-  "hook": "Coco drew her first spell",
-  "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
-  "description": "Coco drew her first spell. From official Witch Hat Atelier clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #witchhatatelier",
-  "tags": [
-   "witchhatatelier",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "coco"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene3_h264.mp4",
-   "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "https://www.youtube.com/watch?v=YR6UqlVdJFY",
-   "https://www.youtube.com/watch?v=kcXgCtylzbA",
-   "https://www.youtube.com/watch?v=QrCd-oNLGmY",
-   "https://www.youtube.com/watch?v=d1reryPOMX0",
-   "https://www.youtube.com/watch?v=rc26AwBXlUE"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/witchhatatelier_scene3_h264.mp4",
-   "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "https://www.youtube.com/watch?v=YR6UqlVdJFY",
-   "https://www.youtube.com/watch?v=kcXgCtylzbA",
-   "https://www.youtube.com/watch?v=QrCd-oNLGmY",
-   "https://www.youtube.com/watch?v=d1reryPOMX0",
-   "https://www.youtube.com/watch?v=rc26AwBXlUE"
-  ],
-  "fallback_asset": "witchhatatelier_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "official_channels": [
-   "Crunchyroll",
-   "Netflix Anime",
-   "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
-  ],
-  "scene_assets": [
-   "witchhatatelier_scene1_h264.mp4",
-   "witchhatatelier_scene2_h264.mp4",
-   "witchhatatelier_scene3_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "romance",
-  "slug": "witchhatatelier",
-  "edit_format": "love",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -401,9 +349,49 @@
     "to": "witchhatatelier",
     "to_words": "WITCH HAT ATELIER",
     "reason": "queue_repair: violetevergarden had 1 fresh clips"
+   },
+   {
+    "from": "witchhatatelier",
+    "from_words": "WITCH HAT ATELIER",
+    "to": "kgf",
+    "to_words": "KGF CHAPTER 2",
+    "reason": "queue_repair: witchhatatelier had 0 fresh clips"
    }
   ],
-  "swapped_from": "violetevergarden",
-  "swapped_to": "witchhatatelier"
+  "swapped_from": "witchhatatelier",
+  "swapped_to": "kgf",
+  "words": "KGF CHAPTER 2",
+  "hook": "Why Rocky owns the city",
+  "title": "Why Rocky owns the city 💀 | The entry | #edit",
+  "description": "Why Rocky owns the city. From official Kgf Chapter 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kgf2 #rockybhai #south",
+  "tags": [
+   "kgf2",
+   "rockybhai",
+   "south",
+   "edit",
+   "phonk",
+   "aura",
+   "action"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=HYfycqyIuEk",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene3_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kgf_scene3_h264.mp4"
+  ],
+  "scene_assets": [
+   "kgf_scene1_h264.mp4",
+   "kgf_scene2_h264.mp4",
+   "kgf_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "kgf",
+  "edit_format": "love"
  }
 ]
