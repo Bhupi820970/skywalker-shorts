@@ -1,21 +1,21 @@
 {
   "id": "stock-shahrukhkhan-03",
-  "status": "retry_queued",
-  "detail": "all 2 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering; only 0.7s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-  "at": "2026-12-04 11:08 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47269275392",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.60s",
+  "at": "2026-12-04 23:31 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47383215736",
   "slot": null,
-  "title": "Why Batman scares the criminals | Batman enters the club | #edit",
-  "hook": "Why Batman scares the criminals",
-  "description": "Why Batman scares the criminals. From official The Batman clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #batman #thebatman #dc",
+  "title": "Why Cooper never gave up hope 💀 | Docking sequence | #edit",
+  "hook": "Why Cooper never gave up hope",
+  "description": "Why Cooper never gave up hope. From official Interstellar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #interstellar #cooper #nolan",
   "tags": [
-    "batman",
-    "thebatman",
-    "dc",
+    "interstellar",
+    "cooper",
+    "nolan",
+    "scifi",
     "movieedit",
-    "phonk",
-    "brucewayne",
-    "action"
+    "space",
+    "cinema"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -27,32 +27,12 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 69.7,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 76.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
     },
     {
@@ -77,111 +57,232 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key6",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key6",
-      "err": "HTTP 503"
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key6",
-      "s": 8.6,
-      "ok": true
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key6",
-      "s": 2.7,
-      "ok": true
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key6",
-      "s": 6.0,
-      "ok": true
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key6",
-      "s": 6.6,
-      "ok": true
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
       "key": "key6",
-      "s": 7.8,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
       "key": "key6",
-      "s": 1.4,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     }
   ],
   "backup_item": "backup-shahrukhkhan",
   "stock": true,
   "stock_topic": "backup-shahrukhkhan",
   "spare": true,
-  "words": "THE BATMAN",
+  "words": "INTERSTELLAR",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "jawan",
       "from_words": "JAWAN",
-      "to": "thebatman",
-      "to_words": "THE BATMAN",
-      "reason": "pipeline/QA failed (exit 1): No usable scenes after filtering"
+      "to": "interstellarcooper",
+      "to_words": "INTERSTELLAR",
+      "reason": "source rejected: burned-in subtitles on 62% of sampled frames"
     }
   ],
   "swapped_from": "jawan",
-  "swapped_to": "thebatman",
-  "auto_retries": 0,
+  "swapped_to": "interstellarcooper",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene3_h264.mp4",
-      "music": "pr_acidoiiislowedudiennxxmcdenny.mp3",
+      "error": "source rejected: burned-in subtitles on 62% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene1_h264.mp4",
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering; only 0.7s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene3_h264.mp4",
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.60s",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
       "music": "pr_acidoiiislowedudiennxxmcdenny.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): No usable scenes after filtering; only 0.7s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.60s",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering",
-      "at": "2026-12-04 10:45 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): No usable scenes after filtering; only 0.7s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 11:08 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 24.60s",
+      "at": "2026-12-04 23:31 IST"
     }
   ]
 }

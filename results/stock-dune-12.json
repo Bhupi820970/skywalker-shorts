@@ -1,25 +1,38 @@
 {
   "id": "stock-dune-12",
   "status": "retry_queued",
-  "detail": "all 2 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-  "at": "2026-12-04 07:58 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47243050044",
+  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-12-04 23:39 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47383215736",
   "slot": null,
-  "title": "Why Batman scares the criminals | Batman enters the club | #edit",
-  "hook": "Why Batman scares the criminals",
-  "description": "Why Batman scares the criminals. From official The Batman clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #batman #thebatman #dc",
+  "title": "Why Tyler Durden became an icon | Tyler Durden speech | #edit",
+  "hook": "Why Tyler Durden became an icon",
+  "description": "Why Tyler Durden became an icon. From official Fight Club clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fightclub #tylerdurden #bradpitt",
   "tags": [
-    "batman",
-    "thebatman",
-    "dc",
+    "fightclub",
+    "tylerdurden",
+    "bradpitt",
+    "hollywood",
+    "cinematic",
     "movieedit",
-    "phonk",
-    "brucewayne",
-    "action"
+    "sigma"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
+  "queue_meta": {
+    "hook": "Why Tyler Durden became an icon",
+    "title": "Why Tyler Durden became an icon | Tyler Durden speech | #edit",
+    "description": "Why Tyler Durden became an icon. From official Fight Club clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fightclub #tylerdurden #bradpitt",
+    "tags": [
+      "fightclub",
+      "tylerdurden",
+      "bradpitt",
+      "hollywood",
+      "cinematic",
+      "movieedit",
+      "sigma"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
@@ -27,108 +40,7 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 3.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 23.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 3.0,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 4.6,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 5.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 4.7,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 3.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 2.5,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 3.7,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 1.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 60.6,
-      "ok": true
     },
     {
       "purpose": "logo_scenes",
@@ -139,93 +51,453 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 29.8,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 30.3,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 30.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 30.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 21.2,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 27.0,
-      "ok": true
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-flash-latest",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
     }
   ],
   "backup_item": "backup-dune",
   "stock": true,
   "stock_topic": "backup-dune",
   "spare": true,
-  "words": "THE BATMAN",
+  "words": "FIGHT CLUB",
   "edit_format": "action",
   "title_swaps": [
     {
@@ -233,52 +505,834 @@
       "from_words": "DUNE",
       "to": "thebatman",
       "to_words": "THE BATMAN",
-      "reason": "pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4, dune_scene3_h264.mp4, dune_scene5_h264.mp4 | release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thebatman",
+      "from_words": "THE BATMAN",
+      "to": "interstellarcooper",
+      "to_words": "INTERSTELLAR",
+      "reason": "pipeline/QA failed (exit 1): only 16.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut"
+    },
+    {
+      "from": "interstellarcooper",
+      "from_words": "INTERSTELLAR",
+      "to": "fightclub",
+      "to_words": "FIGHT CLUB",
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4, dune_scene3_h264.mp4, dune_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "dune",
-  "swapped_to": "thebatman",
-  "auto_retries": 0,
+  "swapped_from": "interstellarcooper",
+  "swapped_to": "fightclub",
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune-12.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 17.94,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene2_h264.mp4",
+  "music": "pr_turanastxr.mp3",
+  "music_credit": "Song: Phonk Time - TURAN - ASTXR\nOfficial link: https://www.youtube.com/watch?v=YruYIBn9BJE",
+  "description_final": "Why Tyler Durden became an icon. From official Fight Club clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fightclub #tylerdurden #bradpitt\n\nMusic:\nSong: Phonk Time - TURAN - ASTXR\nOfficial link: https://www.youtube.com/watch?v=YruYIBn9BJE",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune-12-cover.jpg",
+  "typo_style": "P05",
+  "caption_style": "P05",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 450,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 17.94,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.8,
+        "box": [
+          577,
+          855,
+          255,
+          94
+        ],
+        "zone": "right",
+        "text": "i tried",
+        "faces": [
+          [
+            367,
+            799,
+            150,
+            207
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 0.8,
+        "t1": 1.46,
+        "box": [
+          577,
+          846,
+          240,
+          111
+        ],
+        "zone": "right",
+        "text": "tyler",
+        "faces": [
+          [
+            367,
+            799,
+            150,
+            207
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 1.78,
+        "t1": 3.013,
+        "box": [
+          563,
+          836,
+          268,
+          148
+        ],
+        "zone": "right",
+        "text": "i really tried",
+        "faces": [
+          [
+            344,
+            804,
+            157,
+            213
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 3.013,
+        "t1": 3.413,
+        "box": [
+          351,
+          862,
+          207,
+          130
+        ],
+        "zone": "left",
+        "text": "i know you",
+        "faces": [
+          [
+            627,
+            802,
+            172,
+            251
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 3.413,
+        "t1": 3.913,
+        "box": [
+          438,
+          887,
+          120,
+          80
+        ],
+        "zone": "left",
+        "text": "did",
+        "faces": [
+          [
+            627,
+            802,
+            172,
+            251
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 3.913,
+        "t1": 4.373,
+        "box": [
+          323,
+          860,
+          235,
+          133
+        ],
+        "zone": "left",
+        "text": "there are things",
+        "faces": [
+          [
+            627,
+            802,
+            172,
+            251
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 4.373,
+        "t1": 5.033,
+        "box": [
+          280,
+          865,
+          278,
+          123
+        ],
+        "zone": "left",
+        "text": "about you i",
+        "faces": [
+          [
+            627,
+            802,
+            172,
+            251
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 5.033,
+        "t1": 5.813,
+        "box": [
+          356,
+          877,
+          202,
+          99
+        ],
+        "zone": "left",
+        "text": "like",
+        "faces": [
+          [
+            627,
+            802,
+            172,
+            251
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 5.813,
+        "t1": 6.873,
+        "box": [
+          621,
+          961,
+          253,
+          157
+        ],
+        "zone": "right",
+        "text": "you're smart",
+        "faces": [
+          [
+            388,
+            837,
+            167,
+            226
+          ],
+          [
+            664,
+            906,
+            40,
+            54
+          ],
+          [
+            856,
+            759,
+            62,
+            99
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 6.873,
+        "t1": 7.673,
+        "box": [
+          68,
+          866,
+          253,
+          168
+        ],
+        "zone": "left",
+        "text": "you're funny",
+        "faces": [
+          [
+            388,
+            837,
+            167,
+            226
+          ],
+          [
+            664,
+            906,
+            40,
+            54
+          ],
+          [
+            856,
+            759,
+            62,
+            99
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 7.913,
+        "t1": 8.073,
+        "box": [
+          630,
+          987,
+          278,
+          111
+        ],
+        "zone": "right",
+        "text": "you're",
+        "faces": [
+          [
+            418,
+            853,
+            152,
+            211
+          ],
+          [
+            657,
+            911,
+            40,
+            52
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 8.073,
+        "t1": 8.773,
+        "box": [
+          630,
+          975,
+          391,
+          134
+        ],
+        "zone": "right",
+        "text": "spectacular in",
+        "faces": [
+          [
+            418,
+            853,
+            152,
+            211
+          ],
+          [
+            657,
+            911,
+            40,
+            52
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 8.773,
+        "t1": 9.38,
+        "box": [
+          630,
+          993,
+          163,
+          99
+        ],
+        "zone": "right",
+        "text": "bed",
+        "faces": [
+          [
+            418,
+            853,
+            152,
+            211
+          ],
+          [
+            657,
+            911,
+            40,
+            52
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 9.38,
+        "t1": 10.26,
+        "box": [
+          616,
+          888,
+          332,
+          105
+        ],
+        "zone": "right",
+        "text": "but you're",
+        "faces": [
+          [
+            378,
+            823,
+            170,
+            236
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 10.26,
+        "t1": 11.34,
+        "box": [
+          616,
+          895,
+          398,
+          91
+        ],
+        "zone": "right",
+        "text": "intolerable",
+        "faces": [
+          [
+            378,
+            823,
+            170,
+            236
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 11.58,
+        "t1": 12.22,
+        "box": [
+          627,
+          970,
+          247,
+          148
+        ],
+        "zone": "right",
+        "text": "you have very",
+        "faces": [
+          [
+            381,
+            824,
+            176,
+            245
+          ],
+          [
+            623,
+            908,
+            38,
+            51
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 12.22,
+        "t1": 13.32,
+        "box": [
+          627,
+          973,
+          329,
+          142
+        ],
+        "zone": "right",
+        "text": "serious emotional",
+        "faces": [
+          [
+            381,
+            824,
+            176,
+            245
+          ],
+          [
+            623,
+            908,
+            38,
+            51
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 13.32,
+        "t1": 14.42,
+        "box": [
+          627,
+          989,
+          355,
+          110
+        ],
+        "zone": "right",
+        "text": "problems",
+        "faces": [
+          [
+            381,
+            824,
+            176,
+            245
+          ],
+          [
+            623,
+            908,
+            38,
+            51
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 14.447,
+        "t1": 15.167,
+        "box": [
+          629,
+          992,
+          404,
+          104
+        ],
+        "zone": "right",
+        "text": "deep seated",
+        "faces": [
+          [
+            380,
+            830,
+            178,
+            238
+          ],
+          [
+            615,
+            898,
+            44,
+            62
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 15.167,
+        "t1": 15.967,
+        "box": [
+          629,
+          970,
+          372,
+          147
+        ],
+        "zone": "right",
+        "text": "problems for which",
+        "faces": [
+          [
+            380,
+            830,
+            178,
+            238
+          ],
+          [
+            615,
+            898,
+            44,
+            62
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 15.967,
+        "t1": 16.507,
+        "box": [
+          629,
+          979,
+          239,
+          130
+        ],
+        "zone": "right",
+        "text": "you should seek",
+        "faces": [
+          [
+            380,
+            830,
+            178,
+            238
+          ],
+          [
+            615,
+            898,
+            44,
+            62
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 16.507,
+        "t1": 17.207,
+        "box": [
+          608,
+          994,
+          429,
+          100
+        ],
+        "zone": "right",
+        "text": "professional",
+        "faces": [
+          [
+            380,
+            830,
+            178,
+            238
+          ],
+          [
+            615,
+            898,
+            44,
+            62
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 17.207,
+        "t1": 17.667,
+        "box": [
+          629,
+          989,
+          202,
+          110
+        ],
+        "zone": "right",
+        "text": "help",
+        "faces": [
+          [
+            380,
+            830,
+            178,
+            238
+          ],
+          [
+            615,
+            898,
+            44,
+            62
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 17.667,
+        "t1": 17.833,
+        "box": [
+          629,
+          991,
+          262,
+          106
+        ],
+        "zone": "right",
+        "text": "i know",
+        "faces": [
+          [
+            380,
+            830,
+            178,
+            238
+          ],
+          [
+            615,
+            898,
+            44,
+            62
+          ]
+        ],
+        "style": "P05"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 24,
+      "text": "i tried / tyler / i really tried / i know you / did / there are things / about you i / like / you're smart / you're funny / you're / spectacular in / bed / but you're / intolerable / you have very / serious emotional / problems / deep seated / problems for which / you should seek / professional / help / i know",
+      "style": "P05",
+      "name": "Typewriter",
+      "font": "courier",
+      "look": "typewriter",
+      "renderer": "remotion"
+    },
+    "typo_style": "P05",
+    "caption_y": 1212,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        1.02
+      ],
+      [
+        1.72,
+        2.6
+      ],
+      [
+        2.953,
+        5.373
+      ],
+      [
+        5.753,
+        7.233
+      ],
+      [
+        7.853,
+        9.013
+      ],
+      [
+        9.32,
+        10.9
+      ],
+      [
+        11.52,
+        13.98
+      ],
+      [
+        14.387,
+        17.833
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 41,
+      "src_start": 123.53,
+      "dur": 1.6
+    },
+    {
+      "id": 41,
+      "src_start": 125.13,
+      "dur": 1.24
+    },
+    {
+      "id": 42,
+      "src_start": 126.37,
+      "dur": 2.8
+    },
+    {
+      "id": 43,
+      "src_start": 129.17,
+      "dur": 2.12
+    },
+    {
+      "id": 43,
+      "src_start": 131.29,
+      "dur": 1.5
+    },
+    {
+      "id": 45,
+      "src_start": 134.17,
+      "dur": 2.22
+    },
+    {
+      "id": 45,
+      "src_start": 136.39,
+      "dur": 2.88
+    },
+    {
+      "id": 45,
+      "src_start": 139.27,
+      "dur": 3.58
+    },
+    {
+      "id": 16,
+      "src_start": 55.679,
+      "dur": 0.488
+    },
+    {
+      "id": 36,
+      "src_start": 115.225,
+      "dur": 0.464
+    },
+    {
+      "id": 4001,
+      "src_start": 13.527,
+      "dur": 0.464
+    },
+    {
+      "id": 39,
+      "src_start": 120.338,
+      "dur": 0.464
+    },
+    {
+      "id": 5,
+      "src_start": 25.827,
+      "dur": 0.464
+    },
+    {
+      "id": 11,
+      "src_start": 41.493,
+      "dur": 0.464
+    }
+  ],
+  "qc_status": "skipped",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
-      "music": "pr_montagemredeno.mp3",
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4, dune_scene3_h264.mp4, dune_scene5_h264.mp4 | release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
-      "music": "pr_sombraycorazn.mp3",
+      "error": "pipeline/QA failed (exit 1): only 16.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4",
+      "music": "pr_turanastxr.mp3",
       "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4, dune_scene3_h264.mp4, dune_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene2_h264.mp4",
+      "music": "pr_turanastxr.mp3",
+      "qc_status": "skipped"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+  "last_error": "gemini QC skipped",
+  "qc_pending": true,
+  "logo_pending": false,
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 15.0s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 07:12 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 07:25 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 15.0s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 07:44 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 12.3s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; only 13.4s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-12-04 07:58 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 16.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-04 22:56 IST"
     }
   ]
 }
