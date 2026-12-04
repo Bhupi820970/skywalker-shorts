@@ -1,0 +1,143 @@
+"""Backup LLMs when every Gemini key/model fails (BiBi Dec 4, 2026).
+
+Order: OpenRouter free models (text + images), then Groq (text only, very fast).
+Keys come only from env (GitHub Secrets): OPENROUTER_API_KEY[_2], GROQ_API_KEY[_2].
+Video inputs are not supported here (caller keeps Gemini/heuristics for those).
+Never raises; returns parsed JSON / text or None. Never logs a key.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+OR_URL = "https://openrouter.ai/api/v1/chat/completions"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+OR_MODELS = [m for m in os.environ.get("SKY_OR_MODELS", "google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free").split(",") if m]
+GROQ_MODELS = [m for m in os.environ.get("SKY_GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").split(",") if m]
+MAX_HTTP = int(os.environ.get("SKY_BACKUP_MAX_HTTP", "60"))
+_http = 0
+_dead: set[str] = set()   # (provider|slot) auth-failed this process
+_cool: dict[str, float] = {}
+
+
+def _keys(prefix: str) -> list[tuple[str, str]]:
+    out = []
+    for name in (prefix, prefix + "_2", prefix + "_3"):
+        v = (os.environ.get(name) or "").strip()
+        if v:
+            out.append((name, v))
+    return out
+
+
+def available() -> bool:
+    if os.environ.get("SKY_BACKUP_OFF") == "1":
+        return False
+    return bool(_keys("OPENROUTER_API_KEY") or _keys("GROQ_API_KEY"))
+
+
+def _image_parts(images) -> list[dict]:
+    parts = []
+    for p in images or []:
+        low = str(p).lower()
+        if not p or not Path(p).exists() or not low.endswith((".jpg", ".jpeg", ".png", ".webp")):
+            continue
+        mime = "image/png" if low.endswith(".png") else "image/webp" if low.endswith(".webp") else "image/jpeg"
+        parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{base64.b64encode(Path(p).read_bytes()).decode()}"}})
+    return parts[:8]
+
+
+def _post(url: str, key: str, body: dict, timeout: float):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "skywalker-shorts/1.0 (+https://github.com/Bhupi820970/skywalker-shorts)",
+        "HTTP-Referer": "https://github.com/Bhupi820970/skywalker-shorts", "X-Title": "skywalker-shorts"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read().decode("utf-8", "replace")
+        d = json.loads(raw)
+        txt = (((d.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        return ("ok", txt) if txt else ("err", "empty answer")
+    except urllib.error.HTTPError as e:
+        return ("http", e.code)
+    except Exception as e:
+        return ("err", type(e).__name__)
+
+
+def _chat(prompt: str, images, *, json_mode: bool, temperature: float, timeout: float, purpose: str) -> str | None:
+    global _http
+    if not available():
+        return None
+    imgs = _image_parts(images)
+    want_img = bool(images) and bool(imgs)
+    orp = [("openrouter", OR_URL, n, k, m, True) for n, k in _keys("OPENROUTER_API_KEY") for m in OR_MODELS]
+    grp = [("groq", GROQ_URL, n, k, m, False) for n, k in _keys("GROQ_API_KEY") for m in GROQ_MODELS]
+    # Text: Groq first (sub-second). Images: OpenRouter vision models only.
+    plans = orp if want_img else grp + orp
+    sysmsg = "Reply with one valid JSON object or array only, no prose." if json_mode else "Answer briefly."
+    content = ([{"type": "text", "text": prompt}] + imgs) if want_img else prompt
+    for prov, url, name, key, model, _vision in plans:
+        tag = f"{prov}|{name}"
+        if tag in _dead or _cool.get(f"{tag}|{model}", 0) > time.time() or _http >= MAX_HTTP:
+            continue
+        body = {"model": model, "temperature": temperature,
+                "messages": [{"role": "system", "content": sysmsg}, {"role": "user", "content": content}]}
+        if json_mode and prov == "groq":
+            body["response_format"] = {"type": "json_object"}
+        _http += 1
+        t0 = time.time()
+        kind, val = _post(url, key, body, timeout)
+        slot = name.replace("_API_KEY", "").lower()
+        if kind == "ok":
+            print(f"  backup[{purpose}]: ok via {slot}/{model} in {time.time() - t0:.1f}s")
+            return val
+        if kind == "http" and val in (401, 403):
+            _dead.add(tag)
+            print(f"  backup[{purpose}]: {slot} HTTP {val} (auth); skipping key")
+            continue
+        if kind == "http" and val in (429, 503, 502):
+            _cool[f"{tag}|{model}"] = time.time() + 60
+        print(f"  backup[{purpose}]: {slot}/{model} {'HTTP ' + str(val) if kind == 'http' else val}; next")
+    return None
+
+
+def _parse_json(txt: str):
+    t = txt.strip()
+    if "</think>" in t:
+        t = t.split("</think>", 1)[1].strip()
+    if t.startswith("```"):
+        t = t.strip("`").split("\n", 1)[-1].rsplit("```", 1)[0]
+    try:
+        return json.loads(t)
+    except Exception:
+        pass
+    for o, c in (("{", "}"), ("[", "]")):
+        i, j = t.find(o), t.rfind(c)
+        if i != -1 and j > i:
+            try:
+                return json.loads(t[i:j + 1])
+            except Exception:
+                continue
+    return None
+
+
+def generate_json(prompt: str, images=None, *, purpose: str = "", temperature: float = 0.6, timeout: float = 90.0):
+    if any(str(p).lower().endswith(".mp4") for p in (images or [])):
+        print(f"  backup[{purpose}]: video input needs Gemini; skipped")
+        return None
+    for _ in range(2):
+        txt = _chat(prompt, images, json_mode=True, temperature=temperature, timeout=timeout, purpose=purpose)
+        if not txt:
+            return None
+        out = _parse_json(txt)
+        if out is not None:
+            return out
+        print(f"  backup[{purpose}]: answer was not JSON; retrying once")
+    return None
+
+
+def generate_text(prompt: str, *, purpose: str = "", timeout: float = 90.0) -> str | None:
+    return _chat(prompt, None, json_mode=False, temperature=0.7, timeout=timeout, purpose=purpose)

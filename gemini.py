@@ -264,6 +264,25 @@ def _log(purpose: str, model: str, slot: str, **kw) -> None:
 
 def generate_json(prompt: str, images: list | None = None, *, purpose: str = "",
                   temperature: float = 0.6, timeout: float = 90.0) -> dict | list | None:
+    """Gemini first; when it gives nothing (429/503/budget/no key) use OpenRouter/Groq backup (BiBi Dec 4)."""
+    out = _gemini_json(prompt, images, purpose=purpose, temperature=temperature, timeout=timeout)
+    if out is not None:
+        return out
+    try:
+        import llm_backup
+    except Exception:
+        return None
+    if not llm_backup.available():
+        return None
+    print(f"  gemini[{purpose}]: no Gemini answer; trying OpenRouter/Groq backup")
+    out = llm_backup.generate_json(prompt, images, purpose=purpose, temperature=temperature, timeout=timeout)
+    if out is not None:
+        _log(purpose, "backup", "backup", ok=True)
+    return out
+
+
+def _gemini_json(prompt: str, images: list | None = None, *, purpose: str = "",
+                 temperature: float = 0.6, timeout: float = 90.0) -> dict | list | None:
     """One logical call. Returns parsed JSON or None (never raises).
 
     Budgets are per pool (main / logo / qc). One logical call is also capped
@@ -392,6 +411,20 @@ def load_trends(repo: Path) -> dict:
 
 
 def generate_text(prompt: str, *, purpose: str = "", search: bool = False, timeout: float = 90.0) -> str | None:
+    """Gemini first (optionally Google-grounded); OpenRouter/Groq backup has no live search."""
+    out = _gemini_text(prompt, purpose=purpose, search=search, timeout=timeout)
+    if out:
+        return out
+    try:
+        import llm_backup
+        if llm_backup.available():
+            return llm_backup.generate_text(prompt, purpose=purpose, timeout=timeout)
+    except Exception:
+        pass
+    return None
+
+
+def _gemini_text(prompt: str, *, purpose: str = "", search: bool = False, timeout: float = 90.0) -> str | None:
     """Free-text call, optionally grounded with Google Search (used by the trends job). Never raises."""
     if not available():
         return None
