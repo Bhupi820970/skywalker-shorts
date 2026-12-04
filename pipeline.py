@@ -1355,6 +1355,26 @@ def conv_prev_speech_end(edl: list[dict] | None, t: float) -> float:
                or [0.0])
 
 
+def conversation_order(cands: list[dict], q, gap: float = CONV_GAP_S, keep: int = MAX_CONVS) -> list[dict]:
+    """Deterministic act-1 pick, riyio style: whole conversations, not the best scattered lines.
+    Lines within `gap` s of each other in the source are one sitting; the best `keep` sittings are used and their
+    lines come out in source order (best sitting first). Lines from other sittings are never added, so
+    split_convs can't throw away a picked sitting later (demo-v19 Nightcrawler: 19.6 s picked across 3
+    sittings -> 9.5 s kept -> 'no dialogue')."""
+    runs, cur, prev_end = [], [], None
+    for c in sorted(cands, key=lambda c: float(c["a"])):
+        a = float(c["a"])
+        if cur and (a - prev_end > gap):
+            runs.append(cur)
+            cur = []
+        cur.append(c)
+        prev_end = a + float(c["vis"])
+    if cur:
+        runs.append(cur)
+    best = sorted(runs, key=lambda r: (sum(q(c) for c in r), sum(float(c["vis"]) for c in r)), reverse=True)[:keep]
+    return [c for r in best for c in r]
+
+
 def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> list[dict]:
     """Pick act-1 lines: Gemini's order if it chose (arrangement.json), else a deterministic story pick."""
     import similarity as sim
@@ -1377,7 +1397,7 @@ def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> li
     def q(c):
         g = next((float(s.get("gemini") or 5) for s in scenes if s["id"] == c["scene"]), 5.0)
         return (2.0 if c["complete"] else 0.0) + min(c["words"], 12) * 0.25 + g * 0.4
-    ranked = sorted(cands, key=q, reverse=True)
+    ranked = conversation_order(cands, q)
     if gem and sum(c["vis"] for c in gem) >= 0.7 * want:
         order, ordered_by_gemini = gem, True
     elif gem:  # Gemini picked too little: keep its lines, top up deterministically, play in story order
