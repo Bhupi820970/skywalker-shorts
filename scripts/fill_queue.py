@@ -226,6 +226,8 @@ def fill_day(day: str, catalog: list[dict], used: set[str], have: set[str] | Non
     used_hooks = used_hooks if used_hooks is not None else set()
     used_hooks = set(used_hooks) | _posted_hooks()
     pool = [t for t in catalog if t["slug"] not in used]
+    import english_only
+    pool = english_only.keep_english(pool)   # BiBi t130u: English content only
     # Do not fall back to already-queued slugs; identical hooks in the
     # lookahead window weaken the channel. Leave a slot empty rather than
     # clone a title already scheduled this window (backup stock covers it).

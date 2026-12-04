@@ -16,7 +16,7 @@ import gemini  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
 OUT = REPO / "config" / "clip_requests.json"
-PILLARS = ("anime", "hollywood", "bollywood", "south")
+PILLARS = ("anime", "hollywood")   # BiBi t130u: English only, no Bollywood/South
 
 
 def recent_topics(days: int = 7) -> set[str]:
@@ -69,7 +69,8 @@ Trend notes: {json.dumps({k: trends.get(k) for k in ("our_insights", "top_channe
 DO NOT pick these (used in the last 7 days): {json.dumps(sorted(recent))[:2500]}
 Known official channels: {json.dumps(channels)[:1500]}
 
-Return JSON {{"requests": [...]}} with 14 items: about 5 anime, 4 hollywood, 3 bollywood, 2 south (Telugu/Tamil/Kannada).
+Return JSON {{"requests": [...]}} with 14 items: about 5 anime, 4 hollywood movies, 2 English web series, 2 western cartoons, 1 video game.
+ENGLISH-LANGUAGE CONTENT ONLY: never Hindi, Bollywood, Telugu, Tamil, Kannada or any Indian-language title.
 Pick trending or evergreen titles whose OFFICIAL distributor/studio channels post at least 3 real SCENE CLIPS in Full HD or 4K.
 NEVER pick trailer-only titles. NEVER ask for trailers, teasers, or TV spots, even as a fallback.
 Each item: {{"slug": short lowercase a-z0-9 id, "pillar": one of {list(PILLARS)}, "words": display title in caps,
@@ -77,9 +78,12 @@ Each item: {{"slug": short lowercase a-z0-9 id, "pillar": one of {list(PILLARS)}
 "search_queries": [3-5 YouTube search strings for official scene clips only (no trailer/teaser words), e.g. "<title> <character> fight scene official clip"],
 "official_channels": [exact official channel names that upload CLEAN clips (no burned-in logo or subtitles), e.g. Netflix, Netflix Anime, TOHO, TOHO animation, studio/distributor channels, Movieclips, YRF, Sony Pictures Entertainment. NEVER list Crunchyroll, Muse, or Ani-One — their YouTube uploads burn in a logo/subtitles],
 "hook": 3-7 word English character-specific curiosity hook (like "Why Jinshi cannot stop watching her"),
-"title": "<hook> | <scene> | #edit", "tags": [6-8 lowercase tags], "market": "US/UK" or "IN"}}"""
+"title": "<hook> | <scene> | #edit", "tags": [6-8 lowercase tags], "market": "US/UK"}}"""
     data = gemini.generate_json(prompt, purpose="clip-requests", temperature=0.7, timeout=120)
     reqs = (data or {}).get("requests") if isinstance(data, dict) else None
+    if isinstance(reqs, list):
+        import english_only
+        reqs = english_only.keep_english(reqs)   # BiBi t130u: English only
     if not reqs:
         print("::warning::clip request generation failed; keeping previous config/clip_requests.json")
         return 0

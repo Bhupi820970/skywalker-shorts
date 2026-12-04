@@ -348,14 +348,17 @@ animation like Spider-Verse / Arcane), video game (official publisher gameplay o
 Elden Ring, God of War...), and web series / TV. Within each category: more DIFFERENT SCENES of our winners first,
 then trending titles with the same vibe. Never the same franchise twice. Rules: OFFICIAL studio/distributor uploads only (Netflix, Netflix Anime, TOHO animation,
 Aniplex USA, GKIDS Films, League of Legends, Movieclips, ...), never fan re-uploads, never trailers/teasers, never
-full episodes, nothing sexual or fan-service. Prefer clips with clear ENGLISH dialogue (English dub or English-language).
-Each item: {{"category": "anime"|"movie"|"cartoon"|"game"|"tv", "slug": lowercase a-z0-9 (reuse the winner slug for more scenes of a winner), "pillar": "anime"|"hollywood"|"bollywood"|"south",
+full episodes, nothing sexual or fan-service. ENGLISH-LANGUAGE CONTENT ONLY (English dub or English original): never Hindi, Bollywood or South Indian titles.
+Each item: {{"category": "anime"|"movie"|"cartoon"|"game"|"tv", "slug": lowercase a-z0-9 (reuse the winner slug for more scenes of a winner), "pillar": "anime"|"hollywood",
 "words": display title in caps, "characters": [...], "scene_types": subset of ["romance","emotional","fight","aura","comedy"],
 "search_queries": [3-5 YouTube search strings for official scene clips, include "clip" and the official channel name],
 "official_channels": [exact official channel names], "links": [official X post URLs https://x.com/<handle>/status/<id> ONLY if certain, else []],
-"hook": 4-8 word English scene-specific curiosity hook, "tags": [6 lowercase tags], "market": "US/UK" or "IN"}}"""
+"hook": 4-8 word English scene-specific curiosity hook, "tags": [6 lowercase tags], "market": "US/UK"}}"""
         data = gemini.generate_json(prompt, purpose="footage-refill", temperature=0.6, timeout=75)
         reqs = (data or {}).get("requests") if isinstance(data, dict) else None
+        if isinstance(reqs, list):
+            import english_only
+            reqs = english_only.keep_english(reqs)   # BiBi t130u: English only
         return [r for r in reqs or [] if isinstance(r, dict)]
     except Exception as e:  # never let Gemini break the refill
         print(f"::warning::refill gemini skipped ({type(e).__name__})")

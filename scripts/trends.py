@@ -22,7 +22,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 def yt_search_sample():
     out = []
-    for q in ("bollywood movie edit shorts", "south movie edit shorts", "hollywood movie edit shorts phonk", "anime edit shorts phonk"):
+    for q in ("hollywood movie edit shorts phonk", "anime edit shorts phonk", "web series edit shorts", "cartoon edit shorts", "game cinematic edit shorts"):
         try:
             r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--no-warnings", f"ytsearch8:{q}"],
                                capture_output=True, text=True, timeout=45)
@@ -145,14 +145,14 @@ def main():
     ours = own_performance()
     research = gemini.generate_text(
         f"""Today is {now:%d %B %Y}. Research (use Google Search) the fastest-growing YouTube Shorts channels and
-viral edits of the last 30 days in the movie/trailer edit niche: Bollywood, South Indian (Telugu/Tamil/Kannada) and
+viral edits of the last 30 days in the movie/trailer edit niche (ENGLISH-LANGUAGE content only, never Bollywood or South Indian):
 Hollywood movie edits, celebrity edits and anime edits. Report concretely: example channels, hook text styles shown on
 screen, title patterns, typical lengths in seconds, edit templates (beat sync, slow-mo, captions style), the trending
-edit songs/audios right now (phonk, Bollywood/Punjabi mashups, slowed+reverb, South mass songs), hashtags, and best
+edit songs/audios right now (phonk, slowed+reverb, famous instrumentals), hashtags, and best
 posting times for India + global audiences. Be specific and current; list song titles with artists.""",
         purpose="trends-research", search=True) or ""
     prompt = f"""You are the growth strategist for "Skywalker", a YouTube Shorts channel posting 8 movie/trailer edits a day
-(slots 06:30, 09:00, 11:30, 13:30, 16:00, 18:30, 20:30, 22:30 IST; vary Hollywood / Bollywood / South / anime / romance across the day). Layout is fixed (white
+(slots 06:30, 09:00, 11:30, 13:30, 16:00, 18:30, 20:30, 22:30 IST; vary Hollywood / anime / web series / cartoon / games / romance across the day). Layout is fixed (white
 English hook bar on top of the uncropped frame, lower-third subtitles, aim 24-29s, hard minimum 18s, never above 32s).
 FORBIDDEN in hook_styles and title_patterns: "The reason why...", "X's aura in this scene is unreal/terrifying", titles that repeat the same hook on both sides of a pipe, generic templated hooks. Prefer character-specific curiosity (like "Why Jinshi cannot stop watching her"), comedy character entrances, and tight moment hooks ("Watch the last two seconds"). Prefer phonk / drift phonk / Brazilian phonk / slowed-reverb / South mass songs already in our library; do not recommend NCS-style instrumentals.
 Fresh research notes:

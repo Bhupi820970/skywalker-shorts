@@ -109,7 +109,8 @@ def save_manifest(man: dict, root: Path | None = None) -> None:
 def load_pool(root: Path | None = None) -> list[dict]:
     root = root or _repo()
     try:
-        return json.loads((root / "config" / "backup_pool.json").read_text()).get("items") or []
+        import english_only   # BiBi t130u: English content only
+        return english_only.keep_english(json.loads((root / "config" / "backup_pool.json").read_text()).get("items") or [])
     except Exception:
         return []
 
