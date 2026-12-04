@@ -1,10 +1,46 @@
 {
- "generated_at": "2026-12-04 15:25 IST",
+ "generated_at": "2026-12-04 16:44 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 379,
  "max_clips_per_title": 3,
  "requests": [
+  {
+   "slug": "pulpvincent",
+   "slot": "2026-12-04T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261204-2030-arcane2",
+   "pillar": "hollywood",
+   "words": "PULP FICTION",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "PULP FICTION fight scene official clip",
+    "PULP FICTION best scene official clip",
+    "PULP FICTION official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=idV4GQRflHM",
+   "missing_assets": [],
+   "on_release": [
+    "pulpvincent_scene3_h264.mp4"
+   ],
+   "hook": "Why Vincent Vega defines the 90s",
+   "title": "Why Vincent Vega defines the 90s 💀 | Dance scene | #edit",
+   "tags": [
+    "pulpfiction",
+    "tarantino",
+    "vincentvega",
+    "90s",
+    "classic",
+    "movieedit",
+    "aura"
+   ],
+   "market": "US/UK"
+  },
   {
    "slug": "dune",
    "slot": "2026-12-05T20:30:00+05:30",
@@ -1008,46 +1044,6 @@
     "shorts",
     "trending",
     "rudeus"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "onepieceegghead",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-onepieceegghead",
-   "pillar": "anime",
-   "words": "ONE PIECE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ONE PIECE fight scene official clip",
-    "ONE PIECE best scene official clip",
-    "ONE PIECE official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "ONE PIECE Official - ENG"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
-   "missing_assets": [],
-   "on_release": [
-    "onepieceegghead_scene2_h264.mp4"
-   ],
-   "hook": "Luffy laughs while gods fall",
-   "title": "Luffy laughs while gods fall | One Piece | #edit",
-   "tags": [
-    "onepieceegghead",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "luffy"
    ],
    "market": "US/UK"
   },
