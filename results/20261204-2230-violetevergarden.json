@@ -1,0 +1,305 @@
+{
+  "id": "20261204-2230-violetevergarden",
+  "status": "failed",
+  "detail": "gemini QC rejected 2 re-renders; backup item takes the slot: time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 802], 'plate': [1080, 450], 'letterbox_rows_black': True, 'frame_corr_median': 0.874, 'edge_corr_median': 0.913, 'shift_px_median': 6.47, 'pairs': 6}; only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors; auto_qc: only 17.9s of unique clean shots (need ≥18s, aim 20-28s); no",
+  "at": "2026-12-04 15:38 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47299574724",
+  "slot": "2026-12-04T22:30:00+05:30",
+  "title": "The sky turned against them | Twisters | #edit",
+  "hook": "The sky turned against them",
+  "description": "The sky turned against them. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #twisters",
+  "tags": [
+    "twisters",
+    "glenpowell",
+    "action",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "The sky turned against them",
+    "title": "The sky turned against them | Twisters | #edit",
+    "description": "The sky turned against them. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #twisters",
+    "tags": [
+      "twisters",
+      "glenpowell",
+      "action",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "cold statement",
+  "title_candidates": [
+    {
+      "title": "Fuuko promised to save Andy over and over again",
+      "click_score": 92.0
+    },
+    {
+      "title": "The moment Fuuko decided to save Andy forever",
+      "click_score": 88.0
+    },
+    {
+      "title": "Andy did not expect Fuuko to say this",
+      "click_score": 85.0
+    },
+    {
+      "title": "Why Andy can never escape Fuuko's devotion",
+      "click_score": 84.0
+    },
+    {
+      "title": "Fuuko proved she would never give up on Andy",
+      "click_score": 80.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 75.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 31.0,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 21.9,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 8.2,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 11.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 10.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 10.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 6.4,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 14.0,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 7.4,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 9.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 8.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 7.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 15.5,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "TWISTERS",
+  "edit_format": "love",
+  "title_swaps": [
+    {
+      "from": "violetevergarden",
+      "from_words": "VIOLET EVERGARDEN",
+      "to": "witchhatatelier",
+      "to_words": "WITCH HAT ATELIER",
+      "reason": "queue_repair: violetevergarden had 1 fresh clips"
+    },
+    {
+      "from": "witchhatatelier",
+      "from_words": "WITCH HAT ATELIER",
+      "to": "kgf",
+      "to_words": "KGF CHAPTER 2",
+      "reason": "queue_repair: witchhatatelier had 0 fresh clips"
+    },
+    {
+      "from": "kgf",
+      "from_words": "KGF CHAPTER 2",
+      "to": "vinlandsaga2",
+      "to_words": "VINLAND SAGA",
+      "reason": "gemini QC reject: Clean frame layout with proper top and bottom background blur.; Clear speech audio with precise, styled caption synchronization.; Good pacing and transition timing throughout the sequence."
+    },
+    {
+      "from": "vinlandsaga2",
+      "from_words": "VINLAND SAGA",
+      "to": "arcane",
+      "to_words": "ARCANE",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: vinlandsaga2_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "arcane",
+      "from_words": "ARCANE",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: quarantined 6 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene1_h264.mp4, arcane_scene5_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "infinitywar",
+      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+      "reason": "gemini QC reject: Clean layout following dialogue edit guidelines without top banner.; Audio dialogue is clear and accurately synchronized with captions.; Well-paced transition to montage at the beat drop."
+    },
+    {
+      "from": "infinitywar",
+      "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+      "to": "twisters",
+      "to_words": "TWISTERS",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "infinitywar",
+  "swapped_to": "twisters",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC reject: Clean frame layout with proper top and bottom background blur.; Clear speech audio with precise, styled caption synchronization.; Good pacing and transition timing throughout the sequence.",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/violetevergarden_scene5_h264.mp4",
+      "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
+      "qc_status": "fail"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: vinlandsaga2_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 6 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene1_h264.mp4, arcane_scene5_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC reject: Clean layout following dialogue edit guidelines without top banner.; Audio dialogue is clear and accurately synchronized with captions.; Well-paced transition to montage at the beat drop.",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+      "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
+      "qc_status": "fail"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 802], 'plate': [1080, 450], 'letterbox_rows_black': True, 'frame_corr_median': 0.874, 'edge_corr_median': 0.913, 'shift_px_median': 6.47, 'pairs': 6}; only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors; auto_qc: only 17.9s of unique clean shots (need ≥18s, aim 20-28s); no",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+      "music": "sw_memoryreboot.mp3",
+      "qc_status": null
+    }
+  ],
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 802], 'plate': [1080, 450], 'letterbox_rows_black': True, 'frame_corr_median': 0.874, 'edge_corr_median': 0.913, 'shift_px_median': 6.47, 'pairs': 6}; only 17.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors; auto_qc: only 17.9s of unique clean shots (need ≥18s, aim 20-28s); no",
+  "qc_rejected": true,
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/violetevergarden_scene5_h264.mp4",
+      "error": "gemini QC reject: Clean frame layout with proper top and bottom background blur.; Clear speech audio with precise, styled caption synchronization.; Good pacing and transition timing throughout the sequence.",
+      "at": "2026-12-04 14:55 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+      "error": "gemini QC reject: Clean layout following dialogue edit guidelines without top banner.; Audio dialogue is clear and accurately synchronized with captions.; Well-paced transition to montage at the beat drop.",
+      "at": "2026-12-04 15:23 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [1920, 1080], 'letterbox_free': [1920, 802], 'plate': [1080, 450], 'letterbox_rows_black': True, 'frame_corr_median': 0.874, 'edge_corr_median': 0.913, 'shift_px_median': 6.47, 'pairs': 6}; only 17.9s of unique clean shots (need",
+      "at": "2026-12-04 15:38 IST"
+    }
+  ]
+}
