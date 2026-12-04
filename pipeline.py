@@ -109,7 +109,8 @@ DLG_FILL_GAP_S = 1.2    # pauses up to this long between lines play as-is, so th
 DLG_DEFAULT_TOTAL = 46.0   # dialogue edits run like the refs (46-60 s) unless the item asks for more than 32 s
 SONG_TARGET_DUR = None     # song-only body target, used when a dialogue edit falls back (no usable dialogue)
 DLG_SHOT_MIN, DLG_SHOT_MAX = 1.5, 3.0   # owner Dec 4 (t126u/t127u): no millisecond flashes; act-2 shots show the character/flashback 1.5-3 s, beat-snapped
-DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S = 7.0, 10.0   # owner Dec 4 (t127u): song ending shows the character 6-7 s+; less footage -> no two-act video
+DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S = 5.0, 7.0   # owner Dec 4 (t127u/t129u): song part 6-7 s MAX, 1.5-3 s shots; < 5 s -> no two-act video
+DLG_ACT2_SPEECH_RELAX = 0.6   # out of silent shots: flashback shots of the same character (song covers the audio)
 DLG_MAX_TOTAL = 78.0   # owner Dec 4 (t127u): dialogue edit never longer than 1.3 min; dialogue may be any length inside it
 PILLAR_MOOD = {"anime": "anime", "movie": "movie", "celeb": "anime", "romance": "romance", "funny": "funny"}
 # No fixed opening/ending time lock: the best story scenes may come from
@@ -1548,6 +1549,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         body = min(max(body, T + DLG_ACT2_TARGET_S), DLG_MAX_TOTAL - 1.5)
     t, k, prev = T, 0, None
     flashes = heroes = 0
+    sp_lim = 0.18
     while t < body - 0.45:
         nxt_i = min(len(grid) - 1, k + step)
         vis = float(grid[nxt_i] - t) if nxt_i > k else step * ibi
@@ -1583,7 +1585,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         for s in usable:
             if s["id"] in used_ids or float(s["dur"]) < vis + 0.04:
                 continue
-            if float(s.get("speech") or 0) > 0.18:
+            if float(s.get("speech") or 0) > sp_lim:
                 continue  # act 2 is song + action only; leftover dialogue fails Gemini QC
             if in_tail and f"{float(s['start']):.2f}-{float(s['end']):.2f}" not in lead_set:
                 continue  # named-lead-only ending: no other actor in the last ~6 s
@@ -1602,6 +1604,12 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
                 best, best_key, best_a = s, key, a
         if best is None and in_tail:
             lead_on = False      # ran out of lead-only shots: the rest stays a same-title montage
+            continue
+        if best is None and DIALOGUE_EDIT and sp_lim < DLG_ACT2_SPEECH_RELAX:
+            # Only one talky clip (Dark Knight v23): reuse other moments of the same character as flashbacks.
+            # The song replaces the audio, so no dialogue is heard in act 2.
+            sp_lim = DLG_ACT2_SPEECH_RELAX
+            print(f"  act 2: out of silent shots at {t - T:.1f}s -> flashback shots of the same character", flush=True)
             continue
         if best is None:
             break
