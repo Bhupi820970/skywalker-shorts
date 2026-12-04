@@ -1618,8 +1618,10 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             sim_on = False
             print(f"  act 2: only look-alike shots left at {t - T:.1f}s -> allowing other moments of the same scene", flush=True)
             continue
-        if best is None and DIALOGUE_EDIT and sp_lim < 1.01:
-            sp_lim = 1.01   # last resort: any clean shot of this title (the song replaces its audio)
+        if best is None and DIALOGUE_EDIT and sp_lim < 1e8:
+            # last resort: any clean shot of this title (the song replaces its audio). "speech" is a
+            # dialogue.speech_bonus SCORE (one word ~0.8, a full line 24+), not a 0-1 fraction (v25 0.0s).
+            sp_lim = 1e9
             print(f"  act 2: still short at {t - T:.1f}s -> any non-overlapping shot of the title", flush=True)
             continue
         if best is None:
