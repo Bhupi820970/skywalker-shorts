@@ -93,3 +93,10 @@ def test_no_crop_alignment_ok_allows_small_stab_shift_when_corr_is_high():
     assert pipeline.no_crop_alignment_ok(0.40, 0.40, 3.87) is False
     assert pipeline.no_crop_alignment_ok(0.80, 0.70, 12.0) is False
     assert pipeline.no_crop_alignment_ok(None, 0.9, 1.0) is False
+
+
+def test_no_crop_alignment_dark_scene_small_stab_shift_ok_but_crop_still_fails():
+    import pipeline
+    assert pipeline.no_crop_alignment_ok(0.771, 0.898, 3.65) is True    # run 47359901886 false fail
+    assert pipeline.no_crop_alignment_ok(0.771, 0.898, 8.0) is False    # bigger shift = real misalignment
+    assert pipeline.no_crop_alignment_ok(0.771, 0.70, 3.65) is False    # edges off = crop/zoom

@@ -79,7 +79,8 @@ def refine_letterbox_crop(sw: int, sh: int, spans: list[tuple[int, int]],
 def no_crop_alignment_ok(frame_corr, edge_corr, shift_px,
                          *, corr_min: float = 0.75, edge_min: float = 0.6,
                          shift_max: float = 3.0, high_corr: float = 0.93,
-                         shift_max_high_corr: float = 6.0) -> bool:
+                         shift_max_high_corr: float = 6.0, high_edge: float = 0.85,
+                         shift_max_high_edge: float = 4.5) -> bool:
     """True when the plate matches the source (no zoom/crop of picture).
 
     A 3-6px phase-correlate shift with very high frame/edge correlation is
@@ -93,4 +94,9 @@ def no_crop_alignment_ok(frame_corr, edge_corr, shift_px,
         return False
     if c > high_corr and e > 0.9:
         return s < shift_max_high_corr
+    # Dark / grainy scenes (Nightcrawler night shots, demo-v20 run 47359901886): frame corr ~0.77 but the edges
+    # line up (>0.85), so geometry is the same picture; a 3-4.5px shift there is vidstab translation, not a
+    # crop (a crop/zoom breaks edge alignment). Real crops still fail on edge corr or a big shift.
+    if c > corr_min and e > high_edge:
+        return s < shift_max_high_edge
     return c > corr_min and e > edge_min and s < shift_max
