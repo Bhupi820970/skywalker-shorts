@@ -1,9 +1,9 @@
 {
   "id": "stock-strangerthings-04",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-  "at": "2026-12-04 23:46 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47387836829",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
+  "at": "2026-12-05 00:33 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47396942524",
   "slot": null,
   "title": "Why Vecna wanted Max | Stranger Things | #edit",
   "hook": "Why Vecna wanted Max",
@@ -78,7 +78,85 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key3",
-      "err": "TimeoutError"
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
@@ -118,7 +196,7 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key7",
       "err": "HTTP 429"
     },
@@ -136,7 +214,13 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
@@ -178,7 +262,7 @@
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
@@ -186,49 +270,36 @@
       "purpose": "scenes",
       "model": "gemini-3.8-flash",
       "key": "key4",
-      "s": 69.3,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
       "ok": true
     },
     {
       "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "hook",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
       "purpose": "hook",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.8-flash",
-      "key": "key7",
       "err": "HTTP 429"
     },
     {
@@ -236,6 +307,24 @@
       "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
     }
   ],
   "backup_item": "backup-strangerthings",
@@ -247,24 +336,24 @@
   "title_swaps": null,
   "swapped_from": null,
   "swapped_to": null,
-  "auto_retries": 0,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
       "error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
-      "music": "pr_6sndsbwxrui.mp3",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+      "music": "pr_semescapar.mp3",
       "qc_status": null
     }
   ],
   "last_error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
       "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "at": "2026-12-04 23:46 IST"
+      "at": "2026-12-05 00:33 IST"
     }
   ]
 }
