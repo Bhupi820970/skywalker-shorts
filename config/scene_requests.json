@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 22:48 IST",
+ "generated_at": "2026-12-06 00:27 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 327,
@@ -43,115 +43,6 @@
     "emotional",
     "anime",
     "kyotoanimation"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "demonslayer",
-   "slot": "2026-12-07T16:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261207-1600-demonslayer",
-   "pillar": "anime",
-   "words": "DEMON SLAYER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DEMON SLAYER fight scene official clip",
-    "DEMON SLAYER best scene official clip",
-    "DEMON SLAYER official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=wyiadjaRhAs",
-   "missing_assets": [],
-   "on_release": [
-    "demonslayer_scene1_h264.mp4"
-   ],
-   "hook": "Tanjiro refuses to lose anyone",
-   "title": "Tanjiro refuses to lose anyone | Demon Slayer | #edit",
-   "tags": [
-    "demonslayer",
-    "anime",
-    "edit",
-    "shorts",
-    "trending"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "minecraftmovie",
-   "slot": "2026-12-07T18:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261207-1830-minecraftmovie",
-   "pillar": "hollywood",
-   "words": "MINECRAFT",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "MINECRAFT fight scene official clip",
-    "MINECRAFT best scene official clip",
-    "MINECRAFT official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=omIQCoWo30U",
-   "missing_assets": [],
-   "on_release": [
-    "minecraftmovie_scene4_h264.mp4"
-   ],
-   "hook": "They jumped off the edge of the world",
-   "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
-   "tags": [
-    "minecraftmovie",
-    "minecraft",
-    "jackblack",
-    "edit",
-    "shorts",
-    "trending"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "weatheringwithyou",
-   "slot": "2026-12-07T20:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261207-2030-weatheringwithyou",
-   "pillar": "romance",
-   "words": "WEATHERING WITH YOU",
-   "scene_types": [
-    "romantic",
-    "emotional",
-    "confession"
-   ],
-   "search_queries": [
-    "WEATHERING WITH YOU romantic scene",
-    "WEATHERING WITH YOU emotional scene",
-    "WEATHERING WITH YOU official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
-   "missing_assets": [
-    "weatheringwithyou_scene1_h264.mp4",
-    "weatheringwithyou_scene2_h264.mp4"
-   ],
-   "on_release": [],
-   "hook": "He chose her over the sky",
-   "title": "He chose her over the sky | Weathering With You | #edit",
-   "tags": [
-    "weatheringwithyou",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "hina",
-    "hodaka"
    ],
    "market": "US/UK"
   },
@@ -398,44 +289,6 @@
     "animeedit",
     "anime",
     "football"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "boyandheron",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-boyandheron",
-   "pillar": "anime",
-   "words": "THE BOY AND THE HERON",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "THE BOY AND THE HERON fight scene official clip",
-    "THE BOY AND THE HERON best scene official clip",
-    "THE BOY AND THE HERON official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=YU5eVD0J3_A",
-   "missing_assets": [],
-   "on_release": [
-    "boyandheron_scene2_h264.mp4"
-   ],
-   "hook": "The heron knew his secret",
-   "title": "The heron knew his secret | The Boy and the Heron | #edit",
-   "tags": [
-    "boyandheron",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "mahito"
    ],
    "market": "US/UK"
   },
@@ -1951,6 +1804,46 @@
     "vinland",
     "anime",
     "ihavenoenemies"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "weatheringwithyou",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-weatheringwithyou",
+   "pillar": "anime",
+   "words": "WEATHERING WITH YOU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WEATHERING WITH YOU fight scene official clip",
+    "WEATHERING WITH YOU best scene official clip",
+    "WEATHERING WITH YOU official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
+   "missing_assets": [
+    "weatheringwithyou_scene1_h264.mp4",
+    "weatheringwithyou_scene2_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "He chose her over the sky",
+   "title": "He chose her over the sky | Weathering With You | #edit",
+   "tags": [
+    "weatheringwithyou",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "hina",
+    "hodaka"
    ],
    "market": "US/UK"
   },
