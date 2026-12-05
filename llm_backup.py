@@ -18,6 +18,7 @@ from pathlib import Path
 OR_URL = "https://openrouter.ai/api/v1/chat/completions"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 OR_MODELS = [m for m in os.environ.get("SKY_OR_MODELS", "google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free").split(",") if m]
+GROQ_VISION_MODELS = [m for m in os.environ.get("SKY_GROQ_VISION_MODELS", "meta-llama/llama-4-scout-17b-16e-instruct,meta-llama/llama-4-maverick-17b-128e-instruct").split(",") if m]
 GROQ_MODELS = [m for m in os.environ.get("SKY_GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").split(",") if m]
 MAX_HTTP = int(os.environ.get("SKY_BACKUP_MAX_HTTP", "60"))
 _http = 0
@@ -75,8 +76,10 @@ def _chat(prompt: str, images, *, json_mode: bool, temperature: float, timeout: 
     want_img = bool(images) and bool(imgs)
     orp = [("openrouter", OR_URL, n, k, m, True) for n, k in _keys("OPENROUTER_API_KEY") for m in OR_MODELS]
     grp = [("groq", GROQ_URL, n, k, m, False) for n, k in _keys("GROQ_API_KEY") for m in GROQ_MODELS]
-    # Text: Groq first (sub-second). Images: OpenRouter vision models only.
-    plans = orp if want_img else grp + orp
+    # Text: Groq first (sub-second). Images: Groq vision (fast, max 5 images) then OpenRouter vision.
+    grv = [("groq", GROQ_URL, n, k, m, True) for n, k in _keys("GROQ_API_KEY") for m in GROQ_VISION_MODELS] \
+        if len(imgs) <= 5 else []
+    plans = (grv + orp) if want_img else grp + orp
     sysmsg = "Reply with one valid JSON object or array only, no prose." if json_mode else "Answer briefly."
     content = ([{"type": "text", "text": prompt}] + imgs) if want_img else prompt
     for prov, url, name, key, model, _vision in plans:
@@ -100,6 +103,8 @@ def _chat(prompt: str, images, *, json_mode: bool, temperature: float, timeout: 
             continue
         if kind == "http" and val in (429, 503, 502):
             _cool[f"{tag}|{model}"] = time.time() + 60
+        elif kind == "http" and val == 404:  # model not served: don't ask it again this run
+            _cool[f"{tag}|{model}"] = time.time() + 86400
         print(f"  backup[{purpose}]: {slot}/{model} {'HTTP ' + str(val) if kind == 'http' else val}; next")
     return None
 
