@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-05 09:37 IST",
+ "generated_at": "2026-12-05 13:05 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 336,
+ "release_scene_clips": 346,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -42,46 +42,6 @@
     "shorts",
     "trending",
     "luffy"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "witchhatatelier",
-   "slot": "2026-12-05T11:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261205-1130-witchhatatelier",
-   "pillar": "anime",
-   "words": "WITCH HAT ATELIER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WITCH HAT ATELIER fight scene official clip",
-    "WITCH HAT ATELIER best scene official clip",
-    "WITCH HAT ATELIER official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "missing_assets": [],
-   "on_release": [
-    "witchhatatelier_scene3_h264.mp4"
-   ],
-   "hook": "Coco drew her first spell",
-   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
-   "tags": [
-    "witchhatatelier",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "coco"
    ],
    "market": "US/UK"
   },
@@ -368,89 +328,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "dandadan2",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-dandadan2",
-   "pillar": "anime",
-   "words": "DAN DA DAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DAN DA DAN fight scene official clip",
-    "DAN DA DAN best scene official clip",
-    "DAN DA DAN official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=_41-0Pj8IN8",
-   "missing_assets": [
-    "dandadan2_scene1_h264.mp4",
-    "dandadan2_scene2_h264.mp4",
-    "dandadan2_scene3_h264.mp4"
-   ],
-   "on_release": [],
-   "hook": "Momo never lets him go",
-   "title": "Momo never lets him go | Dandadan | #edit",
-   "tags": [
-    "dandadan2",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "momo"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "dandadanevil",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-dandadanevil",
-   "pillar": "anime",
-   "words": "DAN DA DAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DAN DA DAN fight scene official clip",
-    "DAN DA DAN best scene official clip",
-    "DAN DA DAN official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
-   "missing_assets": [
-    "dandadanevil_scene1_h264.mp4",
-    "dandadanevil_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "dandadanevil_scene2_h264.mp4"
-   ],
-   "hook": "Evil Eye was a lonely kid",
-   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
-   "tags": [
-    "dandadanevil",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "okarun"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "dbsuperhero",
    "slot": "9999",
    "for": "backup_pool",
@@ -588,7 +465,7 @@
    ],
    "on_release": [
     "dune_scene1_h264.mp4",
-    "dune_scene2_h264.mp4"
+    "dune_scene3_h264.mp4"
    ],
    "hook": "Why Paul stopped being human",
    "title": "Why Paul stopped being human | Dune | #edit",
@@ -1008,9 +885,7 @@
     "TOHO animation チャンネル and 2 more"
    ],
    "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
-   "missing_assets": [
-    "jujutsukaisencullinggame_scene1_h264.mp4"
-   ],
+   "missing_assets": [],
    "on_release": [
     "jujutsukaisencullinggame_scene2_h264.mp4"
    ],
@@ -1093,10 +968,10 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=gd2pP8LgWVo",
    "missing_assets": [
-    "kaiju8s2_scene1_h264.mp4",
     "kaiju8s2_scene2_h264.mp4"
    ],
    "on_release": [
+    "kaiju8s2_scene1_h264.mp4",
     "kaiju8s2_scene3_h264.mp4"
    ],
    "hook": "Kafka cannot control it anymore",
@@ -1791,48 +1666,6 @@
     "vinland",
     "anime",
     "ihavenoenemies"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "weatheringwithyou",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-weatheringwithyou",
-   "pillar": "anime",
-   "words": "WEATHERING WITH YOU",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WEATHERING WITH YOU fight scene official clip",
-    "WEATHERING WITH YOU best scene official clip",
-    "WEATHERING WITH YOU official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
-   "missing_assets": [
-    "weatheringwithyou_scene1_h264.mp4"
-   ],
-   "on_release": [
-    "weatheringwithyou_scene2_h264.mp4",
-    "weatheringwithyou_scene4_h264.mp4"
-   ],
-   "hook": "He chose her over the sky",
-   "title": "He chose her over the sky | Weathering With You | #edit",
-   "tags": [
-    "weatheringwithyou",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "hina",
-    "hodaka"
    ],
    "market": "US/UK"
   },
