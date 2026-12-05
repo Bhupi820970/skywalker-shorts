@@ -1,0 +1,398 @@
+{
+  "id": "20261205-2230-godofwar",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok (title auto-swap to KGF CHAPTER 2)",
+  "at": "2026-12-05 15:49 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47497059271",
+  "slot": "2026-12-05T22:30:00+05:30",
+  "title": "Ben Stiller entering therapy as Kratos is peak cinema #godofwar #benstiller #lebronjames",
+  "hook": "He Never Broke Character",
+  "description": "He Never Broke Character. Ben Stiller leads an unhinged family therapy session dressed fully as Kratos alongside LeBron James and John Travolta. From the official Kgf Chapter 2 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#godofwar #benstiller #lebronjames #shorts #edit",
+  "tags": [
+    "godofwar",
+    "benstiller",
+    "lebronjames",
+    "kgf2",
+    "rockybhai",
+    "south",
+    "edit",
+    "phonk",
+    "aura",
+    "action"
+  ],
+  "queue_meta": {
+    "hook": "Why Rocky owns the city",
+    "title": "Why Rocky owns the city 💀 | The entry | #edit",
+    "description": "Why Rocky owns the city. From official Kgf Chapter 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kgf2 #rockybhai #south",
+    "tags": [
+      "kgf2",
+      "rockybhai",
+      "south",
+      "edit",
+      "phonk",
+      "aura",
+      "action"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Short past-tense observation",
+  "title_candidates": [
+    {
+      "title": "Ben Stiller entering therapy as Kratos is peak cinema",
+      "click_score": 94.0
+    },
+    {
+      "title": "The moment Bronny completely roasted LeBron in therapy",
+      "click_score": 91.0
+    },
+    {
+      "title": "LeBron did not expect this God of War parenting session",
+      "click_score": 87.0
+    },
+    {
+      "title": "When Ben Stiller took the Kratos role way too far",
+      "click_score": 83.0
+    },
+    {
+      "title": "Nobody warned LeBron about this family meeting",
+      "click_score": 79.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 5.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 11.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 27.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 9.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 15.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 77.3,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 11.9,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 22.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 10.2,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "KGF CHAPTER 2",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "godofwar",
+      "from_words": "GOD OF WAR RAGNAROK",
+      "to": "salaardeva",
+      "to_words": "SALAAR",
+      "reason": "queue_repair: godofwar had 1 fresh clips"
+    },
+    {
+      "from": "salaardeva",
+      "from_words": "SALAAR",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: salaardeva_scene2_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene1_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene3_h264.mp4 | reject logo/watermark: gh:https:/"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "dasara",
+      "to_words": "DASARA",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "dasara",
+      "from_words": "DASARA",
+      "to": "kgf",
+      "to_words": "KGF CHAPTER 2",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dasara_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "dasara",
+  "swapped_to": "kgf",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: salaardeva_scene2_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene1_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene3_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/salaardeva_scene4_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dasara_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene4_h264.mp4",
+      "music": "pr_batidaofunksuperslowedzxkaixrezcazexmcka.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261205-2230-godofwar",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261205-2230-godofwar/render-20261205-2230-godofwar.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene4_h264.mp4",
+  "music": "pr_batidaofunksuperslowedzxkaixrezcazexmcka.mp3",
+  "music_credit": "Song: Phonk Time - BATIDAO FUNK (SUPER SLOWED) - ZXKAI x Rezcaze x MC Kaique SP x KINGXND\nOfficial link: https://www.youtube.com/watch?v=aVrxbSbyIgU",
+  "description_final": "He Never Broke Character. Ben Stiller leads an unhinged family therapy session dressed fully as Kratos alongside LeBron James and John Travolta. From the official Kgf Chapter 2 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#godofwar #benstiller #lebronjames #shorts #edit\n\nMusic:\nSong: Phonk Time - BATIDAO FUNK (SUPER SLOWED) - ZXKAI x Rezcaze x MC Kaique SP x KINGXND\nOfficial link: https://www.youtube.com/watch?v=aVrxbSbyIgU",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261205-2230-godofwar/render-20261205-2230-godofwar-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.535,
+      "audio": true
+    },
+    "lufs": -13.9,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -17.6,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 50
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 9.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 9.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 33,
+      "src_start": 90.157,
+      "dur": 1.5,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 43,
+      "src_start": 109.843,
+      "dur": 1.983,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 7,
+      "src_start": 21.588,
+      "dur": 1.741,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 53,
+      "src_start": 138.572,
+      "dur": 1.662,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 58,
+      "src_start": 148.682,
+      "dur": 1.461,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 17,
+      "src_start": 45.212,
+      "dur": 2.125
+    },
+    {
+      "id": 5,
+      "src_start": 12.446,
+      "dur": 2.229,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 47,
+      "src_start": 119.219,
+      "dur": 1.811,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 40,
+      "src_start": 103.804,
+      "dur": 2.067,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 23,
+      "src_start": 66.567,
+      "dur": 1.728
+    },
+    {
+      "id": 21,
+      "src_start": 56.79,
+      "dur": 3.473,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 30,
+      "src_start": 86.119,
+      "dur": 1.361,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 15,
+      "src_start": 39.973,
+      "dur": 1.161
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 9.2s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-05 15:06 IST"
+    }
+  ]
+}
