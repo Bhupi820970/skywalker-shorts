@@ -1,45 +1,93 @@
 {
- "generated_at": "2026-12-05 16:03 IST",
+ "generated_at": "2026-12-05 18:17 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 346,
+ "release_scene_clips": 327,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "witchhatatelier",
-   "slot": "2026-12-05T11:30:00+05:30",
+   "slug": "dandadan",
+   "slot": "2026-12-05T13:30:00+05:30",
    "for": "slot",
-   "item_id": "20261205-1130-witchhatatelier",
-   "pillar": "anime",
-   "words": "WITCH HAT ATELIER",
+   "item_id": "20261205-1330-haikyuudumpster",
+   "pillar": "romance",
+   "words": "DAN DA DAN",
    "scene_types": [
-    "fight",
+    "romantic",
     "emotional",
-    "aura"
+    "confession"
    ],
    "search_queries": [
-    "WITCH HAT ATELIER fight scene official clip",
-    "WITCH HAT ATELIER best scene official clip",
-    "WITCH HAT ATELIER official clip"
+    "DAN DA DAN romantic scene",
+    "DAN DA DAN emotional scene",
+    "DAN DA DAN official clip"
    ],
    "official_channels": [
     "Crunchyroll",
-    "Netflix Anime",
-    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+    "Netflix Anime"
    ],
-   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Coco drew her first spell",
-   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+   "source_url": "https://www.youtube.com/watch?v=iiwOVqGtZj4",
+   "missing_assets": [
+    "dandadan_scene1_h264.mp4",
+    "dandadan_scene2_h264.mp4",
+    "dandadan_scene3_h264.mp4",
+    "dandadan_scene6_h264.mp4"
+   ],
+   "on_release": [
+    "dandadan_scene5_h264.mp4",
+    "dandadan_scene7_h264.mp4"
+   ],
+   "hook": "Okarun was never ready for this",
+   "title": "Okarun was never ready for this | Dandadan | #edit",
    "tags": [
-    "witchhatatelier",
+    "dandadan",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "coco"
+    "okarun"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "violetevergarden",
+   "slot": "2026-12-06T06:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261206-0630-jjk0",
+   "pillar": "romance",
+   "words": "VIOLET EVERGARDEN",
+   "scene_types": [
+    "romantic",
+    "emotional",
+    "confession"
+   ],
+   "search_queries": [
+    "VIOLET EVERGARDEN romantic scene",
+    "VIOLET EVERGARDEN emotional scene",
+    "VIOLET EVERGARDEN official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=_lmn16npMXw",
+   "missing_assets": [
+    "violetevergarden_scene1_h264.mp4",
+    "violetevergarden_scene2_h264.mp4",
+    "violetevergarden_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "violetevergarden_scene5_h264.mp4",
+    "violetevergarden_scene6_h264.mp4"
+   ],
+   "hook": "Why Violet had to learn human emotions",
+   "title": "Why Violet had to learn human emotions | Violet's final letter | #edit",
+   "tags": [
+    "violetevergarden",
+    "violet",
+    "animeedit",
+    "phonk",
+    "emotional",
+    "anime",
+    "kyotoanimation"
    ],
    "market": "US/UK"
   },
@@ -74,46 +122,6 @@
     "edit",
     "shorts",
     "trending"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "aotfinal",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-aotfinal",
-   "pillar": "anime",
-   "words": "ATTACK ON TITAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ATTACK ON TITAN fight scene official clip",
-    "ATTACK ON TITAN best scene official clip",
-    "ATTACK ON TITAN official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll Dubs",
-    "The Official Dubbers"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=g2fGSThhFl4",
-   "missing_assets": [],
-   "on_release": [
-    "aotfinal_scene1_h264.mp4"
-   ],
-   "hook": "Mikasa never stopped protecting him",
-   "title": "Mikasa never stopped protecting him | Attack on Titan | #edit",
-   "tags": [
-    "aotfinal",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "eren"
    ],
    "market": "US/UK"
   },
@@ -184,11 +192,10 @@
    "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
    "missing_assets": [
     "arcane2_scene1_h264.mp4",
-    "arcane2_scene2_h264.mp4"
-   ],
-   "on_release": [
+    "arcane2_scene2_h264.mp4",
     "arcane2_scene3_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Jinx never wanted this war",
    "title": "Jinx never wanted this war | Arcane | #edit",
    "tags": [
@@ -199,6 +206,49 @@
     "shorts",
     "trending",
     "jinx"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "bleachtybw",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-bleachtybw",
+   "pillar": "anime",
+   "words": "BLEACH",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "BLEACH fight scene official clip",
+    "BLEACH best scene official clip",
+    "BLEACH official clip"
+   ],
+   "official_channels": [
+    "vizmedia",
+    "『BLEACH』アニメ公式チャンネル",
+    "『BLEACH』アニメ公式チャンネル and 2 more",
+    "アニプレックス チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
+   "missing_assets": [
+    "bleachtybw_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "bleachtybw_scene3_h264.mp4"
+   ],
+   "hook": "Ichigo was born for this war",
+   "title": "Ichigo was born for this war | Bleach | #edit",
+   "tags": [
+    "bleachtybw",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -356,6 +406,90 @@
     "shorts",
     "trending",
     "mahito"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "dandadan2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadan2",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=_41-0Pj8IN8",
+   "missing_assets": [
+    "dandadan2_scene1_h264.mp4",
+    "dandadan2_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "dandadan2_scene3_h264.mp4"
+   ],
+   "hook": "Momo never lets him go",
+   "title": "Momo never lets him go | Dandadan | #edit",
+   "tags": [
+    "dandadan2",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "momo"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "dandadanevil",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadanevil",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "missing_assets": [
+    "dandadanevil_scene1_h264.mp4",
+    "dandadanevil_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "dandadanevil_scene2_h264.mp4"
+   ],
+   "hook": "Evil Eye was a lonely kid",
+   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
+   "tags": [
+    "dandadanevil",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "okarun"
    ],
    "market": "US/UK"
   },
@@ -918,7 +1052,9 @@
     "TOHO animation チャンネル and 2 more"
    ],
    "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
-   "missing_assets": [],
+   "missing_assets": [
+    "jujutsukaisencullinggame_scene1_h264.mp4"
+   ],
    "on_release": [
     "jujutsukaisencullinggame_scene2_h264.mp4"
    ],
@@ -1001,10 +1137,10 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=gd2pP8LgWVo",
    "missing_assets": [
+    "kaiju8s2_scene1_h264.mp4",
     "kaiju8s2_scene2_h264.mp4"
    ],
    "on_release": [
-    "kaiju8s2_scene1_h264.mp4",
     "kaiju8s2_scene3_h264.mp4"
    ],
    "hook": "Kafka cannot control it anymore",
@@ -1743,6 +1879,48 @@
    "market": "US/UK"
   },
   {
+   "slug": "weatheringwithyou",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-weatheringwithyou",
+   "pillar": "anime",
+   "words": "WEATHERING WITH YOU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WEATHERING WITH YOU fight scene official clip",
+    "WEATHERING WITH YOU best scene official clip",
+    "WEATHERING WITH YOU official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
+   "missing_assets": [
+    "weatheringwithyou_scene1_h264.mp4",
+    "weatheringwithyou_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "weatheringwithyou_scene4_h264.mp4"
+   ],
+   "hook": "He chose her over the sky",
+   "title": "He chose her over the sky | Weathering With You | #edit",
+   "tags": [
+    "weatheringwithyou",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "hina",
+    "hodaka"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "windbreaker",
    "slot": "9999",
    "for": "backup_pool",
@@ -1780,6 +1958,44 @@
     "shorts",
     "trending",
     "sakura"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "witchhatatelier",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-witchhatatelier",
+   "pillar": "anime",
+   "words": "WITCH HAT ATELIER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WITCH HAT ATELIER fight scene official clip",
+    "WITCH HAT ATELIER best scene official clip",
+    "WITCH HAT ATELIER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Coco drew her first spell",
+   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
+   "tags": [
+    "witchhatatelier",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "coco"
    ],
    "market": "US/UK"
   }

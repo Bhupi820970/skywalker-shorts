@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "id": "20261210-0630-zootopia",
+  "slot": "2026-12-10T06:30:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+  "template": "whitebar",
+  "hook": "Why Nick never trusted anyone",
+  "words": "ZOOTOPIA",
+  "title": "Why Nick never trusted anyone | Zootopia | #edit",
+  "description": "Why Nick never trusted anyone. From official Zootopia clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #zootopia #anime #edit",
+  "tags": [
+   "zootopia",
+   "anime",
+   "edit",
+   "shorts"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "zootopia_scene1_h264.mp4"
+ }
+]
