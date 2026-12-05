@@ -1,10 +1,50 @@
 {
- "generated_at": "2026-12-05 09:33 IST",
+ "generated_at": "2026-12-05 09:36 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 333,
+ "release_scene_clips": 336,
  "max_clips_per_title": 3,
  "requests": [
+  {
+   "slug": "onepieceegghead",
+   "slot": "2026-12-05T09:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261205-0900-jujutsukaisencullinggame",
+   "pillar": "anime",
+   "words": "ONE PIECE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ONE PIECE fight scene official clip",
+    "ONE PIECE best scene official clip",
+    "ONE PIECE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "ONE PIECE Official - ENG"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
+   "missing_assets": [],
+   "on_release": [
+    "onepieceegghead_scene2_h264.mp4"
+   ],
+   "hook": "Luffy laughs while gods fall",
+   "title": "Luffy laughs while gods fall | One Piece | #edit",
+   "tags": [
+    "onepieceegghead",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "luffy"
+   ],
+   "market": "US/UK"
+  },
   {
    "slug": "witchhatatelier",
    "slot": "2026-12-05T11:30:00+05:30",
@@ -152,10 +192,11 @@
    "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
    "missing_assets": [
     "arcane2_scene1_h264.mp4",
-    "arcane2_scene2_h264.mp4",
+    "arcane2_scene2_h264.mp4"
+   ],
+   "on_release": [
     "arcane2_scene3_h264.mp4"
    ],
-   "on_release": [],
    "hook": "Jinx never wanted this war",
    "title": "Jinx never wanted this war | Arcane | #edit",
    "tags": [
@@ -166,49 +207,6 @@
     "shorts",
     "trending",
     "jinx"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "bleachtybw",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-bleachtybw",
-   "pillar": "anime",
-   "words": "BLEACH",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "BLEACH fight scene official clip",
-    "BLEACH best scene official clip",
-    "BLEACH official clip"
-   ],
-   "official_channels": [
-    "vizmedia",
-    "『BLEACH』アニメ公式チャンネル",
-    "『BLEACH』アニメ公式チャンネル and 2 more",
-    "アニプレックス チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
-   "missing_assets": [
-    "bleachtybw_scene1_h264.mp4"
-   ],
-   "on_release": [
-    "bleachtybw_scene3_h264.mp4"
-   ],
-   "hook": "Ichigo was born for this war",
-   "title": "Ichigo was born for this war | Bleach | #edit",
-   "tags": [
-    "bleachtybw",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -328,6 +326,44 @@
     "animeedit",
     "anime",
     "football"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "boyandheron",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-boyandheron",
+   "pillar": "anime",
+   "words": "THE BOY AND THE HERON",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "THE BOY AND THE HERON fight scene official clip",
+    "THE BOY AND THE HERON best scene official clip",
+    "THE BOY AND THE HERON official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=YU5eVD0J3_A",
+   "missing_assets": [],
+   "on_release": [
+    "boyandheron_scene2_h264.mp4"
+   ],
+   "hook": "The heron knew his secret",
+   "title": "The heron knew his secret | The Boy and the Heron | #edit",
+   "tags": [
+    "boyandheron",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "mahito"
    ],
    "market": "US/UK"
   },
@@ -1780,10 +1816,10 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
    "missing_assets": [
-    "weatheringwithyou_scene1_h264.mp4",
-    "weatheringwithyou_scene2_h264.mp4"
+    "weatheringwithyou_scene1_h264.mp4"
    ],
    "on_release": [
+    "weatheringwithyou_scene2_h264.mp4",
     "weatheringwithyou_scene4_h264.mp4"
    ],
    "hook": "He chose her over the sky",
