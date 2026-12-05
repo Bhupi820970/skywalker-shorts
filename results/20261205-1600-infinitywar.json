@@ -1,0 +1,421 @@
+{
+  "id": "20261205-1600-infinitywar",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA) (assigned from stock-witchhatatelier-05, manual: title matches infinitywar source)",
+  "at": "2026-12-05 15:01 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/46596990519",
+  "slot": "2026-12-05T16:00:00+05:30",
+  "title": "The moment the Avengers realized what they lost #avengers #marvel #mcu",
+  "hook": "Nothing Left To Lose",
+  "description": "Nothing Left To Lose. A cinematic breakdown of the tragic sacrifices and losses that defined the Marvel heroes before their ultimate battles. From the official Avengers Infinity War Thor Arrives In Wakanda trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#avengers #marvel #mcu #shorts #edit",
+  "tags": [
+    "avengers",
+    "marvel",
+    "mcu",
+    "infinitywar",
+    "thor",
+    "thoredit",
+    "movieedit"
+  ],
+  "queue_meta": {
+    "hook": "Why Thor's entrance changed the entire war",
+    "title": "Why Thor's entrance changed the entire war 💀 | Thor arrives in Wakanda | #edit",
+    "description": "Why Thor's entrance changed the entire war. From official Avengers Infinity War Thor Arrives In Wakanda clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #infinitywar #thor #avengers",
+    "tags": [
+      "infinitywar",
+      "thor",
+      "avengers",
+      "marvel",
+      "mcu",
+      "thoredit",
+      "movieedit"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Savage Dialogue & Loss Hook",
+  "title_candidates": [
+    {
+      "title": "The moment the Avengers realized what they lost",
+      "click_score": 94.0
+    },
+    {
+      "title": "Nobody expected Loki to sacrifice everything for them",
+      "click_score": 91.0
+    },
+    {
+      "title": "Thor lost everyone before he arrived",
+      "click_score": 88.0
+    },
+    {
+      "title": "Watch the last two seconds of this Marvel edit",
+      "click_score": 85.0
+    },
+    {
+      "title": "Wanda did not expect this level of heartbreak",
+      "click_score": 82.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 6.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 6.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 4.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 16.8,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 7.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 6.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 7.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 4.0,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 13.0,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 11.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 9.0,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-witchhatatelier",
+  "stock": true,
+  "stock_topic": "backup-infinitywar",
+  "spare": true,
+  "words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "witchhatatelier",
+      "from_words": "WITCH HAT ATELIER",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "infinitywar",
+      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "undeadunluck",
+  "swapped_to": "infinitywar",
+  "auto_retries": 1,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+      "music": "pr_7fva1p4g1xk.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-witchhatatelier-05.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+  "music": "pr_7fva1p4g1xk.mp3",
+  "music_credit": "Song: DJ Asul - MATADORA\nOfficial link: https://www.youtube.com/watch?v=7FVa1p4g1xk",
+  "description_final": "Nothing Left To Lose. A cinematic breakdown of the tragic sacrifices and losses that defined the Marvel heroes before their ultimate battles. From the official Avengers Infinity War Thor Arrives In Wakanda trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#avengers #marvel #mcu #shorts #edit\n\nMusic:\nSong: DJ Asul - MATADORA\nOfficial link: https://www.youtube.com/watch?v=7FVa1p4g1xk",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-witchhatatelier-05-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.666667,
+      "audio": true
+    },
+    "lufs": -14.7,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -17.6,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 51
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 452,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1214,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 12,
+      "src_start": 37.271,
+      "dur": 1.5,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 43,
+      "src_start": 146.63,
+      "dur": 1.728,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 11,
+      "src_start": 32.132,
+      "dur": 1.5,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 6,
+      "src_start": 18.168,
+      "dur": 1.542,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 30,
+      "src_start": 111.478,
+      "dur": 2.066,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 40,
+      "src_start": 139.573,
+      "dur": 1.5,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 18,
+      "src_start": 57.374,
+      "dur": 2.192,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 29001,
+      "src_start": 98.924,
+      "dur": 1.5,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 33,
+      "src_start": 124.491,
+      "dur": 1.545,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 9,
+      "src_start": 28.061,
+      "dur": 1.576,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 15,
+      "src_start": 45.662,
+      "dur": 2.079,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 28,
+      "src_start": 93.61,
+      "dur": 1.5
+    },
+    {
+      "id": 23,
+      "src_start": 73.69,
+      "dur": 1.5
+    },
+    {
+      "id": 36,
+      "src_start": 128.078,
+      "dur": 1.5
+    },
+    {
+      "id": 31,
+      "src_start": 118.485,
+      "dur": 1.245,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 24.40s",
+      "at": "2026-12-01 13:21 IST"
+    }
+  ],
+  "stock_id": "stock-witchhatatelier-05",
+  "assigned_from_stock": true
+}
