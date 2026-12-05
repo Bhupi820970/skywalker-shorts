@@ -1,47 +1,79 @@
 {
- "generated_at": "2026-12-05 13:32 IST",
+ "generated_at": "2026-12-05 16:03 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 346,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "onepieceegghead",
-   "slot": "2026-12-05T09:00:00+05:30",
+   "slug": "witchhatatelier",
+   "slot": "2026-12-05T11:30:00+05:30",
    "for": "slot",
-   "item_id": "20261205-0900-jujutsukaisencullinggame",
+   "item_id": "20261205-1130-witchhatatelier",
    "pillar": "anime",
-   "words": "ONE PIECE",
+   "words": "WITCH HAT ATELIER",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "ONE PIECE fight scene official clip",
-    "ONE PIECE best scene official clip",
-    "ONE PIECE official clip"
+    "WITCH HAT ATELIER fight scene official clip",
+    "WITCH HAT ATELIER best scene official clip",
+    "WITCH HAT ATELIER official clip"
    ],
    "official_channels": [
     "Crunchyroll",
     "Netflix Anime",
-    "ONE PIECE Official - ENG"
+    "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
    ],
-   "source_url": "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
+   "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
    "missing_assets": [],
-   "on_release": [
-    "onepieceegghead_scene2_h264.mp4"
-   ],
-   "hook": "Luffy laughs while gods fall",
-   "title": "Luffy laughs while gods fall | One Piece | #edit",
+   "on_release": [],
+   "hook": "Coco drew her first spell",
+   "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
    "tags": [
-    "onepieceegghead",
+    "witchhatatelier",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "luffy"
+    "coco"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "demonslayer",
+   "slot": "2026-12-07T16:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261207-1600-demonslayer",
+   "pillar": "anime",
+   "words": "DEMON SLAYER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DEMON SLAYER fight scene official clip",
+    "DEMON SLAYER best scene official clip",
+    "DEMON SLAYER official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=wyiadjaRhAs",
+   "missing_assets": [],
+   "on_release": [
+    "demonslayer_scene1_h264.mp4"
+   ],
+   "hook": "Tanjiro refuses to lose anyone",
+   "title": "Tanjiro refuses to lose anyone | Demon Slayer | #edit",
+   "tags": [
+    "demonslayer",
+    "anime",
+    "edit",
+    "shorts",
+    "trending"
    ],
    "market": "US/UK"
   },
@@ -466,8 +498,7 @@
     "dune_scene4_h264.mp4"
    ],
    "on_release": [
-    "dune_scene1_h264.mp4",
-    "dune_scene3_h264.mp4"
+    "dune_scene1_h264.mp4"
    ],
    "hook": "Why Paul stopped being human",
    "title": "Why Paul stopped being human | Dune | #edit",
@@ -1232,6 +1263,46 @@
     "shorts",
     "trending",
     "rudeus"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "onepieceegghead",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-onepieceegghead",
+   "pillar": "anime",
+   "words": "ONE PIECE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ONE PIECE fight scene official clip",
+    "ONE PIECE best scene official clip",
+    "ONE PIECE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "ONE PIECE Official - ENG"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=G9bqtUiyxyQ",
+   "missing_assets": [],
+   "on_release": [
+    "onepieceegghead_scene2_h264.mp4"
+   ],
+   "hook": "Luffy laughs while gods fall",
+   "title": "Luffy laughs while gods fall | One Piece | #edit",
+   "tags": [
+    "onepieceegghead",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "luffy"
    ],
    "market": "US/UK"
   },
