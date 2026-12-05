@@ -197,7 +197,7 @@
   ],
   "backup_item": "backup-jjk",
   "stock": true,
-  "stock_topic": "backup-jjk",
+  "stock_topic": "backup-vinlandsaga2",
   "spare": true,
   "words": "VINLAND SAGA",
   "edit_format": "action",
@@ -756,5 +756,6 @@
       "error": "pipeline/QA failed (exit 1): No usable scenes after filtering; only 7.6s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
       "at": "2026-12-03 10:04 IST"
     }
-  ]
+  ],
+  "stock_note": "title matches vinlandsaga2 source (manual recheck Dec 5)"
 }
