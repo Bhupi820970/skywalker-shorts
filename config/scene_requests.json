@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06 00:27 IST",
+ "generated_at": "2026-12-06 02:32 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 327,
+ "release_scene_clips": 326,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -1925,6 +1925,51 @@
     "shorts",
     "trending",
     "coco"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "yourname",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-yourname",
+   "pillar": "anime",
+   "words": "YOUR NAME",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "YOUR NAME fight scene official clip",
+    "YOUR NAME best scene official clip",
+    "YOUR NAME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "TOHO animation",
+    "TOHO",
+    "CoMix Wave Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "missing_assets": [
+    "yourname_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "yourname_scene1_h264.mp4",
+    "yourname_scene2_h264.mp4"
+   ],
+   "hook": "He forgot her name again",
+   "title": "He forgot her name again | Your Name | #edit",
+   "tags": [
+    "yourname",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "taki"
    ],
    "market": "US/UK"
   }
