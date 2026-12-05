@@ -1076,6 +1076,35 @@ def assign_needed(root: Path | None = None, now: datetime | None = None) -> list
     return assigned
 
 
+
+COOLDOWN_FAILS = 3
+COOLDOWN_HOURS = 72
+
+
+def cooling_slugs(man: dict, now: datetime | None = None) -> set[str]:
+    """Topics whose last stock renders keep failing (any reason): skip them for a while.
+
+    Stops refill from burning render time and AI limits on topics with no clean
+    footage left (e.g. jjk failing 15+ times in a row). Videos are never deleted.
+    """
+    now = now or now_ist()
+    by: dict[str, list[tuple[str, str]]] = {}
+    for e in man.get("items") or []:
+        parsed = parse_stock_id(e.get("id") or "")
+        slug = parsed[0] if parsed else (e.get("slug") or "")
+        if slug:
+            by.setdefault(slug, []).append((str(e.get("queued_at") or ""), str(e.get("status") or "")))
+    cutoff = (now - timedelta(hours=COOLDOWN_HOURS)).strftime("%Y-%m-%d %H:%M")
+    out = set()
+    for slug, rows in by.items():
+        rows.sort()
+        recent = [st for q, st in rows if q[:16] >= cutoff]
+        tail = recent[-COOLDOWN_FAILS:]
+        if len(tail) >= COOLDOWN_FAILS and all(st == "failed" for st in tail):
+            out.add(slug)
+    return out
+
+
 def next_refill_ids(root: Path | None = None, limit: int | None = None,
                     now: datetime | None = None) -> list[str]:
     """New stock-* ids to render this run, or [] if stock is healthy."""
@@ -1114,7 +1143,7 @@ def next_refill_ids(root: Path | None = None, limit: int | None = None,
         slug, n = parsed
         max_n[slug] = max(max_n.get(slug, 0), n)
         existing_ids.add(r["id"])
-    blocked = blocked_slugs(root, man)
+    blocked = blocked_slugs(root, man) | cooling_slugs(man, now)
     picks = []
     # Rotate topics with the fewest in-stock copies first for variety.
     # Skip retired / repeatedly-broken slugs so they stop burning render slots.
