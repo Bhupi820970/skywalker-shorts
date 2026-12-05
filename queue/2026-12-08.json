@@ -43,6 +43,57 @@
   "fallback_asset": "twisters_scene1_h264.mp4"
  },
  {
+  "id": "20261208-0900-arcane",
+  "slot": "2026-12-08T09:00:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "arcane_scene1_h264.mp4",
+   "arcane_scene2_h264.mp4",
+   "arcane_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "arcane_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene3_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "This is the part they left out",
+  "words": "ARCANE",
+  "title": "This is the part they left out | ARCANE | #edit",
+  "description": "This is the part they left out. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "arcane",
+   "anime",
+   "edit",
+   "shorts",
+   "part2"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261120-0900-onepieceegghead",
+  "series_slug": "arcane",
+  "avoid_sources": [
+   "arcane2_scene3_h264.mp4"
+  ]
+ },
+ {
   "id": "20261208-1130-bleachthbw",
   "slot": "2026-12-08T11:30:00+05:30",
   "pillar": "anime",

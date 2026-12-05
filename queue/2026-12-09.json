@@ -1,5 +1,108 @@
 [
  {
+  "id": "20261209-0630-arcane",
+  "slot": "2026-12-09T06:30:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene2_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene2_h264.mp4"
+  ],
+  "scene_assets": [
+   "arcane_scene2_h264.mp4",
+   "arcane_scene3_h264.mp4",
+   "arcane_scene4_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "arcane_scene2_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene4_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene4_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Nobody talks about this scene",
+  "words": "ARCANE",
+  "title": "Nobody talks about this scene | ARCANE | #edit",
+  "description": "Nobody talks about this scene. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "arcane",
+   "anime",
+   "edit",
+   "shorts",
+   "part3"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 3,
+  "series_parent": "20261120-0900-onepieceegghead",
+  "series_slug": "arcane",
+  "avoid_sources": [
+   "arcane2_scene3_h264.mp4",
+   "arcane_scene1_h264.mp4"
+  ]
+ },
+ {
+  "id": "20261209-0900-twisters",
+  "slot": "2026-12-09T09:00:00+05:30",
+  "pillar": "movie",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "twisters_scene1_h264.mp4",
+   "twisters_scene2_h264.mp4",
+   "twisters_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "twisters_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "The sky turned against them",
+  "words": "TWISTERS",
+  "title": "The sky turned against them | TWISTERS | #edit",
+  "description": "The sky turned against them. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "twisters",
+   "glenpowell",
+   "action",
+   "edit",
+   "shorts",
+   "trending",
+   "part2"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261116-1130-twisters",
+  "series_slug": "twisters",
+  "avoid_sources": []
+ },
+ {
   "id": "20261209-1130-dragonballdaima",
   "slot": "2026-12-09T11:30:00+05:30",
   "pillar": "anime",
@@ -70,6 +173,59 @@
   ],
   "fallback_release": "sources",
   "fallback_asset": "boyandheron_scene1_h264.mp4"
+ },
+ {
+  "id": "20261209-1600-twisters",
+  "slot": "2026-12-09T16:00:00+05:30",
+  "pillar": "movie",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4"
+  ],
+  "scene_assets": [
+   "twisters_scene2_h264.mp4",
+   "twisters_scene3_h264.mp4",
+   "twisters_scene4_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "twisters_scene2_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene4_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene4_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "This is the part they left out",
+  "words": "TWISTERS",
+  "title": "This is the part they left out | TWISTERS | #edit",
+  "description": "This is the part they left out. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "twisters",
+   "glenpowell",
+   "action",
+   "edit",
+   "shorts",
+   "trending",
+   "part3"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 3,
+  "series_parent": "20261116-1130-twisters",
+  "series_slug": "twisters",
+  "avoid_sources": [
+   "twisters_scene1_h264.mp4"
+  ]
  },
  {
   "id": "20261209-1830-spiderverse",
