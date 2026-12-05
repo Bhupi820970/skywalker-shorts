@@ -175,38 +175,56 @@
  {
   "id": "20261207-1330-thematrixneo",
   "slot": "2026-12-07T13:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=LYwX4jqf1Yg",
   "template": "whitebar",
-  "hook": "The exact second Neo believed him",
-  "words": "THE MATRIX",
-  "title": "The exact second Neo believed him | Neo stops bullets in hallway | #edit",
-  "description": "The exact second Neo believed him. From official The Matrix clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thematrix #neo #keanureeves",
-  "tags": [
-   "thematrix",
-   "neo",
-   "keanureeves",
-   "agentsmith",
-   "movieclips",
-   "actionmovie",
-   "matrixedit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene4_h264.mp4"
+  "words": "LEO",
+  "hook": "Why Leo hid his true identity",
+  "title": "Why Leo hid his true identity | Leo Vijay cafe fight | #edit",
+  "description": "Why Leo hid his true identity. From official Leo clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #leo #thalapathyvijay #lokeshkanagaraj",
+  "tags": [
+   "leo",
+   "thalapathyvijay",
+   "lokeshkanagaraj",
+   "southcinema",
+   "leoedit",
+   "kollywood"
   ],
+  "source_url": "https://www.youtube.com/watch?v=TtX8DNALc3I",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/leomovie_scene3_h264.mp4"
+  ],
+  "fallback_asset": "leomovie_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "thematrixneo_scene2_h264.mp4"
+  "scene_assets": [
+   "leomovie_scene1_h264.mp4",
+   "leomovie_scene2_h264.mp4",
+   "leomovie_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "south",
+  "slug": "leomovie",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "thematrixneo",
+    "from_words": "THE MATRIX",
+    "to": "leomovie",
+    "to_words": "LEO",
+    "reason": "queue_repair: thematrixneo had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "thematrixneo",
+  "swapped_to": "leomovie"
  },
  {
   "id": "20261207-1600-demonslayer",
