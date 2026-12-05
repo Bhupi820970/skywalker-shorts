@@ -1,9 +1,9 @@
 {
   "id": "stock-dune-11",
-  "status": "retry_queued",
-  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
-  "at": "2026-12-04 20:00 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47346623640",
+  "status": "failed",
+  "detail": "gemini QC reject on retry: logo seen: YRF logo (bottom right), Dhoom: 3 title card; Footage does not match the title and metadata (shows Bollywood action films such as Dhoom: 3 and War rather than The Matrix).; Yash Raj Films watermark/logo bug appears in the bottom right corner.; Movie title card ('DHOOM: 3') appears at 00:18.; Unedited behind-the-scenes production footage is mixed into the edit.",
+  "at": "2026-12-05 09:17 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47474330112",
   "slot": null,
   "title": "The exact second Neo believed him | Neo stops bullets in hallway | #edit",
   "hook": "The exact second Neo believed him",
@@ -17,506 +17,60 @@
     "actionmovie",
     "matrixedit"
   ],
-  "queue_meta": {
-    "hook": "The exact second Neo believed him",
-    "title": "The exact second Neo believed him | Neo stops bullets in hallway | #edit",
-    "description": "The exact second Neo believed him. From official The Matrix clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thematrix #neo #keanureeves",
-    "tags": [
-      "thematrix",
-      "neo",
-      "keanureeves",
-      "agentsmith",
-      "movieclips",
-      "actionmovie",
-      "matrixedit"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "queue",
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key6",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key7",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.8-flash",
       "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 76.5,
+      "s": 20.5,
       "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key7",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key7",
-      "s": 82.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key7",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key7",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key3",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-flash-latest",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
     }
   ],
   "backup_item": "backup-dune",
@@ -585,124 +139,7 @@
   ],
   "swapped_from": "twisters",
   "swapped_to": "thematrixneo",
-  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
-  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune-11.mp4",
-  "qa": {
-    "no_crop": true,
-    "caption": true,
-    "audio": true,
-    "no_shake": true,
-    "no_logo": true,
-    "exposure": true
-  },
-  "drop_t": null,
-  "energy": false,
-  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
-  "music": "pr_turanastxr.mp3",
-  "music_credit": "Song: Phonk Time - TURAN - ASTXR\nOfficial link: https://www.youtube.com/watch?v=YruYIBn9BJE",
-  "description_final": "The exact second Neo believed him. From official The Matrix clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thematrix #neo #keanureeves\n\nMusic:\nSong: Phonk Time - TURAN - ASTXR\nOfficial link: https://www.youtube.com/watch?v=YruYIBn9BJE",
-  "no_publish": false,
-  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune-11-cover.jpg",
-  "gate": {
-    "ok": false,
-    "failures": [
-      "gemini QC skipped (unavailable/budget)"
-    ],
-    "gemini_qc": "skipped (unavailable/budget)"
-  },
-  "layout": {
-    "bar_y": 734,
-    "bar_h": 0,
-    "plate_y": 734,
-    "video_y": 734,
-    "plate_x": 0,
-    "plate_w": 1080,
-    "plate_h": 450,
-    "region_h": 1920,
-    "block_h": 1920,
-    "drop_t": null,
-    "energy": false,
-    "caption_y": 1212,
-    "captions": [],
-    "speech_windows": [],
-    "edit_mode": "music_only",
-    "edit_format": "action",
-    "blur_fill": true
-  },
-  "scenes_picked": [
-    {
-      "id": 17,
-      "src_start": 18.685,
-      "dur": 1.5
-    },
-    {
-      "id": 26,
-      "src_start": 41.25,
-      "dur": 1.588
-    },
-    {
-      "id": 34,
-      "src_start": 60.352,
-      "dur": 1.5
-    },
-    {
-      "id": 32,
-      "src_start": 54.168,
-      "dur": 1.728
-    },
-    {
-      "id": 60,
-      "src_start": 113.28,
-      "dur": 1.858
-    },
-    {
-      "id": 84,
-      "src_start": 162.329,
-      "dur": 1.5
-    },
-    {
-      "id": 71,
-      "src_start": 140.766,
-      "dur": 1.962
-    },
-    {
-      "id": 47,
-      "src_start": 80.414,
-      "dur": 2.064
-    },
-    {
-      "id": 50,
-      "src_start": 88.797,
-      "dur": 1.904
-    },
-    {
-      "id": 42,
-      "src_start": 71.863,
-      "dur": 1.964
-    },
-    {
-      "id": 23,
-      "src_start": 35.452,
-      "dur": 2.378
-    },
-    {
-      "id": 78,
-      "src_start": 153.528,
-      "dur": 1.5
-    },
-    {
-      "id": 51,
-      "src_start": 93.51,
-      "dur": 1.462
-    },
-    {
-      "id": 81,
-      "src_start": 157.699,
-      "dur": 1.5
-    }
-  ],
-  "qc_status": "skipped",
-  "auto_retries": 1,
+  "auto_retries": 2,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -776,9 +213,131 @@
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
       "music": "pr_turanastxr.mp3",
       "qc_status": "skipped"
+    },
+    {
+      "attempt": "qc_retry",
+      "ok": false,
+      "error": "gemini QC fail",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
+      "music": "pr_turanastxr.mp3"
     }
   ],
-  "last_error": "gemini QC skipped",
-  "qc_pending": true,
-  "logo_pending": false
+  "last_error": "gemini QC reject",
+  "qc_rejected": true,
+  "qc_status": "fail",
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune-11.mp4",
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune-11-cover.jpg",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
+  "music": "pr_turanastxr.mp3",
+  "music_credit": "Song: Phonk Time - TURAN - ASTXR\nOfficial link: https://www.youtube.com/watch?v=YruYIBn9BJE",
+  "description_final": "The exact second Neo believed him. From official The Matrix clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thematrix #neo #keanureeves\n\nMusic:\nSong: Phonk Time - TURAN - ASTXR\nOfficial link: https://www.youtube.com/watch?v=YruYIBn9BJE",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "no_publish": false,
+  "scenes_picked": [
+    {
+      "id": 17,
+      "src_start": 18.685,
+      "dur": 1.5
+    },
+    {
+      "id": 26,
+      "src_start": 41.25,
+      "dur": 1.588
+    },
+    {
+      "id": 34,
+      "src_start": 60.352,
+      "dur": 1.5
+    },
+    {
+      "id": 32,
+      "src_start": 54.168,
+      "dur": 1.728
+    },
+    {
+      "id": 60,
+      "src_start": 113.28,
+      "dur": 1.858
+    },
+    {
+      "id": 84,
+      "src_start": 162.329,
+      "dur": 1.5
+    },
+    {
+      "id": 71,
+      "src_start": 140.766,
+      "dur": 1.962
+    },
+    {
+      "id": 47,
+      "src_start": 80.414,
+      "dur": 2.064
+    },
+    {
+      "id": 50,
+      "src_start": 88.797,
+      "dur": 1.904
+    },
+    {
+      "id": 42,
+      "src_start": 71.863,
+      "dur": 1.964
+    },
+    {
+      "id": 23,
+      "src_start": 35.452,
+      "dur": 2.378
+    },
+    {
+      "id": 78,
+      "src_start": 153.528,
+      "dur": 1.5
+    },
+    {
+      "id": 51,
+      "src_start": 93.51,
+      "dur": 1.462
+    },
+    {
+      "id": 81,
+      "src_start": 157.699,
+      "dur": 1.5
+    }
+  ],
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 450,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1212,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  }
 }

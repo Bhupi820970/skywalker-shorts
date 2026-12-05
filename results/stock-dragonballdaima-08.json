@@ -1,9 +1,9 @@
 {
   "id": "stock-dragonballdaima-08",
-  "status": "retry_queued",
-  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
-  "at": "2026-11-21 23:58 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/44926262407",
+  "status": "failed",
+  "detail": "gemini QC reject on retry: logo seen: They never let you leave alive, THE LEAVE ALIVE; White bar hook text on screen is a defect; Content is Bleach anime, not Cyberpunk Edgerunners as titled; Visible watermark/brand text 'THE LEAVE ALIVE' in frame 2; Not post-worthy due to mismatched title and on-screen banner",
+  "at": "2026-12-05 09:14 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47474330112",
   "slot": null,
   "title": "David Martinez against the entire city #cyberpunkedgerunners #davidmartinez #cyberpunk",
   "hook": "They never stop coming for him",
@@ -20,174 +20,76 @@
     "trending",
     "momo"
   ],
-  "queue_meta": {
-    "hook": "Momo never lets him go",
-    "title": "Momo never lets him go | Dandadan | #edit",
-    "description": "Momo never lets him go. From official Dandadan clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #dandadan2",
-    "tags": [
-      "dandadan2",
-      "anime",
-      "animeedit",
-      "edit",
-      "shorts",
-      "trending",
-      "momo"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "gemini",
-  "hook_style": "curiosity gap",
-  "title_candidates": [
-    {
-      "title": "David Martinez against the entire city",
-      "click_score": 92.0
-    },
-    {
-      "title": "Watch how David handles the pressure",
-      "click_score": 88.0
-    },
-    {
-      "title": "David Martinez was never meant to survive",
-      "click_score": 85.0
-    },
-    {
-      "title": "The moment David pushes past his limit",
-      "click_score": 82.0
-    },
-    {
-      "title": "Nobody is prepared for David in combat",
-      "click_score": 79.0
-    }
-  ],
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
+  "hook_style": null,
+  "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
-      "key": "key1",
-      "s": 53.1,
-      "ok": true
+      "key": "key4",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
       "model": "gemini-3.8-flash",
       "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 3.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 1.3,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 3.6,
-      "ok": true
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 1.8,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
       "purpose": "qc",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.8-flash",
       "key": "key2",
-      "s": 1.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 2.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 2.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 1.7,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
       "purpose": "qc",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 3.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 2.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 2.2,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 1.6,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 4.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 4.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key3",
-      "s": 2.2,
+      "model": "backup",
+      "key": "backup",
       "ok": true
     }
   ],
@@ -236,8 +138,71 @@
   ],
   "swapped_from": "hellsparadise",
   "swapped_to": "dandadan2",
+  "auto_retries": 2,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: dragonballdaima_scene1_h264.mp4, dragonballdaima_scene2_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "publish gate failed: logo scan: {\"final\": [\"2.04s burned-in text 'THEY NEVER STOP'\", \"2.54s burned-in text 'THEY NEVER STOP'\", \"3.54s burned-in text 'COMING FOR HIM'\", \"4.04s burned-in text 'COMING FOR HIM'\", \"5.04s burned-in text 'DAVID WANTED TO'\", \"5.54s burned-in text 'DAVID WANTED TO'\", \"6.54s burned-in text 'BE A LEGEND'\", \"",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
+      "music": "pr_nt4ef9ysynm.mp3",
+      "qc_status": "pass"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC reject: The video content is from the film 'Princess Mononoke', which does not match the provided title and description about 'Cyberpunk: Edgerunners' and 'David Martinez'.; The title and description are completely irrelevant to the actual visual content of the video.",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/princessmononoke_scene1_h264.mp4",
+      "music": "pr_montagemeldersuperslowed.mp3",
+      "qc_status": "fail"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene1_h264.mp4",
+      "music": "pr_montagemeldersuperslowed.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4",
+      "music": "pr_montagemeldersuperslowed.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan2_scene1_h264.mp4",
+      "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
+      "qc_status": "skipped"
+    },
+    {
+      "attempt": "qc_retry",
+      "ok": false,
+      "error": "gemini QC fail",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan2_scene1_h264.mp4",
+      "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3"
+    }
+  ],
+  "last_error": "gemini QC reject",
+  "qc_rejected": true,
+  "qc_status": "fail",
   "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
   "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dragonballdaima-08.mp4",
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dragonballdaima-08-cover.jpg",
   "qa": {
     "no_crop": true,
     "caption": true,
@@ -245,14 +210,11 @@
     "no_shake": true,
     "no_logo": true
   },
-  "drop_t": null,
   "energy": false,
   "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan2_scene1_h264.mp4",
   "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
   "music_credit": "Song: Joe Hisaishi Official - Joe Hisaishi - One Summer's Day\nOfficial link: ytsearch1:Joe Hisaishi One Summer's Day piano",
   "description_final": "They never stop coming for him. David Martinez fights through a relentless onslaught of Night City forces as he struggles to maintain control. From the official Edgerunners trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#cyberpunkedgerunners #davidmartinez #cyberpunk #shorts #edit\n\nMusic:\nSong: Joe Hisaishi Official - Joe Hisaishi - One Summer's Day\nOfficial link: ytsearch1:Joe Hisaishi One Summer's Day piano",
-  "no_publish": false,
-  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dragonballdaima-08-cover.jpg",
   "gate": {
     "ok": false,
     "failures": [
@@ -260,6 +222,74 @@
     ],
     "gemini_qc": "skipped (unavailable/budget)"
   },
+  "no_publish": false,
+  "scenes_picked": [
+    {
+      "id": 84,
+      "src_start": 151.233,
+      "dur": 0.687
+    },
+    {
+      "id": 88001,
+      "src_start": 157.084,
+      "dur": 1.99
+    },
+    {
+      "id": 39,
+      "src_start": 67.1,
+      "dur": 0.96
+    },
+    {
+      "id": 16,
+      "src_start": 28.221,
+      "dur": 1.439
+    },
+    {
+      "id": 27,
+      "src_start": 43.8,
+      "dur": 1.327
+    },
+    {
+      "id": 36,
+      "src_start": 59.233,
+      "dur": 0.86
+    },
+    {
+      "id": 79,
+      "src_start": 142.5,
+      "dur": 1.46
+    },
+    {
+      "id": 32,
+      "src_start": 52.467,
+      "dur": 2.293
+    },
+    {
+      "id": 74,
+      "src_start": 132.067,
+      "dur": 2.227
+    },
+    {
+      "id": 57,
+      "src_start": 87.533,
+      "dur": 1.293
+    },
+    {
+      "id": 81,
+      "src_start": 146.213,
+      "dur": 2.299
+    },
+    {
+      "id": 6,
+      "src_start": 17.21,
+      "dur": 1.05
+    },
+    {
+      "id": 46,
+      "src_start": 72.667,
+      "dur": 0.893
+    }
+  ],
   "layout": {
     "bar_y": 530,
     "bar_h": 126,
@@ -340,150 +370,5 @@
     "edit_mode": "music_only",
     "edit_format": "love",
     "blur_fill": true
-  },
-  "scenes_picked": [
-    {
-      "id": 84,
-      "src_start": 151.233,
-      "dur": 0.687
-    },
-    {
-      "id": 88001,
-      "src_start": 157.084,
-      "dur": 1.99
-    },
-    {
-      "id": 39,
-      "src_start": 67.1,
-      "dur": 0.96
-    },
-    {
-      "id": 16,
-      "src_start": 28.221,
-      "dur": 1.439
-    },
-    {
-      "id": 27,
-      "src_start": 43.8,
-      "dur": 1.327
-    },
-    {
-      "id": 36,
-      "src_start": 59.233,
-      "dur": 0.86
-    },
-    {
-      "id": 79,
-      "src_start": 142.5,
-      "dur": 1.46
-    },
-    {
-      "id": 32,
-      "src_start": 52.467,
-      "dur": 2.293
-    },
-    {
-      "id": 74,
-      "src_start": 132.067,
-      "dur": 2.227
-    },
-    {
-      "id": 57,
-      "src_start": 87.533,
-      "dur": 1.293
-    },
-    {
-      "id": 81,
-      "src_start": 146.213,
-      "dur": 2.299
-    },
-    {
-      "id": 6,
-      "src_start": 17.21,
-      "dur": 1.05
-    },
-    {
-      "id": 46,
-      "src_start": 72.667,
-      "dur": 0.893
-    }
-  ],
-  "qc_status": "skipped",
-  "auto_retries": 1,
-  "max_auto_retries": 1,
-  "attempts": [
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: dragonballdaima_scene1_h264.mp4, dragonballdaima_scene2_h264.mp4",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "publish gate failed: logo scan: {\"final\": [\"2.04s burned-in text 'THEY NEVER STOP'\", \"2.54s burned-in text 'THEY NEVER STOP'\", \"3.54s burned-in text 'COMING FOR HIM'\", \"4.04s burned-in text 'COMING FOR HIM'\", \"5.04s burned-in text 'DAVID WANTED TO'\", \"5.54s burned-in text 'DAVID WANTED TO'\", \"6.54s burned-in text 'BE A LEGEND'\", \"",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
-      "qc_status": "pass"
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "gemini QC reject: The video content is from the film 'Princess Mononoke', which does not match the provided title and description about 'Cyberpunk: Edgerunners' and 'David Martinez'.; The title and description are completely irrelevant to the actual visual content of the video.",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/princessmononoke_scene1_h264.mp4",
-      "music": "pr_montagemeldersuperslowed.mp3",
-      "qc_status": "fail"
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene1_h264.mp4",
-      "music": "pr_montagemeldersuperslowed.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4",
-      "music": "pr_montagemeldersuperslowed.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "gemini QC skipped",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan2_scene1_h264.mp4",
-      "music": "pr_ytsearch1joehisaishionesummersdaypiano.mp3",
-      "qc_status": "skipped"
-    }
-  ],
-  "last_error": "gemini QC skipped",
-  "qc_pending": true,
-  "logo_pending": false,
-  "source_attempts": [
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
-      "error": "publish gate failed: logo scan: {\"final\": [\"2.04s burned-in text 'THEY NEVER STOP'\", \"2.54s burned-in text 'THEY NEVER STOP'\", \"3.54s burned-in text 'COMING FOR HIM'\", \"4.04s burned-in text 'COMING FOR HIM'\", \"5.04s burned-in text 'DAVID WANTED TO'\", \"5.54s burned-in text 'DAVID WANTED TO'\", \"6.54s ",
-      "at": "2026-11-21 23:04 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/princessmononoke_scene1_h264.mp4",
-      "error": "gemini QC reject: The video content is from the film 'Princess Mononoke', which does not match the provided title and description about 'Cyberpunk: Edgerunners' and 'David Martinez'.; The title and description are completely irrelevant to the actual visual content of the video.",
-      "at": "2026-11-21 23:15 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 12.5s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-21 23:20 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "at": "2026-11-21 23:34 IST"
-    }
-  ]
+  }
 }

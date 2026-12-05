@@ -1,9 +1,9 @@
 {
   "id": "stock-jujutsukaisencullinggame-04",
-  "status": "retry_queued",
-  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
-  "at": "2026-11-21 23:21 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/44926262407",
+  "status": "failed",
+  "detail": "gemini QC reject on retry: Video content is Cyberpunk: Edgerunners (David Martinez, cyberpunk neon aesthetic), not Princess Mononoke as claimed in title/description — different film hard failure; White bar / hook text \"David wanted to be a legend\" burned across the middle of the footage, violating the no-banner/no-hook-text clean frame rule; On-screen hook text does not match the specified hook \"San would die for the forest\"; Layout defect: banner covers the picture instead of a white bar above an uncropped vertically centered frame with blur/letterbox fill",
+  "at": "2026-12-05 09:25 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47474330112",
   "slot": null,
   "title": "San would die for the forest | Princess Mononoke | #edit",
   "hook": "San would die for the forest",
@@ -18,132 +18,76 @@
     "ashitaka",
     "san"
   ],
-  "queue_meta": {
-    "hook": "San would die for the forest",
-    "title": "San would die for the forest | Princess Mononoke | #edit",
-    "description": "San would die for the forest. From official Princess Mononoke clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #princessmononoke",
-    "tags": [
-      "princessmononoke",
-      "anime",
-      "animeedit",
-      "edit",
-      "shorts",
-      "trending",
-      "ashitaka",
-      "san"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "queue",
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
       "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-flash-latest",
-      "key": "key1",
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 28.0,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 2.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 2.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 1.0,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 2.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 4.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 3.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key1",
-      "s": 1.5,
-      "ok": true
-    },
-    {
       "purpose": "qc",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 2.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_final",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 3.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 1.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.1-flash-lite",
-      "key": "key2",
-      "s": 2.2,
+      "model": "backup",
+      "key": "backup",
       "ok": true
     }
   ],
@@ -185,8 +129,63 @@
   ],
   "swapped_from": "cyberpunkedgerunners",
   "swapped_to": "princessmononoke",
+  "auto_retries": 2,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: jujutsukaisencullinggame_scene1_h264.mp4, jujutsukaisencullinggame_scene2_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): only 13.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene1_h264.mp4",
+      "music": "pr_pyre.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4",
+      "music": "pr_nt4ef9ysynm.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text 'DAVID WANTED TO'\", \"2.04s burned-in text 'DAVID WANTED TO'\", \"3.04s burned-in text 'BE A LEGEND'\", \"3.54s burned-in text 'BE A LEGEND'\"]}",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
+      "music": "pr_montagemredeno.mp3",
+      "qc_status": "pass"
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/princessmononoke_scene1_h264.mp4",
+      "music": "pr_montagemredeno.mp3",
+      "qc_status": "skipped"
+    },
+    {
+      "attempt": "qc_retry",
+      "ok": false,
+      "error": "gemini QC fail",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/princessmononoke_scene1_h264.mp4",
+      "music": "pr_montagemredeno.mp3"
+    }
+  ],
+  "last_error": "gemini QC reject",
+  "qc_rejected": true,
+  "qc_status": "fail",
   "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
   "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jujutsukaisencullinggame-04.mp4",
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jujutsukaisencullinggame-04-cover.jpg",
   "qa": {
     "no_crop": true,
     "caption": true,
@@ -200,8 +199,6 @@
   "music": "pr_montagemredeno.mp3",
   "music_credit": "Song: SXR3NE - MONTAGEM REDENÇÃO\nOfficial link: https://www.youtube.com/watch?v=hWTeke5oRbw",
   "description_final": "San would die for the forest. From official Princess Mononoke clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #princessmononoke\n\nMusic:\nSong: SXR3NE - MONTAGEM REDENÇÃO\nOfficial link: https://www.youtube.com/watch?v=hWTeke5oRbw",
-  "no_publish": false,
-  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jujutsukaisencullinggame-04-cover.jpg",
   "gate": {
     "ok": false,
     "failures": [
@@ -209,6 +206,74 @@
     ],
     "gemini_qc": "skipped (unavailable/budget)"
   },
+  "no_publish": false,
+  "scenes_picked": [
+    {
+      "id": 12,
+      "src_start": 26.401,
+      "dur": 1.5
+    },
+    {
+      "id": 20,
+      "src_start": 48.298,
+      "dur": 1.5
+    },
+    {
+      "id": 27,
+      "src_start": 73.74,
+      "dur": 1.737
+    },
+    {
+      "id": 22,
+      "src_start": 53.303,
+      "dur": 1.462
+    },
+    {
+      "id": 4,
+      "src_start": 5.756,
+      "dur": 2.021
+    },
+    {
+      "id": 24,
+      "src_start": 57.808,
+      "dur": 2.0
+    },
+    {
+      "id": 5,
+      "src_start": 10.677,
+      "dur": 1.462
+    },
+    {
+      "id": 28,
+      "src_start": 77.744,
+      "dur": 1.5
+    },
+    {
+      "id": 14,
+      "src_start": 30.197,
+      "dur": 2.143
+    },
+    {
+      "id": 10,
+      "src_start": 21.647,
+      "dur": 2.229
+    },
+    {
+      "id": 25,
+      "src_start": 61.812,
+      "dur": 1.5
+    },
+    {
+      "id": 16,
+      "src_start": 41.625,
+      "dur": 1.5
+    },
+    {
+      "id": 31,
+      "src_start": 84.876,
+      "dur": 0.919
+    }
+  ],
   "layout": {
     "bar_y": 538,
     "bar_h": 118,
@@ -355,137 +420,5 @@
     "edit_mode": "music_only",
     "edit_format": "action",
     "blur_fill": true
-  },
-  "scenes_picked": [
-    {
-      "id": 12,
-      "src_start": 26.401,
-      "dur": 1.5
-    },
-    {
-      "id": 20,
-      "src_start": 48.298,
-      "dur": 1.5
-    },
-    {
-      "id": 27,
-      "src_start": 73.74,
-      "dur": 1.737
-    },
-    {
-      "id": 22,
-      "src_start": 53.303,
-      "dur": 1.462
-    },
-    {
-      "id": 4,
-      "src_start": 5.756,
-      "dur": 2.021
-    },
-    {
-      "id": 24,
-      "src_start": 57.808,
-      "dur": 2.0
-    },
-    {
-      "id": 5,
-      "src_start": 10.677,
-      "dur": 1.462
-    },
-    {
-      "id": 28,
-      "src_start": 77.744,
-      "dur": 1.5
-    },
-    {
-      "id": 14,
-      "src_start": 30.197,
-      "dur": 2.143
-    },
-    {
-      "id": 10,
-      "src_start": 21.647,
-      "dur": 2.229
-    },
-    {
-      "id": 25,
-      "src_start": 61.812,
-      "dur": 1.5
-    },
-    {
-      "id": 16,
-      "src_start": 41.625,
-      "dur": 1.5
-    },
-    {
-      "id": 31,
-      "src_start": 84.876,
-      "dur": 0.919
-    }
-  ],
-  "qc_status": "skipped",
-  "auto_retries": 1,
-  "max_auto_retries": 1,
-  "attempts": [
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: jujutsukaisencullinggame_scene1_h264.mp4, jujutsukaisencullinggame_scene2_h264.mp4",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): only 13.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene1_h264.mp4",
-      "music": "pr_pyre.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4",
-      "music": "pr_nt4ef9ysynm.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text 'DAVID WANTED TO'\", \"2.04s burned-in text 'DAVID WANTED TO'\", \"3.04s burned-in text 'BE A LEGEND'\", \"3.54s burned-in text 'BE A LEGEND'\"]}",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
-      "music": "pr_montagemredeno.mp3",
-      "qc_status": "pass"
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "gemini QC skipped",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/princessmononoke_scene1_h264.mp4",
-      "music": "pr_montagemredeno.mp3",
-      "qc_status": "skipped"
-    }
-  ],
-  "last_error": "gemini QC skipped",
-  "qc_pending": true,
-  "logo_pending": false,
-  "source_attempts": [
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): only 13.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
-      "at": "2026-11-21 22:26 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/hellsparadise_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "at": "2026-11-21 22:42 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
-      "error": "publish gate failed: logo scan: {\"final\": [\"1.54s burned-in text 'DAVID WANTED TO'\", \"2.04s burned-in text 'DAVID WANTED TO'\", \"3.04s burned-in text 'BE A LEGEND'\", \"3.54s burned-in text 'BE A LEGEND'\"]}",
-      "at": "2026-11-21 23:06 IST"
-    }
-  ]
+  }
 }

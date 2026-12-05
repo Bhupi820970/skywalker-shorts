@@ -1,9 +1,9 @@
 {
   "id": "stock-witchhatatelier-08",
-  "status": "retry_queued",
-  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
-  "at": "2026-12-04 20:30 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47346623640",
+  "status": "failed",
+  "detail": "gemini QC reject on retry: logo seen: NETFLIX; Netflix corner bug/logo visible in multiple frames; Streamer watermark violates clean_footage rule",
+  "at": "2026-12-05 09:35 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47474330112",
   "slot": null,
   "title": "Retired assassin still hits hardest | Sakamoto Days | #edit",
   "hook": "Retired assassin still hits hardest",
@@ -17,320 +17,13 @@
     "trending",
     "sakamoto"
   ],
-  "queue_meta": {
-    "hook": "Retired assassin still hits hardest",
-    "title": "Retired assassin still hits hardest | Sakamoto Days | #edit",
-    "description": "Retired assassin still hits hardest. From official Sakamoto Days clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #sakamotodays",
-    "tags": [
-      "sakamotodays",
-      "anime",
-      "animeedit",
-      "edit",
-      "shorts",
-      "trending",
-      "sakamoto"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "queue",
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "hook",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "qc",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
       "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key7",
@@ -356,21 +49,45 @@
     },
     {
       "purpose": "qc",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
       "purpose": "qc",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
       "purpose": "qc",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key6",
       "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
     }
   ],
   "backup_item": "backup-witchhatatelier",
@@ -411,8 +128,63 @@
   ],
   "swapped_from": "kgfchapter1",
   "swapped_to": "sakamotodays",
+  "auto_retries": 2,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: thebatman_scene5_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: fightclub_scene2_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: kgfchapter1_scene3_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+      "music": "pr_montagemalurasuperslowed.mp3",
+      "qc_status": "skipped"
+    },
+    {
+      "attempt": "qc_retry",
+      "ok": false,
+      "error": "gemini QC fail",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+      "music": "pr_montagemalurasuperslowed.mp3"
+    }
+  ],
+  "last_error": "gemini QC reject",
+  "qc_rejected": true,
+  "qc_status": "fail",
   "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
   "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-witchhatatelier-08.mp4",
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-witchhatatelier-08-cover.jpg",
   "qa": {
     "no_crop": true,
     "caption": true,
@@ -427,10 +199,6 @@
   "music": "pr_montagemalurasuperslowed.mp3",
   "music_credit": "Song: Release - Topic - MONTAGEM ALURA (Super Slowed)\nOfficial link: https://www.youtube.com/watch?v=66-AfCf6rIY",
   "description_final": "Retired assassin still hits hardest. From official Sakamoto Days clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #sakamotodays\n\nMusic:\nSong: Release - Topic - MONTAGEM ALURA (Super Slowed)\nOfficial link: https://www.youtube.com/watch?v=66-AfCf6rIY",
-  "no_publish": false,
-  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-witchhatatelier-08-cover.jpg",
-  "typo_style": "P07",
-  "caption_style": "P07",
   "gate": {
     "ok": false,
     "failures": [
@@ -438,6 +206,89 @@
     ],
     "gemini_qc": "skipped (unavailable/budget)"
   },
+  "no_publish": false,
+  "scenes_picked": [
+    {
+      "id": 32,
+      "src_start": 88.07,
+      "dur": 1.64
+    },
+    {
+      "id": 33,
+      "src_start": 91.62,
+      "dur": 2.74
+    },
+    {
+      "id": 34,
+      "src_start": 94.36,
+      "dur": 1.46
+    },
+    {
+      "id": 34,
+      "src_start": 95.68,
+      "dur": 3.98
+    },
+    {
+      "id": 35,
+      "src_start": 99.66,
+      "dur": 3.88
+    },
+    {
+      "id": 35,
+      "src_start": 103.54,
+      "dur": 1.12
+    },
+    {
+      "id": 4,
+      "src_start": 9.21,
+      "dur": 0.58
+    },
+    {
+      "id": 20,
+      "src_start": 47.993,
+      "dur": 0.58
+    },
+    {
+      "id": 56,
+      "src_start": 160.526,
+      "dur": 0.58
+    },
+    {
+      "id": 14,
+      "src_start": 32.76,
+      "dur": 0.58
+    },
+    {
+      "id": 41,
+      "src_start": 114.949,
+      "dur": 0.604
+    },
+    {
+      "id": 52,
+      "src_start": 151.309,
+      "dur": 0.58
+    },
+    {
+      "id": 54,
+      "src_start": 157.626,
+      "dur": 0.58
+    },
+    {
+      "id": 15,
+      "src_start": 35.371,
+      "dur": 0.557
+    },
+    {
+      "id": 23,
+      "src_start": 52.898,
+      "dur": 0.604
+    },
+    {
+      "id": 38,
+      "src_start": 109.11,
+      "dur": 0.58
+    }
+  ],
   "layout": {
     "bar_y": 656,
     "bar_h": 0,
@@ -866,135 +717,5 @@
     "edit_mode": "dialogue_drop",
     "edit_format": "action",
     "blur_fill": true
-  },
-  "scenes_picked": [
-    {
-      "id": 32,
-      "src_start": 88.07,
-      "dur": 1.64
-    },
-    {
-      "id": 33,
-      "src_start": 91.62,
-      "dur": 2.74
-    },
-    {
-      "id": 34,
-      "src_start": 94.36,
-      "dur": 1.46
-    },
-    {
-      "id": 34,
-      "src_start": 95.68,
-      "dur": 3.98
-    },
-    {
-      "id": 35,
-      "src_start": 99.66,
-      "dur": 3.88
-    },
-    {
-      "id": 35,
-      "src_start": 103.54,
-      "dur": 1.12
-    },
-    {
-      "id": 4,
-      "src_start": 9.21,
-      "dur": 0.58
-    },
-    {
-      "id": 20,
-      "src_start": 47.993,
-      "dur": 0.58
-    },
-    {
-      "id": 56,
-      "src_start": 160.526,
-      "dur": 0.58
-    },
-    {
-      "id": 14,
-      "src_start": 32.76,
-      "dur": 0.58
-    },
-    {
-      "id": 41,
-      "src_start": 114.949,
-      "dur": 0.604
-    },
-    {
-      "id": 52,
-      "src_start": 151.309,
-      "dur": 0.58
-    },
-    {
-      "id": 54,
-      "src_start": 157.626,
-      "dur": 0.58
-    },
-    {
-      "id": 15,
-      "src_start": 35.371,
-      "dur": 0.557
-    },
-    {
-      "id": 23,
-      "src_start": 52.898,
-      "dur": 0.604
-    },
-    {
-      "id": 38,
-      "src_start": 109.11,
-      "dur": 0.58
-    }
-  ],
-  "qc_status": "skipped",
-  "auto_retries": 1,
-  "max_auto_retries": 1,
-  "attempts": [
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: thebatman_scene5_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: fightclub_scene2_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: kgfchapter1_scene3_h264.mp4, witchhatatelier_scene1_h264.mp4, witchhatatelier_scene2_h264.mp4, witchhatatelier_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "gemini QC skipped",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
-      "music": "pr_montagemalurasuperslowed.mp3",
-      "qc_status": "skipped"
-    }
-  ],
-  "last_error": "gemini QC skipped",
-  "qc_pending": true,
-  "logo_pending": false
+  }
 }
