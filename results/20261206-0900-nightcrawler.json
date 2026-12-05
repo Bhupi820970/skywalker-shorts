@@ -651,5 +651,16 @@
       "error": "pipeline/QA failed (exit 1): QA no_crop failed: {'ok': False, 'source': [3840, 2160], 'letterbox_free': [1920, 874], 'plate': [1080, 492], 'letterbox_rows_black': True, 'frame_corr_median': 0.728, 'edge_corr_median': 0.77, 'shift_px_median': 5.08, 'pairs': 6}; act 2 flashback needs another clip of t",
       "at": "2026-12-06 03:01 IST"
     }
-  ]
+  ],
+  "asset_sha256": "ba2181ec77337e948eb80b616435fe18212d71685dbccd1fc6df072276ea13e4",
+  "publish_via": "youtube",
+  "yt_video_id": "ocl1QMo25yA",
+  "yt_uploaded_at": "2026-12-06 03:44 IST",
+  "yt_privacy": "private",
+  "yt_publish_at": "2026-12-06T09:00:00+05:30",
+  "yt_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/ocl1QMo25yA",
+  "buffer_post_id": "yt:ocl1QMo25yA",
+  "buffer_status": "scheduled",
+  "buffer_due_at": "2026-12-06T03:30:00.000Z"
 }
