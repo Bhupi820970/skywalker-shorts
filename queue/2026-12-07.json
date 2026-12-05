@@ -415,42 +415,73 @@
  {
   "id": "20261207-2230-strangerthings",
   "slot": "2026-12-07T22:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=ermJ-iPg9xA",
   "template": "whitebar",
-  "hook": "Why Vecna wanted Max",
-  "words": "STRANGER THINGS",
-  "title": "Why Vecna wanted Max | Stranger Things | #edit",
-  "description": "Why Vecna wanted Max. From official Stranger Things clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #strangerthings #anime #edit",
-  "tags": [
-   "strangerthings",
-   "anime",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4"
+  "words": "SUZUME",
+  "hook": "She keeps closing doors alone",
+  "title": "She keeps closing doors alone | Suzume | #edit",
+  "description": "She keeps closing doors alone. From official Suzume clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #suzume",
+  "tags": [
+   "suzume",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "suzume"
   ],
+  "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "https://www.youtube.com/watch?v=pEwoisyyvl0",
+   "https://www.youtube.com/watch?v=aFNXuHyizz0",
+   "https://www.youtube.com/watch?v=g0JMPkn7Wuo",
+   "https://www.youtube.com/watch?v=Q6iK6DjV_iE",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "https://www.youtube.com/watch?v=pEwoisyyvl0",
+   "https://www.youtube.com/watch?v=aFNXuHyizz0",
+   "https://www.youtube.com/watch?v=g0JMPkn7Wuo",
+   "https://www.youtube.com/watch?v=Q6iK6DjV_iE",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M"
+  ],
+  "fallback_asset": "suzume_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "strangerthings_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll India",
+   "GKIDS Films",
+   "Netflix Anime"
+  ],
+  "scene_assets": [
+   "suzume_scene1_h264.mp4",
+   "suzume_scene2_h264.mp4",
+   "suzume_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "edit_format": "love",
+  "slug": "suzume",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "strangerthings",
+    "from_words": "STRANGER THINGS",
+    "to": "suzume",
+    "to_words": "SUZUME",
+    "reason": "queue_repair: strangerthings had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "strangerthings",
+  "swapped_to": "suzume"
  }
 ]
