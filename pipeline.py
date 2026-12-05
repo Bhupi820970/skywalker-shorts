@@ -1487,6 +1487,33 @@ def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> li
     return chosen
 
 
+def _bundle_parts() -> list[tuple[float, float]]:
+    """(start, end) of each merged same-title clip in the source, from render_item (SKY_BUNDLE_PARTS)."""
+    try:
+        raw = json.loads(os.environ.get("SKY_BUNDLE_PARTS") or "[]")
+        return [(float(a), float(b)) for a, b in raw if float(b) > float(a)]
+    except Exception:
+        return []
+
+
+def _part_of(t: float, parts: list[tuple[float, float]]) -> int:
+    for i, (a, b) in enumerate(parts):
+        if a - 0.05 <= t < b:
+            return i
+    return len(parts) - 1 if parts and t >= parts[-1][0] else 0
+
+
+def _no_second_clip(n_parts: int, act2_s: float = 0.0):
+    """No other same-title clip has enough footage for the flashback. Ask render_item for more clips while it
+    can still fetch (SKY_ACT2_EXPAND=1); otherwise fall back to a song-only edit - never repeat the conversation."""
+    msg = (f"act 2 flashback needs another clip of this title (bundle has {n_parts} clip(s), "
+           f"{act2_s:.1f}s from other clips): too short")
+    if os.environ.get("SKY_ACT2_EXPAND") == "1":
+        raise SystemExit(msg)
+    print(f"  {msg}; song-only edit instead of repeating the conversation", flush=True)
+    return None
+
+
 def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dict | None,
                  usable: list[dict]) -> list[dict] | None:
     import similarity as sim
@@ -1529,6 +1556,13 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         while step * ibi < DLG_SHOT_MIN:
             step += 1
     used_ranges = [(c["a"], c["a"] + c["vis"]) for c in act1]
+    # Owner rule (Dec 5 2026, Dark Knight v26): the flashback/song part must NOT repeat the conversation clip.
+    # Act 2 shots come only from the OTHER same-title clips of the bundle (the character's other scenes).
+    conv_parts, parts = set(), _bundle_parts()
+    if DIALOGUE_EDIT:
+        conv_parts = {_part_of(float(c["a"]), parts) for c in act1}
+        if not any(i not in conv_parts for i in range(len(parts))):
+            return _no_second_clip(len(parts))
     used_scenes = [s for s in scenes if any(s["id"] == c["scene"] for c in act1)]
     used_ids = set(c["scene"] for c in act1)
     gem2_list = list((json.loads((WORK / "arrangement.json").read_text()).get("act2") or [])
@@ -1586,6 +1620,8 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         for s in usable:
             if s["id"] in used_ids or float(s["dur"]) < vis + 0.04:
                 continue
+            if conv_parts and _part_of(float(s["start"]), parts) in conv_parts:
+                continue  # never a shot from the conversation clip in the flashback
             if float(s.get("speech") or 0) > sp_lim:
                 continue  # act 2 is song + action only; leftover dialogue fails Gemini QC
             if in_tail and f"{float(s['start']):.2f}-{float(s['end']):.2f}" not in lead_set:
@@ -1638,6 +1674,8 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         t += vis
         k = int(np.searchsorted(grid, t - 1e-3))
     act2_s = sum(v for v, _sc, _a, act in slots if act == 2)
+    if DIALOGUE_EDIT and act2_s < DLG_ACT2_MIN_S and conv_parts:
+        return _no_second_clip(len(parts), act2_s)
     if DIALOGUE_EDIT and act2_s < DLG_ACT2_MIN_S:
         raise RuntimeError(f"act 2 montage only {act2_s:.1f}s (< {DLG_ACT2_MIN_S:.0f}s): not enough clean "
                            f"non-dialogue footage; add action clips of this title")

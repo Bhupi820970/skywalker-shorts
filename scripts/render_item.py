@@ -445,6 +445,7 @@ PRECUT_BASE = ("https://github.com/" + (os.environ.get("GITHUB_REPOSITORY") or "
 PRECUT_TALK_S = 20.0
 _SPEECH: dict = {}
 BUNDLE_PARTS: list = []     # (asset name, seconds in the bundle) in bundle order
+ACT2_EXPAND = [True]         # dialogue edit: may still fetch another clip for the flashback
 PRECUT_TRANSCRIPT: dict = {}
 
 
@@ -848,6 +849,14 @@ def run_pipeline(src, out, qa_json, work, *, relax=False, alt_scenes=False, excl
         # Box already transcribed these clips (same whisper model): the pipeline reuses it, no whisper pass.
         (work / "transcript.json").write_text(json.dumps(PRECUT_TRANSCRIPT, ensure_ascii=False))
         print(f"  precut transcript reused: {len(PRECUT_TRANSCRIPT.get('words') or [])} words", flush=True)
+    if BUNDLE_PARTS:
+        # Clip boundaries so the flashback (act 2) never reuses the conversation clip.
+        off, bounds = 0.0, []
+        for _n, d in BUNDLE_PARTS:
+            bounds.append([round(off, 3), round(off + float(d or 0), 3)])
+            off += float(d or 0)
+        env["SKY_BUNDLE_PARTS"] = json.dumps(bounds)
+    env["SKY_ACT2_EXPAND"] = "1" if ACT2_EXPAND[0] else "0"
     rc = subprocess.call(cmd, env=env)
     qa = json.loads(qa_json.read_text()) if qa_json.exists() else {}
     credit = {}
@@ -979,6 +988,16 @@ def _qc_only_retry(prev, auto_retries):
         return None
     work = OUT / f"work_{iid}_qc"
     work.mkdir(parents=True, exist_ok=True)
+    # The QC rule (song-only vs dialogue edit) is read from layout.json/audio_check.json in the work dir; a retry
+    # has a fresh dir, so restore them from the kept result or a dialogue edit gets judged as song-only.
+    lay = dict(prev.get("layout") or {}) if isinstance(prev.get("layout"), dict) else {}
+    mode = prev.get("edit_mode") or lay.get("edit_mode") or ("dialogue_drop" if item.get("dialogue_edit") else "")
+    if mode:
+        lay["edit_mode"] = mode
+    if lay:
+        (work / "layout.json").write_text(json.dumps(lay))
+    if mode:
+        (work / "audio_check.json").write_text(json.dumps({"mode": mode}))
     prev_gate = prev.get("gate") if isinstance(prev.get("gate"), dict) else {}
     if prev.get("qc_status") == "pass" and isinstance(prev_gate.get("gemini_qc"), dict):
         gem_qc = prev_gate["gemini_qc"]  # QC already passed; only the logo verdict was missing
@@ -1003,7 +1022,7 @@ def _qc_only_retry(prev, auto_retries):
     extra = {k: prev.get(k) for k in (
         "release_url", "asset_url", "cover_url", "qa", "drop_t", "energy", "source",
         "music", "music_credit", "description_final", "gate", "no_publish",
-        "scenes_picked", "layout",
+        "scenes_picked", "layout", "edit_mode",
     ) if prev.get(k) is not None}
     attempts = list(prev.get("attempts") or [])
     attempts.append({"attempt": "qc_retry", "ok": verdict == "pass",
@@ -1118,6 +1137,7 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
             if _is_short_failure(reason, qa):
                 already = list(tried) + list(item.get("alt_source_urls") or []) + list(item.get("fallback_mp4") or [])
                 extra = sourcing.more_official_scene_urls(item, already=already, limit=MAX_SCENE_CLIPS)
+                ACT2_EXPAND[0] = bool(extra) and expand_rounds < 2
                 if extra and expand_rounds < 2:
                     alts = list(item.get("alt_source_urls") or [])
                     for u in extra:
