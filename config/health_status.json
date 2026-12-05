@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05 05:45 IST",
-  "slots_checked": 8,
+  "at": "2026-12-05 07:14 IST",
+  "slots_checked": 9,
   "ready": [],
   "short": [
     "2026-12-05T06:30:00+05:30",
@@ -10,15 +10,16 @@
     "2026-12-05T16:00:00+05:30",
     "2026-12-05T18:30:00+05:30",
     "2026-12-05T20:30:00+05:30",
-    "2026-12-05T22:30:00+05:30"
+    "2026-12-05T22:30:00+05:30",
+    "2026-12-06T06:30:00+05:30"
   ],
   "need_render": [
-    "20261205-1130-witchhatatelier",
     "20261205-1330-haikyuudumpster",
     "20261205-1600-interstellarcooper",
     "20261205-1830-deathnote",
     "20261205-2030-dune",
-    "20261205-2230-godofwar"
+    "20261205-2230-godofwar",
+    "20261206-0630-jjk0"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -71,6 +72,7 @@
     "stock-dune2-02",
     "stock-weatheringwithyou-22",
     "20261116-1130-twisters",
+    "stock-jjk-28",
     "stock-mortalkombat2-02",
     "20261115-2230-sololeveling",
     "stock-frieren2-01",
@@ -183,11 +185,11 @@
     "stock-twisters-06"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 0,
-  "stock_pending": 4,
+  "stock_ready": 1,
+  "stock_pending": 2,
   "stock_used": 57,
   "stock_target": 30,
-  "stock_need_refill": false,
+  "stock_need_refill": true,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
@@ -195,7 +197,7 @@
   "stock_assigned": [],
   "ok": false,
   "issues": [
-    "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "backup stock 1 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
+    "9 slot(s) in the next 24h without a finished video"
   ]
 }
