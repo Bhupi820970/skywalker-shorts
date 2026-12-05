@@ -85,6 +85,19 @@ def _subtitle_band(std: np.ndarray, grad: np.ndarray, center_motion: float) -> b
     return 2 <= longest <= max(4, int(0.40 * (y1 - y0)))
 
 
+def _persistent_edge_logo(g: np.ndarray, y0: int, x0: int, y1: int, x1: int) -> bool:
+    """Semi-transparent bugs (e.g. a faded label logo) change brightness with the picture, so the
+    std test misses them; their outline edges stay put in every sampled frame while the scene moves."""
+    if g.shape[0] < 5:
+        return False
+    edges = np.stack([_grad(f[y0:y1, x0:x1]) > 14.0 for f in g])
+    p = edges.all(axis=0)
+    rows, cols = p.mean(axis=1) < 0.5, p.mean(axis=0) < 0.5  # letterbox borders are not logos
+    if rows.any() and cols.any():
+        p = p[rows][:, cols]
+    return p.size > 0 and 0.009 <= float(p.mean()) <= 0.30
+
+
 def assess_frames(frames: list[np.ndarray]) -> str | None:
     frames = [f for f in frames if f is not None and getattr(f, "size", 0)]
     if len(frames) < 2:
@@ -107,6 +120,8 @@ def assess_frames(frames: list[np.ndarray]) -> str | None:
     )
     for y0, x0, y1, x1 in corners:
         if _corner_logo(std[y0:y1, x0:x1], grad[y0:y1, x0:x1], med[y0:y1, x0:x1], center_motion):
+            return "logo/watermark"
+        if center_motion >= 5.0 and _persistent_edge_logo(g, y0, x0, y1, x1):
             return "logo/watermark"
     if _subtitle_band(std, grad, center_motion):
         return "burned-in subtitles"

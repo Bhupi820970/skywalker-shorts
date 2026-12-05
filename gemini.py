@@ -303,6 +303,10 @@ def _gemini_json(prompt: str, images: list | None = None, *, purpose: str = "",
         else:
             print(f"  gemini[{purpose}]: budget exhausted ({mx_calls} {pool} calls); using heuristics")
             return None
+    dry = float(b.get("dry_until") or 0) - time.time()
+    if dry > 0:
+        print(f"  gemini[{purpose}]: every key was quota-limited on the last call; skipping Gemini for {dry:.0f}s more")
+        return None
     parts = [{"text": prompt}] + [_img_part(p) for p in (images or []) if p and Path(p).exists()]
     body = json.dumps({
         "contents": [{"role": "user", "parts": parts}],
@@ -315,6 +319,16 @@ def _gemini_json(prompt: str, images: list | None = None, *, purpose: str = "",
     dead_keys: set[str] = set()   # auth failures: never retried in this call
     gone_models: set[str] = set()  # 404: model not served
     tried: set[tuple[str, str]] = set()
+    n429 = nother = 0
+
+    def _mark_dry() -> None:
+        # Every request in this call was a quota 429: the daily quota is gone on all keys.
+        # Later calls go straight to the backup instead of burning ~1 min of backoff each.
+        if n429 and not nother:
+            bb = _budget()
+            bb["dry_until"] = time.time() + float(os.environ.get("GEMINI_DRY_SKIP_S", "900"))
+            _save_budget(bb)
+
     while sent < per_call:
         b = _budget()
         order = [(n, k, m) for n, k, m in _attempt_order(b)
@@ -329,6 +343,10 @@ def _gemini_json(prompt: str, images: list | None = None, *, purpose: str = "",
         wait = max(_cooling(b, "cool_keys", name), _cooling(b, "cool_models", model),
                    _cooling(b, "cool_pairs", f"{name}|{model}"))
         if wait > 0:
+            if n429 and not nother and not fresh:
+                _mark_dry()
+                print(f"  gemini[{purpose}]: every key/model is quota-limited; not waiting, using backup")
+                return None
             if time.time() + wait > deadline:
                 print(f"  gemini[{purpose}]: every key/model cooling down past the deadline; using heuristics")
                 return None
@@ -381,21 +399,25 @@ def _gemini_json(prompt: str, images: list | None = None, *, purpose: str = "",
                 gone_models.add(model)
                 continue
             if code == 503:
+                nother += 1
                 _cool(b, "cool_models", model, COOL_MODEL_S)
                 print(f"  gemini[{purpose}]: {slot}/{model} overloaded ({msg}); next model")
             else:  # 429 / quota 403: this key is out of quota for now
+                n429 += 1
                 _cool(b, "cool_keys", name, COOL_KEY_S)
                 print(f"  gemini[{purpose}]: {slot}/{model} rate-limited ({msg}); next key")
             _save_budget(b)
             time.sleep(1.0)
             continue
         msg = result[1]
+        nother += 1
         _log(purpose, model, slot, err=msg)
         b = _budget()
         _cool(b, "cool_pairs", f"{name}|{model}", COOL_PAIR_S)
         _save_budget(b)
         print(f"  gemini[{purpose}]: {slot}/{model} failed ({msg}); next key/model")
         time.sleep(1.0)
+    _mark_dry()
     print(f"  gemini[{purpose}]: {per_call} requests for one call without an answer; using heuristics")
     return None
 
