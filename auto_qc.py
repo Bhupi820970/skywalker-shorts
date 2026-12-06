@@ -111,6 +111,9 @@ HARD = {
 }
 
 
+INTRO_TEXT_GRACE_S = 0.5
+
+
 def frame_reasons(plate: np.ndarray) -> list[str]:
     """The single hard-card detector shared by scene screening and final QC.
 
@@ -326,6 +329,7 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
     path = Path(path)
     issues = []
     blacklist = []  # output timestamps that failed a detector
+    intro_text_ignored: list[float] = []
     meta = _probe(path)
     res_ok = (meta["w"], meta["h"]) in {(W1080, H1080), (W4K, H4K)}
     if not res_ok:
@@ -385,6 +389,13 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
                 except Exception:
                     pass
         reasons = frame_reasons(plate)
+        if reasons and float(t) < INTRO_TEXT_GRACE_S:
+            # BiBi Dec 6: the 0.04s text_overlay hit came from our own intro hook/caption pop-in on every render
+            # (same t in every run, every source) and threw away whole finished renders. Text only in the
+            # first half second is ignored; sources are still logo/text screened before the edit.
+            reasons = [r for r in reasons if r != "text_overlay"]
+            if not reasons:
+                intro_text_ignored.append(round(float(t), 2))
         if reasons:
             blacklist.append({"t": round(float(t), 2), "reasons": reasons})
         if _banner_visible(fr, layout):
@@ -474,6 +485,7 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
         "ok": not issues,
         "issues": issues,
         "blacklist": blacklist,
+        "intro_text_ignored": intro_text_ignored,
         "meta": meta,
         "mean_volume_db": vol,
         "banner_hits": banner_hits,

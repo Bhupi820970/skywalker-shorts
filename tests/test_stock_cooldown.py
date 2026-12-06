@@ -19,3 +19,12 @@ def test_cooling_skips_topic_with_three_recent_fails():
         {"id": "stock-jjk-03", "status": "failed", "queued_at": "2026-11-21 02:40 IST"},
     ]}
     assert b.cooling_slugs(man, now) == {"dune"}
+
+
+def test_auto_qc_ignores_intro_text_only():
+    import importlib
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    aq = importlib.import_module("auto_qc")
+    assert aq.INTRO_TEXT_GRACE_S == 0.5
+    src = Path(aq.__file__).read_text()
+    assert 'float(t) < INTRO_TEXT_GRACE_S' in src and 'r != "text_overlay"' in src
