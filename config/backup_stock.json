@@ -316,7 +316,15 @@
       "result_id": "stock-arcane-06",
       "assigned_slot": "2026-12-06T13:30:00+05:30",
       "assigned_result": "20261206-1330-violetevergarden",
-      "used_at": "2026-12-06 11:13 IST"
+      "used_at": "2026-12-06 11:13 IST",
+      "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-arcane-06.mp4"
+    },
+    {
+      "id": "stock-arcane-07",
+      "topic_id": "backup-arcane",
+      "slug": "arcane",
+      "status": "pending",
+      "queued_at": "2026-12-06 11:15 IST"
     },
     {
       "id": "stock-arcane2-01",
@@ -348,6 +356,13 @@
       "status": "failed",
       "queued_at": "2026-11-28 22:32 IST",
       "result_id": "stock-arcane2-04"
+    },
+    {
+      "id": "stock-arcane2-05",
+      "topic_id": "backup-arcane2",
+      "slug": "arcane2",
+      "status": "pending",
+      "queued_at": "2026-12-06 11:15 IST"
     },
     {
       "id": "stock-avatarfireandash-01",
@@ -597,6 +612,13 @@
       "status": "failed",
       "queued_at": "2026-11-29 05:39 IST",
       "result_id": "stock-boyandheron-06"
+    },
+    {
+      "id": "stock-boyandheron-07",
+      "topic_id": "backup-boyandheron",
+      "slug": "boyandheron",
+      "status": "pending",
+      "queued_at": "2026-12-06 11:15 IST"
     },
     {
       "id": "stock-chainsawman-01",
@@ -1875,13 +1897,10 @@
       "id": "stock-jjk-15",
       "topic_id": "backup-jjk",
       "slug": "jjk",
-      "status": "used",
+      "status": "not_ready",
       "queued_at": "2026-12-02 16:17 IST",
       "result_id": "stock-jjk-15",
-      "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jjk-15.mp4",
-      "assigned_slot": "2026-12-06T11:30:00+05:30",
-      "assigned_result": "20261206-1130-vinlandsaga2",
-      "used_at": "2026-12-06 11:03 IST"
+      "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-jjk-15.mp4"
     },
     {
       "id": "stock-jjk-16",
@@ -133883,6 +133902,68 @@
         "20261119-1730-bluegiant"
       ],
       "retired_at": "2026-12-06 09:50 IST"
+    },
+    {
+      "slug": "aotfinal",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 3,
+      "failed_ids": [
+        "stock-aotfinal-09",
+        "20261120-1130-aotfinal",
+        "stock-aotfinal-08"
+      ],
+      "retired_at": "2026-12-06 11:15 IST"
+    },
+    {
+      "slug": "firforce3",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261120-0900-firforce3",
+        "stock-firforce3-04"
+      ],
+      "retired_at": "2026-12-06 11:15 IST"
+    },
+    {
+      "slug": "bluegiant",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261119-1730-bluegiant",
+        "stock-bluegiant-03"
+      ],
+      "retired_at": "2026-12-06 11:15 IST"
+    },
+    {
+      "slug": "aotfinal",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 3,
+      "failed_ids": [
+        "stock-aotfinal-09",
+        "20261120-1130-aotfinal",
+        "stock-aotfinal-08"
+      ],
+      "retired_at": "2026-12-06 11:15 IST"
+    },
+    {
+      "slug": "firforce3",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261120-0900-firforce3",
+        "stock-firforce3-04"
+      ],
+      "retired_at": "2026-12-06 11:15 IST"
+    },
+    {
+      "slug": "bluegiant",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261119-1730-bluegiant",
+        "stock-bluegiant-03"
+      ],
+      "retired_at": "2026-12-06 11:15 IST"
     }
   ],
   "refilling": true
