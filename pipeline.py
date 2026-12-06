@@ -305,9 +305,9 @@ def stabilize(src: Path, dst: Path, trf: Path) -> Path:
     if _ch.should_chunk_stabilize(dur):
         windows = _ch.stab_windows(dur)
         print(f"  chunked stabilize: {dur:.0f}s in {len(windows)} windows", flush=True)
-        parts = []
         work = dst.parent
-        for i, (t0, t1) in enumerate(windows):
+
+        def _one(i, t0, t1):
             part_in = work / f"stab_in_{i:02d}.mp4"
             part_out = work / f"stab_out_{i:02d}.mp4"
             part_trf = work / f"transforms_{i:02d}.trf"
@@ -331,13 +331,34 @@ def stabilize(src: Path, dst: Path, trf: Path) -> Path:
                     str(part_out),
                 ])
                 if part_out.exists() and part_out.stat().st_size >= 1000:
-                    parts.append(part_out)
                     part_in.unlink(missing_ok=True)
-                else:
-                    parts.append(part_in)
+                    return part_out
+                return part_in
             except Exception as e:
                 print(f"  stab window {i} failed ({e}); using unstabilized slice", flush=True)
-                parts.append(part_in)
+                return part_in
+
+        # BiBi Dec 6: windows ran one after another (vidstabdetect is mostly single-core) = ~16 min per source.
+        # Same filters, same settings, same order -> same output, just SKY_STAB_PARALLEL windows at a time.
+        try:
+            par = max(1, min(4, int(os.environ.get("SKY_STAB_PARALLEL") or 2)))
+        except Exception:
+            par = 2
+        if par > 1 and len(windows) > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=par) as ex:
+                futs = [ex.submit(_one, i, t0, t1) for i, (t0, t1) in enumerate(windows)]
+                parts = []
+                for i, f in enumerate(futs):
+                    try:
+                        parts.append(f.result())
+                    except Exception as e:
+                        # slice encode itself failed: redo this window alone (same as the old serial path)
+                        print(f"  stab window {i} parallel error ({e}); retrying serially", flush=True)
+                        parts.append(_one(i, *windows[i]))
+            print(f"  stabilize: {len(windows)} windows, {par} at a time", flush=True)
+        else:
+            parts = [_one(i, t0, t1) for i, (t0, t1) in enumerate(windows)]
         _ch.concat_demuxer(parts, dst)
         for i, (t0, t1) in enumerate(windows):
             _ch.free_paths(
