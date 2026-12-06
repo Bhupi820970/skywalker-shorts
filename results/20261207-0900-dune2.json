@@ -1,0 +1,415 @@
+{
+  "id": "20261207-0900-dune2",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to VIOLET EVERGARDEN)",
+  "at": "2026-12-07 03:39 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47704204569",
+  "slot": "2026-12-07T09:00:00+05:30",
+  "title": "Watch her last step on the lake #violetevergarden #animeedit #romance",
+  "hook": "The Water Obeyed Her",
+  "description": "The Water Obeyed Her. Violet Evergarden performs a visual miracle by walking across the lake's surface to fulfill a grieving father's wish. From the official Violet Evergarden trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#violetevergarden #animeedit #romance #shorts #edit",
+  "tags": [
+    "violetevergarden",
+    "animeedit",
+    "romance",
+    "violet",
+    "phonk",
+    "emotional",
+    "anime",
+    "kyotoanimation"
+  ],
+  "queue_meta": {
+    "hook": "Why Violet had to learn human emotions",
+    "title": "Why Violet had to learn human emotions | Violet's final letter | #edit",
+    "description": "Why Violet had to learn human emotions. From official Violet Evergarden clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #violetevergarden #violet #animeedit",
+    "tags": [
+      "violetevergarden",
+      "violet",
+      "animeedit",
+      "phonk",
+      "emotional",
+      "anime",
+      "kyotoanimation"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Character-specific scene hook",
+  "title_candidates": [
+    {
+      "title": "Watch her last step on the lake",
+      "click_score": 96.0
+    },
+    {
+      "title": "The moment Violet walked on water",
+      "click_score": 94.0
+    },
+    {
+      "title": "Violet Evergarden does the impossible",
+      "click_score": 91.0
+    },
+    {
+      "title": "Why Oscar could not stop watching her",
+      "click_score": 88.0
+    },
+    {
+      "title": "She was more than just a doll",
+      "click_score": 82.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 3.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 4.3,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 40.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 4.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 8.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 7.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 33.0,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 20.0,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 10.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 10.5,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "VIOLET EVERGARDEN",
+  "edit_format": "love",
+  "title_swaps": [
+    {
+      "from": "dune2",
+      "from_words": "DUNE PART TWO",
+      "to": "taarezameenpar",
+      "to_words": "TAARE ZAMEEN PAR",
+      "reason": "queue_repair: dune2 had 1 fresh clips"
+    },
+    {
+      "from": "taarezameenpar",
+      "from_words": "TAARE ZAMEEN PAR",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "source rejected: burned-in subtitles on 85% of sampled frames"
+    },
+    {
+      "from": "mononoke",
+      "from_words": "MONONOKE",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "wednesday",
+      "from_words": "WEDNESDAY",
+      "to": "violetevergarden",
+      "to_words": "VIOLET EVERGARDEN",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "wednesday",
+  "swapped_to": "violetevergarden",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source rejected: burned-in subtitles on 85% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/taarezameenpar_scene1_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mononoke_scene2_h264.mp4",
+      "music": "pr_semescapar.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/violetevergarden_scene4_h264.mp4",
+      "music": "pr_ytsearch1francislailovestorythemeinstrum.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261207-0900-dune2",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261207-0900-dune2/render-20261207-0900-dune2.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/violetevergarden_scene4_h264.mp4",
+  "music": "pr_ytsearch1francislailovestorythemeinstrum.mp3",
+  "music_credit": "Song: Dart Vader The Invisible Art of Film Music - Francis Lai - Theme From Love Story (Finale)\nOfficial link: ytsearch1:Francis Lai Love Story theme instrumental",
+  "description_final": "The Water Obeyed Her. Violet Evergarden performs a visual miracle by walking across the lake's surface to fulfill a grieving father's wish. From the official Violet Evergarden trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#violetevergarden #animeedit #romance #shorts #edit\n\nMusic:\nSong: Dart Vader The Invisible Art of Film Music - Francis Lai - Theme From Love Story (Finale)\nOfficial link: ytsearch1:Francis Lai Love Story theme instrumental",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261207-0900-dune2/render-20261207-0900-dune2-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.684,
+      "audio": true
+    },
+    "lufs": -14.7,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -18.6,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 51
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1069,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "love",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 40,
+      "src_start": 146.521,
+      "dur": 0.72,
+      "gemini_score": 8.4,
+      "reason": "gemini score 8.4"
+    },
+    {
+      "id": 42,
+      "src_start": 151.693,
+      "dur": 2.5,
+      "gemini_score": 9.4,
+      "reason": "gemini score 9.4"
+    },
+    {
+      "id": 5,
+      "src_start": 36.745,
+      "dur": 2.713,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 30,
+      "src_start": 129.087,
+      "dur": 2.463,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 10,
+      "src_start": 54.012,
+      "dur": 3.748
+    },
+    {
+      "id": 17,
+      "src_start": 98.307,
+      "dur": 3.065,
+      "gemini_score": 7.1,
+      "reason": "gemini score 7.1"
+    },
+    {
+      "id": 12,
+      "src_start": 65.691,
+      "dur": 3.762,
+      "gemini_score": 8.4,
+      "reason": "gemini score 8.4"
+    },
+    {
+      "id": 4,
+      "src_start": 23.232,
+      "dur": 3.785,
+      "gemini_score": 8.2,
+      "reason": "gemini score 8.2"
+    },
+    {
+      "id": 14,
+      "src_start": 81.415,
+      "dur": 1.744,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mononoke_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short",
+      "at": "2026-12-07 03:10 IST"
+    }
+  ]
+}
