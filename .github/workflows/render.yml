@@ -111,6 +111,14 @@ jobs:
           restore-keys: |
             faster-whisper-small-int8-
             faster-whisper-
+      - uses: actions/cache@v4
+        # BiBi Dec 6: scene + logo/text scan results per exact source bytes (small JSON, keyed by sha256 of the
+        # clip + detector code), so a clip is scanned once instead of on every render. Final auto_qc still runs.
+        with:
+          path: ~/.cache/sky_scan
+          key: sky-scan-v1-${{ github.run_id }}-${{ strategy.job-index }}
+          restore-keys: |
+            sky-scan-v1-
       - name: Install ffmpeg + deps
         timeout-minutes: 20
         env:
