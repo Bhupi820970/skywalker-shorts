@@ -2,45 +2,60 @@
  {
   "id": "20261208-0630-twisters",
   "slot": "2026-12-08T06:30:00+05:30",
-  "pillar": "movie",
-  "source_url": "https://www.youtube.com/watch?v=jufrkwWbAy0",
   "template": "whitebar",
-  "hook": "The sky turned against them",
-  "words": "TWISTERS",
-  "title": "The sky turned against them | Twisters | #edit",
-  "description": "The sky turned against them. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #twisters",
-  "tags": [
-   "twisters",
-   "glenpowell",
-   "action",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene7_h264.mp4"
+  "words": "DUNE",
+  "hook": "Why Paul stopped being human",
+  "title": "Why Paul stopped being human | Dune | #edit",
+  "description": "Why Paul stopped being human. From official Dune clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dune #anime #edit",
+  "tags": [
+   "dune",
+   "anime",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=2HSKZhb3J_M",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene7_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune_scene5_h264.mp4"
+  ],
+  "fallback_asset": "dune_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "twisters_scene1_h264.mp4"
+  "scene_assets": [
+   "dune_scene1_h264.mp4",
+   "dune_scene2_h264.mp4",
+   "dune_scene3_h264.mp4",
+   "dune_scene4_h264.mp4",
+   "dune_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "dune",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "twisters",
+    "from_words": "TWISTERS",
+    "to": "dune",
+    "to_words": "DUNE",
+    "reason": "queue_repair: twisters had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "twisters",
+  "swapped_to": "dune"
  },
  {
   "id": "20261208-0900-arcane",
