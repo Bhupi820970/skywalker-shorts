@@ -69,6 +69,57 @@
   "fallback_asset": "arcane2_scene4_h264.mp4"
  },
  {
+  "id": "20261210-1130-windbreaker",
+  "slot": "2026-12-10T11:30:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "windbreaker_scene1_h264.mp4",
+   "windbreaker_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "windbreaker_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "This is the part they left out",
+  "words": "WIND BREAKER",
+  "title": "This is the part they left out | WIND BREAKER | #edit",
+  "description": "This is the part they left out. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "windbreaker",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "sakura",
+   "part2"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261127-2230-arcane2",
+  "series_slug": "windbreaker",
+  "avoid_sources": [
+   "windbreaker_scene2_h264.mp4"
+  ]
+ },
+ {
   "id": "20261210-1330-dandadanevil",
   "slot": "2026-12-10T13:30:00+05:30",
   "pillar": "anime",
@@ -113,6 +164,55 @@
   "fallback_asset": "dandadanevil_scene2_h264.mp4"
  },
  {
+  "id": "20261210-1600-windbreaker",
+  "slot": "2026-12-10T16:00:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
+  ],
+  "scene_assets": [
+   "windbreaker_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "windbreaker_scene3_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Nobody talks about this scene",
+  "words": "WIND BREAKER",
+  "title": "Nobody talks about this scene | WIND BREAKER | #edit",
+  "description": "Nobody talks about this scene. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "windbreaker",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "sakura",
+   "part3"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 3,
+  "series_parent": "20261127-2230-arcane2",
+  "series_slug": "windbreaker",
+  "avoid_sources": [
+   "windbreaker_scene1_h264.mp4",
+   "windbreaker_scene2_h264.mp4"
+  ]
+ },
+ {
   "id": "20261210-1830-pulpvincent",
   "slot": "2026-12-10T18:30:00+05:30",
   "pillar": "hollywood",
@@ -147,6 +247,58 @@
   ],
   "fallback_release": "sources",
   "fallback_asset": "pulpvincent_scene1_h264.mp4"
+ },
+ {
+  "id": "20261210-2030-shahrukhkhan",
+  "slot": "2026-12-10T20:30:00+05:30",
+  "pillar": "bollywood",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "shahrukhkhan_scene1_h264.mp4",
+   "shahrukhkhan_scene2_h264.mp4",
+   "shahrukhkhan_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "shahrukhkhan_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shahrukhkhan_scene3_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Why did the entire room freeze here?",
+  "words": "JAWAN",
+  "title": "Why did the entire room freeze here? | JAWAN | #edit",
+  "description": "Why did the entire room freeze here?. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "jawan",
+   "srk",
+   "shahrukhkhan",
+   "bollywood",
+   "massentry",
+   "cinemaedit",
+   "part2",
+   "edit"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261112-2230-shahrukhkhan",
+  "series_slug": "shahrukhkhan",
+  "avoid_sources": []
  },
  {
   "id": "20261210-2230-fightclub",
