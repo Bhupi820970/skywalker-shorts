@@ -1,0 +1,392 @@
+{
+  "id": "stock-arcane2-06",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-12-07 00:54 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47686387291",
+  "slot": null,
+  "title": "Jinx finally sees her ghost | Arcane Season 2 | #edit #arcane #jinx #animeedit",
+  "hook": "Ghosts Never Sleep",
+  "description": "Ghosts Never Sleep. Jinx experiences a violent mental breakdown as hallucinations of her younger self haunt her during the war for Zaun. From the official Arcane trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#arcane #jinx #animeedit #shorts #edit",
+  "tags": [
+    "arcane",
+    "jinx",
+    "animeedit",
+    "arcane2",
+    "anime",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "Jinx never wanted this war",
+    "title": "Jinx never wanted this war | Arcane | #edit",
+    "description": "Jinx never wanted this war. From official Arcane clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #arcane2",
+    "tags": [
+      "arcane2",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "jinx"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Character-specific scene hook",
+  "title_candidates": [
+    {
+      "title": "Jinx finally sees her ghost | Arcane Season 2 | #edit",
+      "click_score": 98.0
+    },
+    {
+      "title": "The moment Jinx lost her grip #arcane #jinx #animeedit",
+      "click_score": 94.0
+    },
+    {
+      "title": "Jinx fights her own shadow #arcane #jinx #action",
+      "click_score": 91.0
+    },
+    {
+      "title": "Why Vi could not stop the madness | Arcane | #edit",
+      "click_score": 89.0
+    },
+    {
+      "title": "Her past finally caught up | Arcane Season 2 | #edit",
+      "click_score": 87.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 27.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 17.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 13.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 9.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 5.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 5.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 5.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 10.2,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 7.5,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 10.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-arcane2",
+  "stock": true,
+  "stock_topic": "backup-arcane2",
+  "spare": true,
+  "words": "ARCANE",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene1_h264.mp4",
+      "music": "pr_sombraycorazn.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-arcane2-06.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 18.251,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane_scene1_h264.mp4",
+  "music": "pr_sombraycorazn.mp3",
+  "music_credit": "Song: jgrz - Sombra y Corazón\nOfficial link: https://www.youtube.com/watch?v=W1hHYxecwVw",
+  "description_final": "Ghosts Never Sleep. Jinx experiences a violent mental breakdown as hallucinations of her younger self haunt her during the war for Zaun. From the official Arcane trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#arcane #jinx #animeedit #shorts #edit\n\nMusic:\nSong: jgrz - Sombra y Corazón\nOfficial link: https://www.youtube.com/watch?v=W1hHYxecwVw",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-arcane2-06-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 21.533008,
+      "audio": true
+    },
+    "lufs": -13.5,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -17.3,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 44,
+      "masked_rows": [
+        [
+          0.3417,
+          0.4469
+        ]
+      ]
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 18.251,
+    "energy": true,
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 27,
+      "src_start": 59.101,
+      "dur": 1.5,
+      "gemini_score": 7.8,
+      "reason": "gemini score 7.8"
+    },
+    {
+      "id": 41,
+      "src_start": 80.872,
+      "dur": 1.751,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 62,
+      "src_start": 117.701,
+      "dur": 1.587,
+      "gemini_score": 9.4,
+      "reason": "gemini score 9.4"
+    },
+    {
+      "id": 67,
+      "src_start": 125.208,
+      "dur": 1.71,
+      "gemini_score": 9.2,
+      "reason": "gemini score 9.2"
+    },
+    {
+      "id": 49,
+      "src_start": 91.883,
+      "dur": 1.67,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 33,
+      "src_start": 70.737,
+      "dur": 1.462,
+      "gemini_score": 8.2,
+      "reason": "gemini score 8.2"
+    },
+    {
+      "id": 30,
+      "src_start": 65.232,
+      "dur": 1.837,
+      "gemini_score": 8.2,
+      "reason": "gemini score 8.2"
+    },
+    {
+      "id": 22,
+      "src_start": 47.422,
+      "dur": 1.587,
+      "gemini_score": 8.4,
+      "reason": "gemini score 8.4"
+    },
+    {
+      "id": 10,
+      "src_start": 24.024,
+      "dur": 2.171,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 36,
+      "src_start": 75.242,
+      "dur": 1.5,
+      "gemini_score": 8.2,
+      "reason": "gemini score 8.2"
+    },
+    {
+      "id": 6,
+      "src_start": 12.429,
+      "dur": 1.5,
+      "gemini_score": 9.1,
+      "reason": "gemini score 9.1"
+    },
+    {
+      "id": 20,
+      "src_start": 43.794,
+      "dur": 1.5,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 14,
+      "src_start": 32.199,
+      "dur": 1.56,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene5_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 2.8s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-07 00:28 IST"
+    }
+  ]
+}
