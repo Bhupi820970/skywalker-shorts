@@ -52,14 +52,14 @@ const lookStyle = (look: string, w: CapWord, active: boolean, spoken: boolean, w
     case 'outline':      // heavy wide sans, thick hard black outline, no shadow
       return {color: c, WebkitTextStroke: `${Math.round(z / 8)}px #000`, paintOrder: 'stroke fill'};
     case 'condensed':    // tall condensed caps, tracked out, soft cinematic shadow, no outline
-      return {color: w.small ? '#EDEDED' : c, textShadow: '0 4px 14px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9)'};
+      return {color: w.small ? '#EDEDED' : c, WebkitTextStroke: `${Math.max(2, Math.round(z / 16))}px #000`, paintOrder: 'stroke fill'};
     case 'rounded':      // soft rounded lowercase, white letters in a fat coloured outline
       return {color: '#FFFFFF', WebkitTextStroke: `${Math.round(z / 6)}px ${w.small ? '#EC4899' : w.c}`, paintOrder: 'stroke fill',
         textShadow: '0 5px 0 rgba(0,0,0,0.55)'};
     case 'hand':         // marker handwriting, slight tilt per word
-      return {color: c, transform: `rotate(${wi % 2 ? 3 : -4}deg)`, display: 'inline-block', textShadow: '2px 3px 0 rgba(0,0,0,0.85)'};
+      return {color: c, transform: `rotate(${wi % 2 ? 3 : -4}deg)`, display: 'inline-block', WebkitTextStroke: `${Math.max(2, Math.round(z / 16))}px #000`, paintOrder: 'stroke fill'};
     case 'typewriter':   // monospace cream letters typed one by one
-      return {color: '#F5ECD7', textShadow: '0 2px 6px rgba(0,0,0,0.95), 0 0 1px #000'};
+      return {color: '#F5ECD7', WebkitTextStroke: `${Math.max(2, Math.round(z / 16))}px #000`, paintOrder: 'stroke fill'};
     case 'pill':         // every word on its own rounded pill, key words on a coloured pill
       return {color: w.small ? '#111' : '#FFF', background: w.small ? '#FFFFFF' : w.c, borderRadius: z, padding: `${Math.round(z * 0.12)}px ${Math.round(z * 0.28)}px`,
         boxShadow: '0 4px 12px rgba(0,0,0,0.5)'};
@@ -70,7 +70,7 @@ const lookStyle = (look: string, w: CapWord, active: boolean, spoken: boolean, w
     case 'italic':       // condensed black italic with a long double drop shadow
       return {color: c, textShadow: '4px 4px 0 #000, 10px 10px 0 rgba(220,38,38,0.9)'};
     case 'thin':         // light-weight wide-tracked lowercase
-      return {color: c, textShadow: '0 2px 10px rgba(0,0,0,0.95)'};
+      return {color: c, WebkitTextStroke: `${Math.max(2, Math.round(z / 18))}px #000`, paintOrder: 'stroke fill'};
     case 'stack':        // tiny stacked words + one giant key word
       return w.small ? {color: '#FFFFFF', fontWeight: 400, textShadow: '0 2px 6px rgba(0,0,0,0.95)'}
         : {color: c, textShadow: '0 6px 0 rgba(0,0,0,0.85)', letterSpacing: '-0.01em'};

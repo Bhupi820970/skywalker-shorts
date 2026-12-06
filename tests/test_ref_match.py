@@ -98,9 +98,11 @@ def test_bed_level_solved_like_refs(tmp_path, monkeypatch):
 def test_caption_fonts_are_riyio_typography_fonts():
     from PIL import ImageFont
     import caption_rotation as CR
-    assert len(CR.ROTATION) == 11 and "R00" not in CR.STYLES and "R00" in CR.BANNED_STYLES
+    assert len(CR.ROTATION) == 7 and "R00" not in CR.STYLES and "R00" in CR.BANNED_STYLES
     # BiBi Dec 4: red word pills, white comic bubble and every box-behind-text look never ship
-    assert {"P06", "P13", "P11", "P15"} <= CR.BANNED_STYLES and not {"pill", "comic", "marker", "bar"} & {
+    # BiBi Dec 6: pink rounded bubble, red stamp box, double drop shadow and tiny-white-words stack out too
+    assert {"P06", "P13", "P11", "P15", "P03", "P08", "P10", "P12"} <= CR.BANNED_STYLES and not {
+        "pill", "comic", "marker", "bar", "rounded", "italic", "stack", "stamp"} & {
         CR.STYLES[s]["look"] for s in CR.ROTATION}
     assert all(x in CR.ROTATION for v in CR.BY_MOOD.values() for x in v)
     fams = set()
@@ -109,7 +111,7 @@ def test_caption_fonts_are_riyio_typography_fonts():
         assert f.exists() and "playfair" not in f.name.lower()
         ImageFont.truetype(str(f), 40)
         fams.add(CR.STYLES[sid]["font"])
-    assert len(fams) >= 10                                    # real typography, not one font recoloured
+    assert len(fams) >= 7                                     # real typography, not one font recoloured
     assert len({CR.STYLES[s]["look"] for s in CR.ROTATION}) == len(CR.ROTATION)
     assert 80 <= DC.SIZE_TALK <= 96 and 95 <= DC.SIZE_DRAMA <= 112
 

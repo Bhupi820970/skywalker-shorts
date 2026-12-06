@@ -70,11 +70,11 @@ for _p in CP.PATTERNS:
 
 # fitting styles per Gemini mood; the run rotates inside the list (all 15 styles P01-P15 are used, never R00)
 BY_MOOD = {
-    "dark_hype": ["P10", "P08", "P14"],
+    "dark_hype": ["P14", "P01", "P07"],
     "cold_sigma": ["P01", "P09", "P02"],
-    "epic_cinematic": ["P04", "P12", "P07"],
-    "emotional_romance": ["P03", "P09", "P04"],
-    "hype": ["P05", "P02", "P10", "P01"],
+    "epic_cinematic": ["P04", "P07", "P02"],
+    "emotional_romance": ["P09", "P04", "P14"],
+    "hype": ["P05", "P02", "P01"],
 }
 
 
@@ -89,8 +89,10 @@ BY_MOOD = {
 # stays only so old plans still load; nothing can select it (rotation, mood lists, old history, CAPTION_STYLE force).
 # BiBi Dec 4 16:05 (t95u): word pills (red box) and the white comic bubble "chutiya lagta hai" -> never again.
 # Highlighter + subtitle bar also paint a box behind the words (Skywalker rule: nothing behind captions) -> out too.
-BANNED_STYLES = frozenset({"R00", "P06", "P13", "P11", "P15"})
-ROTATION = [p["id"] for p in CP.PATTERNS if p["id"] not in BANNED_STYLES]     # 11 styles (P06/P11/P13/P15 banned)
+# BiBi Dec 6 11:21 (t161u, screenshots): pink rounded bubble (P03) and red stamp box (P12) out; every shadow/box
+# style out (P08 italic double drop shadow); the tiny white words + giant key word caption (P10 stack) out.
+BANNED_STYLES = frozenset({"R00", "P06", "P13", "P11", "P15", "P03", "P08", "P10", "P12"})
+ROTATION = [p["id"] for p in CP.PATTERNS if p["id"] not in BANNED_STYLES]     # 7 styles: P01 P02 P04 P05 P07 P09 P14
 USED_STYLES = Path(__file__).resolve().parent / "config" / "used_caption_styles.json"
 USED_STYLES_KEEP = 200
 
