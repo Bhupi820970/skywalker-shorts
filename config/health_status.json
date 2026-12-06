@@ -1,12 +1,7 @@
 {
-  "at": "2026-12-07 00:26 IST",
-  "slots_checked": 9,
+  "at": "2026-12-07 00:56 IST",
+  "slots_checked": 8,
   "ready": [
-    {
-      "slot": "2026-12-06T22:30:00+05:30",
-      "id": "20261206-2230-princessmononoke",
-      "how": "done"
-    },
     {
       "slot": "2026-12-07T06:30:00+05:30",
       "id": "20261207-0630-titanic",
@@ -101,6 +96,7 @@
     "stock-dragonballdaima-07",
     "20261124-0900-dandadanevil",
     "stock-dandadanevil-04",
+    "stock-arcane2-06",
     "20261130-0630-dandadan2",
     "20261127-1600-twisters",
     "20261116-1330-superman",
@@ -203,19 +199,18 @@
     "stock-twisters-06"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 2,
-  "stock_pending": 1,
+  "stock_ready": 3,
+  "stock_pending": 0,
   "stock_used": 60,
   "stock_target": 30,
   "stock_need_refill": true,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
-  "stock_alert": true,
+  "stock_alert": false,
   "stock_assigned": [],
   "ok": false,
   "issues": [
-    "backup stock 2 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
     "7 slot(s) in the next 24h without a finished video"
   ]
 }
