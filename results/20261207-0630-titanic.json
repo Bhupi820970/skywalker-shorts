@@ -1,0 +1,525 @@
+{
+  "id": "20261207-0630-titanic",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok (title auto-swap to MINECRAFT)",
+  "at": "2026-12-07 00:15 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47681349241",
+  "slot": "2026-12-07T06:30:00+05:30",
+  "title": "The moment Steve dropped into the Piglin war #minecraftmovie #steve #action",
+  "hook": "They Were Not Ready",
+  "description": "They Were Not Ready. Steve lands on the frontlines clad in full enchanted diamond armor to face the Piglin horde. From the official Minecraft trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#minecraftmovie #steve #action #shorts #edit",
+  "tags": [
+    "minecraftmovie",
+    "steve",
+    "action",
+    "minecraft",
+    "jackblack",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "They jumped off the edge of the world",
+    "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
+    "description": "They jumped off the edge of the world. From official Minecraft clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #minecraftmovie #minecraft #jackblack",
+    "tags": [
+      "minecraftmovie",
+      "minecraft",
+      "jackblack",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Cold confrontation statement",
+  "title_candidates": [
+    {
+      "title": "The moment Steve dropped into the Piglin war",
+      "click_score": 93.0
+    },
+    {
+      "title": "Steve pulling up in full diamond armor is wild",
+      "click_score": 89.0
+    },
+    {
+      "title": "Piglins realized they picked the wrong fight",
+      "click_score": 85.0
+    },
+    {
+      "title": "Nobody expected Jack Black to enter like this",
+      "click_score": 81.0
+    },
+    {
+      "title": "Steve just changed the entire battlefield",
+      "click_score": 78.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 4.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 5.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 5.1,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 9.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 6.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 29.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 5.6,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 12.7,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 36.7,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.6-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3-flash-preview",
+      "key": "key3",
+      "s": 10.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3-flash-preview",
+      "key": "key3",
+      "s": 8.3,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "MINECRAFT",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "titanic",
+      "from_words": "TITANIC",
+      "to": "agneepathvijay",
+      "to_words": "AGNEEPATH",
+      "reason": "queue_repair: titanic had 0 fresh clips"
+    },
+    {
+      "from": "agneepathvijay",
+      "from_words": "AGNEEPATH",
+      "to": "thedarkknight",
+      "to_words": "THE DARK KNIGHT",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: agneepathvijay_scene2_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene1_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene3_h264.mp4"
+    },
+    {
+      "from": "thedarkknight",
+      "from_words": "THE DARK KNIGHT",
+      "to": "cyberpunkedgerunners",
+      "to_words": "EDGERUNNERS",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4, thedarkknight_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "cyberpunkedgerunners",
+      "from_words": "EDGERUNNERS",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "wednesday",
+      "from_words": "WEDNESDAY",
+      "to": "violetevergarden",
+      "to_words": "VIOLET EVERGARDEN",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "violetevergarden",
+      "from_words": "VIOLET EVERGARDEN",
+      "to": "minecraftmovie",
+      "to_words": "MINECRAFT",
+      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short"
+    }
+  ],
+  "swapped_from": "violetevergarden",
+  "swapped_to": "minecraftmovie",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: agneepathvijay_scene2_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene1_h264.mp4 | reject logo/watermark: gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/agneepathvijay_scene3_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4, thedarkknight_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/violetevergarden_scene4_h264.mp4",
+      "music": "pr_ytsearch1enniomorriconedeborahstheme.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene2_h264.mp4",
+      "music": "pr_homagefunksuperslowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261207-0630-titanic",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261207-0630-titanic/render-20261207-0630-titanic.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene2_h264.mp4",
+  "music": "pr_homagefunksuperslowed.mp3",
+  "music_credit": "Song: Phonk Time - HOMAGE FUNK (SUPER SLOWED)\nOfficial link: https://www.youtube.com/watch?v=EDqNynGHzQk",
+  "description_final": "They Were Not Ready. Steve lands on the frontlines clad in full enchanted diamond armor to face the Piglin horde. From the official Minecraft trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#minecraftmovie #steve #action #shorts #edit\n\nMusic:\nSong: Phonk Time - HOMAGE FUNK (SUPER SLOWED)\nOfficial link: https://www.youtube.com/watch?v=EDqNynGHzQk",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261207-0630-titanic/render-20261207-0630-titanic-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.466667,
+      "audio": true
+    },
+    "lufs": -14.2,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -14.6,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 50
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 668,
+    "bar_h": 0,
+    "plate_y": 668,
+    "video_y": 668,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 584,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "caption_y": 1280,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 34,
+      "src_start": 76.076,
+      "dur": 1.5,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 62,
+      "src_start": 152.653,
+      "dur": 1.545,
+      "gemini_score": 9.6,
+      "reason": "gemini score 9.6"
+    },
+    {
+      "id": 46,
+      "src_start": 115.574,
+      "dur": 2.087,
+      "gemini_score": 8.8,
+      "reason": "gemini score 8.8"
+    },
+    {
+      "id": 27,
+      "src_start": 64.439,
+      "dur": 1.837,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 18,
+      "src_start": 47.339,
+      "dur": 4.0
+    },
+    {
+      "id": 48,
+      "src_start": 120.537,
+      "dur": 1.996,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 15,
+      "src_start": 39.498,
+      "dur": 1.649,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 37,
+      "src_start": 84.334,
+      "dur": 1.774,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 10,
+      "src_start": 22.648,
+      "dur": 3.494,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 51,
+      "src_start": 127.878,
+      "dur": 2.902,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 36,
+      "src_start": 80.372,
+      "dur": 1.5,
+      "gemini_score": 7.8,
+      "reason": "gemini score 7.8"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/violetevergarden_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short",
+      "at": "2026-12-06 23:37 IST"
+    }
+  ]
+}
