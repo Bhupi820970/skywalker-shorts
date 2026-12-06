@@ -4319,6 +4319,12 @@ def run_auto_qc(path: Path) -> dict:
         lp = WORK / "layout.json"
         if lp.exists():
             layout = json.loads(lp.read_text())
+        try:
+            cj = WORK / "cover.json"
+            if cj.exists():
+                layout["cover_hold_s"] = float(json.loads(cj.read_text()).get("hold_s") or 0)
+        except Exception:
+            pass
         cap_y = int(layout.get("caption_y") or 1420)
         report = auto_qc.check(path, layout=layout, caption_y=cap_y)
         auto_qc.write_report(WORK / "auto_qc.json", report)

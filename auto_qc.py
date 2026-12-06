@@ -111,7 +111,18 @@ HARD = {
 }
 
 
-INTRO_TEXT_GRACE_S = 0.5
+INTRO_TEXT_GRACE_S = 0.12  # max cover window when cover.json is missing but a cover flash was applied
+
+
+def cover_window(path: Path, layout: dict | None = None) -> float:
+    """End time (s) of our own opening cover flash (layout cover_hold_s or cover.json next to the render), else 0."""
+    try:
+        if layout and layout.get("cover_hold_s"):
+            return min(INTRO_TEXT_GRACE_S, float(layout["cover_hold_s"]) + 0.04)
+        meta = json.loads((Path(path).parent / "cover.json").read_text())
+        return min(INTRO_TEXT_GRACE_S, float(meta.get("hold_s") or 0) + 0.04)
+    except Exception:
+        return 0.0
 
 
 def frame_reasons(plate: np.ndarray) -> list[str]:
@@ -330,6 +341,7 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
     issues = []
     blacklist = []  # output timestamps that failed a detector
     intro_text_ignored: list[float] = []
+    cover_end = cover_window(path, layout)
     meta = _probe(path)
     res_ok = (meta["w"], meta["h"]) in {(W1080, H1080), (W4K, H4K)}
     if not res_ok:
@@ -389,13 +401,12 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
                 except Exception:
                     pass
         reasons = frame_reasons(plate)
-        if reasons and float(t) < INTRO_TEXT_GRACE_S:
-            # BiBi Dec 6: the 0.04s text_overlay hit came from our own intro hook/caption pop-in on every render
-            # (same t in every run, every source) and threw away whole finished renders. Text only in the
-            # first half second is ignored; sources are still logo/text screened before the edit.
-            reasons = [r for r in reasons if r != "text_overlay"]
-            if not reasons:
-                intro_text_ignored.append(round(float(t), 2))
+        if reasons and float(t) < cover_end:
+            # BiBi Dec 6: the 0.04s text_overlay hit was our own ~67ms opening cover flash (cover.py, hook bar
+            # stamped poster) on every render, and it threw away whole finished renders. Only that cover window
+            # is skipped; the cover picker itself refuses posters with logos/text. Everything after it is judged.
+            intro_text_ignored.append(round(float(t), 2))
+            reasons = []
         if reasons:
             blacklist.append({"t": round(float(t), 2), "reasons": reasons})
         if _banner_visible(fr, layout):

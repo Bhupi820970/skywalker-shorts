@@ -426,6 +426,9 @@ def pick_best_cover(video: Path, *, times: list[float] | None = None,
         thumb = download_official_thumbnail(source_url, work / "yt_thumb.jpg")
     if thumb is not None and Path(thumb).exists():
         raw = load_image_frame(thumb, fit=True)
+        if raw is not None and not is_sexual_frame(raw) and _poster_has_logo_or_text(raw):
+            print("  cover: official thumbnail has logo/text; using a clean story frame instead")
+            raw = None
         if raw is not None and not is_sexual_frame(raw):
             framed = stamp_hook_bar(raw, composed if composed is not None else _ffmpeg_frame(video, 0.4))
             cands.append(("thumbnail", -1.0, framed, score_frame(framed)))
@@ -435,6 +438,15 @@ def pick_best_cover(video: Path, *, times: list[float] | None = None,
         return None
     src, t, fr, sc = max(pool, key=lambda c: c[3])
     return src, t, fr
+
+
+def _poster_has_logo_or_text(img: np.ndarray) -> bool:
+    """auto_qc skips our cover flash, so the poster itself must be clean: no title text, no studio logo."""
+    try:
+        import auto_qc
+        return bool(set(auto_qc.frame_reasons(img)) & {"text_overlay", "title_logo", "title_card", "text_page"})
+    except Exception:
+        return False
 
 
 def apply_opening_cover(video: Path, *, edl: list[dict] | None = None,

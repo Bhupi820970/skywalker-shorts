@@ -318,7 +318,7 @@ def test_skips_recently_posted_swap_destination(tmp_path):
                 "animal_scene2_h264.mp4",
                 "animal_scene3_h264.mp4",
             ],
-            "pillar": "bollywood",
+            "pillar": "hollywood",
             "content_kind": "best scene",
         },
         {
@@ -326,7 +326,7 @@ def test_skips_recently_posted_swap_destination(tmp_path):
             "words": "PATHAAN",
             "hook": "Why Jim turned against his nation",
             "scene_assets": ["pathaan_scene1_h264.mp4"],
-            "pillar": "bollywood",
+            "pillar": "hollywood",
             "content_kind": "best scene",
         },
     ]

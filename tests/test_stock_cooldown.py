@@ -25,6 +25,17 @@ def test_auto_qc_ignores_intro_text_only():
     import importlib
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     aq = importlib.import_module("auto_qc")
-    assert aq.INTRO_TEXT_GRACE_S == 0.5
     src = Path(aq.__file__).read_text()
-    assert 'float(t) < INTRO_TEXT_GRACE_S' in src and 'r != "text_overlay"' in src
+    assert "float(t) < cover_end" in src
+
+
+def test_english_only_pool_and_cover_window():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import title_swap, auto_qc
+    assert not title_swap.english_title({"pillar": "bollywood", "market": "IN"})
+    assert not title_swap.english_title({"pillar": "south", "market": "IN"})
+    assert title_swap.english_title({"pillar": "anime", "market": "US/UK"})
+    slugs = {title_swap.title_slug(c) for c in title_swap._load_pool()}
+    assert "omshantiom" not in slugs
+    assert 0.06 < auto_qc.cover_window(Path("/nope.mp4"), {"cover_hold_s": 0.0667}) <= auto_qc.INTRO_TEXT_GRACE_S
+    assert auto_qc.cover_window(Path("/nope.mp4"), {}) == 0.0

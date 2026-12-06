@@ -337,12 +337,30 @@ def _source_topics(root: Path | None = None) -> dict:
         return {}
 
 
+NON_ENGLISH_PILLARS = {"bollywood", "south", "tollywood", "kollywood"}
+
+
+def english_title(raw: dict) -> bool:
+    """Skywalker is English-only (BiBi): Hindi/South titles never enter the swap/backup pool. They also burned
+    20+ min each in renders (Om Shanti Om: lang=hi, Red Chillies watermark, no usable scenes)."""
+    if not isinstance(raw, dict):
+        return True
+    if str(raw.get("pillar") or "").lower() in NON_ENGLISH_PILLARS:
+        return False
+    if str(raw.get("market") or "").upper() == "IN":
+        return False
+    lang = str(raw.get("language") or raw.get("lang") or "").lower()
+    return not lang or lang.startswith("en")
+
+
 def _load_pool(root: Path | None = None) -> list[dict]:
     root = Path(root) if root else REPO
     found: list[dict] = []
     seen: set[str] = set()
 
     def consider(raw: dict, slug: str = "") -> None:
+        if not english_title(raw):
+            return
         it = _normalize(raw, slug=slug, root=root)
         if not it:
             return

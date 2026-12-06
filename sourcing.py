@@ -358,7 +358,7 @@ def unusable_asset_names(item: dict | None = None) -> set[str]:
             slugs.add(re.sub(r"[^a-z0-9]+", "", (item.get("slug") or "").lower()))
             slugs |= item_topic_slugs(item)
         slugs.discard("")
-        cat = json.loads((REPO / "config" / "topic_catalog.json").read_text())
+        cat = _catalog()
         for row in cat.get("items") or []:
             rs = re.sub(r"[^a-z0-9]+", "", (row.get("slug") or "").lower())
             if not rs or not slugs:
@@ -368,6 +368,23 @@ def unusable_asset_names(item: dict | None = None) -> set[str]:
     except Exception:
         pass
     return names
+
+
+_CAT_CACHE: dict = {}
+
+
+def _catalog() -> dict:
+    """topic_catalog.json parsed once per file version (it was re-read ~5000 times per backup swap: ~24s dead time)."""
+    p = REPO / "config" / "topic_catalog.json"
+    try:
+        st = p.stat()
+        key = (str(p), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    if _CAT_CACHE.get("key") != key:
+        _CAT_CACHE["key"] = key
+        _CAT_CACHE["data"] = json.loads(p.read_text())
+    return _CAT_CACHE["data"]
 
 
 def _yt_id(url: str) -> str:
@@ -398,7 +415,7 @@ def unusable_urls(item: dict | None = None) -> set[str]:
             slugs.add(re.sub(r"[^a-z0-9]+", "", (item.get("slug") or "").lower()))
             slugs |= item_topic_slugs(item)
         slugs.discard("")
-        cat = json.loads((REPO / "config" / "topic_catalog.json").read_text())
+        cat = _catalog()
         for row in cat.get("items") or []:
             rs = re.sub(r"[^a-z0-9]+", "", (row.get("slug") or "").lower())
             if not rs or not slugs:
