@@ -1,46 +1,10 @@
 {
- "generated_at": "2026-12-06 19:29 IST",
+ "generated_at": "2026-12-06 23:18 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 321,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "baahubali2",
-   "slot": "2026-12-06T13:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261206-1330-thedarkknight",
-   "pillar": "south",
-   "words": "BAAHUBALI 2 THE CONCLUSION",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "BAAHUBALI 2 THE CONCLUSION fight scene official clip",
-    "BAAHUBALI 2 THE CONCLUSION best scene official clip",
-    "BAAHUBALI 2 THE CONCLUSION official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=7z1bv8CtQxs",
-   "missing_assets": [],
-   "on_release": [
-    "baahubali2_scene4_h264.mp4"
-   ],
-   "hook": "Why Baahubali was loved by the entire kingdom",
-   "title": "Why Baahubali was loved by the entire kingdom | Baahubali coronation scene | #edit",
-   "tags": [
-    "baahubali",
-    "prabhas",
-    "southcinema",
-    "telugucinema",
-    "massedit",
-    "baahubali2",
-    "tollywood"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "jailer",
    "slot": "2026-12-06T18:30:00+05:30",
@@ -81,43 +45,43 @@
    "market": "US/UK"
   },
   {
-   "slug": "spyxfamilycodewhite",
+   "slug": "drstone",
    "slot": "2026-12-07T16:00:00+05:30",
    "for": "slot",
    "item_id": "20261207-1600-demonslayer",
    "pillar": "anime",
-   "words": "SPY X FAMILY",
+   "words": "DR. STONE",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "SPY X FAMILY fight scene official clip",
-    "SPY X FAMILY best scene official clip",
-    "SPY X FAMILY official clip"
+    "DR. STONE fight scene official clip",
+    "DR. STONE best scene official clip",
+    "DR. STONE official clip"
    ],
    "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "Sony Pictures Entertainment",
-    "Sony Pictures Releasing Australia"
+    "Crunchyroll"
    ],
-   "source_url": "https://www.youtube.com/watch?v=TLpqTS1iKSM",
-   "missing_assets": [],
+   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
+   "missing_assets": [
+    "drstone_scene3_h264.mp4"
+   ],
    "on_release": [
-    "spyxfamilycodewhite_scene3_h264.mp4"
+    "drstone_scene1_h264.mp4",
+    "drstone_scene2_h264.mp4"
    ],
-   "hook": "Loid almost blew his cover",
-   "title": "Loid almost blew his cover | Spy x Family Code White | #edit",
+   "hook": "Senku rebuilt the world with science",
+   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
    "tags": [
-    "spyxfamilycodewhite",
+    "drstone",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "anya"
+    "senku"
    ],
    "market": "US/UK"
   },
@@ -264,6 +228,42 @@
     "animeedit",
     "vikings",
     "seinen"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "darkknight",
+   "slot": "2026-12-08T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261208-2030-darkknight",
+   "pillar": "hollywood",
+   "words": "THE DARK KNIGHT JOKER INTERROGATION SCENE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "THE DARK KNIGHT JOKER INTERROGATION SCENE fight scene official clip",
+    "THE DARK KNIGHT JOKER INTERROGATION SCENE best scene official clip",
+    "THE DARK KNIGHT JOKER INTERROGATION SCENE official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=mFAMJzQVFYg",
+   "missing_assets": [],
+   "on_release": [
+    "darkknight_scene1_h264.mp4"
+   ],
+   "hook": "Why Batman lost control in this room",
+   "title": "Why Batman lost control in this room 💀 | Joker interrogation scene | #edit",
+   "tags": [
+    "thedarkknight",
+    "joker",
+    "batman",
+    "heathledger",
+    "christophernolan",
+    "movieedit",
+    "cinema"
    ],
    "market": "US/UK"
   },
@@ -556,44 +556,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "boyandheron",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-boyandheron",
-   "pillar": "anime",
-   "words": "THE BOY AND THE HERON",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "THE BOY AND THE HERON fight scene official clip",
-    "THE BOY AND THE HERON best scene official clip",
-    "THE BOY AND THE HERON official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=YU5eVD0J3_A",
-   "missing_assets": [],
-   "on_release": [
-    "boyandheron_scene2_h264.mp4"
-   ],
-   "hook": "The heron knew his secret",
-   "title": "The heron knew his secret | The Boy and the Heron | #edit",
-   "tags": [
-    "boyandheron",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "mahito"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "dandadan",
    "slot": "9999",
    "for": "backup_pool",
@@ -752,46 +714,6 @@
     "shorts",
     "trending",
     "goku"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "drstone",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-drstone",
-   "pillar": "anime",
-   "words": "DR. STONE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DR. STONE fight scene official clip",
-    "DR. STONE best scene official clip",
-    "DR. STONE official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
-   "missing_assets": [
-    "drstone_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "drstone_scene1_h264.mp4"
-   ],
-   "hook": "Senku rebuilt the world with science",
-   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
-   "tags": [
-    "drstone",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "senku"
    ],
    "market": "US/UK"
   },
@@ -1993,6 +1915,47 @@
     "trending",
     "anya",
     "loid"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "spyxfamilycodewhite",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-spyxfamilycodewhite",
+   "pillar": "anime",
+   "words": "SPY X FAMILY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPY X FAMILY fight scene official clip",
+    "SPY X FAMILY best scene official clip",
+    "SPY X FAMILY official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "Sony Pictures Entertainment",
+    "Sony Pictures Releasing Australia"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=TLpqTS1iKSM",
+   "missing_assets": [],
+   "on_release": [
+    "spyxfamilycodewhite_scene3_h264.mp4"
+   ],
+   "hook": "Loid almost blew his cover",
+   "title": "Loid almost blew his cover | Spy x Family Code White | #edit",
+   "tags": [
+    "spyxfamilycodewhite",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "anya"
    ],
    "market": "US/UK"
   },
