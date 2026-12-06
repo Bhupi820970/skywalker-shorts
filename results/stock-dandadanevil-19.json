@@ -1,0 +1,547 @@
+{
+  "id": "stock-dandadanevil-19",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to THE DARK KNIGHT)",
+  "at": "2026-12-06 20:36 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47658221092",
+  "slot": null,
+  "title": "The moment Batman realized Joker was playing him #thedarkknight #joker #movieedit",
+  "hook": "They Drop You Like Nothing",
+  "description": "They Drop You Like Nothing. Batman interrogates the Joker in a tense Gotham jail cell, only to realize the villain holds all the psychological power. From the official The Dark Knight trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thedarkknight #joker #movieedit #shorts #edit",
+  "tags": [
+    "thedarkknight",
+    "joker",
+    "movieedit",
+    "heathledger",
+    "batman",
+    "hollywood"
+  ],
+  "queue_meta": {
+    "hook": "Why Joker wanted Batman to break",
+    "title": "Why Joker wanted Batman to break 💀 | Joker interrogation scene | #edit",
+    "description": "Why Joker wanted Batman to break. From official The Dark Knight clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thedarkknight #joker #heathledger",
+    "tags": [
+      "thedarkknight",
+      "joker",
+      "heathledger",
+      "batman",
+      "movieedit",
+      "hollywood"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Cold Psychological Confrontation",
+  "title_candidates": [
+    {
+      "title": "The moment Batman realized Joker was playing him",
+      "click_score": 94.0
+    },
+    {
+      "title": "Batman did not expect Joker to break him this easily",
+      "click_score": 91.0
+    },
+    {
+      "title": "Heath Ledger showed Batman how cold the world really is",
+      "click_score": 88.0
+    },
+    {
+      "title": "Nobody suspected Joker was three steps ahead of Gotham",
+      "click_score": 85.0
+    },
+    {
+      "title": "When Joker made Batman face the uncomfortable truth",
+      "click_score": 82.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 6.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 15.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 9.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 32.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 15.5,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 43.6,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 9.0,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 132.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 10.4,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-dandadanevil",
+  "stock": true,
+  "stock_topic": "backup-dandadanevil",
+  "spare": true,
+  "words": "THE DARK KNIGHT",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "dandadan",
+      "from_words": "DAN DA DAN",
+      "to": "thedarkknight",
+      "to_words": "THE DARK KNIGHT",
+      "reason": "source rejected: burned-in subtitles on 35% of sampled frames"
+    }
+  ],
+  "swapped_from": "dandadan",
+  "swapped_to": "thedarkknight",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source rejected: burned-in subtitles on 35% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene1_h264.mp4",
+      "music": "pr_funkabnormalslowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dandadanevil-19.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": null,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene1_h264.mp4",
+  "music": "pr_funkabnormalslowed.mp3",
+  "music_credit": "Song: DJ V12 - FUNK ABNORMAL (SLOWED)\nOfficial link: https://www.youtube.com/watch?v=_tmdD6P0oGE",
+  "description_final": "They Drop You Like Nothing. Batman interrogates the Joker in a tense Gotham jail cell, only to realize the villain holds all the psychological power. From the official The Dark Knight trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thedarkknight #joker #movieedit #shorts #edit\n\nMusic:\nSong: DJ V12 - FUNK ABNORMAL (SLOWED)\nOfficial link: https://www.youtube.com/watch?v=_tmdD6P0oGE",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dandadanevil-19-cover.jpg",
+  "caption_pattern": "P07",
+  "typo_style": "P07",
+  "caption_style": "P07",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.343,
+      "audio": true
+    },
+    "lufs": -14.1,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -16.0,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 50
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": null,
+    "energy": false,
+    "dialogue_captions": {
+      "count": 4,
+      "style": "P07",
+      "renderer": "remotion"
+    },
+    "typo_style": "P07",
+    "story_captions": {
+      "pattern": "P07",
+      "name": "Karaoke",
+      "count": 4
+    },
+    "story_caption_boxes": [
+      {
+        "t0": 1.556,
+        "t1": 2.554,
+        "box": [
+          175,
+          794,
+          324,
+          148
+        ],
+        "zone": "left",
+        "text": "THEY DROP YOU",
+        "faces": [
+          [
+            545,
+            1038,
+            45,
+            80
+          ],
+          [
+            541,
+            801,
+            104,
+            135
+          ]
+        ],
+        "style": "P07"
+      },
+      {
+        "t0": 3.088,
+        "t1": 4.133,
+        "box": [
+          43,
+          712,
+          350,
+          184
+        ],
+        "zone": "left",
+        "text": "LIKE NOTHING",
+        "faces": [
+          [
+            413,
+            746,
+            278,
+            388
+          ]
+        ],
+        "style": "P07"
+      },
+      {
+        "t0": 4.621,
+        "t1": 5.666,
+        "box": [
+          127,
+          699,
+          349,
+          170
+        ],
+        "zone": "left",
+        "text": "WHY JOKER WANTED",
+        "faces": [],
+        "style": "P07"
+      },
+      {
+        "t0": 6.2,
+        "t1": 7.245,
+        "box": [
+          662,
+          699,
+          375,
+          185
+        ],
+        "zone": "right",
+        "text": "BATMAN TO BREAK",
+        "faces": [
+          [
+            419,
+            747,
+            218,
+            266
+          ]
+        ],
+        "style": "P07"
+      }
+    ],
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 32,
+      "src_start": 126.877,
+      "dur": 1.5,
+      "gemini_score": 9.8,
+      "reason": "gemini score 9.8"
+    },
+    {
+      "id": 1,
+      "src_start": 3.0,
+      "dur": 1.588,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 30,
+      "src_start": 117.159,
+      "dur": 1.533,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 17,
+      "src_start": 53.053,
+      "dur": 1.579,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 22,
+      "src_start": 74.283,
+      "dur": 2.09,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 36,
+      "src_start": 157.908,
+      "dur": 1.532,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 27,
+      "src_start": 100.726,
+      "dur": 2.09,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 35,
+      "src_start": 153.528,
+      "dur": 1.533,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 14,
+      "src_start": 34.576,
+      "dur": 2.09,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 5,
+      "src_start": 14.014,
+      "dur": 2.577,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 16,
+      "src_start": 40.249,
+      "dur": 1.5,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 9,
+      "src_start": 24.65,
+      "dur": 1.17,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 39,
+      "src_start": 163.747,
+      "dur": 1.086,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 11,
+      "src_start": 29.196,
+      "dur": 1.044,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 2,
+      "src_start": 9.291,
+      "dur": 1.175,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): only 15.9s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-06 20:02 IST"
+    }
+  ]
+}
