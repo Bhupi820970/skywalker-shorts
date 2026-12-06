@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06 07:59 IST",
+  "at": "2026-12-06 09:14 IST",
   "slots_checked": 9,
   "ready": [
     {
@@ -9,23 +9,23 @@
     }
   ],
   "short": [
-    "2026-12-06T06:30:00+05:30",
     "2026-12-06T11:30:00+05:30",
     "2026-12-06T13:30:00+05:30",
     "2026-12-06T16:00:00+05:30",
     "2026-12-06T18:30:00+05:30",
     "2026-12-06T20:30:00+05:30",
     "2026-12-06T22:30:00+05:30",
-    "2026-12-07T06:30:00+05:30"
+    "2026-12-07T06:30:00+05:30",
+    "2026-12-07T09:00:00+05:30"
   ],
   "need_render": [
-    "20261206-1130-madmaxfuryroad",
     "20261206-1330-thedarkknight",
     "20261206-1600-johnwick",
     "20261206-1830-mashle",
     "20261206-2030-chainsawman",
     "20261206-2230-princessmononoke",
-    "20261207-0630-titanic"
+    "20261207-0630-titanic",
+    "20261207-0900-dune2"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -195,7 +195,7 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 1,
-  "stock_pending": 1,
+  "stock_pending": 0,
   "stock_used": 59,
   "stock_target": 30,
   "stock_need_refill": true,
