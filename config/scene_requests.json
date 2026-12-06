@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-06 18:47 IST",
+ "generated_at": "2026-12-06 19:29 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 342,
+ "release_scene_clips": 321,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -38,6 +38,45 @@
     "massedit",
     "baahubali2",
     "tollywood"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "jailer",
+   "slot": "2026-12-06T18:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261206-1830-mashle",
+   "pillar": "south",
+   "words": "JAILER MUTHUVEL PANDIAN MASS CROWN SCENE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "JAILER MUTHUVEL PANDIAN MASS CROWN SCENE fight scene official clip",
+    "JAILER MUTHUVEL PANDIAN MASS CROWN SCENE best scene official clip",
+    "JAILER MUTHUVEL PANDIAN MASS CROWN SCENE official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=_nbV4Nh2jXU",
+   "missing_assets": [
+    "jailer_scene4_h264.mp4"
+   ],
+   "on_release": [
+    "jailer_scene1_h264.mp4",
+    "jailer_scene3_h264.mp4"
+   ],
+   "hook": "Why Muthuvel Pandian showed his true side",
+   "title": "Why Muthuvel Pandian showed his true side 💀 | Jailer mass entrance | #edit",
+   "tags": [
+    "jailer",
+    "rajinikanth",
+    "thalaivar",
+    "sunpictures",
+    "kollywood",
+    "southedit",
+    "massedit"
    ],
    "market": "US/UK"
   },
@@ -335,10 +374,10 @@
    "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
    "missing_assets": [
     "arcane2_scene1_h264.mp4",
-    "arcane2_scene2_h264.mp4"
+    "arcane2_scene2_h264.mp4",
+    "arcane2_scene3_h264.mp4"
    ],
    "on_release": [
-    "arcane2_scene3_h264.mp4",
     "arcane2_scene5_h264.mp4"
    ],
    "hook": "Jinx never wanted this war",
@@ -351,6 +390,49 @@
     "shorts",
     "trending",
     "jinx"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "bleachtybw",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-bleachtybw",
+   "pillar": "anime",
+   "words": "BLEACH",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "BLEACH fight scene official clip",
+    "BLEACH best scene official clip",
+    "BLEACH official clip"
+   ],
+   "official_channels": [
+    "vizmedia",
+    "『BLEACH』アニメ公式チャンネル",
+    "『BLEACH』アニメ公式チャンネル and 2 more",
+    "アニプレックス チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
+   "missing_assets": [
+    "bleachtybw_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "bleachtybw_scene3_h264.mp4"
+   ],
+   "hook": "Ichigo was born for this war",
+   "title": "Ichigo was born for this war | Bleach | #edit",
+   "tags": [
+    "bleachtybw",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -512,10 +594,10 @@
    "market": "US/UK"
   },
   {
-   "slug": "dandadanevil",
+   "slug": "dandadan",
    "slot": "9999",
    "for": "backup_pool",
-   "item_id": "backup-dandadanevil",
+   "item_id": "backup-dandadan",
    "pillar": "anime",
    "words": "DAN DA DAN",
    "scene_types": [
@@ -529,27 +611,71 @@
     "DAN DA DAN official clip"
    ],
    "official_channels": [
-    "GKIDS Films",
+    "Crunchyroll",
     "Netflix Anime"
    ],
-   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "source_url": "https://www.youtube.com/watch?v=iiwOVqGtZj4",
    "missing_assets": [
-    "dandadanevil_scene1_h264.mp4"
+    "dandadan_scene1_h264.mp4",
+    "dandadan_scene2_h264.mp4",
+    "dandadan_scene3_h264.mp4",
+    "dandadan_scene6_h264.mp4"
    ],
    "on_release": [
-    "dandadanevil_scene2_h264.mp4",
-    "dandadanevil_scene3_h264.mp4"
+    "dandadan_scene7_h264.mp4"
    ],
-   "hook": "Evil Eye was a lonely kid",
-   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
+   "hook": "Okarun was never ready for this",
+   "title": "Okarun was never ready for this | Dandadan | #edit",
    "tags": [
-    "dandadanevil",
+    "dandadan",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
     "okarun"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "dandadan2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadan2",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=_41-0Pj8IN8",
+   "missing_assets": [
+    "dandadan2_scene1_h264.mp4",
+    "dandadan2_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "dandadan2_scene3_h264.mp4"
+   ],
+   "hook": "Momo never lets him go",
+   "title": "Momo never lets him go | Dandadan | #edit",
+   "tags": [
+    "dandadan2",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "momo"
    ],
    "market": "US/UK"
   },
@@ -1153,7 +1279,9 @@
     "TOHO animation チャンネル and 2 more"
    ],
    "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
-   "missing_assets": [],
+   "missing_assets": [
+    "jujutsukaisencullinggame_scene1_h264.mp4"
+   ],
    "on_release": [
     "jujutsukaisencullinggame_scene2_h264.mp4"
    ],
@@ -1203,6 +1331,49 @@
    "title": "Kafka hides a monster inside | Kaiju No. 8 | #edit",
    "tags": [
     "kaiju8",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "kafka"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "kaiju8s2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-kaiju8s2",
+   "pillar": "anime",
+   "words": "KAIJU NO. 8",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "KAIJU NO. 8 fight scene official clip",
+    "KAIJU NO. 8 best scene official clip",
+    "KAIJU NO. 8 official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Crunchyroll India",
+    "TOHO animation チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=gd2pP8LgWVo",
+   "missing_assets": [
+    "kaiju8s2_scene1_h264.mp4",
+    "kaiju8s2_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "kaiju8s2_scene3_h264.mp4"
+   ],
+   "hook": "Kafka cannot control it anymore",
+   "title": "Kafka cannot control it anymore | Kaiju No. 8 | #edit",
+   "tags": [
+    "kaiju8s2",
     "anime",
     "animeedit",
     "edit",
@@ -1915,10 +2086,11 @@
     "GKIDS Films"
    ],
    "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
-   "missing_assets": [],
-   "on_release": [
+   "missing_assets": [
+    "weatheringwithyou_scene1_h264.mp4",
     "weatheringwithyou_scene2_h264.mp4"
    ],
+   "on_release": [],
    "hook": "He chose her over the sky",
    "title": "He chose her over the sky | Weathering With You | #edit",
    "tags": [
@@ -2040,11 +2212,11 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
    "missing_assets": [
-    "yourname_scene1_h264.mp4"
+    "yourname_scene1_h264.mp4",
+    "yourname_scene3_h264.mp4"
    ],
    "on_release": [
-    "yourname_scene2_h264.mp4",
-    "yourname_scene3_h264.mp4"
+    "yourname_scene2_h264.mp4"
    ],
    "hook": "He forgot her name again",
    "title": "He forgot her name again | Your Name | #edit",
