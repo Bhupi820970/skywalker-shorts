@@ -5078,6 +5078,14 @@ def main():
     print("=== 1. Letterbox detect ===")
     crop = detect_letterbox(src)
     print("  crop w:h:x:y =", crop)
+    try:
+        import scan_cache
+        SCAN_KEY = scan_cache.make_key(src, crop=crop, stabilize=bool(STABILIZE),
+                                       funcs=(detect_letterbox, make_mezzanine, stabilize, detect_scenes, score_scenes))
+    except Exception as e:
+        scan_cache, SCAN_KEY = None, None
+        print(f"  scan cache off: {type(e).__name__}: {e}")
+    SCAN_HIT = scan_cache.load(SCAN_KEY) if scan_cache else {}
     stab_existing = WORK / "mezzanine_stab.mp4"
     if os.environ.get("SKY_REUSE_MEZZ") and STABILIZE and stab_existing.exists() and stab_existing.stat().st_size > 1_000_000:
         mezz = stab_existing
@@ -5096,6 +5104,11 @@ def main():
         scenes = json.loads(scored_path.read_text())
         kept = [s for s in scenes if not s.get("skip")]
         print(f"  reused {len(scenes)} scored scenes ({len(kept)} usable)")
+    elif SCAN_HIT.get("scenes"):
+        scenes = json.loads(json.dumps(SCAN_HIT["scenes"]))
+        kept = [s for s in scenes if not s.get("skip")]
+        print(f"  scan cache hit: {len(scenes)} scored scenes ({len(kept)} usable), same source bytes + same detectors")
+        scored_path.write_text(json.dumps(scenes, indent=2))
     else:
         scenes = detect_scenes(mezz)
         print(f"  {len(scenes)} raw scenes")
@@ -5108,6 +5121,8 @@ def main():
         kept = [s for s in scenes if not s.get("skip")]
         print(f"  {len(kept)} usable scenes")
         scored_path.write_text(json.dumps(scenes, indent=2))
+        if scan_cache:
+            scan_cache.save(SCAN_KEY, scenes=json.loads(json.dumps(scenes, default=str)))
 
     print("=== 2a. No-logo guard (source edges + dense Gemini scan) ===")
     try:
@@ -5115,7 +5130,17 @@ def main():
         _mdur = ffprobe_dur(mezz)
         n_edge = logo_guard.apply_edge_guard(scenes, _mdur)
         print(f"  edge guard: {n_edge} scene(s) trimmed/skipped (head/tail s = {logo_guard.edge_guard(_mdur)})")
-        lres = logo_guard.scan_scenes(mezz, scenes, WORK)
+        _lc = SCAN_HIT.get("logo") or {}
+        _wins = sorted(f"{float(x['start']):.2f}-{float(x['end']):.2f}" for x in scenes if not x.get("skip"))
+        if _lc.get("ok") is True and _lc.get("windows") == _wins:
+            scan_cache.apply_logo_hits(scenes, _lc.get("hits") or {})
+            lres = {"ok": True, "hits": _lc.get("hits") or {}, "frames": _lc.get("frames"), "cached": True}
+            print("  logo scan: cache hit (same source bytes, same scene windows, same detector code)")
+        else:
+            lres = logo_guard.scan_scenes(mezz, scenes, WORK)
+            if scan_cache and lres.get("ok") is True:
+                scan_cache.save(SCAN_KEY, logo={"ok": True, "hits": lres.get("hits") or {},
+                                                "frames": lres.get("frames"), "windows": _wins})
         flagged = {k: v[:2] for k, v in (lres.get("hits") or {}).items()}
         print(f"  logo scan: ok={lres.get('ok')} frames={lres.get('frames')} flagged={len(flagged)} {json.dumps(flagged)[:600]}")
         (WORK / "logo_scenes.json").write_text(json.dumps(lres, indent=2, default=str))

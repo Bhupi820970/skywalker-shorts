@@ -7,7 +7,7 @@ in the queue). Ahead window is 8 hours so a skipped cron cannot miss a slot; a 7
 finished well before upload. Existing Buffer-scheduled posts keep their original slot. Done items are never
 re-rendered. Items in retry_queued are left to the auto-retry workflow unless stale.
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -113,6 +113,38 @@ def select_slot_backups(items, result_fn, pool, used, now, ahead, busy, past_h=6
             picks.append(bid)
             used.add(cand[0]["id"])
     return picks, used
+
+TWIN_MAX = 2
+
+
+def add_twins(pick, items, busy, cap):
+    """One stock twin per upcoming slot id (max TWIN_MAX per run, never over cap, never a busy id,
+    never the slot's own movie). Twins go right after their slot so both land in the same parallel pair."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    import backup_stock as bs
+    slots = [i for i in pick if i in items][:TWIN_MAX]
+    room = cap - len(pick)
+    if not slots or room <= 0:
+        return pick
+    own = set()
+    for i in slots:
+        it = items.get(i) or {}
+        own.add(re.sub(r"[^a-z0-9]+", "", str(it.get("slug") or i.split("-", 2)[-1]).lower()))
+    for b in busy:   # a movie already rendering elsewhere is never doubled (same scenes = dup_scene)
+        parsed = bs.parse_stock_id(b)
+        if parsed:
+            own.add(parsed[0])
+        elif re.match(r"^\d{8}-\d{4}-", b):
+            own.add(re.sub(r"[^a-z0-9]+", "", b.split("-", 2)[-1].lower()))
+    want = min(len(slots), room)
+    cands = bs.next_refill_ids(limit=want + len(busy), twin=True, exclude_slugs=own)
+    twins = [t for t in cands if t not in busy and t not in pick][:want]
+    out = list(pick)
+    for slot_id, tw in zip(slots, twins):
+        out.insert(out.index(slot_id) + 1, tw)
+        print(f"twin render: {slot_id} + {tw}", file=sys.stderr)
+    return out
+
 
 def main():
     if os.environ.get("PLAN_NOW"):
@@ -241,6 +273,13 @@ def main():
         backups, used = select_slot_backups(items, result, pool, used, now, ahead, busy)
         for bid in backups:
             pick.insert(0, bid)
+
+    # --- twin renders (BiBi Dec 6): each upcoming slot render runs next to a stock render of another movie.
+    if not force_ids and os.environ.get("SKY_TWIN_RENDERS", "1") != "0":
+        try:
+            pick = add_twins(pick, items, busy, cap)
+        except Exception as e:
+            print(f"twin renders skipped: {e}", file=sys.stderr)
 
     pick = pick[:cap]
     print(f"now={now.isoformat()} ahead={ahead}h cap={cap} picked={pick}", file=sys.stderr)

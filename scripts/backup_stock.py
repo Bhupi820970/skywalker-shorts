@@ -1106,7 +1106,8 @@ def cooling_slugs(man: dict, now: datetime | None = None) -> set[str]:
 
 
 def next_refill_ids(root: Path | None = None, limit: int | None = None,
-                    now: datetime | None = None) -> list[str]:
+                    now: datetime | None = None, *, twin: bool = False,
+                    exclude_slugs: set[str] | None = None) -> list[str]:
     """New stock-* ids to render this run, or [] if stock is healthy."""
     root = root or _repo()
     now = now or now_ist()
@@ -1118,6 +1119,10 @@ def next_refill_ids(root: Path | None = None, limit: int | None = None,
     # Refill only once ready < refill_at (8), then keep going (capped per run, few in
     # flight) until the target (30) is ready again.
     need = refill_need(man)
+    if twin:
+        # BiBi Dec 6: every slot render gets a twin render of a different movie. Both pass -> slot posts its
+        # own, the twin stays in backup. Slot fails -> the guardian puts the twin (new code, QC passed) in.
+        need = cap
     if need <= 0 or cap <= 0:
         return []
     pool = [b for b in load_pool(root) if has_preuploaded(b)]
@@ -1143,7 +1148,7 @@ def next_refill_ids(root: Path | None = None, limit: int | None = None,
         slug, n = parsed
         max_n[slug] = max(max_n.get(slug, 0), n)
         existing_ids.add(r["id"])
-    blocked = blocked_slugs(root, man) | cooling_slugs(man, now)
+    blocked = blocked_slugs(root, man) | cooling_slugs(man, now) | set(exclude_slugs or ())
     picks = []
     # Rotate topics with the fewest in-stock copies first for variety.
     # Skip retired / repeatedly-broken slugs so they stop burning render slots.
