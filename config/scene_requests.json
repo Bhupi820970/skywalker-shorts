@@ -1,47 +1,156 @@
 {
- "generated_at": "2026-12-06 12:00 IST",
+ "generated_at": "2026-12-06 14:16 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 340,
+ "release_scene_clips": 342,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "aotfinal",
-   "slot": "2026-12-06T09:00:00+05:30",
+   "slug": "baahubali2",
+   "slot": "2026-12-06T13:30:00+05:30",
    "for": "slot",
-   "item_id": "20261206-0900-nightcrawler",
-   "pillar": "anime",
-   "words": "ATTACK ON TITAN",
+   "item_id": "20261206-1330-thedarkknight",
+   "pillar": "south",
+   "words": "BAAHUBALI 2 THE CONCLUSION",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "ATTACK ON TITAN fight scene official clip",
-    "ATTACK ON TITAN best scene official clip",
-    "ATTACK ON TITAN official clip"
+    "BAAHUBALI 2 THE CONCLUSION fight scene official clip",
+    "BAAHUBALI 2 THE CONCLUSION best scene official clip",
+    "BAAHUBALI 2 THE CONCLUSION official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=7z1bv8CtQxs",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Why Baahubali was loved by the entire kingdom",
+   "title": "Why Baahubali was loved by the entire kingdom | Baahubali coronation scene | #edit",
+   "tags": [
+    "baahubali",
+    "prabhas",
+    "southcinema",
+    "telugucinema",
+    "massedit",
+    "baahubali2",
+    "tollywood"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "taarezameenpar",
+   "slot": "2026-12-07T09:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261207-0900-dune2",
+   "pillar": "bollywood",
+   "words": "TAARE ZAMEEN PAR",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "TAARE ZAMEEN PAR fight scene official clip",
+    "TAARE ZAMEEN PAR best scene official clip",
+    "TAARE ZAMEEN PAR official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=1oiRkOT4Z_4",
+   "missing_assets": [],
+   "on_release": [
+    "taarezameenpar_scene3_h264.mp4"
+   ],
+   "hook": "Why he felt so alone",
+   "title": "Why he felt so alone 💀 | The painting scene | #edit",
+   "tags": [
+    "taarezameenpar",
+    "ishaan",
+    "bollywood",
+    "edit",
+    "phonk",
+    "emotional",
+    "aura"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "spyxfamilycodewhite",
+   "slot": "2026-12-07T16:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261207-1600-demonslayer",
+   "pillar": "anime",
+   "words": "SPY X FAMILY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPY X FAMILY fight scene official clip",
+    "SPY X FAMILY best scene official clip",
+    "SPY X FAMILY official clip"
    ],
    "official_channels": [
     "Crunchyroll",
-    "Crunchyroll Dubs",
-    "The Official Dubbers"
+    "Netflix Anime",
+    "Sony Pictures Entertainment",
+    "Sony Pictures Releasing Australia"
    ],
-   "source_url": "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "source_url": "https://www.youtube.com/watch?v=TLpqTS1iKSM",
    "missing_assets": [],
-   "on_release": [
-    "aotfinal_scene1_h264.mp4"
-   ],
-   "hook": "Mikasa never stopped protecting him",
-   "title": "Mikasa never stopped protecting him | Attack on Titan | #edit",
+   "on_release": [],
+   "hook": "Loid almost blew his cover",
+   "title": "Loid almost blew his cover | Spy x Family Code White | #edit",
    "tags": [
-    "aotfinal",
+    "spyxfamilycodewhite",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "eren"
+    "anya"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "suzume",
+   "slot": "2026-12-07T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261207-2230-strangerthings",
+   "pillar": "romance",
+   "words": "SUZUME",
+   "scene_types": [
+    "romantic",
+    "emotional",
+    "confession"
+   ],
+   "search_queries": [
+    "SUZUME romantic scene",
+    "SUZUME emotional scene",
+    "SUZUME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "missing_assets": [],
+   "on_release": [
+    "suzume_scene2_h264.mp4"
+   ],
+   "hook": "She keeps closing doors alone",
+   "title": "She keeps closing doors alone | Suzume | #edit",
+   "tags": [
+    "suzume",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "suzume"
    ],
    "market": "US/UK"
   },
@@ -76,6 +185,42 @@
     "anime",
     "animeedit",
     "kurosaki"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "ghidorah",
+   "slot": "2026-12-08T13:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261208-1330-ghidorah",
+   "pillar": "hollywood",
+   "words": "KING GHIDORAH",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "KING GHIDORAH fight scene official clip",
+    "KING GHIDORAH best scene official clip",
+    "KING GHIDORAH official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=pYOeTo9Vyp0",
+   "missing_assets": [],
+   "on_release": [
+    "ghidorah_scene3_h264.mp4"
+   ],
+   "hook": "When all three heads woke up",
+   "title": "When all three heads woke up | King of the Monsters | #edit",
+   "tags": [
+    "ghidorah",
+    "godzilla",
+    "kingofthemonsters",
+    "hollywood",
+    "edit",
+    "shorts",
+    "aura"
    ],
    "market": "US/UK"
   },
