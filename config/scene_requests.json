@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-07 09:06 IST",
+ "generated_at": "2026-12-07 14:22 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 320,
+ "release_scene_clips": 328,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -189,6 +189,44 @@
    "market": "US/UK"
   },
   {
+   "slug": "dragonballdaima",
+   "slot": "2026-12-09T11:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261209-1130-dragonballdaima",
+   "pillar": "anime",
+   "words": "DRAGON BALL DAIMA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DRAGON BALL DAIMA fight scene official clip",
+    "DRAGON BALL DAIMA best scene official clip",
+    "DRAGON BALL DAIMA official clip"
+   ],
+   "official_channels": [
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=j5dwAVn4eJM",
+   "missing_assets": [],
+   "on_release": [
+    "dragonballdaima_scene2_h264.mp4"
+   ],
+   "hook": "Goku got small, not weak",
+   "title": "Goku got small, not weak | Dragon Ball Daima | #edit",
+   "tags": [
+    "dragonballdaima",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "goku"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "aotfinal",
    "slot": "9999",
    "for": "backup_pool",
@@ -268,49 +306,6 @@
     "trending",
     "maomao",
     "jinshi"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "bleachtybw",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-bleachtybw",
-   "pillar": "anime",
-   "words": "BLEACH",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "BLEACH fight scene official clip",
-    "BLEACH best scene official clip",
-    "BLEACH official clip"
-   ],
-   "official_channels": [
-    "vizmedia",
-    "『BLEACH』アニメ公式チャンネル",
-    "『BLEACH』アニメ公式チャンネル and 2 more",
-    "アニプレックス チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
-   "missing_assets": [
-    "bleachtybw_scene1_h264.mp4"
-   ],
-   "on_release": [
-    "bleachtybw_scene3_h264.mp4"
-   ],
-   "hook": "Ichigo was born for this war",
-   "title": "Ichigo was born for this war | Bleach | #edit",
-   "tags": [
-    "bleachtybw",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -556,44 +551,6 @@
     "shorts",
     "trending",
     "gohan"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "dragonballdaima",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-dragonballdaima",
-   "pillar": "anime",
-   "words": "DRAGON BALL DAIMA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DRAGON BALL DAIMA fight scene official clip",
-    "DRAGON BALL DAIMA best scene official clip",
-    "DRAGON BALL DAIMA official clip"
-   ],
-   "official_channels": [
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=j5dwAVn4eJM",
-   "missing_assets": [],
-   "on_release": [
-    "dragonballdaima_scene2_h264.mp4"
-   ],
-   "hook": "Goku got small, not weak",
-   "title": "Goku got small, not weak | Dragon Ball Daima | #edit",
-   "tags": [
-    "dragonballdaima",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "goku"
    ],
    "market": "US/UK"
   },
@@ -1010,9 +967,7 @@
     "TOHO animation チャンネル and 2 more"
    ],
    "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
-   "missing_assets": [
-    "jujutsukaisencullinggame_scene1_h264.mp4"
-   ],
+   "missing_assets": [],
    "on_release": [
     "jujutsukaisencullinggame_scene2_h264.mp4"
    ],
@@ -1062,49 +1017,6 @@
    "title": "Kafka hides a monster inside | Kaiju No. 8 | #edit",
    "tags": [
     "kaiju8",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "kafka"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "kaiju8s2",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-kaiju8s2",
-   "pillar": "anime",
-   "words": "KAIJU NO. 8",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "KAIJU NO. 8 fight scene official clip",
-    "KAIJU NO. 8 best scene official clip",
-    "KAIJU NO. 8 official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll India",
-    "TOHO animation チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=gd2pP8LgWVo",
-   "missing_assets": [
-    "kaiju8s2_scene1_h264.mp4",
-    "kaiju8s2_scene2_h264.mp4"
-   ],
-   "on_release": [
-    "kaiju8s2_scene3_h264.mp4"
-   ],
-   "hook": "Kafka cannot control it anymore",
-   "title": "Kafka cannot control it anymore | Kaiju No. 8 | #edit",
-   "tags": [
-    "kaiju8s2",
     "anime",
     "animeedit",
     "edit",
@@ -1858,11 +1770,10 @@
     "GKIDS Films"
    ],
    "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
-   "missing_assets": [
-    "weatheringwithyou_scene1_h264.mp4",
+   "missing_assets": [],
+   "on_release": [
     "weatheringwithyou_scene2_h264.mp4"
    ],
-   "on_release": [],
    "hook": "He chose her over the sky",
    "title": "He chose her over the sky | Weathering With You | #edit",
    "tags": [
@@ -1955,52 +1866,6 @@
     "shorts",
     "trending",
     "coco"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "yourname",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-yourname",
-   "pillar": "anime",
-   "words": "YOUR NAME",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "YOUR NAME fight scene official clip",
-    "YOUR NAME best scene official clip",
-    "YOUR NAME official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll India",
-    "GKIDS Films",
-    "TOHO animation",
-    "TOHO",
-    "CoMix Wave Films"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
-   "missing_assets": [
-    "yourname_scene1_h264.mp4",
-    "yourname_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "yourname_scene2_h264.mp4",
-    "yourname_scene4_h264.mp4"
-   ],
-   "hook": "He forgot her name again",
-   "title": "He forgot her name again | Your Name | #edit",
-   "tags": [
-    "yourname",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "taki"
    ],
    "market": "US/UK"
   }
