@@ -1,0 +1,642 @@
+{
+  "id": "20261207-1600-demonslayer",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok (title auto-swap to DUNE PART TWO)",
+  "at": "2026-12-07 09:54 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47738483328",
+  "slot": "2026-12-07T16:00:00+05:30",
+  "title": "Stilgar did not expect Paul to move this fast #dune #paulatreides #timotheechalamet",
+  "hook": "Mercy Was Never Offered",
+  "description": "Mercy Was Never Offered. Stilgar realizes Paul Atreides is not toying with his opponent but finishing the Fremen duel with lethal efficiency. From the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#dune #paulatreides #timotheechalamet #shorts #edit",
+  "tags": [
+    "dune",
+    "paulatreides",
+    "timotheechalamet",
+    "duneparttwo",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "Paul Atreides became something else",
+    "title": "Paul Atreides became something else | the desert answers | #edit",
+    "description": "Paul Atreides became something else. The desert answers from the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dune",
+    "tags": [
+      "dune",
+      "duneparttwo",
+      "timotheechalamet",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Character-specific scene hook",
+  "title_candidates": [
+    {
+      "title": "Stilgar did not expect Paul to move this fast",
+      "click_score": 94.0
+    },
+    {
+      "title": "The moment Stilgar realized Paul was not playing",
+      "click_score": 91.0
+    },
+    {
+      "title": "Nobody expected Paul to end the combat this quickly",
+      "click_score": 88.0
+    },
+    {
+      "title": "Why Stilgar could not believe Paul's combat speed",
+      "click_score": 85.0
+    },
+    {
+      "title": "Paul proved he belonged in the desert in seconds",
+      "click_score": 82.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 8.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 7.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 6.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 14.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 7.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 5.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 6.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 18.2,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 4.5,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 8.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 19.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 84.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key5",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 4.0,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 17.6,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 12.8,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 7.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 8.6,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "DUNE PART TWO",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "demonslayer",
+      "from_words": "DEMON SLAYER",
+      "to": "spyxfamilycodewhite",
+      "to_words": "SPY X FAMILY",
+      "reason": "queue_repair: demonslayer had 1 fresh clips"
+    },
+    {
+      "from": "spyxfamilycodewhite",
+      "from_words": "SPY X FAMILY",
+      "to": "drstone",
+      "to_words": "DR. STONE",
+      "reason": "queue_repair: spyxfamilycodewhite had 1 fresh clips"
+    },
+    {
+      "from": "drstone",
+      "from_words": "DR. STONE",
+      "to": "dune2",
+      "to_words": "DUNE PART TWO",
+      "reason": "gemini QC reject: Text captions contain incorrect filler text referencing Dr. Stone ('SENKU REBUILT THE WORLD WITH') over a Marvel Doctor Strange clip; Not post-worthy due to broken/irrelevant caption text"
+    }
+  ],
+  "swapped_from": "drstone",
+  "swapped_to": "dune2",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC reject: Text captions contain incorrect filler text referencing Dr. Stone ('SENKU REBUILT THE WORLD WITH') over a Marvel Doctor Strange clip; Not post-worthy due to broken/irrelevant caption text",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene2_h264.mp4",
+      "music": "pr_montagemalurasuperslowed.mp3",
+      "qc_status": "fail"
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
+      "music": "pr_montagemalurasuperslowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261207-1600-demonslayer",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261207-1600-demonslayer/render-20261207-1600-demonslayer.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 16.572,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
+  "music": "pr_montagemalurasuperslowed.mp3",
+  "music_credit": "Song: Release - Topic - MONTAGEM ALURA (Super Slowed)\nOfficial link: https://www.youtube.com/watch?v=66-AfCf6rIY",
+  "description_final": "Mercy Was Never Offered. Stilgar realizes Paul Atreides is not toying with his opponent but finishing the Fremen duel with lethal efficiency. From the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#dune #paulatreides #timotheechalamet #shorts #edit\n\nMusic:\nSong: Release - Topic - MONTAGEM ALURA (Super Slowed)\nOfficial link: https://www.youtube.com/watch?v=66-AfCf6rIY",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261207-1600-demonslayer/render-20261207-1600-demonslayer-cover.jpg",
+  "caption_pattern": "P01",
+  "typo_style": "P01",
+  "caption_style": "P01",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.732682,
+      "audio": true
+    },
+    "lufs": -13.2,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -15.0,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 51
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 450,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 16.572,
+    "energy": true,
+    "dialogue_captions": {
+      "count": 4,
+      "style": "P01",
+      "renderer": "remotion"
+    },
+    "typo_style": "P01",
+    "story_captions": {
+      "pattern": "P01",
+      "name": "Heavy outline",
+      "count": 4
+    },
+    "story_caption_boxes": [
+      {
+        "t0": 1.463,
+        "t1": 2.624,
+        "box": [
+          559,
+          777,
+          265,
+          183
+        ],
+        "zone": "right",
+        "text": "MERCY WAS NEVER",
+        "faces": [
+          [
+            877,
+            857,
+            20,
+            25
+          ],
+          [
+            199,
+            932,
+            23,
+            29
+          ],
+          [
+            739,
+            956,
+            27,
+            33
+          ],
+          [
+            333,
+            935,
+            23,
+            30
+          ],
+          [
+            502,
+            827,
+            41,
+            55
+          ]
+        ],
+        "style": "P01"
+      },
+      {
+        "t0": 3.228,
+        "t1": 4.342,
+        "box": [
+          189,
+          985,
+          475,
+          120
+        ],
+        "zone": "left",
+        "text": "OFFERED",
+        "faces": [
+          [
+            867,
+            770,
+            52,
+            68
+          ],
+          [
+            708,
+            955,
+            109,
+            139
+          ],
+          [
+            270,
+            886,
+            69,
+            78
+          ]
+        ],
+        "style": "P01"
+      },
+      {
+        "t0": 4.946,
+        "t1": 6.13,
+        "box": [
+          617,
+          798,
+          420,
+          237
+        ],
+        "zone": "right",
+        "text": "PAUL ATREIDES BECAME",
+        "faces": [
+          [
+            416,
+            814,
+            146,
+            205
+          ]
+        ],
+        "style": "P01"
+      },
+      {
+        "t0": 6.687,
+        "t1": 7.872,
+        "box": [
+          67,
+          777,
+          469,
+          189
+        ],
+        "zone": "left",
+        "text": "SOMETHING ELSE",
+        "faces": [],
+        "style": "P01"
+      }
+    ],
+    "caption_y": 1212,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 40,
+      "src_start": 88.588,
+      "dur": 1.5,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 26,
+      "src_start": 64.273,
+      "dur": 1.712,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 31,
+      "src_start": 76.159,
+      "dur": 1.837,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 4,
+      "src_start": 21.73,
+      "dur": 1.753,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 60,
+      "src_start": 149.066,
+      "dur": 2.509,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 57,
+      "src_start": 131.548,
+      "dur": 2.345
+    },
+    {
+      "id": 50,
+      "src_start": 111.32,
+      "dur": 1.742,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 11,
+      "src_start": 33.242,
+      "dur": 1.712
+    },
+    {
+      "id": 35,
+      "src_start": 82.291,
+      "dur": 1.462
+    },
+    {
+      "id": 55,
+      "src_start": 123.832,
+      "dur": 3.235,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 62,
+      "src_start": 158.241,
+      "dur": 1.5
+    },
+    {
+      "id": 3,
+      "src_start": 15.098,
+      "dur": 1.5
+    },
+    {
+      "id": 51,
+      "src_start": 116.366,
+      "dur": 0.919,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 47,
+      "src_start": 107.024,
+      "dur": 0.752,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short",
+      "at": "2026-12-07 08:45 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene2_h264.mp4",
+      "error": "gemini QC reject: Text captions contain incorrect filler text referencing Dr. Stone ('SENKU REBUILT THE WORLD WITH') over a Marvel Doctor Strange clip; Not post-worthy due to broken/irrelevant caption text",
+      "at": "2026-12-07 09:20 IST"
+    }
+  ]
+}
