@@ -1,0 +1,767 @@
+{
+  "id": "20261207-2030-arcane",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to STRANGER THINGS) (assigned from stock-arcane-07)",
+  "at": "2026-12-07 19:47 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47642031544",
+  "slot": "2026-12-07T20:30:00+05:30",
+  "title": "The moment Steve and Robin set Vecna on fire #strangerthings #steveharrington #vecna",
+  "hook": "Monsters Still Burn",
+  "description": "Monsters Still Burn. Steve, Robin, and Hopper unleash a brutal counterattack using Molotovs and flamethrowers to burn Vecna to the ground. From the official Stranger Things trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#strangerthings #steveharrington #vecna #shorts #edit",
+  "tags": [
+    "strangerthings",
+    "steveharrington",
+    "vecna",
+    "anime",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Why Vecna wanted Max",
+    "title": "Why Vecna wanted Max | Stranger Things | #edit",
+    "description": "Why Vecna wanted Max. From official Stranger Things clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #strangerthings #anime #edit",
+    "tags": [
+      "strangerthings",
+      "anime",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage statement hook",
+  "title_candidates": [
+    {
+      "title": "The moment Steve and Robin set Vecna on fire",
+      "click_score": 92.0
+    },
+    {
+      "title": "Vecna did not expect them to fight back like this",
+      "click_score": 89.0
+    },
+    {
+      "title": "Nobody expected Hawkins crew to bring this much heat",
+      "click_score": 87.0
+    },
+    {
+      "title": "Steve Harrington did not hesitate for a single second",
+      "click_score": 85.0
+    },
+    {
+      "title": "The assault on Vecna was purely ruthless",
+      "click_score": 81.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 32.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 45.0,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 37.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 27.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "s": 46.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 7.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 16.0,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 9.1,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 139.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 13.1,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-arcane",
+  "stock": true,
+  "stock_topic": "backup-arcane",
+  "spare": true,
+  "words": "STRANGER THINGS",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "arcane",
+      "from_words": "ARCANE",
+      "to": "furyroad",
+      "to_words": "MAD MAX FURY ROAD SANDSTORM CHASE",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane_scene6_h264.mp4, arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "furyroad",
+      "from_words": "MAD MAX FURY ROAD SANDSTORM CHASE",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, furyroad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "wednesday",
+      "from_words": "WEDNESDAY",
+      "to": "interstellarcooper",
+      "to_words": "INTERSTELLAR",
+      "reason": "source rejected: burned-in subtitles on 82% of sampled frames"
+    },
+    {
+      "from": "interstellarcooper",
+      "from_words": "INTERSTELLAR",
+      "to": "infinitywar",
+      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "infinitywar",
+      "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+      "to": "twisters",
+      "to_words": "TWISTERS",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "twisters",
+      "from_words": "TWISTERS",
+      "to": "vinlandsaga2",
+      "to_words": "VINLAND SAGA",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, twisters_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "vinlandsaga2",
+      "from_words": "VINLAND SAGA",
+      "to": "cyberpunkedgerunners",
+      "to_words": "EDGERUNNERS",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, vinlandsaga2_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "cyberpunkedgerunners",
+      "from_words": "EDGERUNNERS",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "thematrixneo",
+      "to_words": "THE MATRIX",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thematrixneo",
+      "from_words": "THE MATRIX",
+      "to": "topgunmaverick",
+      "to_words": "TOP GUN MAVERICK",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "topgunmaverick",
+      "from_words": "TOP GUN MAVERICK",
+      "to": "fightclub",
+      "to_words": "FIGHT CLUB",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "fightclub",
+      "from_words": "FIGHT CLUB",
+      "to": "minecraftmovie",
+      "to_words": "MINECRAFT",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "minecraftmovie",
+      "from_words": "MINECRAFT",
+      "to": "dandadan",
+      "to_words": "DAN DA DAN",
+      "reason": "download failed: quarantined 6 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, minecraftmovie_scene2_h264.mp4, minecraftmovie_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "dandadan",
+      "from_words": "DAN DA DAN",
+      "to": "kaiju8s2",
+      "to_words": "KAIJU NO. 8",
+      "reason": "download failed: quarantined 12 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, dandadanevil_scene4_h264.mp4, dandadanevil_scene5_h264.mp4, dandadanevil_scene6_h264.mp4, dandadanevil_scene7_h264.mp4, dandadanevil_scene8_h264.mp4, dandadanevil_scene9_h264.mp4, dandadan_scene4_h264. | no unused offici"
+    },
+    {
+      "from": "kaiju8s2",
+      "from_words": "KAIJU NO. 8",
+      "to": "madmaxfuryroad",
+      "to_words": "MAD MAX FURY ROAD",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "madmaxfuryroad",
+      "from_words": "MAD MAX FURY ROAD",
+      "to": "spiritedaway",
+      "to_words": "SPIRITED AWAY",
+      "reason": "download failed: quarantined 6 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, madmaxfuryroad_scene1_h264.mp4, madmaxfuryroad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "spiritedaway",
+      "from_words": "SPIRITED AWAY",
+      "to": "titanic",
+      "to_words": "TITANIC",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, spiritedaway_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "titanic",
+      "from_words": "TITANIC",
+      "to": "kgf",
+      "to_words": "KGF CHAPTER 2",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, titanic_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "kgf",
+      "from_words": "KGF CHAPTER 2",
+      "to": "yourname",
+      "to_words": "YOUR NAME",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4"
+    },
+    {
+      "from": "yourname",
+      "from_words": "YOUR NAME",
+      "to": "violetevergarden",
+      "to_words": "VIOLET EVERGARDEN",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, yourname_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "violetevergarden",
+      "from_words": "VIOLET EVERGARDEN",
+      "to": "godofwar",
+      "to_words": "GOD OF WAR RAGNAROK",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, violetevergarden_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "godofwar",
+      "from_words": "GOD OF WAR RAGNAROK",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, godofwar_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "mononoke",
+      "from_words": "MONONOKE",
+      "to": "spiderverse",
+      "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short"
+    },
+    {
+      "from": "spiderverse",
+      "from_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "to": "gta5",
+      "to_words": "GTA V",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "gta5",
+      "from_words": "GTA V",
+      "to": "jjk",
+      "to_words": "JUJUTSU KAISEN",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "jjk",
+      "from_words": "JUJUTSU KAISEN",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4"
+    }
+  ],
+  "swapped_from": "jjk",
+  "swapped_to": "strangerthings",
+  "auto_retries": 1,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane_scene6_h264.mp4, arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, furyroad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source rejected: burned-in subtitles on 82% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wednesday_scene2_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, twisters_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, vinlandsaga2_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, undeadunluck_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 6 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, minecraftmovie_scene2_h264.mp4, minecraftmovie_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 12 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, dandadanevil_scene4_h264.mp4, dandadanevil_scene5_h264.mp4, dandadanevil_scene6_h264.mp4, dandadanevil_scene7_h264.mp4, dandadanevil_scene8_h264.mp4, dandadanevil_scene9_h264.mp4, dandadan_scene4_h264. | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 6 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, madmaxfuryroad_scene1_h264.mp4, madmaxfuryroad_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, spiritedaway_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, titanic_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, yourname_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, violetevergarden_scene4_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 5 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4, godofwar_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mononoke_scene2_h264.mp4",
+      "music": "pr_funktakaslowed.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: arcane2_scene4_h264.mp4, arcane2_scene5_h264.mp4, arcane2_scene6_h264.mp4, arcane_scene6_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+      "music": "pr_funktakaslowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-arcane-07.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 15.348,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+  "music": "pr_funktakaslowed.mp3",
+  "music_credit": "Song: ICEDMANE - FUNK TAKA (SLOWED)\nOfficial link: https://www.youtube.com/watch?v=Ac_1ZTZGTRo",
+  "description_final": "Monsters Still Burn. Steve, Robin, and Hopper unleash a brutal counterattack using Molotovs and flamethrowers to burn Vecna to the ground. From the official Stranger Things trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#strangerthings #steveharrington #vecna #shorts #edit\n\nMusic:\nSong: ICEDMANE - FUNK TAKA (SLOWED)\nOfficial link: https://www.youtube.com/watch?v=Ac_1ZTZGTRo",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-arcane-07-cover.jpg",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 25.698698,
+      "audio": true
+    },
+    "lufs": -13.0,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -15.6,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 53
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 690,
+    "bar_h": 0,
+    "plate_y": 690,
+    "video_y": 690,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 540,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 15.348,
+    "energy": true,
+    "caption_y": 1258,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 51,
+      "src_start": 135.385,
+      "dur": 1.5,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 44,
+      "src_start": 121.079,
+      "dur": 2.254,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 58,
+      "src_start": 154.196,
+      "dur": 2.26,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 20,
+      "src_start": 43.544,
+      "dur": 1.997,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 54,
+      "src_start": 145.896,
+      "dur": 2.629,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 13,
+      "src_start": 30.53,
+      "dur": 2.712,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 29,
+      "src_start": 82.291,
+      "dur": 1.997,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 23,
+      "src_start": 61.853,
+      "dur": 2.88,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 60,
+      "src_start": 158.533,
+      "dur": 1.787,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 32,
+      "src_start": 95.429,
+      "dur": 1.5,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 2,
+      "src_start": 16.22,
+      "dur": 1.67,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 35,
+      "src_start": 102.811,
+      "dur": 1.314,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mononoke_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short",
+      "at": "2026-12-06 16:51 IST"
+    }
+  ],
+  "stock_id": "stock-arcane-07",
+  "assigned_from_stock": true
+}
