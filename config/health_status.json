@@ -1,28 +1,26 @@
 {
-  "at": "2026-12-07 19:47 IST",
-  "slots_checked": 9,
+  "at": "2026-12-08 04:15 IST",
+  "slots_checked": 8,
   "ready": [],
   "short": [
-    "2026-12-07T18:30:00+05:30",
-    "2026-12-07T20:30:00+05:30",
-    "2026-12-07T22:30:00+05:30",
     "2026-12-08T06:30:00+05:30",
     "2026-12-08T09:00:00+05:30",
     "2026-12-08T11:30:00+05:30",
     "2026-12-08T13:30:00+05:30",
     "2026-12-08T16:00:00+05:30",
-    "2026-12-08T18:30:00+05:30"
+    "2026-12-08T18:30:00+05:30",
+    "2026-12-08T20:30:00+05:30",
+    "2026-12-08T22:30:00+05:30"
   ],
   "need_render": [
-    "20261207-1830-minecraftmovie",
-    "20261207-2030-weatheringwithyou",
-    "20261207-2230-strangerthings",
     "20261208-0630-twisters",
     "20261208-0900-arcane",
     "20261208-1130-bleachthbw",
     "20261208-1330-ghidorah",
     "20261208-1600-gta5",
-    "20261208-1830-vinlandsaga"
+    "20261208-1830-vinlandsaga",
+    "20261208-2030-darkknight",
+    "20261208-2230-infinitywar"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -163,6 +161,7 @@
     "stock-missionimpossible-02",
     "20261202-1600-jjk",
     "stock-cyberpunkedgerunners-06",
+    "20261207-2030-arcane",
     "stock-jjk-14",
     "20261123-0900-weatheringwithyou",
     "20261128-1130-thebatman",
@@ -200,9 +199,9 @@
     "stock-twisters-06"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 2,
+  "stock_ready": 1,
   "stock_pending": 0,
-  "stock_used": 62,
+  "stock_used": 63,
   "stock_target": 30,
   "stock_need_refill": true,
   "stock_refilling": true,
@@ -212,7 +211,7 @@
   "stock_assigned": [],
   "ok": false,
   "issues": [
-    "backup stock 2 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "9 slot(s) in the next 24h without a finished video"
+    "backup stock 1 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
