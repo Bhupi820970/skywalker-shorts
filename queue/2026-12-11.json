@@ -64,6 +64,61 @@
   "fallback_asset": "jujutsukaisencullinggame_scene2_h264.mp4"
  },
  {
+  "id": "20261211-1130-infinitywar",
+  "slot": "2026-12-11T11:30:00+05:30",
+  "pillar": "hollywood",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "infinitywar_scene1_h264.mp4",
+   "infinitywar_scene3_h264.mp4",
+   "infinitywar_scene4_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "infinitywar_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Why Thor's entrance changed the entire war",
+  "words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+  "title": "Why Thor's entrance changed the entire war | AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA | #edit",
+  "description": "Why Thor's entrance changed the entire war. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "infinitywar",
+   "thor",
+   "avengers",
+   "marvel",
+   "mcu",
+   "thoredit",
+   "movieedit",
+   "part2",
+   "edit"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261205-1600-infinitywar",
+  "series_slug": "infinitywar",
+  "avoid_sources": [
+   "infinitywar_scene2_h264.mp4"
+  ]
+ },
+ {
   "id": "20261211-1330-deathnote",
   "slot": "2026-12-11T13:30:00+05:30",
   "pillar": "anime",
@@ -98,6 +153,59 @@
   "fallback_asset": "deathnote_scene1_h264.mp4"
  },
  {
+  "id": "20261211-1600-infinitywar",
+  "slot": "2026-12-11T16:00:00+05:30",
+  "pillar": "hollywood",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4"
+  ],
+  "scene_assets": [
+   "infinitywar_scene3_h264.mp4",
+   "infinitywar_scene4_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "infinitywar_scene3_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "This is the part they left out",
+  "words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+  "title": "This is the part they left out | AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA | #edit",
+  "description": "This is the part they left out. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "infinitywar",
+   "thor",
+   "avengers",
+   "marvel",
+   "mcu",
+   "thoredit",
+   "movieedit",
+   "part3",
+   "edit"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 3,
+  "series_parent": "20261205-1600-infinitywar",
+  "series_slug": "infinitywar",
+  "avoid_sources": [
+   "infinitywar_scene1_h264.mp4",
+   "infinitywar_scene2_h264.mp4"
+  ]
+ },
+ {
   "id": "20261211-1830-furyroad",
   "slot": "2026-12-11T18:30:00+05:30",
   "pillar": "hollywood",
@@ -128,6 +236,60 @@
   ],
   "fallback_release": "sources",
   "fallback_asset": "furyroad_scene2_h264.mp4"
+ },
+ {
+  "id": "20261211-2030-godofwar",
+  "slot": "2026-12-11T20:30:00+05:30",
+  "pillar": "hollywood",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "godofwar_scene1_h264.mp4",
+   "godofwar_scene2_h264.mp4",
+   "godofwar_scene3_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "godofwar_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Why Kratos finally forgave his past",
+  "words": "GOD OF WAR RAGNAROK",
+  "title": "Why Kratos finally forgave his past | GOD OF WAR RAGNAROK | #edit",
+  "description": "Why Kratos finally forgave his past. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "godofwar",
+   "kratos",
+   "atreus",
+   "godofwarragnarok",
+   "playstation",
+   "gameedit",
+   "part2",
+   "edit"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261205-2230-godofwar",
+  "series_slug": "godofwar",
+  "avoid_sources": [
+   "godofwar_scene4_h264.mp4"
+  ]
  },
  {
   "id": "20261211-2230-interstellarcooper",
