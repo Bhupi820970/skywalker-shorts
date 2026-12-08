@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 22:23 IST",
+ "generated_at": "2026-12-08 23:27 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 340,
@@ -163,38 +163,35 @@
    "market": "US/UK"
   },
   {
-   "slug": "blackcloverasta",
-   "slot": "2026-12-09T20:30:00+05:30",
+   "slug": "zootopia",
+   "slot": "2026-12-10T06:30:00+05:30",
    "for": "slot",
-   "item_id": "20261209-2030-blackcloverasta",
+   "item_id": "20261210-0630-zootopia",
    "pillar": "anime",
-   "words": "BLACK CLOVER",
+   "words": "ZOOTOPIA",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "BLACK CLOVER fight scene official clip",
-    "BLACK CLOVER best scene official clip",
-    "BLACK CLOVER official clip"
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
    ],
    "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=zhsAd5ORk1Y",
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
    "missing_assets": [],
    "on_release": [
-    "blackcloverasta_scene2_h264.mp4"
+    "zootopia_scene3_h264.mp4"
    ],
-   "hook": "Why Asta keeps breaking his limits",
-   "title": "Why Asta keeps breaking his limits 💀 | Asta vs Ladros | #edit",
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
    "tags": [
-    "blackclover",
-    "asta",
-    "animeedit",
-    "shonen",
+    "zootopia",
     "anime",
-    "animetiktok",
-    "blackbulls"
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   },
@@ -278,6 +275,49 @@
     "trending",
     "maomao",
     "jinshi"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "arcane2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-arcane2",
+   "pillar": "anime",
+   "words": "ARCANE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ARCANE fight scene official clip",
+    "ARCANE best scene official clip",
+    "ARCANE official clip"
+   ],
+   "official_channels": [
+    "Netflix",
+    "Still Watching Netflix"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
+   "missing_assets": [
+    "arcane2_scene1_h264.mp4",
+    "arcane2_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "arcane2_scene3_h264.mp4",
+    "arcane2_scene6_h264.mp4"
+   ],
+   "hook": "Jinx never wanted this war",
+   "title": "Jinx never wanted this war | Arcane | #edit",
+   "tags": [
+    "arcane2",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "jinx"
    ],
    "market": "US/UK"
   },
@@ -703,8 +743,7 @@
     "godofwar_scene4_h264.mp4"
    ],
    "on_release": [
-    "godofwar_scene1_h264.mp4",
-    "godofwar_scene2_h264.mp4"
+    "godofwar_scene1_h264.mp4"
    ],
    "hook": "Why Kratos finally forgave his past",
    "title": "Why Kratos finally forgave his past | God Of War Ragnarok | #edit",
@@ -1526,9 +1565,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
    "missing_assets": [],
-   "on_release": [
-    "weatheringwithyou_scene2_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "He chose her over the sky",
    "title": "He chose her over the sky | Weathering With You | #edit",
    "tags": [
