@@ -1,9 +1,14 @@
 {
-  "at": "2026-12-08 21:25 IST",
+  "at": "2026-12-08 22:06 IST",
   "slots_checked": 9,
-  "ready": [],
+  "ready": [
+    {
+      "slot": "2026-12-08T20:30:00+05:30",
+      "id": "20261208-2030-darkknight",
+      "how": "done"
+    }
+  ],
   "short": [
-    "2026-12-08T20:30:00+05:30",
     "2026-12-08T22:30:00+05:30",
     "2026-12-09T06:30:00+05:30",
     "2026-12-09T09:00:00+05:30",
@@ -14,7 +19,6 @@
     "2026-12-09T20:30:00+05:30"
   ],
   "need_render": [
-    "20261208-2030-darkknight",
     "20261208-2230-infinitywar",
     "20261209-0630-arcane",
     "20261209-0900-twisters",
@@ -215,6 +219,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "9 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
