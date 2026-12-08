@@ -195,7 +195,8 @@ def sync_code() -> str:
     git("reset", "-q", "--hard", "origin/main")
     files = ["scripts/box_service.py", "scripts/clip_fetch.py", "sourcing.py", "music_lib.py",
              "overlay_guard.py", "scripts/ingest_music.py", "scripts/submit_link.py", "gemini.py",
-             "posted_history.py", "title_swap.py"]
+             "posted_history.py", "title_swap.py",
+             "clip_dupes.py", "scene_precheck.py"]
     bad = [f for f in files if (REPO / f).exists() and run([sys.executable, "-m", "py_compile", f]).returncode != 0]
     if bad:
         git("reset", "-q", "--hard", old)
@@ -693,6 +694,59 @@ def record_status(done: list[dict]) -> None:
     commit_push(["config/clip_fetch_status.json"], f"clips(box): restored {len(done)} official scene clip(s)")
 
 
+FP_BACKFILL_PER_CYCLE = 8
+
+
+def step_fingerprints(st: dict) -> None:
+    """Backfill config/clip_fingerprints.json for release clips fetched before the duplicate-scene
+    guard existed (posted clips first), a few per cycle so the box never stalls on it."""
+    sys.path[:0] = [str(REPO)]
+    import clip_dupes
+    import scene_precheck
+    try:
+        have = release_assets("sources")
+    except Exception as e:
+        log(f"fingerprints: {e}")
+        return
+    db = clip_dupes.load(REPO / "config" / "clip_fingerprints.json")
+    known = set(db.get("clips") or {}) | set(st.get("fp_failed") or [])
+    todo = [a for a in have if "_scene" in a and a.endswith(".mp4") and a not in known]
+    try:
+        import posted_history
+        posted = {c.lower() for c in posted_history.blocked_clips(REPO, reserved=True)}
+    except Exception:
+        posted = set()
+    todo.sort(key=lambda a: (a.lower() not in posted, a))
+    work = HOME / "fp_work"
+    work.mkdir(parents=True, exist_ok=True)
+    got = {}
+    for a in todo[:FP_BACKFILL_PER_CYCLE]:
+        dest = work / a
+        try:
+            if gh("release", "download", "sources", "-R", GH_REPO, "-p", a, "-D", str(work), "--clobber",
+                  timeout=600).returncode == 0 and dest.exists():
+                hs = scene_precheck.fingerprints(dest)
+                if hs:
+                    got[a] = hs
+                else:
+                    st.setdefault("fp_failed", []).append(a)
+        except Exception as e:
+            log(f"fingerprints: {a}: {type(e).__name__}")
+        finally:
+            dest.unlink(missing_ok=True)
+    save_state(st)
+    if not got:
+        return
+    git("fetch", "-q", "origin", "main")
+    git("reset", "-q", "--hard", "origin/main")
+    db = clip_dupes.load(REPO / "config" / "clip_fingerprints.json")
+    for a, hs in got.items():
+        clip_dupes.record(db, a, hs)
+    clip_dupes.save(db, REPO / "config" / "clip_fingerprints.json")
+    commit_push(["config/clip_fingerprints.json"], f"clips(box): scene fingerprints +{len(got)} "
+                f"({len(db['clips'])}/{len(todo) + len(known)})")
+
+
 def step_refill(st: dict) -> None:
     """Footage refill (config/refill_requests.json from refill.yml): fresh scenes of winning titles.
     clip_fetch stops early when YouTube/X throttle this box, so a 429 never turns into a hammering loop."""
@@ -962,6 +1016,7 @@ def cycle(only: str = "") -> int:
         ("clips", 1200, lambda: log(f"clips: {step_clips(st, tick)}")),
         ("music", 3600, lambda: log(f"music: {step_music(st, tick)}")),
         ("refill", 2 * 3600, lambda: step_refill(st)),
+        ("fingerprints", 1800, lambda: step_fingerprints(st)),
         ("requests", 6 * 3600, lambda: step_requests(st)),
     ]
     for name, every, fn in steps:
@@ -981,7 +1036,8 @@ def cycle(only: str = "") -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["cycle", "sync", "status", "clips", "links", "music", "refill", "requests", "dispatch"])
+    ap.add_argument("cmd", choices=["cycle", "sync", "status", "clips", "links", "music", "refill", "requests", "dispatch",
+                                     "fingerprints"])
     a = ap.parse_args()
     if a.cmd == "sync":
         log("sync: " + sync_code())

@@ -18,6 +18,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 import overlay_guard  # noqa: E402
 import scene_precheck  # noqa: E402
+import clip_dupes  # noqa: E402
 import sourcing  # noqa: E402
 
 GH_REPO = "Bhupi820970/skywalker-shorts"
@@ -418,15 +419,26 @@ def register_pool(records: list[dict], topics: dict) -> None:
     POOL.write_text(json.dumps(pool, indent=2, ensure_ascii=False) + "\n")
 
 
-def commit(records, who, done, push: bool) -> None:
+def _merge_fingerprints(fp_db: dict | None) -> list[str]:
+    """Write this run's clip fingerprints on top of the freshly reset repo copy."""
+    if not fp_db:
+        return []
+    cur = clip_dupes.load()
+    cur.setdefault("clips", {}).update(fp_db.get("clips") or {})
+    clip_dupes.save(cur)
+    return [str(clip_dupes.FP_FILE)]
+
+
+def commit(records, who, done, push: bool, fp_db: dict | None = None) -> None:
     if not push:
         apply_records(records, who, done)
+        _merge_fingerprints(fp_db)
         return
     for i in range(5):
         run(["git", "fetch", "-q", "origin", "main"], timeout=120)
         run(["git", "reset", "-q", "--hard", "origin/main"], timeout=60)
         apply_records(records, who, done)
-        run(["git", "add", str(CATALOG), str(STATUS), str(POOL)])
+        run(["git", "add", str(CATALOG), str(STATUS), str(POOL), *_merge_fingerprints(fp_db)])
         msg = f"clips({who}): +{len(records)} official clip(s) " + ",".join(sorted({r['req']['slug'] for r in records}))[:120]
         c = run(["git", "-c", "user.name=skywalker-clips", "-c", "user.email=actions@users.noreply.github.com",
                  "commit", "-q", "-m", msg])
@@ -464,6 +476,7 @@ def main() -> int:
     done_ids = set(st.get("done_ids") or [])
     have = retry(release_assets, 3, 5) or set()
     blocked = posted_blocked()
+    fp_db, fp_dirty = clip_dupes.load(), False
     WORK.mkdir(parents=True, exist_ok=True)
     total, fails = 0, 0
     for req in reqs:
@@ -525,6 +538,10 @@ def main() -> int:
                         except Exception as e:  # checker crash must not block fetching; render QA still guards
                             good, sinfo = True, {"reason": f"precheck error {type(e).__name__}"}
                         bad = None if good else sinfo["reason"]
+                        if not bad:
+                            # same scene already on the release (other channel / other cut) -> never again
+                            dup = clip_dupes.find_duplicate(sinfo.get("phash") or [], fp_db)
+                            bad = f"same scene as {dup} (already have / posted)" if dup else None
                     if bad:
                         log(f"{slug}: reject {c['id']} {part.name} ({bad})")
                         continue
@@ -532,6 +549,8 @@ def main() -> int:
                         log(f"{slug}: upload failed {part.name}; next part")
                         continue
                     have.add(part.name)
+                    clip_dupes.record(fp_db, part.name, sinfo.get("phash") or [])
+                    fp_dirty = True
                     up += 1
                     records.append({"req": req, "id": c["id"], "url": c["url"], "title": c["title"][:120],
                                     "channel": c["channel"], "kind": c["kind"], "asset": part.name,
@@ -548,7 +567,8 @@ def main() -> int:
                     for f in WORK.glob(stem + "*"):
                         f.unlink(missing_ok=True)
         if records:
-            commit(records, who, [], push=not a.no_push)
+            commit(records, who, [], push=not a.no_push, fp_db=fp_db if fp_dirty else None)
+            fp_dirty = False
             total += len(records)
         else:
             log(f"{slug}: no official >=1080p clip found ({len(cands)} candidates)")
