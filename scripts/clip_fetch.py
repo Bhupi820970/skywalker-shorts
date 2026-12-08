@@ -465,6 +465,11 @@ def main() -> int:
         return 0
     doc = json.loads(REQ.read_text())
     reqs = doc.get("requests") or []
+    try:  # BiBi Dec 8: never download Hindi/Indian titles, whichever file asked for them
+        import english_only
+        reqs = english_only.keep_english(reqs)
+    except Exception:
+        pass
     if a.slugs:
         want = {norm(s) for s in a.slugs.split(",") if s.strip()}
         reqs = [r for r in reqs if norm(r.get("slug") or "") in want]

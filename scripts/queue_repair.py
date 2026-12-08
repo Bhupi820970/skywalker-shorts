@@ -26,6 +26,7 @@ import footage_refill as FR  # noqa: E402
 import title_swap  # noqa: E402
 import rebalance_queue as RQ  # noqa: E402
 import variety  # noqa: E402
+import english_only  # noqa: E402
 
 LEAD_H = 6.0
 
@@ -89,14 +90,16 @@ def repair(root: Path, inv: dict[str, int], days: int = 3, now: datetime | None 
             if dt is None or dt < now + timedelta(hours=LEAD_H):
                 continue
             slug = title_swap.title_slug(it)
-            if inv.get(slug, 0) >= need:
+            indian = english_only.is_non_english(it)  # BiBi Dec 8: Hindi/Indian titles always get swapped out
+            if inv.get(slug, 0) >= need and not indian:
                 continue
             day_fr = {variety.franchise(x) for x in items if isinstance(x, dict) and x is not it}
             cand = pick_candidate(it, root, inv, scheduled, need, day_fr)
             if not cand:
                 changes.append({"id": it["id"], "from": slug, "to": None, "fresh": inv.get(slug, 0)})
                 continue
-            title_swap.apply_title_swap(it, cand, reason=f"queue_repair: {slug} had {inv.get(slug, 0)} fresh clips")
+            title_swap.apply_title_swap(it, cand, reason=(f"queue_repair: {slug} is Hindi/Indian (BiBi: English only)" if indian
+                                                   else f"queue_repair: {slug} had {inv.get(slug, 0)} fresh clips"))
             new = title_swap.title_slug(it)
             scheduled |= title_swap.item_keys(it)
             changes.append({"id": it["id"], "from": slug, "to": new, "fresh": inv.get(new, 0)})

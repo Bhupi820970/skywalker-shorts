@@ -22,6 +22,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 import sourcing  # noqa: E402
+import english_only  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
 OUT = REPO / "config" / "scene_requests.json"
@@ -81,7 +82,7 @@ def build(now: datetime | None = None, have: set[str] | None = None) -> dict:
 
     def add(it: dict, why: str, slot: datetime | None) -> None:
         slug = _slug(it)
-        if not slug:
+        if not slug or english_only.is_non_english(it):  # BiBi Dec 8: never fetch Hindi/Indian clips
             return
         wanted = _assets_of(it)
         # Quarantined (logo / too-short) clips do not count: ask the box for fresh ones.

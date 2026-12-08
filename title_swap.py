@@ -350,7 +350,13 @@ def english_title(raw: dict) -> bool:
     if str(raw.get("market") or "").upper() == "IN":
         return False
     lang = str(raw.get("language") or raw.get("lang") or "").lower()
-    return not lang or lang.startswith("en")
+    if lang and not lang.startswith("en"):
+        return False
+    try:  # BiBi Dec 8: nothing Hindi/Indian at all (tags/words/title too: Don 2 slipped in as market US/UK)
+        import english_only
+        return not english_only.is_non_english(raw)
+    except Exception:
+        return True
 
 
 def _load_pool(root: Path | None = None) -> list[dict]:

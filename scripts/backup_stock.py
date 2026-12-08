@@ -910,6 +910,12 @@ def pick_stock(man: dict, root: Path, day: str, now: datetime | None = None,
         if (e.get("slug") or "") in used or variety.franchise(e.get("slug") or e.get("id") or "") in used_fr:
             return True
         src = read_result(root, e.get("id") or "") or {}
+        try:  # BiBi Dec 8: no Hindi/Indian video ever goes out, even pre-rendered stock
+            import english_only
+            if english_only.is_non_english(e) or english_only.is_non_english(src):
+                return True
+        except Exception:
+            pass
         # Never the same source scene / video that is already posted or waiting in a slot.
         if posted_history.conflict(src, hist) or set(posted_history.result_clips(src)) & held:
             return True
