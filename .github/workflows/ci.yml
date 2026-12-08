@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q pytest numpy pillow opencv-python-headless librosa scipy  # pipeline import for the order guards
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg  # mix tests that run now that pipeline imports
       - name: Compile all python
         run: python3 -m py_compile *.py scripts/*.py
       - name: Unit tests (light)
