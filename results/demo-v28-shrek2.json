@@ -1,9 +1,9 @@
 {
   "id": "demo-v28-shrek2",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: source cap 3 reached; last: pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
-  "at": "2026-12-09 03:04 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48156658161",
+  "status": "failed",
+  "detail": "source cap 3 reached; last: pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
+  "at": "2026-12-09 04:36 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48172095309",
   "slot": null,
   "title": "Shrek 2 is still undefeated | Shrek 2 | #edit",
   "hook": "Shrek 2 is still undefeated",
@@ -33,13 +33,6 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 8.4,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
       "err": "HTTP 429"
     },
     {
@@ -58,13 +51,6 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "s": 9.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
       "err": "HTTP 429"
     },
     {
@@ -77,20 +63,78 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key7",
-      "s": 10.7,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "s": 13.1,
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "s": 38.7,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 54.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 19.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "s": 33.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 89.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 69.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key7",
+      "key": "key2",
       "err": "HTTP 429"
     },
     {
@@ -102,12 +146,6 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
@@ -131,21 +169,21 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "key": "key7",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.7-flash",
-      "key": "key7",
-      "err": "HTTP 503"
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key7",
-      "err": "HTTP 429"
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
@@ -154,108 +192,40 @@
       "ok": true
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "s": 9.6,
-      "ok": true
+      "err": "TimeoutError"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
-      "s": 86.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
-      "s": 15.8,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key6",
       "err": "HTTP 503"
     },
     {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 19.3,
+      "ok": true
+    },
+    {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key6",
+      "key": "key3",
       "err": "HTTP 429"
     },
     {
@@ -273,45 +243,34 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
+      "key": "key4",
+      "s": 6.8,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
+      "s": 8.1,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key6",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "s": 31.2,
-      "ok": true
-    },
-    {
       "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "s": 44.2,
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 8.9,
       "ok": true
     }
   ],
@@ -324,34 +283,34 @@
   "title_swaps": null,
   "swapped_from": null,
   "swapped_to": null,
-  "auto_retries": 0,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "source cap 3 reached; last: pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene2_h264.mp4",
-      "music": "pr_turan2astxrzxguss.mp3",
+      "error": "source cap 3 reached; last: pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene4_h264.mp4",
+      "music": "pr_montagemunknown.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "source cap 3 reached; last: pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
+  "last_error": "source cap 3 reached; last: pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short",
-      "at": "2026-12-09 02:32 IST"
-    },
-    {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage",
-      "at": "2026-12-09 02:49 IST"
+      "error": "pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
+      "at": "2026-12-09 03:56 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
-      "at": "2026-12-09 03:04 IST"
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 3.6s from other clips): too short",
+      "at": "2026-12-09 04:21 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): DIALOGUE DEMO: no real conversation found in this source - not making a song-only video. Pick a scene with clear spoken dialogue.",
+      "at": "2026-12-09 04:36 IST"
     }
   ]
 }
