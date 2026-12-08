@@ -12,15 +12,6 @@
       "hook": "The map just opened"
     },
     {
-      "slug": "gta6",
-      "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
-      "channel": "Rockstar Games",
-      "title": "Grand Theft Auto VI: Out Now",
-      "skip": "youtube_bot_check",
-      "words": "GRAND THEFT AUTO VI",
-      "hook": "The map just opened"
-    },
-    {
       "slug": "bridgerton",
       "url": "https://www.youtube.com/watch?v=JpIE4RnAkKU",
       "channel": "Netflix",
@@ -30,28 +21,10 @@
       "hook": "She already knew"
     },
     {
-      "slug": "bridgerton",
-      "url": "https://www.youtube.com/watch?v=eKhh9VerYms",
-      "channel": "Netflix",
-      "title": "Bridgerton Season 3 | Official Clip | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "BRIDGERTON",
-      "hook": "She already knew"
-    },
-    {
       "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=cZAw8qxn0ZE",
+      "url": "https://www.youtube.com/watch?v=rEIKmxr8z9E",
       "channel": "Lionsgate Movies",
-      "title": "La La Land (2016 Movie) Official Clip – “City Of Stars”",
-      "skip": "youtube_bot_check",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=NMmJQdRZRpg",
-      "channel": "Lionsgate Movies",
-      "title": "La La Land (2016 Movie) Official Clip – “Callback”",
+      "title": "La La Land (2016 Movie) Official Clip – “Thanks For Coming”",
       "skip": "youtube_bot_check",
       "words": "LA LA LAND",
       "hook": "They almost said it"
@@ -76,9 +49,18 @@
     },
     {
       "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=cmkZeTX5fq0",
+      "url": "https://www.youtube.com/watch?v=DOmIpiTMs2w",
       "channel": "Movieclips",
-      "title": "La La Land (2016) - Someone in the Crowd Scene (2/11) | Movieclips",
+      "title": "La La Land (2016) - I Ran Scene (4/11) | Movieclips",
+      "skip": "known logo-burn official channel; looking for another official clip",
+      "words": "LA LA LAND",
+      "hook": "They almost said it"
+    },
+    {
+      "slug": "lalaland",
+      "url": "https://www.youtube.com/watch?v=RHz9rXVt3cQ",
+      "channel": "Movieclips",
+      "title": "La La Land (2016) - This is Not Your Dream Scene (8/11) | Movieclips",
       "skip": "known logo-burn official channel; looking for another official clip",
       "words": "LA LA LAND",
       "hook": "They almost said it"
@@ -94,27 +76,18 @@
     },
     {
       "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=DOmIpiTMs2w",
+      "url": "https://www.youtube.com/watch?v=cmkZeTX5fq0",
       "channel": "Movieclips",
-      "title": "La La Land (2016) - I Ran Scene (4/11) | Movieclips",
+      "title": "La La Land (2016) - Someone in the Crowd Scene (2/11) | Movieclips",
       "skip": "known logo-burn official channel; looking for another official clip",
       "words": "LA LA LAND",
       "hook": "They almost said it"
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=gqPptZPnpbc",
+      "url": "https://www.youtube.com/watch?v=_w1YmoDdnk4",
       "channel": "Prime Video",
-      "title": "Belly’s Birthday | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss"
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
-      "channel": "Prime Video",
-      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
+      "title": "Jeremiah Rescues Belly | The Summer I Turned Pretty | Prime Video",
       "skip": "youtube_bot_check",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
@@ -130,48 +103,12 @@
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=_w1YmoDdnk4",
+      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
       "channel": "Prime Video",
-      "title": "Jeremiah Rescues Belly | The Summer I Turned Pretty | Prime Video",
+      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
       "skip": "youtube_bot_check",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=yvUlM7ehc54",
-      "channel": "Prime Video",
-      "title": "Belly and Jeremiah Find Conrad Staying In Cousins | The Summer I Turned Pretty | Prime Video",
-      "skip": "sample budget",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss"
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=3NXhUW4IAHg",
-      "channel": "Netflix",
-      "title": "One Day at a Time | Elena's Story | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "ONE DAY",
-      "hook": "They kept missing it"
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=c0GXhS6kr1w",
-      "channel": "Netflix",
-      "title": "One Day At A Time - Season Two | Date Announcement [HD] | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "ONE DAY",
-      "hook": "They kept missing it"
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=P0SDm32mXyo",
-      "channel": "Netflix",
-      "title": "One Day at a Time | 360° Experience | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "ONE DAY",
-      "hook": "They kept missing it"
     },
     {
       "slug": "purplehearts",
@@ -213,16 +150,6 @@
       "official": true
     },
     {
-      "slug": "gta6",
-      "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
-      "channel": "Rockstar Games",
-      "title": "Grand Theft Auto VI: Out Now",
-      "skip": "youtube_bot_check",
-      "words": "GRAND THEFT AUTO VI",
-      "hook": "The map just opened",
-      "official": true
-    },
-    {
       "slug": "bridgerton",
       "url": "https://www.youtube.com/watch?v=JpIE4RnAkKU",
       "channel": "Netflix",
@@ -233,30 +160,10 @@
       "official": true
     },
     {
-      "slug": "bridgerton",
-      "url": "https://www.youtube.com/watch?v=eKhh9VerYms",
-      "channel": "Netflix",
-      "title": "Bridgerton Season 3 | Official Clip | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "BRIDGERTON",
-      "hook": "She already knew",
-      "official": true
-    },
-    {
       "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=cZAw8qxn0ZE",
+      "url": "https://www.youtube.com/watch?v=rEIKmxr8z9E",
       "channel": "Lionsgate Movies",
-      "title": "La La Land (2016 Movie) Official Clip – “City Of Stars”",
-      "skip": "youtube_bot_check",
-      "words": "LA LA LAND",
-      "hook": "They almost said it",
-      "official": true
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=NMmJQdRZRpg",
-      "channel": "Lionsgate Movies",
-      "title": "La La Land (2016 Movie) Official Clip – “Callback”",
+      "title": "La La Land (2016 Movie) Official Clip – “Thanks For Coming”",
       "skip": "youtube_bot_check",
       "words": "LA LA LAND",
       "hook": "They almost said it",
@@ -264,19 +171,9 @@
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=gqPptZPnpbc",
+      "url": "https://www.youtube.com/watch?v=_w1YmoDdnk4",
       "channel": "Prime Video",
-      "title": "Belly’s Birthday | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss",
-      "official": true
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
-      "channel": "Prime Video",
-      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
+      "title": "Jeremiah Rescues Belly | The Summer I Turned Pretty | Prime Video",
       "skip": "youtube_bot_check",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss",
@@ -294,42 +191,12 @@
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=_w1YmoDdnk4",
+      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
       "channel": "Prime Video",
-      "title": "Jeremiah Rescues Belly | The Summer I Turned Pretty | Prime Video",
+      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
       "skip": "youtube_bot_check",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss",
-      "official": true
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=3NXhUW4IAHg",
-      "channel": "Netflix",
-      "title": "One Day at a Time | Elena's Story | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "ONE DAY",
-      "hook": "They kept missing it",
-      "official": true
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=c0GXhS6kr1w",
-      "channel": "Netflix",
-      "title": "One Day At A Time - Season Two | Date Announcement [HD] | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "ONE DAY",
-      "hook": "They kept missing it",
-      "official": true
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=P0SDm32mXyo",
-      "channel": "Netflix",
-      "title": "One Day at a Time | 360° Experience | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "ONE DAY",
-      "hook": "They kept missing it",
       "official": true
     },
     {
@@ -360,5 +227,5 @@
     "x_below_1080": 0,
     "x_unknown": 0
   },
-  "last_run_at": "2026-12-07 21:38 IST"
+  "last_run_at": "2026-12-08 21:24 IST"
 }
