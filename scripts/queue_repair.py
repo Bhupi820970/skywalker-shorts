@@ -96,6 +96,9 @@ def repair(root: Path, inv: dict[str, int], days: int = 3, now: datetime | None 
             day_fr = {variety.franchise(x) for x in items if isinstance(x, dict) and x is not it}
             cand = pick_candidate(it, root, inv, scheduled, need, day_fr)
             if not cand:
+                if indian:  # never render it; slot-guardian covers the empty slot from stock
+                    it["status"], it["retired_reason"] = "retired", "Hindi/Indian title (BiBi: English only)"
+                    dirty = True
                 changes.append({"id": it["id"], "from": slug, "to": None, "fresh": inv.get(slug, 0)})
                 continue
             title_swap.apply_title_swap(it, cand, reason=(f"queue_repair: {slug} is Hindi/Indian (BiBi: English only)" if indian

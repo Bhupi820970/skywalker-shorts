@@ -289,7 +289,7 @@
    "edit"
   ],
   "target_dur": 26,
-  "status": "queued",
+  "status": "retired",
   "market": "US/UK",
   "content_kind": "best scene",
   "link_request": true,
@@ -298,7 +298,8 @@
   "series_part": 2,
   "series_parent": "20261112-2230-shahrukhkhan",
   "series_slug": "shahrukhkhan",
-  "avoid_sources": []
+  "avoid_sources": [],
+  "retired_reason": "Hindi/Indian title (BiBi: English only)"
  },
  {
   "id": "20261210-2230-fightclub",
