@@ -732,6 +732,65 @@ def bad_release_assets(root: Path | None = None, *, health: dict | None = None,
     return bad
 
 
+_LOGO_FAIL = ("logo", "watermark", "burned")
+LOGO_BAD_MIN = 2
+
+
+def persist_logo_quarantine(root: Path | None = None, *, days: int = 365,
+                            now: datetime | None = None) -> list[str]:
+    """BiBi Dec 8 (fail cause #5): clips that keep failing on a burned-in logo / watermark / subtitles came back
+    after the 7-day health window and burned 15-20 min renders again. A logo never leaves the clip, so those
+    clips go into config/release_asset_blocklist.json for good (>= LOGO_BAD_MIN logo failures, >= 3 per success).
+    Shot-count / crop failures stay on the 7-day rule (they depend on code that keeps improving)."""
+    root = Path(root) if root else REPO
+    now = now or datetime.now(IST)
+    start = now - timedelta(days=days)
+    tally: dict[str, dict] = {}
+    for p in (root / "results").glob("*.json"):
+        try:
+            r = json.loads(p.read_text())
+        except Exception:
+            continue
+        if str(r.get("id") or p.stem).startswith("demo-"):
+            continue
+        try:
+            when = datetime.strptime(str(r.get("at") or "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+        except Exception:
+            when = datetime.fromtimestamp(p.stat().st_mtime, IST)
+        if when < start:
+            continue
+        seen = set()
+        for a in (r.get("source_attempts") or []) + (r.get("attempts") or []):
+            if not isinstance(a, dict):
+                continue
+            name = _asset_name(a.get("source"))
+            err = str(a.get("error") or "").lower()
+            key = (name, bool(a.get("ok")), err[:120])
+            if not name or key in seen:
+                continue
+            seen.add(key)
+            h = tally.setdefault(name, {"ok": 0, "logo": 0})
+            if a.get("ok"):
+                h["ok"] += 1
+            elif any(m in err for m in _LOGO_FAIL):
+                h["logo"] += 1
+    f = root / "config" / "release_asset_blocklist.json"
+    try:
+        doc = json.loads(f.read_text())
+    except Exception:
+        doc = {"note": "Release clips quarantined for good.", "assets": {}}
+    assets = doc.setdefault("assets", {})
+    added = []
+    for name, h in sorted(tally.items()):
+        if name in assets or h["logo"] < LOGO_BAD_MIN or h["logo"] < 3 * h["ok"]:
+            continue
+        assets[name] = f"auto {now:%Y-%m-%d}: {h['logo']}x logo/watermark/burned-text failure, {h['ok']} ok (permanent)"
+        added.append(name)
+    if added:
+        f.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    return added
+
+
 def usable_release_assets(assets: set[str] | None, root: Path | None = None) -> set[str] | None:
     """Release asset names minus quarantined (blocklisted / repeatedly failing) clips."""
     if assets is None:

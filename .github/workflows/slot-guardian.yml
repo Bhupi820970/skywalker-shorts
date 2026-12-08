@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "skywalker-guardian"
           git config user.email "actions@users.noreply.github.com"
-          git add config/backup_stock.json queue/ results/*.json || true
+          git add config/backup_stock.json config/release_asset_blocklist.json queue/ results/*.json || true
           git diff --cached --quiet && exit 0
           git commit -m "guardian: cover slots $(date -u +%F-%H%M)"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

@@ -132,6 +132,12 @@ def main(argv=None) -> int:
                     (Path(td) / sub).symlink_to(REPO / sub)
             ch = repair(Path(td), inv, a.days)
     else:
+        try:
+            added = title_swap.persist_logo_quarantine(REPO)
+            if added:
+                print(f"queue_repair: {len(added)} logo clip(s) quarantined for good: {', '.join(added)[:400]}")
+        except Exception as e:
+            print(f"queue_repair: logo quarantine skipped ({e})")
         ch = repair(REPO, inv, a.days)
     print(json.dumps({"queue_repair": ch}, ensure_ascii=False))
     return 0
