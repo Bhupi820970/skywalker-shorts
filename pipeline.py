@@ -4443,7 +4443,9 @@ def qa(path: Path, edl: list[dict]) -> dict:
         t1 = item.get("t1", None)
         if t1 is not None and 0 <= t1 < dur:
             times.append(t1 - 2 / FPS)
-    times = sorted(set(round(float(t), 3) for t in times if 0 <= t < dur - 0.01))
+    # Stop 2 frames before the end: a seek inside the very last frame decodes
+    # nothing and was failing good renders with a false "missing frame".
+    times = sorted(set(round(float(t), 3) for t in times if 0 <= t < dur - 2.0 / FPS))
     frames = []
     issues = []
     for i, t in enumerate(times):
