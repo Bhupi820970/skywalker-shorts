@@ -1909,5 +1909,85 @@
     "note": "Dec 8 demo v27: new 10 captions + engagement gate; JJK because darkknight clips are now posted. no_publish.",
     "out_res": 1080,
     "status": null
+  },
+  {
+    "id": "demo-v28-shrek2",
+    "pillar": "cartoon",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene1_h264.mp4",
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene3_h264.mp4"
+    ],
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene3_h264.mp4"
+    ],
+    "template": "whitebar",
+    "hook": "Shrek 2 is still undefeated",
+    "words": "SHREK 2",
+    "title": "Shrek 2 is still undefeated | Shrek 2 | #edit",
+    "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+    "tags": [
+      "shrek2",
+      "shrek",
+      "donkey",
+      "cartoon",
+      "edit",
+      "shorts",
+      "test"
+    ],
+    "target_dur": 45,
+    "market": "US/UK",
+    "demo": true,
+    "no_publish": true,
+    "fallback_release": "sources",
+    "fallback_asset": "shrek2_scene1_h264.mp4",
+    "content_kind": "best scene",
+    "dialogue_edit": true,
+    "note": "Dec 9 demo: first edit from the new clean pool (3 frame-checked clips, English audio, dialogue-first + flashback). no_publish.",
+    "out_res": 1080,
+    "status": null
+  },
+  {
+    "id": "demo-v29-kungfupanda4",
+    "pillar": "cartoon",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4"
+    ],
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4"
+    ],
+    "template": "whitebar",
+    "hook": "Po was never just a panda",
+    "words": "KUNG FU PANDA 4",
+    "title": "Po was never just a panda | Kung Fu Panda 4 | #edit",
+    "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+    "tags": [
+      "kungfupanda4",
+      "kungfupanda",
+      "po",
+      "cartoon",
+      "edit",
+      "shorts",
+      "test"
+    ],
+    "target_dur": 45,
+    "market": "US/UK",
+    "demo": true,
+    "no_publish": true,
+    "fallback_release": "sources",
+    "fallback_asset": "kungfupanda4_scene1_h264.mp4",
+    "content_kind": "best scene",
+    "dialogue_edit": true,
+    "note": "Dec 9 demo: first edit from the new clean pool (3 frame-checked clips, English audio, dialogue-first + flashback). no_publish.",
+    "out_res": 1080,
+    "status": null
   }
 ]
