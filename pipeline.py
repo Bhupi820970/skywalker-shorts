@@ -5256,8 +5256,13 @@ def main():
         print(f"  whisper lang={transcript.get('language') or '?'} words={n_w} lines={n_s} ok={transcript.get('ok')}")
         if transcript.get("error"):
             print("  transcript:", transcript.get("error"))
+        if dmod.is_foreign_speech(transcript):
+            raise SystemExit(f"non-English audio (whisper lang={transcript.get('language')}); Skywalker needs English "
+                             "audio / English dub clips - source rejected")
         for s in scenes:
             s["speech"] = dmod.speech_bonus(float(s["start"]), float(s["end"]), transcript)
+    except SystemExit:
+        raise
     except Exception as e:
         print("  transcribe skipped:", e)
         transcript = {"words": [], "segments": [], "ok": False, "error": str(e)}

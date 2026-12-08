@@ -103,6 +103,42 @@ def _load_audio_16k(path: Path) -> "np.ndarray":
         tmp.unlink(missing_ok=True)
 
 
+def is_foreign_speech(data: dict, min_words: int = 15) -> bool:
+    """BiBi Dec 8 (t671u): Skywalker clips must have English AUDIO (anime = English dub). A Japanese/other-language
+    track with English subtitles is useless, so such a clip is rejected, never translated. Action/music clips with
+    almost no speech pass (language detection there is noise)."""
+    if os.environ.get("SKY_WHISPER_LANG"):
+        return False
+    lang = str((data or {}).get("language") or "").lower()
+    return bool(lang) and not lang.startswith("en") and len((data or {}).get("words") or []) >= min_words
+
+
+def audio_language(path: Path, secs: float = 90.0) -> dict:
+    """Language of the speech in the middle `secs` of a clip: {"language", "prob", "words"}."""
+    import subprocess, tempfile
+    path = Path(path)
+    if not path.exists() or not ffprobe_has_audio(path):
+        return {"language": "", "prob": 0.0, "words": []}
+    try:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                    str(path)], capture_output=True, text=True, timeout=60).stdout.strip() or 0)
+    except Exception:
+        dur = 0.0
+    start = max(0.0, dur / 2 - secs / 2)
+    with tempfile.TemporaryDirectory() as td:
+        cut = Path(td) / "mid.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.2f}", "-t", f"{secs:.2f}", "-i", str(path),
+                        "-vn", "-c:a", "aac", str(cut)], timeout=180)
+        if not cut.exists():
+            return {"language": "", "prob": 0.0, "words": []}
+        model = _load_model()
+        segs, info = model.transcribe(_load_audio_16k(cut), vad_filter=True, beam_size=1,
+                                      language=(os.environ.get("SKY_WHISPER_LANG") or None))
+        words = " ".join((sg.text or "") for sg in segs).split()
+    return {"language": getattr(info, "language", "") or "", "prob": float(getattr(info, "language_probability", 0) or 0),
+            "words": words}
+
+
 def transcribe_source(path: Path, cache: Path | None = None) -> dict:
     """Word-level transcript of the trailer audio. Cached as JSON next to the work dir."""
     path = Path(path)
@@ -137,17 +173,6 @@ def transcribe_source(path: Path, cache: Path | None = None) -> dict:
             language=(os.environ.get("SKY_WHISPER_LANG") or None),
         )
         src_lang = getattr(info, "language", "") or ""
-        translated = False
-        if (src_lang and not src_lang.startswith("en") and not os.environ.get("SKY_WHISPER_LANG")
-                and os.environ.get("SKY_WHISPER_TRANSLATE", "1") != "0"):
-            # Dec 8 (JJK demo-v27): Japanese audio gave Japanese text, the English-only line filter dropped all 45
-            # lines and every Japanese anime failed "no real conversation". Whisper's translate task gives English
-            # lines on the same timeline (like English subtitles), so the dialogue edit and captions work.
-            segments, _tinfo = model.transcribe(
-                audio, task="translate", language=src_lang, word_timestamps=True,
-                vad_filter=True, beam_size=5, initial_prompt=prompt,
-            )
-            translated = True
         words, segs = [], []
         for seg in segments:
             text = (seg.text or "").strip()
@@ -171,7 +196,7 @@ def transcribe_source(path: Path, cache: Path | None = None) -> dict:
             "ok": True,
             "error": None,
             "language": src_lang,
-            "translated_to_en": translated,
+            "language_probability": float(getattr(info, "language_probability", 0) or 0),
             "duration": float(getattr(info, "duration", 0) or 0),
             "words": words,
             "segments": segs,

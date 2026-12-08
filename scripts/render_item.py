@@ -217,7 +217,7 @@ def read_prev():
 SOURCE_FAILS = []
 
 
-_DEAD_MARKERS = ("not engaging", "logo", "watermark", "burned", "no_crop", "letterbox", "subtitle",
+_DEAD_MARKERS = ("not engaging", "non-english audio", "logo", "watermark", "burned", "no_crop", "letterbox", "subtitle",
                  "source rejected")
 
 
@@ -505,11 +505,9 @@ def _build_precut_transcript(src):
     PRECUT_TRANSCRIPT.clear()
     if not BUNDLE_PARTS or not all(_SPEECH.get(n) for n, _d in BUNDLE_PARTS):
         return
-    if any(not str(_SPEECH[n].get("language") or "en").startswith("en") and not _SPEECH[n].get("translated_to_en")
-           for n, _d in BUNDLE_PARTS):
-        # Old precut scans of Japanese/other-language clips hold untranslated text (no usable English lines):
-        # let the render run whisper itself, which now translates to English.
-        print("  precut transcript: non-English clip without English translation; re-transcribing", flush=True)
+    if any(not str(_SPEECH[n].get("language") or "en").startswith("en") for n, _d in BUNDLE_PARTS):
+        # Non-English clip (BiBi t671u: English audio only): do not reuse; the render's own whisper pass rejects it.
+        print("  precut transcript: non-English clip; re-transcribing (non-English audio is rejected)", flush=True)
         return
     total = sourcing._probe_duration(Path(src)) or sum(d for _n, d in BUNDLE_PARTS)
     words, segs, off, langs, models = [], [], 0.0, set(), set()

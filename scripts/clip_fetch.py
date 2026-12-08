@@ -135,6 +135,9 @@ def search(req: dict, youtube: bool) -> list[dict]:
     scene_q = [q for q in (req.get("search_queries") or []) if q and not TRAILER.search(q)][:6]
     if not scene_q:
         scene_q = [f"{words} {t} scene official clip" for t in (req.get("scene_types") or ["fight", "emotional", "aura"])]
+    if (req.get("pillar") or "").lower() == "anime":
+        # English audio only (BiBi t671u): look for the English dub first; foreign_audio() rejects Japanese tracks.
+        scene_q = [f"{words} english dub scene", f"{words} english dub clip"] + scene_q[:4]
     prefixes = ([f"ytsearch{SEARCH_N}"] if youtube else []) + ["dmsearch5", "bilibilisearch3"]
     chans = official_set(req)
     found, seen = [], set()
@@ -234,6 +237,19 @@ def split_long(src: Path, dur: float, names: list[str]) -> list[Path]:
             out.append(dst)
     full.unlink(missing_ok=True)
     return out
+
+
+def foreign_audio(p: Path) -> str | None:
+    """BiBi Dec 8 (t671u): English audio only (anime = English dub). Japanese/other-language speech -> reject."""
+    try:
+        import dialogue
+        info = dialogue.audio_language(p)
+    except Exception as e:  # checker crash must not block fetching; the render's whisper pass still rejects it
+        log(f"audio language check error {type(e).__name__}")
+        return None
+    if dialogue.is_foreign_speech(info, min_words=12) and info.get("prob", 0) >= 0.5:
+        return f"non-English audio ({info['language']} {info['prob']:.2f}); need English dub"
+    return None
 
 
 def probe(p: Path) -> dict:
@@ -547,6 +563,8 @@ def main() -> int:
                             # same scene already on the release (other channel / other cut) -> never again
                             dup = clip_dupes.find_duplicate(sinfo.get("phash") or [], fp_db)
                             bad = f"same scene as {dup} (already have / posted)" if dup else None
+                    if not bad:
+                        bad = foreign_audio(part)
                     if bad:
                         log(f"{slug}: reject {c['id']} {part.name} ({bad})")
                         continue
