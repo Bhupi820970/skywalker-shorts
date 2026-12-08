@@ -510,6 +510,11 @@ Return JSON: {{"shots": [{{"i": int, "score": number, "card": bool}}], "act1": [
             pass
     if mode == "dialogue_drop":
         parse_dialogue_plan(out, spoken, arr)
+        arr["scenes_connect"] = bool(out.get("scenes_connect"))
+        try:
+            arr["engage"] = max(0.0, min(10.0, float(out.get("engage"))))
+        except Exception:
+            arr["engage"] = None
         arr["lead"] = str(out.get("lead") or "")[:60]
         arr["lead_shots"] = []
         if arr["lead"]:
@@ -589,9 +594,17 @@ action, no shouting crowd, no narration, no song lyrics), every line a complete 
 strongest short line (the PUNCH line, 2-8 words) - the drop hits right after it.
 Candidate spoken lines (id: source time, text):
 {ls}
+BiBi's 3 newer references (John Wick "I'm back", Endgame "and you weren't there", JJK "which girl in our class")
+are each ONE gripping scene: every line pulls the viewer to the next one, a clear emotion (threat, grief, anger,
+love, revenge) and a short unforgettable last line. That is the bar.
 act1 = 2-8 line ids in play order (about {act1_target:.0f}s of speech) from 1 or 2 REAL conversations of this
-source (a 3rd only if it truly exists), each conversation one continuous sitting kept whole and in story order
-(never invent a scene, never split one sitting into two, the picture must match the spoken line), the punch line LAST.
+source, each conversation one continuous sitting kept whole and in story order (never invent a scene,
+never split one sitting into two, the picture must match the spoken line), the punch line LAST. One scene is perfectly fine.
+Use a 2nd scene ONLY if the 1st scene sets up the 2nd scene's lines so both read as ONE story (the viewer
+understands why the 2nd scene's line hits harder because of the 1st); otherwise use one scene only.
+scenes_connect = true only if act1 uses 2 scenes AND they connect like that; false otherwise.
+engage = 0-10: how gripping act1 is compared with those references (7+ = as engaging as them; ordinary chat,
+exposition, small talk or a weak last line = 5 or less).
 lead = the name of the main character of these conversations (the named lead), or "" if there is none.
 lead_shots = contact-sheet shot indexes where ONLY that lead is on screen (no other actor in frame); [] if none.
 punch_line = the id of that last line.
@@ -607,7 +620,7 @@ blue, love / loss -> pink. Fillers (the, you, a, is...) are never accents; a lin
 def _dialogue_json(mode: str) -> str:
     if mode != "dialogue_drop":
         return ""
-    return (',\n"punch_line": line id, "lead": str, "lead_shots": [shot indexes], '
+    return (',\n"punch_line": line id, "scenes_connect": bool, "engage": number, "lead": str, "lead_shots": [shot indexes], '
             '"captions": [{"line": id, "reveal": "pop"|"typewriter", '
             '"accent": [{"word": str, "color": str}]}]')
 

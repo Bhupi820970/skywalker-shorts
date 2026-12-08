@@ -30,10 +30,10 @@ def _groups():
     return out
 
 
-def test_fifteen_styles_all_used_before_repeat_never_twice_in_a_row():
-    assert len(RS.STYLES) == 15 and "R00" not in RS.STYLES
+def test_ten_styles_all_used_before_repeat_never_twice_in_a_row():
+    assert len(RS.STYLES) == 10 and "R00" not in RS.STYLES
     seq = RS.sequence(40, "john-wick")
-    assert sorted(seq[:15]) == sorted(RS.STYLES)
+    assert sorted(seq[:10]) == sorted(RS.STYLES)
     assert all(a != b for a, b in zip(seq, seq[1:]))
     assert RS.sequence(15, "a") != RS.sequence(15, "b")      # every video gets its own mix
 
@@ -54,18 +54,18 @@ def test_events_change_style_every_line_centred_and_off_faces(tmp_path, monkeypa
     ev = TC.make_events(_groups(), pat, LAY, lambda t: [face])
     assert len(ev) >= len(LINES) - 1
     styles = [e["style"] for e in ev]
-    assert len(set(styles)) >= 12 and all(a != b for a, b in zip(styles, styles[1:]))
+    assert len(set(styles)) >= 9 and all(a != b for a, b in zip(styles, styles[1:]))
     for e in ev:
         assert e["look"] == "ref" and TC._overlap((e["x"], e["y"], e["w"], e["h"]), face) == 0
         assert abs(e["x"] + e["w"] / 2 - 540) <= 4                    # centred like the reference
         assert LAY["plate_y"] <= e["y"] and e["y"] + e["h"] <= LAY["plate_y"] + LAY["plate_h"]
         words = [w for l in e["lines"] for w in l["words"]]
-        assert sum(w["key"] for w in words) == 1                      # one accent word per line
+        assert sum(w["key"] for w in words) >= 1                      # accent word(s) on every line
         assert all(w["s"] >= e["start"] - 0.01 for w in words)        # each word appears when it is spoken
-    assert len({str(w["c"]) for e in ev for l in e["lines"] for w in l["words"] if w["key"]}) >= 5   # many accent colours
+    assert len({str(w["c"]) for e in ev for l in e["lines"] for w in l["words"] if w["key"]}) >= 3   # several accent colours
     TC.write_ass(ev, pat, tmp_path / "c.ass")
     txt = (tmp_path / "c.ass").read_text()
-    assert "Playfair" not in txt and "\\blur" in txt and "\\fn" in txt
+    assert "\\blur0" in txt and "\\fn" in txt and "\\blur6" not in txt   # sharp, no glow
 
 
 def test_face_everywhere_means_no_caption_on_it():

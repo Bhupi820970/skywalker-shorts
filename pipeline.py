@@ -1462,6 +1462,40 @@ def one_conversation(cands: list[dict], q, scenes: list[dict], want: float, cap:
     return best
 
 
+MIN_ENGAGE = float(os.environ.get("SKY_MIN_ENGAGE") or 7.0)   # BiBi Dec 8 t646u: as gripping as his 3 references
+
+
+def _engagement_gate(arr: dict) -> None:
+    """BiBi Dec 8 (t646u): one scene is fine, but it must grip like his John Wick / Endgame / JJK references.
+    Gemini rates act 1 (engage 0-10); below MIN_ENGAGE this source is skipped (the next source is tried)."""
+    e = arr.get("engage") if isinstance(arr, dict) else None
+    if e is None:
+        return                       # no rating (Gemini down / old cache): the normal checks decide
+    if float(e) < MIN_ENGAGE:
+        raise SystemExit(f"dialogue not engaging enough (gemini engage {float(e):.1f} < {MIN_ENGAGE:.1f}); "
+                         f"skipping this source instead of a dull edit")
+    print(f"  engagement: gemini engage {float(e):.1f} (>= {MIN_ENGAGE:.1f})")
+
+
+def two_connected_scenes(gem: list[dict], arr: dict, cap: float) -> list[dict] | None:
+    """BiBi Dec 8 (t643u/t646u): 1 or 2 scenes, no restriction, but with 2 the first must make sense with the
+    second's line (one story). Used only when Gemini picked lines from exactly 2 sittings AND said they connect;
+    each sitting stays in source order, the punch-line sitting plays last. Anything else -> one conversation."""
+    if not gem or not (isinstance(arr, dict) and arr.get("scenes_connect")):
+        return None
+    lab = split_convs(gem, max_convs=2)
+    convs = sorted({c["conv"] for c in lab})
+    if len(convs) != 2 or len(lab) != len(gem):
+        return None
+    tot = sum(float(c["vis"]) for c in lab)
+    if tot < ACT1_MIN_S or tot > cap:
+        return None
+    if any(sum(1 for c in lab if c["conv"] == k) < 1 for k in convs):
+        return None
+    print(f"  two connected scenes: {len(lab)} line(s), {tot:.1f}s (gemini scenes_connect=true)")
+    return lab
+
+
 def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> list[dict]:
     """Pick act-1 lines: Gemini's order if it chose (arrangement.json), else a deterministic story pick."""
     import similarity as sim
@@ -1487,6 +1521,10 @@ def choose_act1(scenes: list[dict], transcript: dict | None, total: float) -> li
         g = next((float(s.get("gemini") or 5) for s in scenes if s["id"] == c["scene"]), 5.0)
         return (2.0 if c["complete"] else 0.0) + min(c["words"], 12) * 0.25 + g * 0.4
     if DIALOGUE_EDIT:
+        _engagement_gate(arr)
+        two = two_connected_scenes(gem, arr, cap)
+        if two:
+            return two
         return one_conversation(cands, q, scenes, want, cap)
     ranked = conversation_order(cands, q)
     if gem and sum(c["vis"] for c in gem) >= 0.7 * want:
@@ -1588,7 +1626,10 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
     if DIALOGUE_EDIT:
         conv_parts = {_part_of(float(c["a"]), parts) for c in act1}
         if not any(i not in conv_parts for i in range(len(parts))):
-            return _no_second_clip(len(parts))
+            # BiBi Dec 8 (t646u): one scene is fine. With only this clip, the ending uses OTHER moments of the
+            # same clip (never a shot overlapping the conversation; range_blocked below keeps that).
+            print(f"  one clip only ({len(parts)} part(s)): ending from other moments of the same clip", flush=True)
+            conv_parts = set()
     used_scenes = [s for s in scenes if any(s["id"] == c["scene"] for c in act1)]
     used_ids = set(c["scene"] for c in act1)
     gem2_list = list((json.loads((WORK / "arrangement.json").read_text()).get("act2") or [])

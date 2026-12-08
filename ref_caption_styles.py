@@ -1,17 +1,9 @@
-"""Reference caption styles (BiBi Dec 8 2026, t633u: "alg alg type k style ... kase words aa rhe kase bolne pr").
+"""Reference caption styles S01-S10 (BiBi approved the sample photos Dec 8 2026, t647u; replaces G01-G15).
 
-Studied from his reference Short (youtube.com/shorts/gXzy2YIxSFc, John Wick) and his 13 screenshots (Vinland Saga,
-John Wick edits). What the reference does, and what this module reproduces:
-  - ONE short phrase at a time (1-5 words, at most 2 lines), centred around the middle of the picture, never on a face.
-  - The words appear AS THEY ARE SPOKEN (word-by-word fade-in on the word's start time); digital / scanline looks
-    type the letters in. The phrase fades out at its end. No box, no pill, no hard drop shadow behind the words.
-  - The STYLE CHANGES FROM LINE TO LINE inside one video: gold digital glow, cyan glow italic, yellow two-tone with a
-    different second-line font, white + red key word, white + cyan key word, yellow italic key word + white caps,
-    cyan/green scanline caps, green glow rounded, yellow glow rounded, red glitch key word, white glowing caps,
-    gold key word over faded white words, purple-glow lowercase, soft cyan subtitle, warm beige glow.
-  - The key word (the punch of the line) gets an accent colour and its own glow.
-Fonts are OFL files in remotion/public/fonts (Orbitron, Audiowide, Exo 2 italic, Rajdhani, Russo One are new).
-No channel watermark, no end card, R00 (Playfair serif glow) is never used.
+From his 3 reference Shorts (John Wick gXzy2YIxSFc, Endgame 2YvRSVuGeIk, JJK B-EgX7c_2tg): one short phrase at a
+time, the style changes from line to line, the words pop in instantly as they are spoken, the punch word in an
+accent colour. BiBi's corrections (t645u): no glow / hazy background behind any caption, letters must be sharp
+(no blur, no scanlines), caption low in the 16:9 picture so it never covers a character.
 """
 from __future__ import annotations
 
@@ -22,52 +14,49 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FONT_DIR = ROOT / "remotion" / "public" / "fonts"
 FONT_FILES = {
-    "orbitron": "Orbitron-VF.ttf", "audiowide": "Audiowide-Regular.ttf", "exo2i": "Exo2-Italic-VF.ttf",
-    "rajdhani": "Rajdhani-Bold.ttf", "russo": "RussoOne-Regular.ttf", "montserrat": "Montserrat-VF.ttf",
-    "inter": "Inter-VF.ttf", "poppins": "Poppins-Black.ttf", "barlow": "BarlowCondensed-BlackItalic.ttf",
-    "fredoka": "Fredoka-VF.ttf",
+    "quantico": "Quantico-BoldItalic.ttf", "chakra": "ChakraPetch-BoldItalic.ttf",
+    "poppinsi": "Poppins-SemiBoldItalic.ttf", "playfairi": "PlayfairDisplay-Italic-VF.ttf",
+    "archivo": "ArchivoBlack-Regular.ttf",
 }
 # variable-font weight used for measuring; SkyCaptions.tsx draws with the same CSS weight (event word "wt")
-VAR_FONTS = {"orbitron", "exo2i", "montserrat", "inter", "fredoka"}
+VAR_FONTS = {"playfairi"}
 
-WHITE, GOLD, YELLOW, CYAN = (255, 255, 255), (250, 204, 21), (255, 226, 64), (34, 230, 255)
-RED, GREEN, MINT, PURPLE = (239, 35, 60), (110, 255, 120), (110, 255, 210), (178, 92, 255)
-ICE, BEIGE, AMBER = (175, 235, 255), (245, 225, 190), (255, 214, 90)
+WHITE, GOLD, CYAN, RED = (255, 255, 255), (255, 196, 40), (40, 230, 255), (255, 55, 45)
+GREEN, CREAM, SERIF_GOLD = (90, 255, 120), (255, 240, 190), (255, 180, 50)
 
-# id: name, font, weight, case, base colour, key colour, glow colour, italic, fx, reveal, size mul, line-2 font
-#   fx: "" | "scan" (scanline letters) | "glitch" (RGB split on the key word) | "fade_rest" (non-key words faded)
-#   reveal: "word" (each word fades in on its start) | "letters" (letters typed in while the word is said)
+# BiBi approved these 10 on Dec 8 2026 (t647u, sample photos /caption-samples 01-10), replacing G01-G15:
+# crisp letters with a thin dark outline + small drop shadow, NO glow / haze behind the words, NO scanlines,
+# each word pops in instantly when it is spoken, placed low in the picture and never on a face.
+# id: name, font, weight, case, base colour, key colour, glow(unused), italic, fx, reveal, size mul, layout
+#   layout: "" one block | "key_first" key = first content word | "two_line" last words on a 2nd line in caps,
+#   key colour and bigger | "climax" key word much bigger
 _S = [
-    ("G01", "Gold digital glow", "orbitron", 800, "upper", GOLD, WHITE, GOLD, False, "", "letters", 1.0, None),
-    ("G02", "Cyan glow italic", "exo2i", 800, "upper", CYAN, WHITE, CYAN, True, "", "letters", 1.05, None),
-    ("G03", "Yellow two-tone glow", "russo", 400, "upper", YELLOW, WHITE, YELLOW, False, "", "word", 0.98, "audiowide"),
-    ("G04", "White + red key word", "inter", 700, "sentence", WHITE, RED, WHITE, False, "", "word", 0.92, None),
-    ("G05", "White + cyan key word", "montserrat", 700, "sentence", WHITE, CYAN, WHITE, False, "", "word", 0.92, None),
-    ("G06", "Yellow italic key + white caps", "russo", 400, "upper", WHITE, YELLOW, YELLOW, False, "", "word", 1.0, "barlow"),
-    ("G07", "Mint scanline caps", "orbitron", 900, "upper", MINT, CYAN, MINT, False, "scan", "letters", 0.95, None),
-    ("G08", "Green glow rounded", "audiowide", 400, "sentence", GREEN, WHITE, GREEN, False, "", "word", 0.92, None),
-    ("G09", "Amber glow rounded", "audiowide", 400, "sentence", AMBER, WHITE, AMBER, False, "", "word", 0.92, None),
-    ("G10", "Red glitch key word", "russo", 400, "upper", WHITE, RED, RED, True, "glitch", "word", 1.05, None),
-    ("G11", "White glowing caps", "montserrat", 800, "upper", WHITE, WHITE, WHITE, False, "", "word", 1.0, None),
-    ("G12", "Gold key over faded white", "montserrat", 800, "upper", WHITE, GOLD, GOLD, False, "fade_rest", "word", 1.0, None),
-    ("G13", "Purple glow lowercase", "fredoka", 600, "lower", WHITE, (225, 190, 255), PURPLE, False, "", "word", 1.0, None),
-    ("G14", "Soft ice subtitle", "inter", 600, "sentence", ICE, WHITE, CYAN, False, "", "word", 0.86, None),
-    ("G15", "Warm beige glow", "montserrat", 700, "lower", BEIGE, (255, 196, 120), AMBER, False, "", "word", 0.92, None),
+    ("S01", "Cyber gold", "quantico", 700, "upper", GOLD, GOLD, None, False, "", "word", 1.15, ""),
+    ("S02", "Cyber cyan", "quantico", 700, "upper", CYAN, CYAN, None, False, "", "word", 1.05, ""),
+    ("S03", "Keyword + white", "quantico", 700, "upper", WHITE, GOLD, None, False, "", "word", 1.0, "key_first"),
+    ("S04", "Two line gold", "quantico", 700, "upper", CREAM, GOLD, None, False, "", "word", 0.9, "two_line"),
+    ("S05", "Clean red key", "poppinsi", 600, "sentence", WHITE, RED, None, False, "", "word", 0.95, ""),
+    ("S06", "Neon green", "chakra", 700, "sentence", GREEN, GREEN, None, False, "", "word", 1.0, ""),
+    ("S07", "Climax red", "quantico", 700, "upper", WHITE, RED, None, False, "", "word", 1.0, "climax"),
+    ("S08", "Serif gold words", "playfairi", 700, "sentence", WHITE, SERIF_GOLD, None, False, "", "word", 0.9, "two_line"),
+    ("S09", "Serif red words", "playfairi", 700, "sentence", WHITE, RED, None, False, "", "word", 0.92, "two_line"),
+    ("S10", "Anime bold white", "archivo", 400, "upper", WHITE, WHITE, None, False, "", "word", 1.0, ""),
 ]
 STYLES = {s[0]: {"id": s[0], "name": s[1], "font": s[2], "wt": s[3], "case": s[4], "color": s[5], "key": s[6],
-                 "glow": s[7], "italic": s[8], "fx": s[9], "reveal": s[10], "mul": s[11], "font2": s[12]}
+                 "glow": s[7], "italic": s[8], "fx": s[9], "reveal": s[10], "mul": s[11], "layout": s[12],
+                 "font2": None}
           for s in _S}
 IDS = [s[0] for s in _S]
-assert len(IDS) == 15 and len({(s["font"], s["fx"], s["color"], s["key"]) for s in STYLES.values()}) == 15
+assert len(IDS) == 10 and len({(s["font"], s["color"], s["key"], s["layout"]) for s in STYLES.values()}) == 10
 
 FILLER = set("""a an the to of and or but so is are am was were be been i you he she it we they me him her us them my
 your his its our their this that these those in on at for with as by from up out do does did not no yes yeah oh uh um
 huh hey just got get gonna gotta will would can could should there here what who how why when where if then than all
 some kind i'm it's that's don't you're i'll we're""".split())
 WORDS_PER_PHRASE = 4          # one short phrase at a time (reference: 1-5 words)
-BASE_PX = 64                  # key size on the 1080-wide frame (reference ~55-70 px)
+BASE_PX = 54                  # key size on the 1080-wide frame (reference ~55-70 px)
 MAX_LINE_FRAC = 0.84          # a line never wider than 84 % of the picture
-FADE_IN_S, FADE_OUT_S = 0.12, 0.16
+FADE_IN_S, FADE_OUT_S = 0.0, 0.0   # instant pop, like the reference edits
 
 
 def hexcol(c) -> str:
@@ -75,7 +64,7 @@ def hexcol(c) -> str:
 
 
 def sequence(n: int, seed: str = "") -> list[str]:
-    """Per-line style ids: all 15 used before any repeats, never the same style on two lines in a row."""
+    """Per-line style ids: all 10 used before any repeats, never the same style on two lines in a row."""
     order = sorted(IDS, key=lambda s: zlib.crc32(f"{seed}:{s}".encode()))
     out: list[str] = []
     rnd = 0
@@ -99,7 +88,7 @@ def key_index(words: list[str], style: dict) -> int | None:
         keys = [i for i, w in enumerate(words) if _base(w)]
     if not keys:
         return None
-    return keys[0] if style["id"] == "G06" else keys[-1]
+    return keys[0] if style.get("layout") == "key_first" else keys[-1]
 
 
 def apply_case(t: str, case: str, first: bool) -> str:
@@ -142,15 +131,13 @@ def items_for(words: list[dict], style: dict, scale: float = 1.0) -> list[dict]:
         if not r:
             continue
         is_key = i == ki
-        f, wt, italic = style["font"], style["wt"], style["italic"] and (is_key or style["fx"] != "glitch")
-        if style["id"] == "G06" and is_key:          # yellow italic key word in another font
-            f, wt, italic = style["font2"], 400, True
+        f, wt, italic = style["font"], style["wt"], False
         out.append({"t": apply_case(r, style["case"], first=not out), "s": float(w["s"]), "e": float(w["e"]),
                     "c": hexcol(style["key"] if is_key else style["color"]),
-                    "g": hexcol(style["glow"] if not (is_key and style["id"] in ("G04", "G05")) else style["key"]),
+                    "g": "",
                     "f": f, "wt": wt, "italic": bool(italic), "key": is_key,
-                    "dim": bool(style["fx"] == "fade_rest" and not is_key),
-                    "size": int(size * (1.12 if is_key and style["id"] in ("G10", "G12") else 1.0))})
+                    "dim": False,
+                    "size": int(size * (1.7 if is_key and style.get("layout") == "climax" else 1.0))})
     return out
 
 
@@ -163,10 +150,16 @@ def layout(items: list[dict], style: dict, max_w: float):
     """Lines of the phrase. Two-tone styles (G03) put the last word(s) on a 2nd line in the 2nd font, like
     'A FINAL GIFT FROM / MY WIFE.'; any line wider than max_w wraps. Returns (lines, w, h, pad)."""
     its = [dict(x) for x in items]
-    if style.get("font2") and style["id"] == "G03" and len(its) >= 3:
-        cut = max(1, len(its) - (2 if len(its) >= 4 else 1))
-        for it in its[cut:]:
-            it.update(f=style["font2"], wt=400, line2=True, c=hexcol(style["key"]) if it["key"] else it["c"])
+    if style.get("layout") == "two_line" and len(its) >= 2:
+        # 'A FINAL GIFT FROM / MY WIFE.' and 'No, He wiped my / FACE WITH A PLANET': the punch words go on
+        # line 2 in caps, in the key colour, a little bigger; line 1 stays in the base colour
+        cut = max(1, len(its) - (3 if len(its) >= 6 else 2 if len(its) >= 3 else 1))
+        for i, it in enumerate(its):
+            if i >= cut:
+                it.update(line2=True, t=it["t"].upper(), c=hexcol(style["key"]), key=True,
+                          size=int(it["size"] * (1.25 if style["font"] == "quantico" else 1.08)))
+            else:
+                it.update(c=hexcol(style["color"]), key=False)
     lines, cur, cw = [], [], 0.0
     for it in its:
         ww = _wwidth(it)
@@ -191,12 +184,12 @@ def layout(items: list[dict], style: dict, max_w: float):
 
 
 def centre_spots(lay: dict, bw: int, bh: int) -> list[tuple[int, int]]:
-    """Centred x; y around the middle of the picture first (reference), then a little higher / lower."""
+    """Centred x; low in the picture first so the caption never sits on a character, then higher."""
     px, py, pw, ph = int(lay["plate_x"]), int(lay["plate_y"]), int(lay["plate_w"]), int(lay["plate_h"])
     x = int(px + (pw - bw) / 2)
     m = int(0.03 * ph)
     out = []
-    for fy in (0.52, 0.44, 0.60, 0.36, 0.68, 0.28, 0.76, 0.20, 0.84):
+    for fy in (0.82, 0.76, 0.88, 0.70, 0.64, 0.58, 0.30, 0.22, 0.16):   # low first: under the faces (BiBi t645u)
         y = int(py + ph * fy - bh / 2)
         y = min(max(y, py + m), py + ph - m - bh)
         if (x, y) not in out:

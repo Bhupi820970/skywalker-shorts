@@ -134,8 +134,8 @@ def _face_pad(f) -> tuple:
 
 
 def make_ref_events(groups: list[dict], pat: dict, lay: dict, faces_at=None, shots=None, place=None) -> list[dict]:
-    """Reference captions (ref_caption_styles): one short phrase at a time, the STYLE CHANGES EVERY LINE (all 15
-    before a repeat, never twice in a row), centred around the middle of the picture, never on a face (moved up /
+    """Reference captions (ref_caption_styles S01-S10): one short phrase at a time, the STYLE CHANGES EVERY LINE (all 10
+    before a repeat, never twice in a row), centred, low in the picture first, never on a face (moved up /
     down, then shrunk, then beside the speaker; a phrase with no face-free spot is skipped), words fade in as they
     are spoken (letters typed in for the digital looks), key word in its accent colour + glow."""
     import ref_caption_styles as RS
@@ -234,18 +234,17 @@ def _ref_family(key: str) -> str:
 
 
 def _ref_ass_text(e: dict) -> str:
-    """Same reference look as ASS: per-word font + colour + soft glow (blurred border in the glow colour), each
-    word fading in on its spoken start, the phrase fading out."""
+    """Same S01-S10 look as ASS: per-word font + colour, thin black outline + small shadow (no glow, no blur),
+    each word popping in instantly on its spoken start."""
     parts = []
     for li, l in enumerate(e["lines"]):
         ws = []
         for w in l["words"]:
-            ms = max(0, int(round((float(w["s"]) - 0.05 - float(e["start"])) * 1000)))
-            alpha = "&H70&" if w.get("dim") else "&H00&"
-            ws.append(r"{\fn%s\fs%d\1c%s\3c%s\bord3\blur6\shad0%s\alpha&HFF&\t(%d,%d,\alpha%s)}%s"
-                      % (_ref_family(w.get("f") or "montserrat"), int(w["size"]), _ass_col(w["c"]),
-                         _ass_col(w.get("g") or w["c"]), r"\i1" if w.get("italic") else r"\i0", ms, ms + 120,
-                         alpha, w["t"]))
+            ms = max(0, int(round((float(w["s"]) - 0.03 - float(e["start"])) * 1000)))
+            ws.append(r"{\fn%s\fs%d\1c%s\3c&H000000&\4c&H000000&\bord2\shad3\blur0%s\alpha&HFF&\t(%d,%d,\alpha&H00&)}%s"
+                      % (_ref_family(w.get("f") or "quantico"), int(w["size"]), _ass_col(w["c"]),
+                         r"\i1" if (w.get("f") in ("quantico", "chakra", "poppinsi", "playfairi")) else r"\i0",
+                         ms, ms + 1, w["t"]))
         parts.append(" ".join(ws))
     return r"\N".join(parts)
 

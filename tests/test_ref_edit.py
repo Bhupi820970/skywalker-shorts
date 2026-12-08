@@ -176,7 +176,7 @@ def test_build_writes_riyio_typography(tmp_path):
     txt = (tmp_path / "lowerthirds.ass").read_text()
     ty = res["typo"]
     assert ty["style"] in CR.ALLOWED and ty["style"] != "R00"
-    assert "Playfair" not in txt and "Playfair" not in json.dumps(ty["events"])        # R00 retired for good
+    assert "Playfair Display SC" not in txt                                             # R00 retired; Playfair Italic is approved S08/S09 (Dec 8)
     assert (tmp_path / "caption_events.json").exists()
     ev = json.loads((tmp_path / "caption_events.json").read_text())
     assert ev["font"] == CR.STYLES[ty["style"]]["font"] and ev["look"] == CR.STYLES[ty["style"]]["look"]

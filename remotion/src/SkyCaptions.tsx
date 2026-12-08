@@ -36,6 +36,11 @@ const FONT_FACES: [string, string, FontFaceDescriptors][] = [
   ['RefExo2Italic', 'fonts/Exo2-Italic-VF.ttf', {weight: '100 900', style: 'italic'}],
   ['RefRajdhani', 'fonts/Rajdhani-Bold.ttf', {weight: '400'}],
   ['RefRusso', 'fonts/RussoOne-Regular.ttf', {weight: '400'}],
+  // S01-S10 caption fonts (ref_caption_styles.py, approved by BiBi Dec 8)
+  ['RefQuantico', 'fonts/Quantico-BoldItalic.ttf', {weight: '700', style: 'italic'}],
+  ['RefChakra', 'fonts/ChakraPetch-BoldItalic.ttf', {weight: '700', style: 'italic'}],
+  ['RefPoppinsI', 'fonts/Poppins-SemiBoldItalic.ttf', {weight: '600', style: 'italic'}],
+  ['RefPlayfairI', 'fonts/PlayfairDisplay-Italic-VF.ttf', {weight: '400 900', style: 'italic'}],
 ];
 if (typeof document !== 'undefined') {
   const handle = delayRender('riyio-fonts');
@@ -49,7 +54,10 @@ const FONT: Record<string, string> = {anton: '"RiyioAnton", "Anton", Impact, san
   oswald: '"RiyioOswald", sans-serif', rubik: '"RiyioRubik", sans-serif', rubikdirt: '"RiyioRubikDirt", sans-serif',
   bangers: '"RiyioBangers", cursive', tiltneon: '"RiyioTiltNeon", sans-serif', inter: '"RiyioInter", sans-serif',
   orbitron: '"RefOrbitron", sans-serif', audiowide: '"RefAudiowide", sans-serif', exo2i: '"RefExo2Italic", sans-serif',
-  rajdhani: '"RefRajdhani", sans-serif', russo: '"RefRusso", sans-serif'};
+  rajdhani: '"RefRajdhani", sans-serif', russo: '"RefRusso", sans-serif',
+  quantico: '"RefQuantico", sans-serif', chakra: '"RefChakra", sans-serif', poppinsi: '"RefPoppinsI", sans-serif',
+  playfairi: '"RefPlayfairI", serif'};
+const ITALIC_FONTS = new Set(['quantico', 'chakra', 'poppinsi', 'playfairi', 'exo2i']);
 // CSS weight per font (must match FONT_AXES in pipeline_lib/captions.py, which measures the same text)
 const WEIGHT: Record<string, number> = {fredoka: 700, montserrat: 800, raleway: 300, oswald: 700, rubik: 800, inter: 600};
 
@@ -150,47 +158,23 @@ const Caption: React.FC<{ev: CapEvent; t: number; frame: number; fps: number; fo
 };
 
 
-// Reference captions (ref_caption_styles.py G01-G15, BiBi Dec 8 2026): the style changes every line; each word fades
-// in on its spoken start (digital looks type the letters in), key word in its accent colour, soft glow in the
-// style's colour, scanline / RGB-glitch treatments, the phrase fades out. Nothing behind the words.
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const RefCaption: React.FC<{ev: CapEvent; t: number; frame: number; fps: number}> = ({ev, t, frame, fps}) => {
-  const f0 = Math.round(ev.start * fps);
-  const enter = spring({frame: frame - f0, fps, config: {damping: 16, stiffness: 240}, durationInFrames: 6});
-  const out = clamp01((ev.end - t) / 0.16);
+// Reference captions S01-S10 (ref_caption_styles.py, BiBi approved Dec 8 2026): the style changes every line,
+// each word POPS in instantly on its spoken start (no fade), key word in its accent colour. Letters are sharp:
+// thin dark outline + small drop shadow only, NO glow / haze behind the words, no scanlines (BiBi t645u).
+const OUTLINE = '0 0 1px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 2px 3px 0 rgba(0,0,0,0.9), 3px 4px 2px rgba(0,0,0,0.6)';
+const RefCaption: React.FC<{ev: CapEvent; t: number; frame: number; fps: number}> = ({ev, t}) => {
   return (
     <div style={{position: 'absolute', left: ev.x, top: ev.y, width: ev.w, height: ev.h, padding: ev.pad, boxSizing: 'border-box',
-      transform: `scale(${1.06 - 0.06 * enter})`, transformOrigin: 'center', zIndex: 25, opacity: out,
-      display: 'flex', flexDirection: 'column', gap: 8, justifyContent: 'center'}}>
+      zIndex: 25, display: 'flex', flexDirection: 'column', gap: 8, justifyContent: 'center'}}>
       {ev.lines.map((ln, li) => (
         <div key={li} style={{display: 'flex', alignItems: 'baseline', gap: ln.sp, height: ln.h, justifyContent: 'center'}}>
           {ln.words.map((w, wi) => {
-            const g = w.g || w.c;
-            const a = clamp01((t - (w.s - 0.05)) / 0.12);
-            let shown = w.t;
-            let hidden = '';
-            if (ev.reveal === 'letters' && w.e && w.e > w.s) {
-              const k = Math.ceil(w.t.length * clamp01((t - (w.s - 0.05)) / Math.max(0.12, (w.e - w.s) * 0.8)));
-              shown = w.t.slice(0, k);
-              hidden = w.t.slice(k);
-            }
-            const glow = `0 0 3px ${g}, 0 0 10px ${g}cc, 0 0 22px ${g}99, 0 0 40px ${g}55, 0 3px 8px rgba(0,0,0,0.55)`;
+            const a = t >= w.s - 0.03 ? 1 : 0;
+            const shown = w.t;
+            const hidden = '';
             const base: React.CSSProperties = {fontFamily: FONT[w.f || 'montserrat'] || FONT.montserrat, fontWeight: w.wt || 700,
-              fontSize: w.size, lineHeight: 1.05, whiteSpace: 'nowrap', display: 'inline-block', color: w.c, textShadow: glow,
-              opacity: a * (w.dim ? 0.5 : 1)};
-            if (w.italic && w.f !== 'exo2i') base.transform = 'skewX(-11deg)';
-            if (w.f === 'exo2i') base.fontStyle = 'italic';
-            if (ev.fx === 'scan') {
-              Object.assign(base, {color: 'transparent', textShadow: 'none',
-                backgroundImage: `repeating-linear-gradient(180deg, ${w.c} 0px, ${w.c} 3px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 5px)`,
-                WebkitBackgroundClip: 'text', backgroundClip: 'text',
-                filter: `drop-shadow(0 0 5px ${g}) drop-shadow(0 0 14px ${g}aa)`});
-            }
-            if (ev.fx === 'glitch' && w.key) {
-              const j = t - w.s < 0.35 ? ((frame % 4) - 1.5) * 3 : 0;
-              base.textShadow = `-4px 0 rgba(255,0,60,0.9), 4px 0 rgba(0,235,255,0.75), 0 0 16px ${g}, 0 0 34px ${g}88`;
-              base.transform = `${base.transform || ''} translateX(${j}px)`;
-            }
+              fontSize: w.size, lineHeight: 1.05, whiteSpace: 'nowrap', display: 'inline-block', color: w.c, textShadow: OUTLINE,
+              opacity: a, fontStyle: ITALIC_FONTS.has(w.f || '') ? 'italic' : 'normal'};
             return (
               <span key={wi} style={base}>{shown}<span style={{opacity: 0}}>{hidden}</span></span>
             );

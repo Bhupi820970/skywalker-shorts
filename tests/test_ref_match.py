@@ -134,7 +134,7 @@ def test_typography_lines_inside_picture(tmp_path):
     words = [{"t0": 0.2 + i * 0.3, "t1": 0.45 + i * 0.3, "word": w, "src_start": 10 + i * 0.3}
              for i, w in enumerate("You have a lot of money. Winter came.".split())]
     res = DC.build(words, 4.0, LAY, None, tmp_path / "c.ass")
-    assert res and "Playfair" not in (tmp_path / "c.ass").read_text()
+    assert res and "Playfair Display SC" not in (tmp_path / "c.ass").read_text()   # Dec 8: Playfair Italic approved (S08/S09)
     assert all(0 <= b["box"][0] and b["box"][0] + b["box"][2] <= 1080 for b in res["boxes"])   # inside the picture
 
 
