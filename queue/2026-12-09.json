@@ -238,43 +238,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "DON 2",
-  "hook": "Why Don surrendered himself to police",
-  "title": "Why Don surrendered himself to police 💀 | Don prison break | #edit",
-  "description": "Why Don surrendered himself to police. From official Don 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #don2 #shahrukhkhan #srk",
-  "tags": [
-   "don2",
-   "shahrukhkhan",
-   "srk",
-   "don",
-   "bollywoodedit",
-   "bollywood"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=Q4Tr7giZaXM",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene4_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/don2_scene4_h264.mp4"
-  ],
-  "fallback_asset": "don2_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "don2_scene1_h264.mp4",
-   "don2_scene2_h264.mp4",
-   "don2_scene3_h264.mp4",
-   "don2_scene4_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "romance",
-  "edit_format": "love",
-  "slug": "don2",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -283,10 +246,66 @@
     "to": "don2",
     "to_words": "DON 2",
     "reason": "queue_repair: boyandheron had 1 fresh clips"
+   },
+   {
+    "from": "don2",
+    "from_words": "DON 2",
+    "to": "sakamotodays",
+    "to_words": "SAKAMOTO DAYS",
+    "reason": "queue_repair: don2 is Hindi/Indian (BiBi: English only)"
    }
   ],
-  "swapped_from": "boyandheron",
-  "swapped_to": "don2"
+  "swapped_from": "don2",
+  "swapped_to": "sakamotodays",
+  "words": "SAKAMOTO DAYS",
+  "hook": "Retired assassin still hits hardest",
+  "title": "Retired assassin still hits hardest | Sakamoto Days | #edit",
+  "description": "Retired assassin still hits hardest. From official Sakamoto Days clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #sakamotodays",
+  "tags": [
+   "sakamotodays",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "sakamoto"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=05EIB6kOu6Y",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
+  ],
+  "fallback_asset": "sakamotodays_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "sakamotodays_scene1_h264.mp4",
+   "sakamotodays_scene2_h264.mp4",
+   "sakamotodays_scene3_h264.mp4",
+   "sakamotodays_scene4_h264.mp4",
+   "sakamotodays_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "sakamotodays",
+  "edit_format": "action"
  },
  {
   "id": "20261209-1600-twisters",
@@ -381,36 +400,63 @@
  {
   "id": "20261209-2030-blackcloverasta",
   "slot": "2026-12-09T20:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=zhsAd5ORk1Y",
   "template": "whitebar",
-  "hook": "Why Asta keeps breaking his limits",
-  "words": "BLACK CLOVER",
-  "title": "Why Asta keeps breaking his limits 💀 | Asta vs Ladros | #edit",
-  "description": "Why Asta keeps breaking his limits. From official Black Clover clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #blackclover #asta #animeedit",
-  "tags": [
-   "blackclover",
-   "asta",
-   "animeedit",
-   "shonen",
-   "anime",
-   "animetiktok",
-   "blackbulls"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/blackcloverasta_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/blackcloverasta_scene2_h264.mp4"
+  "words": "THE BATMAN",
+  "hook": "Why Batman scares the criminals",
+  "title": "Why Batman scares the criminals | Batman enters the club | #edit",
+  "description": "Why Batman scares the criminals. From official The Batman clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #batman #thebatman #dc",
+  "tags": [
+   "batman",
+   "thebatman",
+   "dc",
+   "movieedit",
+   "phonk",
+   "brucewayne",
+   "action"
   ],
+  "source_url": "https://www.youtube.com/watch?v=GGZdoD7gYnE",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/blackcloverasta_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/blackcloverasta_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
+  ],
+  "fallback_asset": "thebatman_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "blackcloverasta_scene1_h264.mp4"
+  "scene_assets": [
+   "thebatman_scene1_h264.mp4",
+   "thebatman_scene2_h264.mp4",
+   "thebatman_scene3_h264.mp4",
+   "thebatman_scene4_h264.mp4",
+   "thebatman_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thebatman",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "blackcloverasta",
+    "from_words": "BLACK CLOVER",
+    "to": "thebatman",
+    "to_words": "THE BATMAN",
+    "reason": "queue_repair: blackcloverasta had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "blackcloverasta",
+  "swapped_to": "thebatman"
  },
  {
   "id": "20261209-2230-jjk",
