@@ -1000,6 +1000,25 @@ def status() -> int:
     return 0
 
 
+# Python modules the 1st fetcher needs. If one is missing (fresh box, no venv), every clip
+# fails the pre-check ("only 0 clean distinct shots") and the pool never fills - install it.
+REQUIRED_MODULES = {"scenedetect": "scenedetect[opencv]", "cv2": "opencv-python-headless",
+                    "faster_whisper": "faster-whisper", "numpy": "numpy", "PIL": "Pillow"}
+
+
+def ensure_deps() -> list[str]:
+    import importlib.util
+    missing = [pkg for mod, pkg in REQUIRED_MODULES.items() if importlib.util.find_spec(mod) is None]
+    if missing:
+        r = run([sys.executable, "-m", "pip", "install", "--user", "--break-system-packages", "-q", *missing],
+                timeout=1800)
+        importlib.invalidate_caches()
+        still = [pkg for mod, pkg in REQUIRED_MODULES.items() if importlib.util.find_spec(mod) is None]
+        log(f"deps: installed {missing}; still missing {still}" + (f" ({(r.stderr or '')[-300:]})" if still else ""))
+        return still
+    return []
+
+
 def cycle(only: str = "") -> int:
     HOME.mkdir(parents=True, exist_ok=True)
     lock = open(HOME / "cycle.lock", "w")
@@ -1008,6 +1027,9 @@ def cycle(only: str = "") -> int:
     except OSError:
         log("another cycle is running; skip")
         return 0
+    if ensure_deps():
+        log("deps missing; skip clip steps this cycle (would wrongly reject every clip)")
+        only = only or "music"
     st = load_state()
     tick = make_tick(st)
     steps = [

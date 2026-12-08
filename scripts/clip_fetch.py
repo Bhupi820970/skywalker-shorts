@@ -556,8 +556,8 @@ def main() -> int:
                     if not bad:
                         try:
                             good, sinfo = scene_precheck.check(part)
-                        except Exception as e:  # checker crash must not block fetching; render QA still guards
-                            good, sinfo = True, {"reason": f"precheck error {type(e).__name__}"}
+                        except Exception as e:  # unchecked clip never goes in the pool (BiBi: clean clips only)
+                            good, sinfo = False, {"reason": f"precheck error {type(e).__name__}: {str(e)[:120]}"}
                         bad = None if good else sinfo["reason"]
                         if not bad:
                             # same scene already on the release (other channel / other cut) -> never again

@@ -105,12 +105,14 @@ def subtitled(path: Path, got: list | None = None) -> tuple[bool, str]:
 
 def shots(path: Path) -> list[tuple[float, float]]:
     with tempfile.TemporaryDirectory() as td:
-        subprocess.run([sys.executable, "-m", "scenedetect", "-q", "-i", str(path),
-                        "detect-content", "--threshold", "27", "list-scenes", "-o", td],
-                       capture_output=True, text=True, timeout=900)
+        r = subprocess.run([sys.executable, "-m", "scenedetect", "-q", "-i", str(path),
+                            "detect-content", "--threshold", "27", "list-scenes", "-o", td],
+                           capture_output=True, text=True, timeout=900)
         hits = sorted(Path(td).glob("*-Scenes.csv"))
         if not hits:
-            return []
+            # No CSV = the detector did not run (module missing / crashed). That says nothing
+            # about the clip, so never turn it into "0 clean shots"; fail loudly instead.
+            raise RuntimeError(f"scenedetect failed (exit {r.returncode}): {(r.stderr or r.stdout or '')[-200:]}")
         rows = list(csv.reader(open(hits[0])))
     try:
         h = next(i for i, r in enumerate(rows) if r and r[0] == "Scene Number")
