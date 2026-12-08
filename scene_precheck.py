@@ -26,6 +26,19 @@ BAR_FRAC = 0.02          # a bar must cover >= 2% of the width/height to count
 BAR_SIDE_MAX = 0.30      # side bars on more than 30% of bright frames = pillarboxed source
 BAR_JUMP = 0.06          # top-bar size spread (p90 - p10) above 6% of height = changing bars
 BRIGHT_MIN = 35          # dark frames are skipped (black scenery is not a bar)
+# Sparse subtitles (9 Dec: Wakanda Forever's translated lines "I need water.", "I yield.") sit on
+# only a few % of frames and are too small for has_overlay_text, so the share rule above let them
+# through. A subtitle line is centred, one line high and comes back at the same baseline with new
+# words, so the clip is scanned at 1 fps for that pattern instead.
+SUBLINE_FPS = 1.0
+SUBLINE_CX = 0.04        # |box centre - 0.5| of the width
+SUBLINE_H = (0.02, 0.08) # line height as a share of the frame height
+SUBLINE_AR = 2.5         # width/height in pixels: a text line, not a blob
+SUBLINE_GAP = 1.5        # hits closer than this (s) are one subtitle line
+SUBLINE_MAX_LEN = 7.0    # a "line" on screen longer than this is a sign / nameplate, not a subtitle
+SUBLINE_TAIL = 15.0      # end cards (Disney+/HBO Max, "in theaters") live in the last seconds
+SUBLINE_BASE_TOL = 0.012 # baselines within 1.2% of the height count as the same subtitle row
+SUBLINE_MIN_EVENTS = 3   # this many separate lines on one row = subtitled source
 
 
 def sample_frames(path: Path, samples: int = SUB_SAMPLES) -> list:
@@ -98,9 +111,65 @@ def subtitle_frac(path: Path, samples: int = SUB_SAMPLES, got: list | None = Non
     return hits / len(got)
 
 
+def subtitle_rows(hits, dur: float) -> int:
+    """Most separate subtitle-like lines sharing one baseline.
+    hits: [(t, [(x, y, w, h), ...])] with boxes normalised to the full frame. Pure logic for tests."""
+    lines = []
+    for t, boxes in sorted(hits, key=lambda r: r[0]):
+        if t < 3.0 or t > dur - SUBLINE_TAIL:
+            continue
+        base = None
+        for x, y, w, h in boxes:
+            ar = (w * 16 / 9) / max(1e-6, h)
+            if abs(x + w / 2 - 0.5) < SUBLINE_CX and SUBLINE_H[0] <= h <= SUBLINE_H[1] and ar >= SUBLINE_AR:
+                base = y + h
+                break
+        if base is None:
+            continue
+        if lines and t - lines[-1][1] <= SUBLINE_GAP:
+            lines[-1][1] = t
+        else:
+            lines.append([t, t, base])
+    lines = [ln for ln in lines if ln[1] - ln[0] <= SUBLINE_MAX_LEN]
+    return max((sum(1 for o in lines if abs(o[2] - ln[2]) <= SUBLINE_BASE_TOL) for ln in lines), default=0)
+
+
+def subtitle_line_hits(path: Path) -> tuple[list, float]:
+    """1 fps scan of the lower 30%: [(t, boxes in full-frame coords)], duration."""
+    import numpy as np
+    import text_det
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True, timeout=60)
+    dur = float((r.stdout or "0").strip() or 0)
+    W, H = 640, 360
+    pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", f"fps={SUBLINE_FPS},scale={W}:{H}",
+                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    y0 = int(H * 0.70)
+    out, i = [], 0
+    try:
+        while True:
+            b = pr.stdout.read(W * H * 3)
+            if len(b) < W * H * 3:
+                break
+            fr = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+            band = np.ascontiguousarray(fr[y0:])
+            bx = [(d["x"], 0.70 + d["y"] * 0.30, d["w"], d["h"] * 0.30) for d in text_det.text_boxes(band)]
+            if bx:
+                out.append((i / SUBLINE_FPS, bx))
+            i += 1
+    finally:
+        pr.stdout.close()
+        pr.wait(timeout=60)
+    return out, dur
+
+
 def subtitled(path: Path, got: list | None = None) -> tuple[bool, str]:
     f = subtitle_frac(path, got=got)
-    return f > SUB_MAX_FRAC, f"burned-in subtitles on {f:.0%} of sampled frames"
+    if f > SUB_MAX_FRAC:
+        return True, f"burned-in subtitles on {f:.0%} of sampled frames"
+    hits, dur = subtitle_line_hits(path)
+    n = subtitle_rows(hits, dur)
+    return n >= SUBLINE_MIN_EVENTS, f"burned-in subtitles: {n} separate centred lines on one row"
 
 
 def shots(path: Path) -> list[tuple[float, float]]:
