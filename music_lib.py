@@ -400,7 +400,46 @@ def cats_for(mood: str | None) -> tuple[str, ...]:
     return FORMAT_CATS.get((mood or "action").strip().lower(), ("action", "cinematic"))
 
 
+def best_songs_on() -> bool:
+    """BiBi Dec 8 2026 (t633u): "song bhi best to best chaye" - real popular edit songs only (his hand-picked
+    priority songs + the trending YouTube edit songs), never the archive.org / Creative-Commons filler, vintage
+    rips, meme or ringtone sounds. SKY_BEST_SONGS=0 turns it off."""
+    return os.environ.get("SKY_BEST_SONGS", "1").strip() != "0"
+
+
+def is_best_song(t: dict) -> bool:
+    if is_generic_cc_beat(t) or is_dated_love_track(t) or is_non_music_track(t):
+        return False
+    try:
+        import song_quality
+        if song_quality.meme_title(t):
+            return False
+    except Exception:
+        pass
+    src = (t.get("source") or "").strip().lower()
+    if is_priority(t) or src in ("youtube", "spotify", "official"):
+        return True
+    # a real commercial release (claim_risk = a label owns it, e.g. INTERWORLD - METAMORPHOSIS), not a CC upload
+    return src != "archive.org" and str(t.get("safety") or "").lower() == "claim_risk"
+
+
 def curated_tracks(tracks: list[dict], *, mood: str | None = None) -> list[dict]:
+    g = forced_genre()
+    if g:
+        only = [t for t in tracks if track_cat(t) == g]
+        if only:
+            best = [t for t in only if is_best_song(t)] if best_songs_on() else []
+            return best or only
+    if best_songs_on():
+        best = [t for t in tracks if is_best_song(t)]
+        if best:
+            got = _curated_tracks(best, mood=mood)
+            if got:
+                return got
+    return _curated_tracks(tracks, mood=mood)
+
+
+def _curated_tracks(tracks: list[dict], *, mood: str | None = None) -> list[dict]:
     """Prefer the curated phonk/edit library; only if it is empty, allow the rest (incl. CC beats).
 
     Love mood prefers romance/emotional tracks first. Owner priority tracks of a
@@ -495,7 +534,15 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
         if (pillar or "").lower() in ("romance", "love"):
             mood = "love"
     want = cats_for(mood)
+    all_tracks = list(tracks)
     curated = curated_tracks(tracks, mood=mood)
+    _ex0 = {x for x in (exclude or []) if x}
+    if best_songs_on() and curated and not [t for t in curated if t["file"] not in _ex0]:
+        # every best song is on its no-repeat cool-down: a fresh curated song beats repeating one (BiBi Dec 4 rule)
+        wider = _curated_tracks(all_tracks, mood=mood)
+        if [t for t in wider if t["file"] not in _ex0]:
+            print("  music library: all best songs used in the last 14 days; using the next curated song")
+            curated = wider
     if curated and curated != tracks:
         tracks = curated
     elif not any(is_curated_edit_song(t, mood=mood) for t in tracks):
@@ -551,7 +598,9 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
                 sc -= 8
         # Prefer copyright-safer tracks; claim_risk only when nothing else fits
         safety = (t.get("safety") or "").lower()
-        if safety == "safe":
+        if best_songs_on():
+            pass        # best popular songs only: the archive.org "safe" filler no longer outranks a real hit
+        elif safety == "safe":
             sc += 16
         elif safety == "claim_risk":
             sc -= 10
@@ -579,6 +628,10 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
 
     pool = [t for t in tracks if t["file"] not in excl] or tracks
     by_file = {t["file"]: t for t in pool}
+    # Gemini only sees the best-songs catalog; a named song it picks from the wider curated list is still honoured.
+    for t in _curated_tracks(all_tracks, mood=mood):
+        if t["file"] not in excl:
+            by_file.setdefault(t["file"], t)
 
     def finish(t, how):
         t = dict(t)

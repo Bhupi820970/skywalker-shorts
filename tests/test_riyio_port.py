@@ -47,7 +47,8 @@ def test_flash_and_whoosh_only_into_the_next_conversation():
 
 
 def test_lead_tail_constant():
-    assert 5.0 <= P.LEAD_TAIL_S <= 7.0
+    # BiBi Dec 8 2026: the closing flashback of the named lead runs 9-10 s, so the whole of it is lead-only
+    assert 9.0 <= P.DLG_ACT2_MIN_S < P.DLG_ACT2_TARGET_S < P.DLG_ACT2_MAX_S <= P.LEAD_TAIL_S <= 10.5
 
 
 def test_lead_shots_parsed_from_gemini():

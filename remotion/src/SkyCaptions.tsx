@@ -5,10 +5,12 @@ import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig, spring, delay
 // Rendered on a transparent 1080x1920 frame and laid over the finished Short by pipeline.py.
 // Captions: speaker-side styles adapted from pro-edit (caption_patterns.py P01-P15 + vicestyle.py). R00 glow is retired (never picked).
 
-type CapWord = {t: string; c: string; size: number; s: number; e?: number; small?: boolean};
+type CapWord = {t: string; c: string; size: number; s: number; e?: number; small?: boolean;
+  g?: string; f?: string; wt?: number; italic?: boolean; key?: boolean; dim?: boolean};
 type CapLine = {h: number; sp: number; words: CapWord[]};
 type CapEvent = {start: number; end: number; x: number; y: number; w: number; h: number; pad: number;
-  align: 'left' | 'right' | 'center'; zone: string; punch: boolean; ls?: number; lines: CapLine[]};
+  align: 'left' | 'right' | 'center'; zone: string; punch: boolean; ls?: number; lines: CapLine[];
+  look?: string; style?: string; fx?: string; reveal?: string};
 
 // Bundled OFL fonts (remotion/public/fonts) so the runner always has them.
 const FONT_FACES: [string, string, FontFaceDescriptors][] = [
@@ -28,6 +30,12 @@ const FONT_FACES: [string, string, FontFaceDescriptors][] = [
   ['RiyioBangers', 'fonts/Bangers-Regular.ttf', {weight: '400'}],
   ['RiyioTiltNeon', 'fonts/TiltNeon-VF.ttf', {weight: '400'}],
   ['RiyioInter', 'fonts/Inter-VF.ttf', {weight: '100 900'}],
+  // reference caption fonts (ref_caption_styles.py, BiBi Dec 8)
+  ['RefOrbitron', 'fonts/Orbitron-VF.ttf', {weight: '400 900'}],
+  ['RefAudiowide', 'fonts/Audiowide-Regular.ttf', {weight: '400'}],
+  ['RefExo2Italic', 'fonts/Exo2-Italic-VF.ttf', {weight: '100 900', style: 'italic'}],
+  ['RefRajdhani', 'fonts/Rajdhani-Bold.ttf', {weight: '400'}],
+  ['RefRusso', 'fonts/RussoOne-Regular.ttf', {weight: '400'}],
 ];
 if (typeof document !== 'undefined') {
   const handle = delayRender('riyio-fonts');
@@ -39,7 +47,9 @@ const FONT: Record<string, string> = {anton: '"RiyioAnton", "Anton", Impact, san
   caveat: '"RiyioCaveat", cursive', courier: '"RiyioCourier", monospace', montserrat: '"RiyioMontserrat", sans-serif',
   poppins: '"RiyioPoppins", sans-serif', barlow: '"RiyioBarlow", sans-serif', raleway: '"RiyioRaleway", sans-serif',
   oswald: '"RiyioOswald", sans-serif', rubik: '"RiyioRubik", sans-serif', rubikdirt: '"RiyioRubikDirt", sans-serif',
-  bangers: '"RiyioBangers", cursive', tiltneon: '"RiyioTiltNeon", sans-serif', inter: '"RiyioInter", sans-serif'};
+  bangers: '"RiyioBangers", cursive', tiltneon: '"RiyioTiltNeon", sans-serif', inter: '"RiyioInter", sans-serif',
+  orbitron: '"RefOrbitron", sans-serif', audiowide: '"RefAudiowide", sans-serif', exo2i: '"RefExo2Italic", sans-serif',
+  rajdhani: '"RefRajdhani", sans-serif', russo: '"RefRusso", sans-serif'};
 // CSS weight per font (must match FONT_AXES in pipeline_lib/captions.py, which measures the same text)
 const WEIGHT: Record<string, number> = {fredoka: 700, montserrat: 800, raleway: 300, oswald: 700, rubik: 800, inter: 600};
 
@@ -139,6 +149,58 @@ const Caption: React.FC<{ev: CapEvent; t: number; frame: number; fps: number; fo
   );
 };
 
+
+// Reference captions (ref_caption_styles.py G01-G15, BiBi Dec 8 2026): the style changes every line; each word fades
+// in on its spoken start (digital looks type the letters in), key word in its accent colour, soft glow in the
+// style's colour, scanline / RGB-glitch treatments, the phrase fades out. Nothing behind the words.
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const RefCaption: React.FC<{ev: CapEvent; t: number; frame: number; fps: number}> = ({ev, t, frame, fps}) => {
+  const f0 = Math.round(ev.start * fps);
+  const enter = spring({frame: frame - f0, fps, config: {damping: 16, stiffness: 240}, durationInFrames: 6});
+  const out = clamp01((ev.end - t) / 0.16);
+  return (
+    <div style={{position: 'absolute', left: ev.x, top: ev.y, width: ev.w, height: ev.h, padding: ev.pad, boxSizing: 'border-box',
+      transform: `scale(${1.06 - 0.06 * enter})`, transformOrigin: 'center', zIndex: 25, opacity: out,
+      display: 'flex', flexDirection: 'column', gap: 8, justifyContent: 'center'}}>
+      {ev.lines.map((ln, li) => (
+        <div key={li} style={{display: 'flex', alignItems: 'baseline', gap: ln.sp, height: ln.h, justifyContent: 'center'}}>
+          {ln.words.map((w, wi) => {
+            const g = w.g || w.c;
+            const a = clamp01((t - (w.s - 0.05)) / 0.12);
+            let shown = w.t;
+            let hidden = '';
+            if (ev.reveal === 'letters' && w.e && w.e > w.s) {
+              const k = Math.ceil(w.t.length * clamp01((t - (w.s - 0.05)) / Math.max(0.12, (w.e - w.s) * 0.8)));
+              shown = w.t.slice(0, k);
+              hidden = w.t.slice(k);
+            }
+            const glow = `0 0 3px ${g}, 0 0 10px ${g}cc, 0 0 22px ${g}99, 0 0 40px ${g}55, 0 3px 8px rgba(0,0,0,0.55)`;
+            const base: React.CSSProperties = {fontFamily: FONT[w.f || 'montserrat'] || FONT.montserrat, fontWeight: w.wt || 700,
+              fontSize: w.size, lineHeight: 1.05, whiteSpace: 'nowrap', display: 'inline-block', color: w.c, textShadow: glow,
+              opacity: a * (w.dim ? 0.5 : 1)};
+            if (w.italic && w.f !== 'exo2i') base.transform = 'skewX(-11deg)';
+            if (w.f === 'exo2i') base.fontStyle = 'italic';
+            if (ev.fx === 'scan') {
+              Object.assign(base, {color: 'transparent', textShadow: 'none',
+                backgroundImage: `repeating-linear-gradient(180deg, ${w.c} 0px, ${w.c} 3px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 5px)`,
+                WebkitBackgroundClip: 'text', backgroundClip: 'text',
+                filter: `drop-shadow(0 0 5px ${g}) drop-shadow(0 0 14px ${g}aa)`});
+            }
+            if (ev.fx === 'glitch' && w.key) {
+              const j = t - w.s < 0.35 ? ((frame % 4) - 1.5) * 3 : 0;
+              base.textShadow = `-4px 0 rgba(255,0,60,0.9), 4px 0 rgba(0,235,255,0.75), 0 0 16px ${g}, 0 0 34px ${g}88`;
+              base.transform = `${base.transform || ''} translateX(${j}px)`;
+            }
+            return (
+              <span key={wi} style={base}>{shown}<span style={{opacity: 0}}>{hidden}</span></span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 export type SkyCaptionsProps = {captions: CapEvent[]; captionFont: string; captionLook: string; durationInFrames: number};
 
 export const SkyCaptions: React.FC<SkyCaptionsProps> = (p) => {
@@ -149,7 +211,8 @@ export const SkyCaptions: React.FC<SkyCaptionsProps> = (p) => {
   const cap = (p.captions || []).find((c) => t >= c.start && t < c.end);
   return (
     <AbsoluteFill style={{backgroundColor: 'transparent'}}>
-      {cap ? <Caption ev={cap} t={t} frame={frame} fps={fps} font={font} fontKey={p.captionFont} look={p.captionLook} /> : null}
+      {cap ? (cap.look === 'ref' ? <RefCaption ev={cap} t={t} frame={frame} fps={fps} />
+        : <Caption ev={cap} t={t} frame={frame} fps={fps} font={font} fontKey={p.captionFont} look={p.captionLook} />) : null}
     </AbsoluteFill>
   );
 };

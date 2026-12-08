@@ -109,7 +109,10 @@ DLG_FILL_GAP_S = 1.2    # pauses up to this long between lines play as-is, so th
 DLG_DEFAULT_TOTAL = 46.0   # dialogue edits run like the refs (46-60 s) unless the item asks for more than 32 s
 SONG_TARGET_DUR = None     # song-only body target, used when a dialogue edit falls back (no usable dialogue)
 DLG_SHOT_MIN, DLG_SHOT_MAX = 1.5, 3.0   # owner Dec 4 (t126u/t127u): no millisecond flashes; act-2 shots show the character/flashback 1.5-3 s, beat-snapped
-DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S = 5.0, 7.0   # owner Dec 4 (t127u/t129u): song part 6-7 s MAX, 1.5-3 s shots; < 5 s -> no two-act video
+# BiBi Dec 8 2026 (t633u): strong dialogue scenes FIRST, then a ~9-10 s flashback/montage of the named lead at the END
+# (was 6-7 s on Dec 4). Below 9 s there is no video; the montage is never stretched past ~10 s either.
+DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S, DLG_ACT2_MAX_S = 9.0, 9.6, 10.4
+DIALOGUE_REQUIRED = False   # dialogue-first is mandatory for this item (every non game/sports item while SKY_DIALOGUE_EDIT=1)
 DLG_ACT2_SPEECH_RELAX = 0.6   # out of silent shots: flashback shots of the same character (song covers the audio)
 DLG_MAX_TOTAL = 78.0   # owner Dec 4 (t127u): dialogue edit never longer than 1.3 min; dialogue may be any length inside it
 PILLAR_MOOD = {"anime": "anime", "movie": "movie", "celeb": "anime", "romance": "romance", "funny": "funny"}
@@ -1339,7 +1342,7 @@ def act1_candidates(scenes: list[dict], transcript: dict | None) -> list[dict]:
     return out
 
 
-LEAD_TAIL_S = 6.0     # riyio: the last ~6 s of the montage show only the named lead (not counted as a scene)
+LEAD_TAIL_S = 10.4    # riyio + BiBi Dec 8: the WHOLE ending montage (~9-10 s) shows only the named lead
 CONV_GAP_S = 6.0      # riyio: a new conversation only after a real jump in the source (>6 s of story skipped)
 MAX_CONVS = 2         # 1 or 2 conversations; a 3rd only when it is a genuinely separate sitting (see split_convs)
 
@@ -1529,8 +1532,10 @@ def _no_second_clip(n_parts: int, act2_s: float = 0.0):
     can still fetch (SKY_ACT2_EXPAND=1); otherwise fall back to a song-only edit - never repeat the conversation."""
     msg = (f"act 2 flashback needs another clip of this title (bundle has {n_parts} clip(s), "
            f"{act2_s:.1f}s from other clips): too short")
-    if os.environ.get("SKY_ACT2_EXPAND") == "1":
-        raise SystemExit(msg)
+    if os.environ.get("SKY_ACT2_EXPAND") == "1" or DIALOGUE_REQUIRED:
+        # BiBi Dec 8: never fall back to the old song-only action montage; fetch more clips or fail the item
+        raise SystemExit(msg + ("" if os.environ.get("SKY_ACT2_EXPAND") == "1" else
+                                "; dialogue-first edit required, not making the old song-only montage"))
     print(f"  {msg}; song-only edit instead of repeating the conversation", flush=True)
     return None
 
@@ -1600,8 +1605,8 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
     lead_n = 0
     slots = [(c["vis"], next(s for s in scenes if s["id"] == c["scene"]), c["a"], 1) for c in act1]
     body = float(target)
-    if DIALOGUE_EDIT:   # the song part always gets ~10 s after the conversation, total capped at 1.3 min
-        body = min(max(body, T + DLG_ACT2_TARGET_S), DLG_MAX_TOTAL - 1.5)
+    if DIALOGUE_EDIT:   # BiBi Dec 8: the song/flashback part is ~9-10 s after the conversation, never longer
+        body = min(T + DLG_ACT2_TARGET_S, DLG_MAX_TOTAL - 1.5)
     t, k, prev = T, 0, None
     flashes = heroes = 0
     sp_lim = 0.18
@@ -1661,7 +1666,10 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             if key > best_key:
                 best, best_key, best_a = s, key, a
         if best is None and in_tail:
+            if t - T >= DLG_ACT2_MIN_S:
+                break            # enough lead-only montage: end here rather than show another actor
             lead_on = False      # ran out of lead-only shots: the rest stays a same-title montage
+            print(f"  act 2: lead-only shots ran out at {t - T:.1f}s -> same-title shots for the rest", flush=True)
             continue
         if best is None and DIALOGUE_EDIT and sp_lim < DLG_ACT2_SPEECH_RELAX:
             # Only one talky clip (Dark Knight v23): reuse other moments of the same character as flashbacks.
@@ -1753,6 +1761,12 @@ def _dialogue_fallback() -> float:
         # BiBi Dec 4 (demo-v18 came out song-only): a dialogue demo never silently turns into a montage.
         raise SystemExit("DIALOGUE DEMO: no real conversation found in this source - not making a song-only "
                          "video. Pick a scene with clear spoken dialogue.")
+    if DIALOGUE_REQUIRED:
+        # BiBi Dec 8 (t633u): the old "action -> someone talks -> action" song-only edit must never come back.
+        # No usable conversation in this source -> this source fails; render_item tries the next official clip,
+        # then the slot's backup. Games / sports may still be song-only (edit_mode.song_only_allowed).
+        raise SystemExit("dialogue-first edit required: no usable conversation + lead flashback in this source; "
+                         "not making the old song-only montage")
     DIALOGUE_EDIT = False
     EDIT_MODE = "music_only"
     MAX_TOTAL_DUR = 32.0
@@ -1764,6 +1778,19 @@ def _dialogue_fallback() -> float:
 
 def is_two_act(edl: list[dict] | None) -> bool:
     return any(it.get("act") == 1 for it in (edl or []))
+
+
+def _require_dialogue_first(edl: list[dict] | None) -> None:
+    """Hard final guard on every plan (first plan and every re-slice): dialogue scenes first, then ONE ~9-10 s
+    montage at the end. Anything else (song-only, action first, talk in the middle) stops this source."""
+    if not DIALOGUE_REQUIRED:
+        return
+    import edit_mode as _em
+    bad = _em.edit_order_problems(edl, DLG_ACT2_MIN_S, DLG_ACT2_MAX_S)
+    if bad:
+        raise SystemExit("dialogue-first edit required: " + "; ".join(bad))
+    print("  edit order OK: dialogue first, then a "
+          f"{sum(float(it.get('visible') or 0) for it in edl if it.get('act') == 2):.1f}s lead montage at the end")
 
 
 def is_love_dialogue() -> bool:
@@ -1858,6 +1885,8 @@ def plan_edit(scenes: list[dict], music: dict, target: float = TARGET_DUR,
         except SystemExit:
             raise
         except Exception as e:
+            if DIALOGUE_REQUIRED:
+                raise SystemExit(f"two-act plan failed ({e}); dialogue-first edit required, no song-only fallback")
             print(f"  two-act plan failed ({e}); music-only edit")
             two = None
         if two:
@@ -3228,6 +3257,7 @@ def _replan(scenes: list[dict], music: dict, transcript: dict | None) -> list[di
     edl = plan_edit(scenes, music, TARGET_DUR, transcript=transcript)
     edl = finalize_edl_for_template(edl, music, TARGET_DUR)
     _set_two_act_drop(edl)
+    _require_dialogue_first(edl)
     if ENERGY and not is_two_act(edl):
         edl = apply_energy(edl, scenes, music)
         edl = repair_unique_edl(edl, scenes, transcript)
@@ -4870,7 +4900,7 @@ def main():
     args = ap.parse_args()
     global END_STILL, ENERGY, RELAX, ALT_SCENES, MEZZ_FOR_SHAKE, TRAILER_OPEN_SKIP, TRAILER_END_SKIP, OUT_RES
     global EDIT_MODE, FORCED_EDIT_MODE, EDIT_FORMAT
-    global DIALOGUE_EDIT, DIALOGUE_STRICT, ACT1_FRAC, ACT1_MAX_FRAC, ACT1_MIN_S, SONG_TARGET_DUR
+    global DIALOGUE_EDIT, DIALOGUE_STRICT, DIALOGUE_REQUIRED, ACT1_FRAC, ACT1_MAX_FRAC, ACT1_MIN_S, SONG_TARGET_DUR
     global MIN_SHOT_LEN, HERO_SHOT_MIN, HERO_SHOT_MAX, MAX_FLASH_SHOTS, MAX_HERO_SHOTS
     ENERGY = bool(args.energy or (args.pillar or "").lower() in ("anime", "movie"))
     EDIT_FORMAT = "action"
@@ -4912,9 +4942,13 @@ def main():
             _ib = json.loads(Path(_ip).read_text()).get("item") or {}
         DIALOGUE_EDIT = _em.dialogue_edit_wanted(_ib, os.environ.get("SKY_DIALOGUE_EDIT"))
         DIALOGUE_STRICT = bool(DIALOGUE_EDIT and _ib.get("demo") and _ib.get("dialogue_edit"))
+        DIALOGUE_REQUIRED = bool(DIALOGUE_EDIT and not _em.song_only_allowed(_ib, EDIT_FORMAT))
     except Exception as e:
         print(f"  dialogue-edit check skipped: {e}")
         DIALOGUE_EDIT = False
+        DIALOGUE_REQUIRED = False
+    if DIALOGUE_REQUIRED:
+        print("  dialogue-first REQUIRED: conversation(s) first, ~9-10 s lead montage last, no song-only fallback")
     if DIALOGUE_EDIT:
         EDIT_MODE = "two_act"
         ACT1_FRAC, ACT1_MAX_FRAC, ACT1_MIN_S = DLG_ACT1_FRAC, DLG_ACT1_MAX_FRAC, DLG_ACT1_MIN_S
@@ -5254,6 +5288,7 @@ def main():
     edl = plan_edit(scenes, music, TARGET_DUR, transcript=transcript)
     edl = finalize_edl_for_template(edl, music, TARGET_DUR)
     _set_two_act_drop(edl)
+    _require_dialogue_first(edl)
     if ENERGY and not is_two_act(edl):
         edl = apply_energy(edl, scenes, music)
         edl = repair_unique_edl(edl, scenes, transcript)
@@ -5347,6 +5382,7 @@ def main():
             edl = plan_edit(scenes, music, TARGET_DUR, transcript=transcript if "transcript" in dir() else None)
             edl = finalize_edl_for_template(edl, music, TARGET_DUR)
             _set_two_act_drop(edl)
+            _require_dialogue_first(edl)
             if ENERGY and not is_two_act(edl):
                 edl = apply_energy(edl, scenes, music)
                 edl = repair_unique_edl(edl, scenes, transcript if "transcript" in dir() else None)

@@ -175,7 +175,7 @@ def test_build_writes_riyio_typography(tmp_path):
     res = DC.build(WORDS, 6.0, LAY, lambda t: [(452, 700, 200, 260)], tmp_path / "lowerthirds.ass")
     txt = (tmp_path / "lowerthirds.ass").read_text()
     ty = res["typo"]
-    assert ty["style"] in CR.ROTATION and ty["style"] != "R00"
+    assert ty["style"] in CR.ALLOWED and ty["style"] != "R00"
     assert "Playfair" not in txt and "Playfair" not in json.dumps(ty["events"])        # R00 retired for good
     assert (tmp_path / "caption_events.json").exists()
     ev = json.loads((tmp_path / "caption_events.json").read_text())

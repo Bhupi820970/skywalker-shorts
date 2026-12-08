@@ -443,6 +443,9 @@ def main():
         # Unassigned stock has no slot and is skipped by the check above.
         if backup_stock.must_not_publish(r):
             continue
+        if backup_stock.is_old_edit(r):
+            print(f"{iid}: old edit order (not dialogue-first); not posting, the slot gets a dialogue-first render")
+            continue
         if (r.get("id") or "").startswith("stock-") and not r.get("assigned_from_stock"):
             continue
         if is_publish_dead(r):

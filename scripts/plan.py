@@ -25,6 +25,8 @@ def _status_for_backup(r):
     if not r:
         return None
     st = r.get("status")
+    if st == "done" and backup_stock.is_old_edit(r):
+        return None          # old-order render (not posted): re-rendered dialogue-first, never published
     if st != "retry_queued":
         return st
     err = " ".join(str(x or "") for x in (r.get("last_error"), r.get("detail")))
@@ -206,8 +208,11 @@ def main():
             if it.get("status", "queued") != "queued":
                 continue
             r = result(i)
-            if r and r.get("status") == "done":
+            if r and r.get("status") == "done" and not backup_stock.is_old_edit(r):
                 continue  # never re-render a finished item
+            if r and r.get("status") == "done":
+                print(f"re-render {i}: finished in the old order (song-only / talk in the middle), not posted; "
+                      "making it dialogue-first", file=sys.stderr)
             if r and r.get("status") == "failed" and not retry_failed:
                 continue
             if r and r.get("status") == "retry_queued" and not retry_failed and not stale_retry(r):

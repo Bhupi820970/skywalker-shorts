@@ -38,7 +38,7 @@ def test_ass_look_and_safe_placement(tmp_path):
     assert out and out["pattern"]
     txt = (tmp_path / "s.ass").read_text()
     import caption_rotation as CR
-    assert "Playfair" not in txt and out["pattern"] in CR.ROTATION and out["typo"]["style"] != "R00"
+    assert "Playfair" not in txt and out["pattern"] in CR.ALLOWED and out["typo"]["style"] != "R00"
     assert sc.qa(out["boxes"], LAY) == []
     for b in out["boxes"]:
         assert b["t0"] >= 1.3 and b["t1"] <= 28.0 - 1.0

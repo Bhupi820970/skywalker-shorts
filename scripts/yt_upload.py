@@ -384,6 +384,8 @@ def eligible(r, start, all_r):
         return False
     if backup_stock.must_not_publish(r):
         return False
+    if backup_stock.is_old_edit(r):      # BiBi Dec 8: only dialogue-first edits go out
+        return False
     if (r.get("id") or "").startswith("stock-") and not r.get("assigned_from_stock"):
         return False
     if bp.is_publish_dead(r):

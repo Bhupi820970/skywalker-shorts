@@ -44,6 +44,8 @@ def make_events(groups: list[dict], pat: dict, lay: dict, faces_at=None, shots=N
     if place is None:
         import dialogue_caps
         place = dialogue_caps.place
+    if pat.get("per_line"):
+        return make_ref_events(groups, pat, lay, faces_at, shots, place=place)
     size_h = W * CR.BASE_FRAC
     all_w = [w for g in groups for w in g["words"]]
     for i, w in enumerate(all_w):
@@ -104,10 +106,96 @@ def make_events(groups: list[dict], pat: dict, lay: dict, faces_at=None, shots=N
     return events
 
 
+def _faces_for(t0: float, t1: float, faces_at, shots, locked: dict):
+    sk = None
+    if shots:
+        mid = (t0 + t1) / 2
+        for k, (a, b) in enumerate(shots):
+            if a <= mid < b:
+                sk = k
+                break
+    if sk is not None and sk in locked:
+        return sk, locked[sk]
+    faces = []
+    if faces_at:
+        try:
+            faces = [tuple(int(v) for v in f) for f in (faces_at((t0 + t1) / 2) or [])]
+        except Exception:
+            faces = []
+    if sk is not None:
+        locked[sk] = faces
+    return sk, faces
+
+
+def _face_pad(f) -> tuple:
+    """Face box grown by 12 % (hair / chin): captions never touch a face."""
+    x, y, w, h = f
+    return (int(x - 0.12 * w), int(y - 0.12 * h), int(w * 1.24), int(h * 1.24))
+
+
+def make_ref_events(groups: list[dict], pat: dict, lay: dict, faces_at=None, shots=None, place=None) -> list[dict]:
+    """Reference captions (ref_caption_styles): one short phrase at a time, the STYLE CHANGES EVERY LINE (all 15
+    before a repeat, never twice in a row), centred around the middle of the picture, never on a face (moved up /
+    down, then shrunk, then beside the speaker; a phrase with no face-free spot is skipped), words fade in as they
+    are spoken (letters typed in for the digital looks), key word in its accent colour + glow."""
+    import ref_caption_styles as RS
+    seq = RS.sequence(len(groups), str(pat.get("seed") or ""))
+    pw = int(lay["plate_w"])
+    events, locked, spot_lock = [], {}, {}
+    for gi, g in enumerate(groups):
+        t0, t1 = float(g["start"]), float(g["end"])
+        if t1 - t0 < 0.12:
+            continue
+        st = RS.STYLES[seq[gi]]
+        _sk, faces = _faces_for(t0, t1, faces_at, shots, locked)
+        grown = [_face_pad(f) for f in faces]
+        got = None
+        lock_cy = spot_lock.get(_sk)
+        # inside one shot the caption keeps its height (stable, like the reference): first try the locked spot
+        # (shrinking if needed), only then move to another face-free spot
+        for only_locked in ((True, False) if lock_cy is not None else (False,)):
+            for k in (1.0, 0.9, 0.8, 0.72):
+                items = RS.items_for(g["words"], st, k)
+                if not items:
+                    break
+                lines, bw, bh, pad = RS.layout(items, st, pw * RS.MAX_LINE_FRAC - 60)
+                spots = RS.centre_spots(lay, bw, bh)
+                if only_locked:
+                    spots = [min(spots, key=lambda q: abs(q[1] + bh / 2 - lock_cy))]
+                for x, y in spots:
+                    if all(_overlap((x, y, bw, bh), f) == 0 for f in grown):
+                        got = (x, y, bw, bh, lines, pad, "centre")
+                        break
+                if got:
+                    break
+            if got:
+                break
+        if got is None and items and place is not None:
+            (x, y, _, _), zone = place(bw, bh, lay, faces, None)
+            if all(_overlap((x, y, bw, bh), f) == 0 for f in grown):
+                got = (x, y, bw, bh, lines, pad, zone)
+        if got is None:
+            continue           # never a caption on a face
+        x, y, bw, bh, lines, pad, zone = got
+        if zone == "centre":
+            spot_lock.setdefault(_sk, y + bh / 2)
+        events.append({"start": round(t0, 3), "end": round(t1, 3), "x": int(x), "y": int(y), "w": int(bw),
+                       "h": int(bh), "pad": pad, "align": "center", "zone": zone, "punch": False, "ls": 0.0,
+                       "look": "ref", "style": st["id"], "fx": st["fx"], "reveal": st["reveal"],
+                       "faces": [list(f) for f in faces],
+                       "lines": [{"h": int(l["h"]), "sp": int(l["sp"]),
+                                  "words": [{"t": it["t"], "c": it["c"], "g": it["g"], "f": it["f"], "wt": int(it["wt"]),
+                                             "italic": bool(it["italic"]), "key": bool(it["key"]), "dim": bool(it["dim"]),
+                                             "size": int(it["size"]), "s": round(float(it["s"]), 3),
+                                             "e": round(float(it["e"]), 3), "small": False} for it in l["words"]]}
+                                 for l in lines]})
+    return events
+
+
 def boxes(events: list[dict], pat: dict) -> list[dict]:
     return [{"t0": e["start"], "t1": e["end"], "box": [e["x"], e["y"], e["w"], e["h"]], "zone": e["zone"],
              "text": " ".join(w["t"] for l in e["lines"] for w in l["words"]), "faces": e.get("faces") or [],
-             "style": pat["id"]} for e in events]
+             "style": e.get("style") or pat["id"]} for e in events]
 
 
 def save(events: list[dict], pat: dict, work: Path) -> Path:
@@ -136,8 +224,34 @@ def _ass_col(hexcol: str) -> str:
     return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}&"
 
 
+def _ref_family(key: str) -> str:
+    from PIL import ImageFont
+    import ref_caption_styles as RS
+    try:
+        return ImageFont.truetype(str(RS.FONT_DIR / RS.FONT_FILES[key]), 40).getname()[0]
+    except Exception:
+        return "Montserrat"
+
+
+def _ref_ass_text(e: dict) -> str:
+    """Same reference look as ASS: per-word font + colour + soft glow (blurred border in the glow colour), each
+    word fading in on its spoken start, the phrase fading out."""
+    parts = []
+    for li, l in enumerate(e["lines"]):
+        ws = []
+        for w in l["words"]:
+            ms = max(0, int(round((float(w["s"]) - 0.05 - float(e["start"])) * 1000)))
+            alpha = "&H70&" if w.get("dim") else "&H00&"
+            ws.append(r"{\fn%s\fs%d\1c%s\3c%s\bord3\blur6\shad0%s\alpha&HFF&\t(%d,%d,\alpha%s)}%s"
+                      % (_ref_family(w.get("f") or "montserrat"), int(w["size"]), _ass_col(w["c"]),
+                         _ass_col(w.get("g") or w["c"]), r"\i1" if w.get("italic") else r"\i0", ms, ms + 120,
+                         alpha, w["t"]))
+        parts.append(" ".join(ws))
+    return r"\N".join(parts)
+
+
 def write_ass(events: list[dict], pat: dict, path: Path) -> Path:
-    fam = _family(pat["font"])
+    fam = _family(pat["font"]) if pat.get("font") in CR.FONTS else "Montserrat"
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -154,6 +268,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     rows = []
     for e in events:
+        if e.get("look") == "ref":
+            dur_ms = int(round((float(e["end"]) - float(e["start"])) * 1000))
+            pos = r"\an5\pos(%d,%d)\fad(0,%d)" % (e["x"] + e["w"] // 2, e["y"] + e["h"] // 2, min(160, dur_ms // 3))
+            rows.append(f"Dialogue: 0,{_ts(e['start'])},{_ts(e['end'])},Typo,,0,0,0,,{{{pos}}}{_ref_ass_text(e)}")
+            continue
         txt = r"\N".join(" ".join("{\\fs%d\\1c%s}%s" % (w["size"], _ass_col(w["c"]), w["t"]) for w in l["words"])
                          for l in e["lines"])
         pos = r"\an5\pos(%d,%d)\fscx80\fscy80\t(0,160,\fscx100\fscy100)" % (e["x"] + e["w"] // 2, e["y"] + e["h"] // 2)

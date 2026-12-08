@@ -134,10 +134,24 @@ def advance(state: dict, sid: str, rotation: list[str] | None = None) -> dict:
     return {"cycle": cyc + [sid], "history": ((state.get("history") or []) + [sid])[-USED_STYLES_KEEP:]}
 
 
+# BiBi Dec 8 2026 (t633u + his John Wick / Vinland Saga reference): MANY styles inside ONE video, the style changes
+# from line to line (ref_caption_styles G01-G15: glow, digital, scanline, italic, two-tone, keyword accent colours),
+# centred around the middle of the picture, words appearing as they are spoken. This is the default for every
+# video; the old one-style-per-video P rotation stays only for CAPTION_STYLE=<Pxx> debugging.
+STYLES["REF"] = {"id": "REF", "name": "Reference mix: 15 styles, changing every line", "font": "montserrat",
+                 "look": "ref", "words": 4, "per_line": True, "ls": 0.0, "case": "sentence", "keys": [(255, 255, 255)],
+                 "filler": 0.052, "key": 0.098, "key_long": 0.082}
+FONTS.setdefault("montserrat", FONT_DIR / "Montserrat-VF.ttf")
+# every style a video may carry: one P style (forced / legacy) or REF, the reference mix that changes every line
+ALLOWED = list(ROTATION) + ["REF"]
+
+
 def pick_style(mood: str, seed: str = "", state: dict | None = None) -> dict:
     forced = os.environ.get("CAPTION_STYLE", "").strip().upper()
-    if forced in STYLES and forced not in BANNED_STYLES:
+    if forced in STYLES and forced not in BANNED_STYLES and forced != "REF":
         return STYLES[forced]
+    if os.environ.get("SKY_REF_CAPTIONS", "1") != "0":
+        return {**STYLES["REF"], "seed": seed or "x"}
     sid = next_style_id(mood, load_style_state() if state is None else state, seed)
     if sid in BANNED_STYLES:                       # can not happen; belt and braces so R00 never ships
         sid = ROTATION[0]

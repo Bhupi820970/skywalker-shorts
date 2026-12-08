@@ -432,8 +432,40 @@ def source_topic_mismatch(r: dict | None, ent: dict | None = None) -> bool:
     return not sourcing.source_matches_topic(probe, src)
 
 
+def _posted_any(r: dict) -> bool:
+    return bool(_is_posted(r) or r.get("yt_video_id") or r.get("buffer_post_id") or r.get("yt_publish_at"))
+
+
+def is_old_edit(r: dict | None) -> bool:
+    """BiBi Dec 8 2026 (t633u): a finished but NOT yet posted render in the old order (song-only action montage,
+    talk in the middle) must never go out while dialogue-first is on (SKY_DIALOGUE_EDIT=1). Games / sports may stay
+    song-only. Posted videos are history and are never touched (no delete, no re-post)."""
+    if not r or _posted_any(r):
+        return False
+    if os.environ.get("SKY_DIALOGUE_EDIT", "1").strip() == "0":
+        return False
+    try:
+        import edit_mode as _em
+    except Exception:
+        return False
+    item = {"pillar": r.get("pillar") or (r.get("queue_meta") or {}).get("pillar"),
+            "edit_format": r.get("edit_format"), "content_kind": r.get("content_kind"),
+            "tags": r.get("tags"), "slug": r.get("slug"), "words": r.get("words")}
+    if _em.song_only_allowed(item):
+        return False
+    mode = _em.result_edit_mode(r)
+    if not mode:
+        # Renders from before Nov 19 carry no edit_mode at all and are all the old song-only cut; a record with no
+        # render time either is not a real render result, so there is nothing to judge. A stock copy assigned to a
+        # slot was already judged when its source passed is_ready_result (assign_stock checks it).
+        return bool(r.get("at")) and not r.get("assigned_from_stock")
+    return mode not in _em.DIALOGUE_FIRST_MODES
+
+
 def is_ready_result(r: dict | None) -> bool:
     if not r:
+        return False
+    if is_old_edit(r):
         return False
     if r.get("status") != "done" or not r.get("asset_url"):
         return False
