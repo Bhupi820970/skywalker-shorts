@@ -112,16 +112,22 @@ _WATERMARK_HINT = re.compile(
     re.I,
 )
 
-# Official YouTube uploads that burn a channel logo and/or subtitles into the
-# picture (Crunchyroll, Muse, Ani-One). Never fetch or render these. Prefer
-# clean studio / Netflix / Toho sources instead.
+# Official YouTube uploads that burn a channel logo and/or subtitles into the picture, or whose audio is not
+# English. Never fetch or render these. Dec 8 2026 (BiBi t663u/t671u): every channel below was checked by hand on
+# real frames (corners, top middle, faint transparent bugs) and audio: Netflix/Netflix Anime "NETFLIX" bug, Prime
+# Video "prime", Apple TV "tv", Movieclips "FANDANGO MOVIECLIPS", Cartoon Network "CN", Adult Swim "[adult swim]",
+# Pixar "Disney+" bug, Sony Pictures Entertainment top banners; TOHO / Toei / Aniplex upload Japanese audio.
 LOGO_BURN_CHANNELS = (
     "crunchyroll", "museasia", "museindia", "museanime", "musemalaysia",
     "anione", "anioneasia", "anioneindonesia", "anioneofficial",
     "funimation", "hidive",
+    "netflix", "primevideo", "appletv", "movieclips", "cartoonnetwork", "adultswim", "pixar",
+    "sonypicturesentertainment", "toho", "toeianimation", "aniplex",
 )
+# Checked clean on real frames (Dec 8 2026): no logo, no burned subtitles, English audio.
 PREFERRED_CHANNELS = (
-    "netflix", "netflixanime", "netflixindia", "toho", "tohoanimation",
+    "20thcenturystudios", "a24", "lionsgatemovies", "marvelentertainment", "paramountpictures",
+    "universalpictures", "illumination", "sonypicturesanimation", "gkidsfilms", "waltdisneyanimationstudios",
 )
 
 
@@ -141,7 +147,7 @@ def is_logo_burn_channel(name: str) -> bool:
 
 
 def channel_preference(name: str) -> int:
-    """Lower is better. Logo-burn last; Netflix/Toho first; other official next."""
+    """Lower is better. Logo-burn last; hand-checked clean studios first; other official next."""
     if is_logo_burn_channel(name):
         return 90
     n = _norm_chan(name)

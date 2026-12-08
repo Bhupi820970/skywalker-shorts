@@ -17,14 +17,14 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 def test_official_match_is_strict():
     official = d.official_names(ROOT)
-    assert d.is_known_official("Netflix", official=official)
-    assert d.is_known_official("Netflix Anime", official=official)
-    assert d.is_known_official("TOHO animation", official=official)
+    assert d.is_known_official("Universal Pictures", official=official)
+    assert d.is_known_official("GKIDS Films", official=official)
+    assert d.is_known_official("GKIDS Films", official=official)
     assert d.is_known_official("Warner Bros. Pictures", official=official)
     assert d.is_known_official("Aniplex USA", official=official)
     assert d.is_known_official("Prime Video", official=official)
     assert not d.is_known_official("Anime Recaps", official=official)
-    assert not d.is_known_official("NetflixFanClips", official=official)
+    assert not d.is_known_official("UniversalFanClips", official=official)
     assert not d.is_known_official("Best Scene Clips", official=official)
     assert not d.is_known_official("", official=official)
     # A verified-looking unknown name is still rejected
@@ -37,21 +37,21 @@ def test_stamped_official_channels_are_marked_but_still_official():
     assert d.is_stamped_channel("Crunchyroll")
     assert d.is_stamped_channel("Muse Asia")
     assert d.is_stamped_channel("Ani-One Asia")
-    assert not d.is_stamped_channel("Netflix")
-    assert not d.is_stamped_channel("TOHO animation")
+    assert not d.is_stamped_channel("Universal Pictures")
+    assert not d.is_stamped_channel("GKIDS Films")
 
 
 def test_filter_drops_trailers_and_unofficial():
-    official = {"netflix", "tohoanimation", "warnerbrospictures"}
+    official = {"universalpictures", "gkidsfilms", "warnerbrospictures"}
     entries = [
         {"id": "yt:tr", "url": "https://www.youtube.com/watch?v=trailer12",
-         "title": "Official Trailer", "channel": "Netflix", "handle": "", "duration": 120},
+         "title": "Official Trailer", "channel": "Universal Pictures", "handle": "", "duration": 120},
         {"id": "yt:fan", "url": "https://www.youtube.com/watch?v=fanclip99",
          "title": "Fight scene no logo", "channel": "Anime Recaps", "handle": "", "duration": 40},
         {"id": "yt:ok", "url": "https://www.youtube.com/watch?v=officialok",
-         "title": "Official fight scene", "channel": "TOHO animation", "handle": "", "duration": 45},
+         "title": "Official fight scene", "channel": "GKIDS Films", "handle": "", "duration": 45},
         {"id": "yt:short", "url": "https://www.youtube.com/watch?v=tooshort1",
-         "title": "Official scene", "channel": "Netflix", "handle": "", "duration": 8},
+         "title": "Official scene", "channel": "Universal Pictures", "handle": "", "duration": 8},
     ]
     kept = d.filter_official_candidates(entries, official=official, deny=set(), seen=set())
     urls = [c["url"] for c in kept]
@@ -61,9 +61,9 @@ def test_filter_drops_trailers_and_unofficial():
 
 def test_logo_skips_to_next_official_never_unofficial():
     cands = [
-        {"url": "https://www.youtube.com/watch?v=logoclip1", "channel": "Netflix",
+        {"url": "https://www.youtube.com/watch?v=logoclip1", "channel": "Universal Pictures",
          "title": "Scene 1", "id": "yt:logo", "stamped": False},
-        {"url": "https://www.youtube.com/watch?v=cleanclip1", "channel": "TOHO animation",
+        {"url": "https://www.youtube.com/watch?v=cleanclip1", "channel": "GKIDS Films",
          "title": "Scene 2", "id": "yt:clean", "stamped": False},
         {"url": "https://www.youtube.com/watch?v=fanclip01", "channel": "Anime Recaps",
          "title": "Clean fan upload", "id": "yt:fan", "stamped": False},
@@ -90,7 +90,7 @@ def test_stamped_channel_is_skipped_for_another_official():
     cands = [
         {"url": "https://www.youtube.com/watch?v=crunchy01", "channel": "Crunchyroll",
          "title": "Official scene", "id": "yt:cr", "stamped": True},
-        {"url": "https://www.youtube.com/watch?v=netflix01", "channel": "Netflix",
+        {"url": "https://www.youtube.com/watch?v=netflix01", "channel": "Universal Pictures",
          "title": "Official scene", "id": "yt:nf", "stamped": False},
     ]
     calls = []
@@ -117,7 +117,7 @@ def test_discovery_queues_accepted_link(tmp_path, monkeypatch):
         "words": "VINLAND SAGA",
         "hook": "Why Thorfinn dropped his daggers forever",
         "title": "Vinland Saga",
-        "official_channels": ["Netflix"],
+        "official_channels": ["Universal Pictures"],
         "search_queries": ["Vinland Saga official scene clip"],
         "x_handles": [],
         "x_urls": [],
@@ -129,11 +129,11 @@ def test_discovery_queues_accepted_link(tmp_path, monkeypatch):
     def collect(_req):
         return d.filter_official_candidates([
             {"id": "yt:logo", "url": logo_url, "title": "Official scene",
-             "channel": "Netflix", "handle": "", "duration": 50},
+             "channel": "Universal Pictures", "handle": "", "duration": 50},
             {"id": "yt:fan", "url": fan_url, "title": "Official scene no logo",
              "channel": "Anime Recaps", "handle": "", "duration": 50},
             {"id": "yt:ok", "url": official_url, "title": "Official fight scene",
-             "channel": "TOHO animation", "handle": "", "duration": 50},
+             "channel": "GKIDS Films", "handle": "", "duration": 50},
         ], official=d.official_names(ROOT), deny=set(), seen=set())
 
     def check(url):
@@ -178,7 +178,7 @@ def test_max_accept_and_dry_run(tmp_path, monkeypatch):
             "id": f"yt:{slug}",
             "url": f"https://www.youtube.com/watch?v={slug}clip12",
             "title": "Official scene",
-            "channel": "Netflix",
+            "channel": "Universal Pictures",
             "handle": "",
             "duration": 40,
             "stamped": False,
@@ -186,10 +186,10 @@ def test_max_accept_and_dry_run(tmp_path, monkeypatch):
 
     topics = [
         {"slug": "titleone", "words": "TITLE ONE", "hook": "Why this warrior put the sword down",
-         "title": "Title One", "official_channels": ["Netflix"], "search_queries": [],
+         "title": "Title One", "official_channels": ["Universal Pictures"], "search_queries": [],
          "x_handles": [], "x_urls": []},
         {"slug": "titletwo", "words": "TITLE TWO", "hook": "Why the hero walked into the fire",
-         "title": "Title Two", "official_channels": ["Netflix"], "search_queries": [],
+         "title": "Title Two", "official_channels": ["Universal Pictures"], "search_queries": [],
          "x_handles": [], "x_urls": []},
     ]
     out = d.run_discovery(
@@ -231,13 +231,13 @@ def test_gta6_seeds_only_after_launch(monkeypatch):
 
 
 def test_filter_drops_sub_1080_keeps_next_official():
-    official = {"netflix", "tohoanimation"}
+    official = {"universalpictures", "gkidsfilms"}
     entries = [
         {"id": "yt:low", "url": "https://www.youtube.com/watch?v=lowres7201",
-         "title": "Official scene 720p", "channel": "Netflix", "handle": "",
+         "title": "Official scene 720p", "channel": "Universal Pictures", "handle": "",
          "duration": 40, "width": 1280, "height": 720},
         {"id": "yt:ok", "url": "https://www.youtube.com/watch?v=official1080",
-         "title": "Official fight scene", "channel": "TOHO animation", "handle": "",
+         "title": "Official fight scene", "channel": "GKIDS Films", "handle": "",
          "duration": 45, "width": 1920, "height": 1080},
         {"id": "yt:fan", "url": "https://www.youtube.com/watch?v=fan1080xx",
          "title": "Fight scene 4k", "channel": "Anime Recaps", "handle": "",
@@ -250,9 +250,9 @@ def test_filter_drops_sub_1080_keeps_next_official():
 
 def test_pick_clean_skips_720_and_takes_next_official_1080():
     cands = [
-        {"url": "https://www.youtube.com/watch?v=lowres7201", "channel": "Netflix",
+        {"url": "https://www.youtube.com/watch?v=lowres7201", "channel": "Universal Pictures",
          "title": "Scene 1", "id": "yt:low", "stamped": False, "width": 1280, "height": 720},
-        {"url": "https://www.youtube.com/watch?v=official1080", "channel": "TOHO animation",
+        {"url": "https://www.youtube.com/watch?v=official1080", "channel": "GKIDS Films",
          "title": "Scene 2", "id": "yt:ok", "stamped": False, "width": 1920, "height": 1080},
     ]
     pick, skipped = d.pick_clean_official(cands, check=lambda url: d.SampleResult(True))
@@ -262,13 +262,13 @@ def test_pick_clean_skips_720_and_takes_next_official_1080():
 
 
 def test_filter_drops_explicit_official_clip():
-    official = {"netflix"}
+    official = {"universalpictures"}
     entries = [
         {"id": "yt:sex", "url": "https://www.youtube.com/watch?v=explicit001",
-         "title": "Official uncensored sex scene", "channel": "Netflix", "handle": "",
+         "title": "Official uncensored sex scene", "channel": "Universal Pictures", "handle": "",
          "duration": 40, "width": 1920, "height": 1080},
         {"id": "yt:cute", "url": "https://www.youtube.com/watch?v=officialcute",
-         "title": "Official romance scene almost-kiss", "channel": "Netflix", "handle": "",
+         "title": "Official romance scene almost-kiss", "channel": "Universal Pictures", "handle": "",
          "duration": 40, "width": 1920, "height": 1080},
     ]
     kept = d.filter_official_candidates(entries, official=official, deny=set(), seen=set())
@@ -277,15 +277,15 @@ def test_filter_drops_explicit_official_clip():
 
 
 def test_collect_candidates_tries_x_before_youtube():
-    official = {"netflixanime", "netflix"}
+    official = {"gkidsfilms", "universalpictures"}
     order = []
 
     def x_search(handle, title, n=6):
         order.append(("x", handle, title))
         return [{
-            "id": "x:111", "url": "https://x.com/NetflixAnime/status/111",
-            "title": "Suzume official scene", "channel": "Netflix Anime",
-            "handle": "NetflixAnime", "duration": 40, "width": 1920, "height": 1080,
+            "id": "x:111", "url": "https://x.com/GKIDSFilms/status/111",
+            "title": "Suzume official scene", "channel": "GKIDS Films",
+            "handle": "GKIDSFilms", "duration": 40, "width": 1920, "height": 1080,
             "platform": "x",
         }]
 
@@ -293,13 +293,13 @@ def test_collect_candidates_tries_x_before_youtube():
         order.append(("yt", query))
         return [{
             "id": "yt:abc", "url": "https://www.youtube.com/watch?v=officialabc",
-            "title": "Suzume official scene", "channel": "Netflix Anime",
+            "title": "Suzume official scene", "channel": "GKIDS Films",
             "handle": "", "duration": 45, "width": 1920, "height": 1080,
             "platform": "youtube",
         }]
 
-    req = {"words": "SUZUME", "slug": "suzume", "x_handles": ["NetflixAnime"],
-           "official_channels": ["Netflix Anime"],
+    req = {"words": "SUZUME", "slug": "suzume", "x_handles": ["GKIDSFilms"],
+           "official_channels": ["GKIDS Films"],
            "search_queries": ["SUZUME official scene clip"]}
     kept = d.collect_candidates(
         req, official, set(), yt=yt, x_profile=lambda h, n=8: [],
@@ -314,17 +314,17 @@ def test_collect_candidates_tries_x_before_youtube():
 
 
 def test_x_720p_does_not_pass_1080_floor_in_filter():
-    official = {"netflixanime"}
+    official = {"gkidsfilms"}
     entries = [
-        {"id": "x:720", "url": "https://x.com/NetflixAnime/status/720",
-         "title": "Suzume scene", "channel": "Netflix Anime", "handle": "NetflixAnime",
+        {"id": "x:720", "url": "https://x.com/GKIDSFilms/status/720",
+         "title": "Suzume scene", "channel": "GKIDS Films", "handle": "GKIDSFilms",
          "duration": 40, "width": 1280, "height": 720, "platform": "x"},
-        {"id": "x:1080", "url": "https://x.com/NetflixAnime/status/1080",
-         "title": "Suzume scene 2", "channel": "Netflix Anime", "handle": "NetflixAnime",
+        {"id": "x:1080", "url": "https://x.com/GKIDSFilms/status/1080",
+         "title": "Suzume scene 2", "channel": "GKIDS Films", "handle": "GKIDSFilms",
          "duration": 40, "width": 1920, "height": 1080, "platform": "x"},
     ]
     kept = d.filter_official_candidates(entries, official=official, deny=set(), seen=set())
-    assert [c["url"] for c in kept] == ["https://x.com/NetflixAnime/status/1080"]
+    assert [c["url"] for c in kept] == ["https://x.com/GKIDSFilms/status/1080"]
     stats = d.sourcing.x_resolution_stats(entries) if False else __import__("sourcing").x_resolution_stats(entries)
     assert stats["x_below_1080"] == 1 and stats["x_pass_1080"] == 1
 
@@ -348,13 +348,13 @@ def test_collect_new_releases_only_last_24h_official(tmp_path, monkeypatch):
     def list_channel(url, n=8):
         return [
             {"id": "yt:new", "url": "https://www.youtube.com/watch?v=newscene1",
-             "title": "Suzume Episode 1 official clip", "channel": "Netflix Anime",
+             "title": "Suzume Episode 1 official clip", "channel": "GKIDS Films",
              "handle": "", "duration": 40, "timestamp": fresh_ts, "width": 1920, "height": 1080},
             {"id": "yt:old", "url": "https://www.youtube.com/watch?v=oldscene1",
-             "title": "Suzume official clip", "channel": "Netflix Anime",
+             "title": "Suzume official clip", "channel": "GKIDS Films",
              "handle": "", "duration": 40, "timestamp": old_ts, "width": 1920, "height": 1080},
             {"id": "yt:tr", "url": "https://www.youtube.com/watch?v=trailernow",
-             "title": "Official Trailer is out now", "channel": "Netflix Anime",
+             "title": "Official Trailer is out now", "channel": "GKIDS Films",
              "handle": "", "duration": 120, "timestamp": fresh_ts, "width": 1920, "height": 1080},
         ]
 
