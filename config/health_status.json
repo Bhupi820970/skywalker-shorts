@@ -1,9 +1,14 @@
 {
-  "at": "2026-12-09 02:21 IST",
+  "at": "2026-12-09 03:06 IST",
   "slots_checked": 8,
-  "ready": [],
+  "ready": [
+    {
+      "slot": "2026-12-09T06:30:00+05:30",
+      "id": "20261209-0630-arcane",
+      "how": "done"
+    }
+  ],
   "short": [
-    "2026-12-09T06:30:00+05:30",
     "2026-12-09T09:00:00+05:30",
     "2026-12-09T11:30:00+05:30",
     "2026-12-09T13:30:00+05:30",
@@ -13,7 +18,6 @@
     "2026-12-09T22:30:00+05:30"
   ],
   "need_render": [
-    "20261209-0630-arcane",
     "20261209-0900-twisters",
     "20261209-1130-dragonballdaima",
     "20261209-1330-boyandheron",
@@ -213,6 +217,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "7 slot(s) in the next 24h without a finished video"
   ]
 }
