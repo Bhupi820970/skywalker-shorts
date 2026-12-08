@@ -217,6 +217,19 @@ def read_prev():
 SOURCE_FAILS = []
 
 
+_DEAD_MARKERS = ("not engaging", "logo", "watermark", "burned", "no_crop", "letterbox", "subtitle",
+                 "source rejected")
+
+
+def _dead_sources() -> list:
+    out = []
+    for f in SOURCE_FAILS:
+        src, err = f.get("source"), str(f.get("error") or "").lower()
+        if src and src not in out and any(m in err for m in _DEAD_MARKERS):
+            out.append(src)
+    return out
+
+
 def _note_source_fail(last):
     try:
         SOURCE_FAILS.append({"source": last.get("source"), "error": str(last.get("error") or "")[:300],
@@ -1056,7 +1069,9 @@ def _qc_only_retry(prev, auto_retries):
 def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_music=None, music_salt=""):
     src = OUT / f"{iid}_src.mp4"
     print(f"=== attempt {n}: force_fallback={force_fallback} relax={relax} alt_scenes={alt_scenes} ===", flush=True)
-    tried = []
+    # A clip that failed for a reason tied to the clip itself (dull dialogue, logo, crop, subtitles) never
+    # fixes itself in a later attempt or after a title swap: skip it for the rest of this job.
+    tried = _dead_sources()
     last = None
     src_i = 0
     expand_rounds = 0
@@ -1100,6 +1115,7 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
         if subs:
             print(f"  skip source before render ({why}): {used}", flush=True)
             last = {"attempt": n, "ok": False, "error": f"source rejected: {why}", "source": used, "music": None}
+            _note_source_fail(last)
             continue
         src_i += 1
         print(f"  source {src_i}: {used}", flush=True)

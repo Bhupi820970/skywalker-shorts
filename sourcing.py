@@ -455,6 +455,10 @@ def source_matches_topic(item: dict, url_or_name: str) -> bool:
         if s:
             specific.add(s)
     iid = (item.get("id") or "").lower()
+    if item.get("swapped_to"):
+        # Title swapped (e.g. stock-strangerthings-07 -> dune): the id / stock_topic still name the OLD
+        # title, which made the old title's dull/failed clips match again and get re-rendered every swap.
+        iid = ""
     if iid.startswith("demo-clips-"):
         s = re.sub(r"[^a-z0-9]+", "", iid[len("demo-clips-"):])
         if len(s) >= 4:
@@ -463,7 +467,7 @@ def source_matches_topic(item: dict, url_or_name: str) -> bool:
         s = re.sub(r"[^a-z0-9]+", "", re.sub(r"-\d{2}$", "", iid[len("stock-"):]))
         if len(s) >= 4:
             specific.add(s)
-    st = item.get("stock_topic") or item.get("backup_item") or ""
+    st = "" if item.get("swapped_to") else (item.get("stock_topic") or item.get("backup_item") or "")
     if str(st).startswith("backup-"):
         s = re.sub(r"[^a-z0-9]+", "", st[len("backup-"):])
         if len(s) >= 4:
