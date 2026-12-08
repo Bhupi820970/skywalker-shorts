@@ -1,7 +1,288 @@
 {
- "note": "Frame-verified clean official channels only (BiBi Dec 8: clean clips, English audio). Merged into clip_fetch runs that use config/clip_requests.json. Links come from the channels' own uploads.",
+ "note": "Frame-verified clean official channels only (BiBi Dec 8: clean clips, English audio). Merged into clip_fetch runs that use config/clip_requests.json. Links come from the channels' own uploads. Links ordered by view count (most-watched scenes first). Anime = English-dub Ghibli from HBO Max Family.",
  "max_clips_per_title": 4,
  "requests": [
+  {
+   "slug": "ponyo",
+   "pillar": "anime",
+   "words": "PONYO",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=qV1Mzw9Gir8",
+    "https://www.youtube.com/watch?v=Syqy1MQyLL0"
+   ],
+   "scene_types": [
+    "emotional",
+    "iconic"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "totoro",
+   "pillar": "anime",
+   "words": "MY NEIGHBOR TOTORO",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=igVXQT4HrEo",
+    "https://www.youtube.com/watch?v=vPOgiR5aUWE"
+   ],
+   "scene_types": [
+    "iconic",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "spiritedaway",
+   "pillar": "anime",
+   "words": "SPIRITED AWAY",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=W5szC4XgR1s"
+   ],
+   "scene_types": [
+    "iconic"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "kikisdelivery",
+   "pillar": "anime",
+   "words": "KIKI'S DELIVERY SERVICE",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=ARGGxD987fI",
+    "https://www.youtube.com/watch?v=-CD9unyq7T8",
+    "https://www.youtube.com/watch?v=qD6OBmQBQgI"
+   ],
+   "scene_types": [
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "shrek",
+   "pillar": "cartoon",
+   "words": "SHREK",
+   "official_channels": [
+    "Shrek"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=yxoCN7TkmEo",
+    "https://www.youtube.com/watch?v=Pnx7GVjG4kM",
+    "https://www.youtube.com/watch?v=AMx1QatEmPk",
+    "https://www.youtube.com/watch?v=HGsinNsqPZA",
+    "https://www.youtube.com/watch?v=VklQrfgnEnI",
+    "https://www.youtube.com/watch?v=NI-UqDxyhJo"
+   ],
+   "scene_types": [
+    "funny",
+    "iconic",
+    "action"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "shrek2",
+   "pillar": "cartoon",
+   "words": "SHREK 2",
+   "official_channels": [
+    "Shrek"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=ta8B0_RlJwM",
+    "https://www.youtube.com/watch?v=VBR1SOxLd6Y",
+    "https://www.youtube.com/watch?v=WBn6i_jpwtw",
+    "https://www.youtube.com/watch?v=dJmVCp8WurA",
+    "https://www.youtube.com/watch?v=Db0YAFlcKHo",
+    "https://www.youtube.com/watch?v=B-0vZWZdh2o"
+   ],
+   "scene_types": [
+    "funny",
+    "iconic",
+    "action"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "pussinbootslastwish",
+   "pillar": "cartoon",
+   "words": "PUSS IN BOOTS",
+   "official_channels": [
+    "Universal Kids"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=evMMJhhETok",
+    "https://www.youtube.com/watch?v=bWL1q9gKslI",
+    "https://www.youtube.com/watch?v=4V-f74tX5mQ"
+   ],
+   "scene_types": [
+    "action",
+    "funny"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "kungfupanda4",
+   "pillar": "cartoon",
+   "words": "KUNG FU PANDA 4",
+   "official_channels": [
+    "Universal Kids"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=0k9poh1qd_o",
+    "https://www.youtube.com/watch?v=xw06VruATfY",
+    "https://www.youtube.com/watch?v=l6rQ33kZetw",
+    "https://www.youtube.com/watch?v=lVWL5B_m5GM",
+    "https://www.youtube.com/watch?v=4IWb5IdVyP0"
+   ],
+   "scene_types": [
+    "action",
+    "funny"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "thewildrobot",
+   "pillar": "cartoon",
+   "words": "THE WILD ROBOT",
+   "official_channels": [
+    "Universal Kids"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=7uM0qBn1nxs",
+    "https://www.youtube.com/watch?v=yx8-ONWDnWU",
+    "https://www.youtube.com/watch?v=fI6IK6ELaf0",
+    "https://www.youtube.com/watch?v=abc4hvnSeIw"
+   ],
+   "scene_types": [
+    "emotional",
+    "action"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "trollsbandtogether",
+   "pillar": "cartoon",
+   "words": "TROLLS",
+   "official_channels": [
+    "Universal Kids"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=iMV0Rsr7UeM",
+    "https://www.youtube.com/watch?v=4p_cRKeZD34",
+    "https://www.youtube.com/watch?v=rxGI43VYX9o",
+    "https://www.youtube.com/watch?v=9FrlhC_KV2I"
+   ],
+   "scene_types": [
+    "funny",
+    "iconic"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "despicableme4",
+   "pillar": "cartoon",
+   "words": "DESPICABLE ME 4",
+   "official_channels": [
+    "Universal Kids"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=9YXWQS6lwuE",
+    "https://www.youtube.com/watch?v=o2aZM-yaEo4"
+   ],
+   "scene_types": [
+    "funny"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "scoob",
+   "pillar": "cartoon",
+   "words": "SCOOB!",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=LnU15fBwm4I",
+    "https://www.youtube.com/watch?v=r8Itm0Pxjdc",
+    "https://www.youtube.com/watch?v=p97ohcv_X5A",
+    "https://www.youtube.com/watch?v=m5OFwbqMHJQ"
+   ],
+   "scene_types": [
+    "funny",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "legobatman",
+   "pillar": "cartoon",
+   "words": "THE LEGO BATMAN MOVIE",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=UaS4i1mP-fs",
+    "https://www.youtube.com/watch?v=y1YllPMPbJ0"
+   ],
+   "scene_types": [
+    "funny",
+    "action"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "spacejam",
+   "pillar": "cartoon",
+   "words": "SPACE JAM",
+   "official_channels": [
+    "HBO Max Family"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=HOJyCyKnKkg"
+   ],
+   "scene_types": [
+    "funny"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
   {
    "slug": "theavengers",
    "pillar": "hollywood",
