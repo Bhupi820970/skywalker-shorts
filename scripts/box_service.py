@@ -196,7 +196,7 @@ def sync_code() -> str:
     files = ["scripts/box_service.py", "scripts/clip_fetch.py", "sourcing.py", "music_lib.py",
              "overlay_guard.py", "scripts/ingest_music.py", "scripts/submit_link.py", "gemini.py",
              "posted_history.py", "title_swap.py",
-             "clip_dupes.py", "scene_precheck.py"]
+             "clip_dupes.py", "scene_precheck.py", "clip_claims.py"]
     bad = [f for f in files if (REPO / f).exists() and run([sys.executable, "-m", "py_compile", f]).returncode != 0]
     if bad:
         git("reset", "-q", "--hard", old)

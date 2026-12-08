@@ -19,6 +19,7 @@ sys.path.insert(0, str(REPO))
 import overlay_guard  # noqa: E402
 import scene_precheck  # noqa: E402
 import clip_dupes  # noqa: E402
+import clip_claims  # noqa: E402
 import sourcing  # noqa: E402
 
 GH_REPO = "Bhupi820970/skywalker-shorts"
@@ -483,6 +484,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="max requests (0 = all)")
     ap.add_argument("--per-title", type=int, default=0)
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--start-at", type=int, default=0,
+                    help="extra downloaders start this many titles down the list, so they work on other titles")
     ap.add_argument("--slugs", default="", help="comma-separated slugs to fetch (default: all requests)")
     a = ap.parse_args()
     who = "github" if a.no_youtube else "box"
@@ -509,6 +512,9 @@ def main() -> int:
     if a.slugs:
         want = {norm(s) for s in a.slugs.split(",") if s.strip()}
         reqs = [r for r in reqs if norm(r.get("slug") or "") in want]
+    if a.start_at and reqs:
+        k = a.start_at % len(reqs)
+        reqs = reqs[k:] + reqs[:k]
     if a.limit:
         reqs = reqs[: a.limit]
     per = a.per_title or int(doc.get("max_clips_per_title") or 5)
@@ -545,6 +551,10 @@ def main() -> int:
                 continue
             if c["kind"] == "trailer" or TRAILER.search(c.get("title") or "") or sourcing.is_trailer_source(c.get("url") or ""):
                 continue  # never download trailers
+            # BiBi t679u: several downloaders run together; one video is fetched by ONE of them only
+            if not clip_claims.claim_video(c["id"]):
+                log(f"{slug}: {c['id']} taken/finished by another downloader; next source")
+                continue
             n = 1
             while f"{slug}_scene{n}_h264.mp4" in have:
                 n += 1
@@ -585,12 +595,25 @@ def main() -> int:
                             bad = f"same scene as {dup} (already have / posted)" if dup else None
                     if not bad:
                         bad = foreign_audio(part)
+                    if not bad:
+                        # other downloaders' clips from this run (not in our fp snapshot yet)
+                        dup = clip_dupes.find_duplicate(sinfo.get("phash") or [], clip_claims.shared_fingerprints())
+                        bad = f"same scene as {dup} (another downloader just uploaded it)" if dup else None
                     if bad:
                         log(f"{slug}: reject {c['id']} {part.name} ({bad})")
                         continue
+                    have |= retry(release_assets, 2, 5) or set()
+                    final = clip_claims.reserve_name(slug, have, part.name)
+                    if final != part.name:   # number taken by another downloader meanwhile
+                        newp = part.with_name(final)
+                        part.rename(newp)
+                        stems.append(newp.stem)
+                        part = newp
                     if not retry(lambda: upload(part), 3, 10):
+                        clip_claims.release_name(part.name)
                         log(f"{slug}: upload failed {part.name}; next part")
                         continue
+                    clip_claims.name_uploaded(part.name, sinfo.get("phash") or [])
                     have.add(part.name)
                     clip_dupes.record(fp_db, part.name, sinfo.get("phash") or [])
                     fp_dirty = True
@@ -600,6 +623,7 @@ def main() -> int:
                                     "res": f"{m['w']}x{m['h']}", "kbps": m["kbps"]})
                     log(f"{slug}: uploaded {part.name} {m['w']}x{m['h']} {m['codec']} {m['kbps']}kbps [{c['kind']}] {c['channel']}: {c['title'][:60]}")
                 done_ids.add(c["id"])
+                clip_claims.finish_video(c["id"])
                 if up:
                     got += 1
                     scenes += c["kind"] == "scene"
