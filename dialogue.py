@@ -136,6 +136,18 @@ def transcribe_source(path: Path, cache: Path | None = None) -> dict:
             initial_prompt=prompt,
             language=(os.environ.get("SKY_WHISPER_LANG") or None),
         )
+        src_lang = getattr(info, "language", "") or ""
+        translated = False
+        if (src_lang and not src_lang.startswith("en") and not os.environ.get("SKY_WHISPER_LANG")
+                and os.environ.get("SKY_WHISPER_TRANSLATE", "1") != "0"):
+            # Dec 8 (JJK demo-v27): Japanese audio gave Japanese text, the English-only line filter dropped all 45
+            # lines and every Japanese anime failed "no real conversation". Whisper's translate task gives English
+            # lines on the same timeline (like English subtitles), so the dialogue edit and captions work.
+            segments, _tinfo = model.transcribe(
+                audio, task="translate", language=src_lang, word_timestamps=True,
+                vad_filter=True, beam_size=5, initial_prompt=prompt,
+            )
+            translated = True
         words, segs = [], []
         for seg in segments:
             text = (seg.text or "").strip()
@@ -158,7 +170,8 @@ def transcribe_source(path: Path, cache: Path | None = None) -> dict:
         data = {
             "ok": True,
             "error": None,
-            "language": getattr(info, "language", "") or "",
+            "language": src_lang,
+            "translated_to_en": translated,
             "duration": float(getattr(info, "duration", 0) or 0),
             "words": words,
             "segments": segs,

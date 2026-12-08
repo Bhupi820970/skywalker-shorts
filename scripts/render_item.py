@@ -505,6 +505,12 @@ def _build_precut_transcript(src):
     PRECUT_TRANSCRIPT.clear()
     if not BUNDLE_PARTS or not all(_SPEECH.get(n) for n, _d in BUNDLE_PARTS):
         return
+    if any(not str(_SPEECH[n].get("language") or "en").startswith("en") and not _SPEECH[n].get("translated_to_en")
+           for n, _d in BUNDLE_PARTS):
+        # Old precut scans of Japanese/other-language clips hold untranslated text (no usable English lines):
+        # let the render run whisper itself, which now translates to English.
+        print("  precut transcript: non-English clip without English translation; re-transcribing", flush=True)
+        return
     total = sourcing._probe_duration(Path(src)) or sum(d for _n, d in BUNDLE_PARTS)
     words, segs, off, langs, models = [], [], 0.0, set(), set()
     for n, d in BUNDLE_PARTS:
