@@ -1,26 +1,28 @@
 {
-  "at": "2026-12-08 04:15 IST",
-  "slots_checked": 8,
+  "at": "2026-12-08 09:10 IST",
+  "slots_checked": 9,
   "ready": [],
   "short": [
-    "2026-12-08T06:30:00+05:30",
     "2026-12-08T09:00:00+05:30",
     "2026-12-08T11:30:00+05:30",
     "2026-12-08T13:30:00+05:30",
     "2026-12-08T16:00:00+05:30",
     "2026-12-08T18:30:00+05:30",
     "2026-12-08T20:30:00+05:30",
-    "2026-12-08T22:30:00+05:30"
+    "2026-12-08T22:30:00+05:30",
+    "2026-12-09T06:30:00+05:30",
+    "2026-12-09T09:00:00+05:30"
   ],
   "need_render": [
-    "20261208-0630-twisters",
     "20261208-0900-arcane",
     "20261208-1130-bleachthbw",
     "20261208-1330-ghidorah",
     "20261208-1600-gta5",
     "20261208-1830-vinlandsaga",
     "20261208-2030-darkknight",
-    "20261208-2230-infinitywar"
+    "20261208-2230-infinitywar",
+    "20261209-0630-arcane",
+    "20261209-0900-twisters"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -212,6 +214,6 @@
   "ok": false,
   "issues": [
     "backup stock 1 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "9 slot(s) in the next 24h without a finished video"
   ]
 }

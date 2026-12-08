@@ -1,0 +1,483 @@
+{
+  "id": "20261208-0900-dune2",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok (assigned from stock-dune2-06)",
+  "at": "2026-12-08 09:10 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/47691462846",
+  "slot": "2026-12-08T09:00:00+05:30",
+  "title": "Nobody suspected Paul Atreides was this dangerous #dune #paulatreides #scifi",
+  "hook": "Mercy Is Forgotten",
+  "description": "Mercy Is Forgotten. Paul Atreides demonstrates his lethal combat skills under the ancient rules of the desert. From the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#dune #paulatreides #scifi #shorts #edit",
+  "tags": [
+    "dune",
+    "paulatreides",
+    "scifi",
+    "duneparttwo",
+    "timotheechalamet",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "Paul Atreides became something else",
+    "title": "Paul Atreides became something else | the desert answers | #edit",
+    "description": "Paul Atreides became something else. The desert answers from the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dune",
+    "tags": [
+      "dune",
+      "duneparttwo",
+      "timotheechalamet",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage dialogue-driven",
+  "title_candidates": [
+    {
+      "title": "Nobody suspected Paul Atreides was this dangerous",
+      "click_score": 96.0
+    },
+    {
+      "title": "The moment Paul Atreides stopped being a boy",
+      "click_score": 94.0
+    },
+    {
+      "title": "Why the Fremen cannot stop watching Paul",
+      "click_score": 91.0
+    },
+    {
+      "title": "Paul Atreides proving he is the Lisan al-Gaib",
+      "click_score": 89.0
+    },
+    {
+      "title": "The desert finally found its king",
+      "click_score": 85.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 7.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 8.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 8.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 18.1,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 5.9,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 26.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 26.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 9.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 8.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 9.3,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 28.4,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 24.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 15.1,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-dune2",
+  "stock": true,
+  "stock_topic": "backup-dune2",
+  "spare": true,
+  "words": "DUNE PART TWO",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene2_h264.mp4",
+      "music": "pr_yalaslowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune2-06.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 16.783,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene2_h264.mp4",
+  "music": "pr_yalaslowed.mp3",
+  "music_credit": "Song: QMIIR - YALA (Slowed)\nOfficial link: https://www.youtube.com/watch?v=x6ZLAhtcU1w",
+  "description_final": "Mercy Is Forgotten. Paul Atreides demonstrates his lethal combat skills under the ancient rules of the desert. From the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#dune #paulatreides #scifi #shorts #edit\n\nMusic:\nSong: QMIIR - YALA (Slowed)\nOfficial link: https://www.youtube.com/watch?v=x6ZLAhtcU1w",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-dune2-06-cover.jpg",
+  "caption_pattern": "P05",
+  "typo_style": "P05",
+  "caption_style": "P05",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.266667,
+      "audio": true
+    },
+    "lufs": -12.8,
+    "audio_check": {
+      "mode": "music_only",
+      "isolated": false,
+      "speech_segments": 0,
+      "act2_song_dbfs": -14.2,
+      "voice_dbfs": -99.0,
+      "song_switches": 1
+    },
+    "subtitle_cues": 0,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 50
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 10.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 452,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 16.783,
+    "energy": true,
+    "dialogue_captions": {
+      "count": 3,
+      "style": "P05",
+      "renderer": "remotion"
+    },
+    "typo_style": "P05",
+    "story_captions": {
+      "pattern": "P05",
+      "name": "Typewriter",
+      "count": 3
+    },
+    "story_caption_boxes": [
+      {
+        "t0": 1.811,
+        "t1": 3.228,
+        "box": [
+          43,
+          842,
+          329,
+          158
+        ],
+        "zone": "left",
+        "text": "mercy is forgotten",
+        "faces": [
+          [
+            452,
+            767,
+            199,
+            308
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 3.947,
+        "t1": 5.387,
+        "box": [
+          114,
+          816,
+          298,
+          195
+        ],
+        "zone": "left",
+        "text": "paul atreides became",
+        "faces": [
+          [
+            486,
+            790,
+            184,
+            247
+          ]
+        ],
+        "style": "P05"
+      },
+      {
+        "t0": 6.084,
+        "t1": 7.5,
+        "box": [
+          650,
+          837,
+          329,
+          164
+        ],
+        "zone": "right",
+        "text": "something else",
+        "faces": [
+          [
+            466,
+            827,
+            132,
+            184
+          ]
+        ],
+        "style": "P05"
+      }
+    ],
+    "caption_y": 1214,
+    "captions": [],
+    "speech_windows": [],
+    "edit_mode": "music_only",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 22,
+      "src_start": 65.899,
+      "dur": 0.72,
+      "gemini_score": 8.8,
+      "reason": "gemini score 8.8"
+    },
+    {
+      "id": 35,
+      "src_start": 118.577,
+      "dur": 2.113,
+      "gemini_score": 8.8,
+      "reason": "gemini score 8.8"
+    },
+    {
+      "id": 27,
+      "src_start": 93.302,
+      "dur": 2.159
+    },
+    {
+      "id": 28,
+      "src_start": 98.056,
+      "dur": 2.136,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 35001,
+      "src_start": 123.644,
+      "dur": 1.587,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 25,
+      "src_start": 73.407,
+      "dur": 2.254,
+      "gemini_score": 9.3,
+      "reason": "gemini score 9.3"
+    },
+    {
+      "id": 38,
+      "src_start": 129.838,
+      "dur": 2.053,
+      "gemini_score": 8.3,
+      "reason": "gemini score 8.3"
+    },
+    {
+      "id": 20001,
+      "src_start": 58.004,
+      "dur": 2.674,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 39,
+      "src_start": 137.971,
+      "dur": 1.086,
+      "gemini_score": 10.0,
+      "reason": "gemini score 10.0"
+    },
+    {
+      "id": 2,
+      "src_start": 3.128,
+      "dur": 2.467,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 30,
+      "src_start": 110.36,
+      "dur": 0.752,
+      "gemini_score": 8.2,
+      "reason": "gemini score 8.2"
+    },
+    {
+      "id": 9,
+      "src_start": 21.313,
+      "dur": 0.787,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 5,
+      "src_start": 14.115,
+      "dur": 0.693,
+      "gemini_score": 8.1,
+      "reason": "gemini score 8.1"
+    },
+    {
+      "id": 14,
+      "src_start": 41.166,
+      "dur": 1.336
+    },
+    {
+      "id": 12,
+      "src_start": 35.035,
+      "dur": 1.128
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
+      "error": "publish gate failed: logo scan: {\"final\": [\"0.04s tiny faint text/logo remnant at top edge\", \"0.54s tiny faint text/logo remnant at top edge\", \"1.04s tiny faint text/logo remnant at top edge\", \"1.54s tiny faint text/logo remnant at top edge\", \"2.04s grey mask box\", \"2.54s grey mask box\", \"3.04s grey",
+      "at": "2026-12-07 01:21 IST"
+    }
+  ],
+  "stock_id": "stock-dune2-06",
+  "assigned_from_stock": true
+}
