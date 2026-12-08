@@ -1,0 +1,542 @@
+{
+ "note": "Frame-verified clean official channels only (BiBi Dec 8: clean clips, English audio). Merged into clip_fetch runs that use config/clip_requests.json. Links come from the channels' own uploads.",
+ "max_clips_per_title": 4,
+ "requests": [
+  {
+   "slug": "theavengers",
+   "pillar": "hollywood",
+   "words": "THE AVENGERS",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=zCzkhuW0SQ8",
+    "https://www.youtube.com/watch?v=cILXVO90DeI",
+    "https://www.youtube.com/watch?v=fNj7ykvewGE"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "civilwar",
+   "pillar": "hollywood",
+   "words": "CAPTAIN AMERICA: CIVIL WAR",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=A6TCG0JtGL8",
+    "https://www.youtube.com/watch?v=hU-VBdjqudI",
+    "https://www.youtube.com/watch?v=Bj0GbEv3hHw",
+    "https://www.youtube.com/watch?v=3Esr1y2ZXIg"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "infinitywar",
+   "pillar": "hollywood",
+   "words": "AVENGERS: INFINITY WAR",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=CCWEkf24Mew",
+    "https://www.youtube.com/watch?v=GyQVFOTmSC0"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "fantasticfour",
+   "pillar": "hollywood",
+   "words": "THE FANTASTIC FOUR: FIRST STEPS",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=nAtnCBE5XyE",
+    "https://www.youtube.com/watch?v=fc6PQ7KpII0",
+    "https://www.youtube.com/watch?v=rFvPvizUvZ8",
+    "https://www.youtube.com/watch?v=KL-G4vepCqc",
+    "https://www.youtube.com/watch?v=5m4CHmA93XI"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "wakandaforever",
+   "pillar": "hollywood",
+   "words": "BLACK PANTHER: WAKANDA FOREVER",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=tO-2aKB5GK4",
+    "https://www.youtube.com/watch?v=u7zfTlS0cwU"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "xmen97",
+   "pillar": "cartoon",
+   "words": "X-MEN '97",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=5KjgzYgUyvQ",
+    "https://www.youtube.com/watch?v=nXoAbcsTTEo"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "loki",
+   "pillar": "series",
+   "words": "LOKI",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=wv6l6FIJkAY",
+    "https://www.youtube.com/watch?v=T-MUZP_rtzE"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "ironman2",
+   "pillar": "hollywood",
+   "words": "IRON MAN 2",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=XqzPe--I9OE",
+    "https://www.youtube.com/watch?v=fNj7ykvewGE"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "marvelzombies",
+   "pillar": "cartoon",
+   "words": "MARVEL ZOMBIES",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=2CrNgJzYITo",
+    "https://www.youtube.com/watch?v=1fP-RqL_ogY"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "thunderbolts",
+   "pillar": "hollywood",
+   "words": "THUNDERBOLTS*",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=N3hpS8Jhgh8",
+    "https://www.youtube.com/watch?v=_nH4li1sRcg"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "friendlyspiderman",
+   "pillar": "cartoon",
+   "words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
+   "official_channels": [
+    "Marvel Entertainment"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=zB8j7D68_t0",
+    "https://www.youtube.com/watch?v=buGn9FdKx08",
+    "https://www.youtube.com/watch?v=ONKqW_6hwhA",
+    "https://www.youtube.com/watch?v=eB_4i1QWNqo",
+    "https://www.youtube.com/watch?v=RH5tL24yugI"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "predatorbadlands",
+   "pillar": "hollywood",
+   "words": "PREDATOR: BADLANDS",
+   "official_channels": [
+    "20th Century Studios"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=iBhpNZZ-Wwo",
+    "https://www.youtube.com/watch?v=1A_It1x181Y",
+    "https://www.youtube.com/watch?v=i8dKccr9OiU",
+    "https://www.youtube.com/watch?v=et7f2OuKI0g"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "alienromulus",
+   "pillar": "hollywood",
+   "words": "ALIEN: ROMULUS",
+   "official_channels": [
+    "20th Century Studios"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=pe31eTleW2o",
+    "https://www.youtube.com/watch?v=bVYKUZIy5kw"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "thecreator",
+   "pillar": "hollywood",
+   "words": "THE CREATOR",
+   "official_channels": [
+    "20th Century Studios"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=t2yj_eLpVXU",
+    "https://www.youtube.com/watch?v=25qw7THuP_g",
+    "https://www.youtube.com/watch?v=W9_08PxtrKM"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "kingdomapes",
+   "pillar": "hollywood",
+   "words": "KINGDOM OF THE PLANET OF THE APES",
+   "official_channels": [
+    "20th Century Studios"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=tG8FMBMoLws",
+    "https://www.youtube.com/watch?v=mz8osYe-iT4"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "missionimpossible8",
+   "pillar": "hollywood",
+   "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+   "official_channels": [
+    "Paramount Pictures"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=AP81nzJLS-c",
+    "https://www.youtube.com/watch?v=vdgK-uLsaYo"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "sonic3",
+   "pillar": "cartoon",
+   "words": "SONIC THE HEDGEHOG 3",
+   "official_channels": [
+    "Paramount Pictures"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=Tg1dpLyYa3I",
+    "https://www.youtube.com/watch?v=kI7RdKPpPFc"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "transformersone",
+   "pillar": "cartoon",
+   "words": "TRANSFORMERS ONE",
+   "official_channels": [
+    "Paramount Pictures"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=VUTi5RV8cqY",
+    "https://www.youtube.com/watch?v=7o-bGIBZxdc"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "ballerina",
+   "pillar": "hollywood",
+   "words": "BALLERINA (JOHN WICK)",
+   "official_channels": [
+    "Lionsgate Movies"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=LSW0hihUzxU",
+    "https://www.youtube.com/watch?v=5O2SZVS26Dg",
+    "https://www.youtube.com/watch?v=79lljHgmut8",
+    "https://www.youtube.com/watch?v=of9og7ukwLI"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "nowyouseeme3",
+   "pillar": "hollywood",
+   "words": "NOW YOU SEE ME: NOW YOU DON'T",
+   "official_channels": [
+    "Lionsgate Movies"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=lCYmQRathSQ",
+    "https://www.youtube.com/watch?v=3JCNP8ABWH4",
+    "https://www.youtube.com/watch?v=lTf_hkEt4Ys"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "thecrow",
+   "pillar": "hollywood",
+   "words": "THE CROW",
+   "official_channels": [
+    "Lionsgate Movies"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=2wNOfSJDAoU",
+    "https://www.youtube.com/watch?v=iFuT1BsZRiw"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "greenland2",
+   "pillar": "hollywood",
+   "words": "GREENLAND 2: MIGRATION",
+   "official_channels": [
+    "Lionsgate Movies"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=iRH5Aw7jvkc",
+    "https://www.youtube.com/watch?v=W_OTmtikAJE",
+    "https://www.youtube.com/watch?v=e9GaWWOrfCI"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "denofthieves2",
+   "pillar": "hollywood",
+   "words": "DEN OF THIEVES 2: PANTERA",
+   "official_channels": [
+    "Lionsgate Movies"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=71BqooLsf4c",
+    "https://www.youtube.com/watch?v=DV9rjzM8Cgo",
+    "https://www.youtube.com/watch?v=U_yKwHBdVoQ"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "supermariomovie",
+   "pillar": "cartoon",
+   "words": "THE SUPER MARIO BROS. MOVIE",
+   "official_channels": [
+    "Illumination"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=yP-Qduvw9zY",
+    "https://www.youtube.com/watch?v=e-3sYL7vJTQ"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "thegrinch",
+   "pillar": "cartoon",
+   "words": "THE GRINCH",
+   "official_channels": [
+    "Illumination"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=iBVPtj6rH-I",
+    "https://www.youtube.com/watch?v=x0bugLtNK5M",
+    "https://www.youtube.com/watch?v=nY4By9v2byw",
+    "https://www.youtube.com/watch?v=p55Bb4xaKAI"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "despicableme2",
+   "pillar": "cartoon",
+   "words": "DESPICABLE ME 2",
+   "official_channels": [
+    "Illumination"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=NNpmcZnwS-M",
+    "https://www.youtube.com/watch?v=dQ-rtSz9qGI",
+    "https://www.youtube.com/watch?v=V5KuiOXFUCQ",
+    "https://www.youtube.com/watch?v=zdVC72d-Fo4"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  },
+  {
+   "slug": "sing2",
+   "pillar": "cartoon",
+   "words": "SING 2",
+   "official_channels": [
+    "Illumination"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=By2FHeLg_HU",
+    "https://www.youtube.com/watch?v=rtFc9aVeI6M",
+    "https://www.youtube.com/watch?v=xROzpq3KXWY",
+    "https://www.youtube.com/watch?v=FW6bMuDGMxQ"
+   ],
+   "scene_types": [
+    "action",
+    "emotional"
+   ],
+   "market": "US/UK",
+   "known_topic": true,
+   "wishlist": true
+  }
+ ]
+}

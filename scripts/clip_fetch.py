@@ -24,6 +24,7 @@ import sourcing  # noqa: E402
 GH_REPO = "Bhupi820970/skywalker-shorts"
 IST = timezone(timedelta(hours=5, minutes=30))
 REQ = Path(os.environ.get("CLIP_REQUESTS_FILE") or REPO / "config" / "clip_requests.json")
+WISHLIST = REPO / "config" / "clip_wishlist.json"
 STATUS = REPO / "config" / "clip_fetch_status.json"
 CATALOG = REPO / "config" / "topic_catalog.json"
 DENY = REPO / "config" / "clip_denylist.json"
@@ -490,6 +491,16 @@ def main() -> int:
         return 0
     doc = json.loads(REQ.read_text())
     reqs = doc.get("requests") or []
+    # Hand-verified wishlist (clean official channels, explicit links) rides along with the daily
+    # Gemini requests, which only ask for a handful of titles. Wishlist titles go first.
+    if REQ.resolve() == (REPO / "config" / "clip_requests.json").resolve() and WISHLIST.exists():
+        try:
+            have_slugs = {norm(r.get("slug") or "") for r in reqs}
+            wl = [r for r in (json.loads(WISHLIST.read_text()).get("requests") or [])
+                  if r.get("slug") and norm(r["slug"]) not in have_slugs]
+            reqs = wl + reqs
+        except Exception as e:
+            log(f"wishlist skipped ({type(e).__name__})")
     try:  # BiBi Dec 8: never download Hindi/Indian titles, whichever file asked for them
         import english_only
         reqs = english_only.keep_english(reqs)

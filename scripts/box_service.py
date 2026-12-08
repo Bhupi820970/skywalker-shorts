@@ -1039,7 +1039,7 @@ def cycle(only: str = "") -> int:
         ("music", 3600, lambda: log(f"music: {step_music(st, tick)}")),
         ("refill", 2 * 3600, lambda: step_refill(st)),
         ("fingerprints", 1800, lambda: step_fingerprints(st)),
-        ("requests", 6 * 3600, lambda: step_requests(st)),
+        ("requests", 2 * 3600, lambda: step_requests(st)),  # also drains config/clip_wishlist.json
     ]
     for name, every, fn in steps:
         if only and name != only:
