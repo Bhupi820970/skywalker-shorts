@@ -1407,3 +1407,15 @@ def is_unrecoverable_source_error(err: str | None) -> bool:
     )
     return any(w in e for w in markers)
 
+
+BUNDLE_OTHER_RESERVE_S = 60.0  # seconds of the 2nd+ clips that must survive the 210 s bundle trim
+
+
+def bundle_lead_max(durs, cap: float = 210.0, reserve: float = BUNDLE_OTHER_RESERVE_S):
+    """Max length for the lead clip so the other clip(s) keep up to `reserve` s inside the bundle cap.
+    None when no trim is needed."""
+    durs = [float(d or 0) for d in durs]
+    if len(durs) < 2 or sum(durs) <= cap + 2:
+        return None
+    lead_max = cap - min(sum(durs[1:]), reserve)
+    return lead_max if durs[0] > lead_max + 2 else None

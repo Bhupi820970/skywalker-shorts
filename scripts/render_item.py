@@ -650,6 +650,16 @@ def download_scene_bundle(src, skip=None):
     if not paths:
         return None, errors or ["no official scene clips for this topic"]
     LAST_BUNDLE[:] = list(useds)
+    if len(paths) >= 2:
+        # 9 Dec root cause (demo-v28 shrek2, v29 kungfupanda4): lead clip 180 s + 2nd clip, merge hard-trimmed
+        # to 210 s left the 2nd clip ~30 s, the 15 s tail guard ate the rest -> "act 2 flashback needs another
+        # clip of this title (0.0s from other clips)" on every source. Shorten the lead clip instead.
+        durs = [sourcing._probe_duration(x) for x in paths]
+        lead_max = sourcing.bundle_lead_max(durs)
+        if lead_max and sourcing.trim_source_length(paths[0], lead_max):
+            d0 = sourcing._probe_duration(paths[0]) or lead_max
+            BUNDLE_PARTS[0] = (BUNDLE_PARTS[0][0], d0)
+            print(f"  lead clip trimmed to {d0:.0f}s so the other clip(s) keep footage for the flashback", flush=True)
     if not _concat_scene_files(paths, src):
         return None, errors + ["failed to merge official scene clips"]
     # Per-clip trim is 180s, but two clips can still exceed the 210s bundle
