@@ -1,46 +1,10 @@
 {
- "generated_at": "2026-12-08 23:29 IST",
+ "generated_at": "2026-12-09 02:19 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 340,
+ "release_scene_clips": 380,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "vinlandsaga",
-   "slot": "2026-12-08T18:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261208-1830-vinlandsaga",
-   "pillar": "anime",
-   "words": "VINLAND SAGA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "VINLAND SAGA fight scene official clip",
-    "VINLAND SAGA best scene official clip",
-    "VINLAND SAGA official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Zt85YuG0-_Y",
-   "missing_assets": [],
-   "on_release": [
-    "vinlandsaga_scene1_h264.mp4"
-   ],
-   "hook": "Why Askeladd gave Thorfinn one last lesson",
-   "title": "Why Askeladd gave Thorfinn one last lesson | Askeladd final moment | #edit",
-   "tags": [
-    "vinlandsaga",
-    "thorfinn",
-    "askeladd",
-    "anime",
-    "animeedit",
-    "vikings",
-    "seinen"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "darkknight",
    "slot": "2026-12-08T20:30:00+05:30",
@@ -104,7 +68,6 @@
     "spyxfamily3_scene3_h264.mp4"
    ],
    "on_release": [
-    "spyxfamily3_scene1_h264.mp4",
     "spyxfamily3_scene2_h264.mp4"
    ],
    "hook": "Anya knows every single secret",
@@ -146,7 +109,6 @@
     "drstone_scene3_h264.mp4"
    ],
    "on_release": [
-    "drstone_scene1_h264.mp4",
     "drstone_scene2_h264.mp4"
    ],
    "hook": "Senku rebuilt the world with science",
@@ -159,6 +121,79 @@
     "shorts",
     "trending",
     "senku"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "suzume",
+   "slot": "2026-12-09T11:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261209-1130-dragonballdaima",
+   "pillar": "romance",
+   "words": "SUZUME",
+   "scene_types": [
+    "romantic",
+    "emotional",
+    "confession"
+   ],
+   "search_queries": [
+    "SUZUME romantic scene",
+    "SUZUME emotional scene",
+    "SUZUME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "missing_assets": [],
+   "on_release": [
+    "suzume_scene2_h264.mp4"
+   ],
+   "hook": "She keeps closing doors alone",
+   "title": "She keeps closing doors alone | Suzume | #edit",
+   "tags": [
+    "suzume",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "suzume"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "jjk",
+   "slot": "2026-12-09T22:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261209-2230-jjk",
+   "pillar": "anime",
+   "words": "JUJUTSU KAISEN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "JUJUTSU KAISEN fight scene official clip",
+    "JUJUTSU KAISEN best scene official clip",
+    "JUJUTSU KAISEN official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=5yb2N3pnztU",
+   "missing_assets": [],
+   "on_release": [
+    "jjk_scene2_h264.mp4"
+   ],
+   "hook": "Why everyone feared Gojo",
+   "title": "Why everyone feared Gojo | Jujutsu Kaisen | #edit",
+   "tags": [
+    "jjk",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   },
@@ -192,6 +227,44 @@
     "anime",
     "edit",
     "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "windbreaker",
+   "slot": "2026-12-10T11:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261210-1130-windbreaker",
+   "pillar": "anime",
+   "words": "WIND BREAKER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WIND BREAKER fight scene official clip",
+    "WIND BREAKER best scene official clip",
+    "WIND BREAKER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Crunchyroll India"
+   ],
+   "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "This is the part they left out",
+   "title": "This is the part they left out | WIND BREAKER | #edit",
+   "tags": [
+    "windbreaker",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "sakura",
+    "part2"
    ],
    "market": "US/UK"
   },
@@ -441,6 +514,45 @@
    "market": "US/UK"
   },
   {
+   "slug": "dandadan2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadan2",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=_41-0Pj8IN8",
+   "missing_assets": [],
+   "on_release": [
+    "dandadan2_scene2_h264.mp4"
+   ],
+   "hook": "Momo never lets him go",
+   "title": "Momo never lets him go | Dandadan | #edit",
+   "tags": [
+    "dandadan2",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "momo"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "dbsuperhero",
    "slot": "9999",
    "for": "backup_pool",
@@ -464,9 +576,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=fAfLl6_0h7Y",
    "missing_assets": [],
-   "on_release": [
-    "dbsuperhero_scene2_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Gohan woke up the beast",
    "title": "Gohan woke up the beast | Dragon Ball Super | #edit",
    "tags": [
@@ -502,9 +612,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=j5dwAVn4eJM",
    "missing_assets": [],
-   "on_release": [
-    "dragonballdaima_scene2_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Goku got small, not weak",
    "title": "Goku got small, not weak | Dragon Ball Daima | #edit",
    "tags": [
@@ -1312,6 +1420,47 @@
    "market": "US/UK"
   },
   {
+   "slug": "princessmononoke",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-princessmononoke",
+   "pillar": "anime",
+   "words": "PRINCESS MONONOKE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "PRINCESS MONONOKE fight scene official clip",
+    "PRINCESS MONONOKE best scene official clip",
+    "PRINCESS MONONOKE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll Store Australia",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=BU--ttm4nYs",
+   "missing_assets": [],
+   "on_release": [
+    "princessmononoke_scene1_h264.mp4"
+   ],
+   "hook": "San would die for the forest",
+   "title": "San would die for the forest | Princess Mononoke | #edit",
+   "tags": [
+    "princessmononoke",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "ashitaka",
+    "san"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "rezero3",
    "slot": "9999",
    "for": "backup_pool",
@@ -1494,9 +1643,7 @@
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=_rs3OAp2SFM",
    "missing_assets": [],
-   "on_release": [
-    "squidgame_scene1_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Why Gi-hun went back in",
    "title": "Why Gi-hun went back in | Squid Game | #edit",
    "tags": [
@@ -1544,6 +1691,40 @@
    "market": "US/UK"
   },
   {
+   "slug": "violetevergarden",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-violetevergarden",
+   "pillar": "anime",
+   "words": "VIOLET EVERGARDEN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "VIOLET EVERGARDEN fight scene official clip",
+    "VIOLET EVERGARDEN best scene official clip",
+    "VIOLET EVERGARDEN official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=ZIQiMxCkxAg",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "Why Violet had to learn human emotions",
+   "title": "Why Violet had to learn human emotions | Violet's final letter | #edit",
+   "tags": [
+    "violetevergarden",
+    "violet",
+    "animeedit",
+    "phonk",
+    "emotional",
+    "anime",
+    "kyotoanimation"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "weatheringwithyou",
    "slot": "9999",
    "for": "backup_pool",
@@ -1581,48 +1762,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "windbreaker",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-windbreaker",
-   "pillar": "anime",
-   "words": "WIND BREAKER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WIND BREAKER fight scene official clip",
-    "WIND BREAKER best scene official clip",
-    "WIND BREAKER official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll India"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=AHx6LbgczvQ",
-   "missing_assets": [
-    "windbreaker_scene2_h264.mp4"
-   ],
-   "on_release": [
-    "windbreaker_scene1_h264.mp4",
-    "windbreaker_scene3_h264.mp4"
-   ],
-   "hook": "Sakura only fights for his town",
-   "title": "Sakura only fights for his town | Wind Breaker | #edit",
-   "tags": [
-    "windbreaker",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "sakura"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "witchhatatelier",
    "slot": "9999",
    "for": "backup_pool",
@@ -1646,9 +1785,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
    "missing_assets": [],
-   "on_release": [
-    "witchhatatelier_scene3_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Coco drew her first spell",
    "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
    "tags": [
@@ -1659,6 +1796,50 @@
     "shorts",
     "trending",
     "coco"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "yourname",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-yourname",
+   "pillar": "anime",
+   "words": "YOUR NAME",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "YOUR NAME fight scene official clip",
+    "YOUR NAME best scene official clip",
+    "YOUR NAME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "TOHO animation",
+    "TOHO",
+    "CoMix Wave Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "missing_assets": [
+    "yourname_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "yourname_scene2_h264.mp4"
+   ],
+   "hook": "He forgot her name again",
+   "title": "He forgot her name again | Your Name | #edit",
+   "tags": [
+    "yourname",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "taki"
    ],
    "market": "US/UK"
   }
