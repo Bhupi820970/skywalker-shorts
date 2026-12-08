@@ -328,11 +328,20 @@ def fresh_scene_count(slug: str, have: set[str], blocked: set[str] | None) -> in
 
 
 def posted_blocked() -> set[str] | None:
+    """Clips that do not count as fresh: posted/reserved ones AND quarantined ones
+    (config/release_asset_blocklist.json: logo, non-English audio, ...). Without the quarantine a
+    title whose 4 clips were all blocked (JJK, Japanese audio) looked "done" and was never refilled,
+    while every render of it failed with "act 2 flashback needs another clip"."""
+    try:
+        import title_swap
+        quarantined = {c.lower() for c in title_swap.release_asset_blocklist(REPO)}
+    except Exception:
+        quarantined = set()
     try:
         import posted_history
-        return {c.lower() for c in posted_history.blocked_clips(REPO, reserved=True)}
+        return {c.lower() for c in posted_history.blocked_clips(REPO, reserved=True)} | quarantined
     except Exception:
-        return None
+        return quarantined or None
 
 
 def release_assets() -> set[str]:

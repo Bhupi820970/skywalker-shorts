@@ -28,3 +28,12 @@ def test_box_service_self_heals_deps():
 def test_precheck_crash_rejects_clip():
     src = (ROOT / "scripts" / "clip_fetch.py").read_text()
     assert 'good, sinfo = False, {"reason": f"precheck error' in src
+
+
+def test_quarantined_clips_are_not_fresh():
+    src = (ROOT / "scripts" / "clip_fetch.py").read_text()
+    assert "title_swap.release_asset_blocklist(REPO)" in src
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import clip_fetch
+    have = {"jjk_scene1_h264.mp4", "jjk_scene2_h264.mp4"}
+    assert clip_fetch.fresh_scene_count("jjk", have, {"jjk_scene1_h264.mp4"}) == 1
