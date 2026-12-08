@@ -1,0 +1,1567 @@
+{
+  "id": "20261209-0630-arcane",
+  "status": "done",
+  "detail": "rendered 2160x3840 (4K source, scaled to 2160x3840 (chunked)), QA ok (title auto-swap to MINECRAFT)",
+  "at": "2026-12-09 01:41 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48124818454",
+  "slot": "2026-12-09T06:30:00+05:30",
+  "title": "Nobody Expected Jack Black To Guard A Pig | Minecraft #minecraftmovie #jackblack #comedy",
+  "hook": "The Pig Stays Mine",
+  "description": "The Pig Stays Mine. Jack Black and Jason Momoa face off against piglins and each other while screaming that a single pig belongs to them. From the official Minecraft trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#minecraftmovie #jackblack #comedy #shorts #edit",
+  "tags": [
+    "minecraftmovie",
+    "jackblack",
+    "comedy",
+    "minecraft",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "They jumped off the edge of the world",
+    "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
+    "description": "They jumped off the edge of the world. From official Minecraft clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #minecraftmovie #minecraft #jackblack",
+    "tags": [
+      "minecraftmovie",
+      "minecraft",
+      "jackblack",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage cold-statement dialogue hook",
+  "title_candidates": [
+    {
+      "title": "Nobody Expected Jack Black To Guard A Pig | Minecraft",
+      "click_score": 90.0
+    },
+    {
+      "title": "Why Jack Black Will Not Share That Pig | Minecraft Movie",
+      "click_score": 88.0
+    },
+    {
+      "title": "Jack Black Vs Jason Momoa Over One Pig | Movie Edit",
+      "click_score": 87.0
+    },
+    {
+      "title": "Jason Momoa Entered The Chat For One Pig | Minecraft Edit",
+      "click_score": 85.0
+    },
+    {
+      "title": "The Moment Jack Black And Jason Momoa Fought Over Pork | Edit",
+      "click_score": 82.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 93.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 19.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 6.1,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 29.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "s": 80.3,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "s": 105.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 57.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 25.6,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "MINECRAFT",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "arcane",
+      "from_words": "ARCANE",
+      "to": "spyxfamily3",
+      "to_words": "SPY X FAMILY",
+      "reason": "queue_repair: arcane had 1 fresh clips"
+    },
+    {
+      "from": "spyxfamily3",
+      "from_words": "SPY X FAMILY",
+      "to": "dune",
+      "to_words": "DUNE",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "dune",
+      "from_words": "DUNE",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "thematrixneo",
+      "to_words": "THE MATRIX",
+      "reason": "source rejected: burned-in subtitles on 55% of sampled frames"
+    },
+    {
+      "from": "thematrixneo",
+      "from_words": "THE MATRIX",
+      "to": "topgunmaverick",
+      "to_words": "TOP GUN MAVERICK",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "topgunmaverick",
+      "from_words": "TOP GUN MAVERICK",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "download failed: release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "wednesday",
+      "from_words": "WEDNESDAY",
+      "to": "titanic",
+      "to_words": "TITANIC",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "titanic",
+      "from_words": "TITANIC",
+      "to": "cyberpunkedgerunners",
+      "to_words": "EDGERUNNERS",
+      "reason": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "cyberpunkedgerunners",
+      "from_words": "EDGERUNNERS",
+      "to": "yourname",
+      "to_words": "YOUR NAME",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "yourname",
+      "from_words": "YOUR NAME",
+      "to": "interstellarcooper",
+      "to_words": "INTERSTELLAR",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "interstellarcooper",
+      "from_words": "INTERSTELLAR",
+      "to": "fightclub",
+      "to_words": "FIGHT CLUB",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "fightclub",
+      "from_words": "FIGHT CLUB",
+      "to": "madmaxfuryroad",
+      "to_words": "MAD MAX FURY ROAD",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "madmaxfuryroad",
+      "from_words": "MAD MAX FURY ROAD",
+      "to": "minecraftmovie",
+      "to_words": "MINECRAFT",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "madmaxfuryroad",
+  "swapped_to": "minecraftmovie",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamily3_scene2_h264.mp4",
+      "music": "pr_turan2astxrzxguss.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source rejected: burned-in subtitles on 55% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene7_h264.mp4",
+      "music": "pr_heavenlyjumpstyleslowed.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+      "music": "sw_basscrusaderz2.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
+      "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261209-0630-arcane",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-0630-arcane/render-20261209-0630-arcane.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 20.84,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
+  "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
+  "music_credit": "Song: Phonk Time - MONTAGEM MIZUKI (JAPANESE FUNK) - ZIRECT x ZXVN\nOfficial link: https://www.youtube.com/watch?v=B_JXN8OIsp4",
+  "description_final": "The Pig Stays Mine. Jack Black and Jason Momoa face off against piglins and each other while screaming that a single pig belongs to them. From the official Minecraft trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#minecraftmovie #jackblack #comedy #shorts #edit\n\nMusic:\nSong: Phonk Time - MONTAGEM MIZUKI (JAPANESE FUNK) - ZIRECT x ZXVN\nOfficial link: https://www.youtube.com/watch?v=B_JXN8OIsp4",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-0630-arcane/render-20261209-0630-arcane-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 30.233333,
+      "audio": true
+    },
+    "lufs": -12.4,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 20.7,
+      "act1_frac": 0.685,
+      "act1_voice_dbfs": -20.7,
+      "bed_under_voice_dbfs": -32.8,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -13.7,
+      "speech_segments": 4,
+      "bed_gain_db": -17.9
+    },
+    "subtitle_cues": 21,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 62
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 9.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 668,
+    "bar_h": 0,
+    "plate_y": 668,
+    "video_y": 668,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 584,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 20.84,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.8,
+        "box": [
+          321,
+          1118,
+          438,
+          117
+        ],
+        "zone": "centre",
+        "text": "MALCO SHOULD",
+        "faces": [
+          [
+            485,
+            788,
+            215,
+            273
+          ],
+          [
+            263,
+            959,
+            98,
+            138
+          ],
+          [
+            353,
+            818,
+            81,
+            129
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 2.28,
+        "t1": 3.44,
+        "box": [
+          283,
+          1085,
+          514,
+          123
+        ],
+        "zone": "centre",
+        "text": "We just need that",
+        "faces": [
+          [
+            477,
+            701,
+            329,
+            319
+          ],
+          [
+            92,
+            938,
+            68,
+            76
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 3.44,
+        "t1": 4.88,
+        "box": [
+          298,
+          1078,
+          484,
+          136
+        ],
+        "zone": "centre",
+        "text": "ARM THINGY.",
+        "faces": [
+          [
+            477,
+            701,
+            329,
+            319
+          ],
+          [
+            92,
+            938,
+            68,
+            76
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 5.82,
+        "t1": 6.14,
+        "box": [
+          800,
+          772,
+          192,
+          113
+        ],
+        "zone": "right",
+        "text": "YEAH,",
+        "faces": [
+          [
+            438,
+            779,
+            259,
+            335
+          ],
+          [
+            197,
+            903,
+            152,
+            190
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 6.14,
+        "t1": 6.68,
+        "box": [
+          800,
+          754,
+          196,
+          150
+        ],
+        "zone": "right",
+        "text": "We used TO GET",
+        "faces": [
+          [
+            438,
+            779,
+            259,
+            335
+          ],
+          [
+            197,
+            903,
+            152,
+            190
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 6.68,
+        "t1": 6.84,
+        "box": [
+          800,
+          771,
+          154,
+          116
+        ],
+        "zone": "right",
+        "text": "Into",
+        "faces": [
+          [
+            438,
+            779,
+            259,
+            335
+          ],
+          [
+            197,
+            903,
+            152,
+            190
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 7.4,
+        "t1": 8.28,
+        "box": [
+          800,
+          772,
+          173,
+          114
+        ],
+        "zone": "right",
+        "text": "Stuff.",
+        "faces": [
+          [
+            438,
+            779,
+            259,
+            335
+          ],
+          [
+            197,
+            903,
+            152,
+            190
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 8.28,
+        "t1": 9.4,
+        "box": [
+          653,
+          849,
+          340,
+          163
+        ],
+        "zone": "right",
+        "text": "HE SEEMS NICE,",
+        "faces": [
+          [
+            413,
+            786,
+            172,
+            290
+          ],
+          [
+            203,
+            951,
+            126,
+            152
+          ],
+          [
+            911,
+            782,
+            39,
+            53
+          ],
+          [
+            321,
+            1067,
+            81,
+            124
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 9.4,
+        "t1": 10.48,
+        "box": [
+          630,
+          711,
+          235,
+          150
+        ],
+        "zone": "between",
+        "text": "But he's A KILLER.",
+        "faces": [
+          [
+            413,
+            786,
+            172,
+            290
+          ],
+          [
+            203,
+            951,
+            126,
+            152
+          ],
+          [
+            911,
+            782,
+            39,
+            53
+          ],
+          [
+            321,
+            1067,
+            81,
+            124
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 10.48,
+        "t1": 11.2,
+        "box": [
+          402,
+          1075,
+          276,
+          142
+        ],
+        "zone": "centre",
+        "text": "WOW,",
+        "faces": [
+          [
+            443,
+            720,
+            316,
+            316
+          ],
+          [
+            43,
+            1006,
+            38,
+            57
+          ],
+          [
+            947,
+            998,
+            98,
+            103
+          ],
+          [
+            197,
+            999,
+            33,
+            44
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 11.2,
+        "t1": 12.12,
+        "box": [
+          312,
+          1085,
+          456,
+          122
+        ],
+        "zone": "centre",
+        "text": "You look good,",
+        "faces": [
+          [
+            443,
+            720,
+            316,
+            316
+          ],
+          [
+            43,
+            1006,
+            38,
+            57
+          ],
+          [
+            947,
+            998,
+            98,
+            103
+          ],
+          [
+            197,
+            999,
+            33,
+            44
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 12.12,
+        "t1": 12.54,
+        "box": [
+          423,
+          1074,
+          234,
+          144
+        ],
+        "zone": "centre",
+        "text": "BRO,",
+        "faces": [
+          [
+            443,
+            720,
+            316,
+            316
+          ],
+          [
+            43,
+            1006,
+            38,
+            57
+          ],
+          [
+            947,
+            998,
+            98,
+            103
+          ],
+          [
+            197,
+            999,
+            33,
+            44
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 12.54,
+        "t1": 13.18,
+        "box": [
+          373,
+          1079,
+          334,
+          135
+        ],
+        "zone": "centre",
+        "text": "Hammer.",
+        "faces": [
+          [
+            443,
+            720,
+            316,
+            316
+          ],
+          [
+            43,
+            1006,
+            38,
+            57
+          ],
+          [
+            947,
+            998,
+            98,
+            103
+          ],
+          [
+            197,
+            999,
+            33,
+            44
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 13.18,
+        "t1": 13.84,
+        "box": [
+          291,
+          1083,
+          497,
+          126
+        ],
+        "zone": "centre",
+        "text": "YOU LOSE SOME",
+        "faces": [
+          [
+            406,
+            748,
+            267,
+            255
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 13.84,
+        "t1": 14.58,
+        "box": [
+          263,
+          1035,
+          554,
+          200
+        ],
+        "zone": "centre",
+        "text": "WEIGHT.",
+        "faces": [
+          [
+            406,
+            748,
+            267,
+            255
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 14.58,
+        "t1": 15.26,
+        "box": [
+          336,
+          1102,
+          408,
+          133
+        ],
+        "zone": "centre",
+        "text": "Stand back,",
+        "faces": [
+          [
+            522,
+            781,
+            223,
+            284
+          ],
+          [
+            166,
+            992,
+            112,
+            174
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 15.26,
+        "t1": 16.013,
+        "box": [
+          410,
+          1098,
+          260,
+          137
+        ],
+        "zone": "centre",
+        "text": "BOYS.",
+        "faces": [
+          [
+            522,
+            781,
+            223,
+            284
+          ],
+          [
+            166,
+            992,
+            112,
+            174
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 16.013,
+        "t1": 17.273,
+        "box": [
+          279,
+          1111,
+          522,
+          124
+        ],
+        "zone": "centre",
+        "text": "I'M TIRED OF YOU",
+        "faces": [
+          [
+            332,
+            1036,
+            49,
+            62
+          ],
+          [
+            72,
+            943,
+            41,
+            55
+          ],
+          [
+            321,
+            791,
+            81,
+            120
+          ],
+          [
+            873,
+            895,
+            77,
+            88
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 17.273,
+        "t1": 17.833,
+        "box": [
+          319,
+          1113,
+          441,
+          122
+        ],
+        "zone": "centre",
+        "text": "Getting all the",
+        "faces": [
+          [
+            332,
+            1036,
+            49,
+            62
+          ],
+          [
+            72,
+            943,
+            41,
+            55
+          ],
+          [
+            321,
+            791,
+            81,
+            120
+          ],
+          [
+            873,
+            895,
+            77,
+            88
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 17.833,
+        "t1": 18.673,
+        "box": [
+          420,
+          1100,
+          239,
+          135
+        ],
+        "zone": "centre",
+        "text": "Glory.",
+        "faces": [
+          [
+            332,
+            1036,
+            49,
+            62
+          ],
+          [
+            72,
+            943,
+            41,
+            55
+          ],
+          [
+            321,
+            791,
+            81,
+            120
+          ],
+          [
+            873,
+            895,
+            77,
+            88
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 19.247,
+        "t1": 20.7,
+        "box": [
+          387,
+          1041,
+          306,
+          194
+        ],
+        "zone": "centre",
+        "text": "THIS PIG IS MINE.",
+        "faces": [
+          [
+            497,
+            784,
+            142,
+            198
+          ]
+        ],
+        "style": "S04"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 21,
+      "text": "MALCO SHOULD / We just need that / ARM THINGY. / YEAH, / We used TO GET / Into / Stuff. / HE SEEMS NICE, / But he's A KILLER. / WOW, / You look good, / BRO, / Hammer. / YOU LOSE SOME / WEIGHT. / Stand back, / BOYS. / I'M TIRED OF YOU / Getting all the / Glory. / THIS PIG IS MINE.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1280,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        1.7
+      ],
+      [
+        2.22,
+        15.62
+      ],
+      [
+        15.953,
+        18.233
+      ],
+      [
+        19.187,
+        20.507
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 22,
+      "src_start": 71.84,
+      "dur": 2.12,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 22,
+      "src_start": 73.96,
+      "dur": 2.6,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 24,
+      "src_start": 76.42,
+      "dur": 3.42,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 24,
+      "src_start": 79.68,
+      "dur": 2.22,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 24,
+      "src_start": 81.88,
+      "dur": 2.7,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 25,
+      "src_start": 84.5,
+      "dur": 1.42,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 26,
+      "src_start": 85.88,
+      "dur": 1.44,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 27,
+      "src_start": 90.72,
+      "dur": 3.26,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 28,
+      "src_start": 93.98,
+      "dur": 1.66,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 10,
+      "src_start": 41.531,
+      "dur": 1.858,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 1,
+      "src_start": 3.335,
+      "dur": 1.834,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 8,
+      "src_start": 28.362,
+      "dur": 1.834,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 6,
+      "src_start": 18.35,
+      "dur": 1.881,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 14,
+      "src_start": 51.414,
+      "dur": 2.193,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamily3_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 00:22 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamily3_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 00:28 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+      "error": "source rejected: burned-in subtitles on 55% of sampled frames",
+      "at": "2026-12-09 00:28 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene7_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 00:37 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 00:44 IST"
+    }
+  ]
+}

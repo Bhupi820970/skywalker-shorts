@@ -1,0 +1,744 @@
+{
+  "id": "20261208-1130-bleachthbw",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to SPIRITED AWAY)",
+  "at": "2026-12-09 02:11 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48124818454",
+  "slot": "2026-12-08T11:30:00+05:30",
+  "title": "The moment Lin risked everything to save Chihiro #spiritedaway #lin #anime",
+  "hook": "Everyone Can Be Bought",
+  "description": "Everyone Can Be Bought. Lin uses a roasted newt delicacy to distract a bathhouse worker and help Chihiro escape unnoticed. From the official Spirited Away trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#spiritedaway #lin #anime #shorts #edit",
+  "tags": [
+    "spiritedaway",
+    "lin",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "chihiro"
+  ],
+  "queue_meta": {
+    "hook": "Chihiro had to forget her name",
+    "title": "Chihiro had to forget her name | Spirited Away | #edit",
+    "description": "Chihiro had to forget her name. From official Spirited Away clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #spiritedaway",
+    "tags": [
+      "spiritedaway",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "chihiro"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "cold statement",
+  "title_candidates": [
+    {
+      "title": "The moment Lin risked everything to save Chihiro",
+      "click_score": 93.0
+    },
+    {
+      "title": "She knew exactly what every spirit in this house wants",
+      "click_score": 91.0
+    },
+    {
+      "title": "Lin knew exactly how to trick the bathhouse worker",
+      "click_score": 89.0
+    },
+    {
+      "title": "Lin did not hesitate to use his greed against him",
+      "click_score": 88.0
+    },
+    {
+      "title": "Nobody suspected Lin was this good at negotiating",
+      "click_score": 86.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 6.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 5.7,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 13.6,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 9.0,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 6.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 85.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 2.3,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "SPIRITED AWAY",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "bleachthbw",
+      "from_words": "BLEACH THOUSAND YEAR BLOOD WAR",
+      "to": "dune",
+      "to_words": "DUNE",
+      "reason": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: bleachthbw_scene1_h264.mp4, bleachthbw_scene2_h264.mp4, bleachthbw_scene3_h264.mp4, bleachthbw_scene4_h264.mp4"
+    },
+    {
+      "from": "dune",
+      "from_words": "DUNE",
+      "to": "spiritedaway",
+      "to_words": "SPIRITED AWAY",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "dune",
+  "swapped_to": "spiritedaway",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 4 clip(s) that keep failing the logo/scene filter: bleachthbw_scene1_h264.mp4, bleachthbw_scene2_h264.mp4, bleachthbw_scene3_h264.mp4, bleachthbw_scene4_h264.mp4",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene4_h264.mp4",
+      "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261208-1130-bleachthbw",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-1130-bleachthbw/render-20261208-1130-bleachthbw.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 18.4,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiritedaway_scene4_h264.mp4",
+  "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
+  "music_credit": "Song: Phonk Time - MONTAGEM MIZUKI (JAPANESE FUNK) - ZIRECT x ZXVN\nOfficial link: https://www.youtube.com/watch?v=B_JXN8OIsp4",
+  "description_final": "Everyone Can Be Bought. Lin uses a roasted newt delicacy to distract a bathhouse worker and help Chihiro escape unnoticed. From the official Spirited Away trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#spiritedaway #lin #anime #shorts #edit\n\nMusic:\nSong: Phonk Time - MONTAGEM MIZUKI (JAPANESE FUNK) - ZIRECT x ZXVN\nOfficial link: https://www.youtube.com/watch?v=B_JXN8OIsp4",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-1130-bleachthbw/render-20261208-1130-bleachthbw-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 27.866667,
+      "audio": true
+    },
+    "lufs": -12.4,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 18.33,
+      "act1_frac": 0.657,
+      "act1_voice_dbfs": -21.4,
+      "bed_under_voice_dbfs": -33.5,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -15.4,
+      "speech_segments": 5,
+      "bed_gain_db": -18.5
+    },
+    "subtitle_cues": 19,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 57
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 18.4,
+    "energy": true,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.22,
+        "box": [
+          335,
+          1083,
+          410,
+          143
+        ],
+        "zone": "centre",
+        "text": "COME ON.",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 1.813,
+        "t1": 2.773,
+        "box": [
+          317,
+          1090,
+          446,
+          128
+        ],
+        "zone": "centre",
+        "text": "You're hiding",
+        "faces": [
+          [
+            332,
+            744,
+            105,
+            171
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 2.773,
+        "t1": 3.613,
+        "box": [
+          374,
+          1040,
+          331,
+          206
+        ],
+        "zone": "centre",
+        "text": "Something AREN'T",
+        "faces": [
+          [
+            332,
+            744,
+            105,
+            171
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 3.613,
+        "t1": 4.373,
+        "box": [
+          427,
+          1087,
+          226,
+          134
+        ],
+        "zone": "centre",
+        "text": "YOU?",
+        "faces": [
+          [
+            332,
+            744,
+            105,
+            171
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 5.313,
+        "t1": 7.213,
+        "box": [
+          419,
+          1062,
+          241,
+          184
+        ],
+        "zone": "centre",
+        "text": "Show it TO ME.",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 7.213,
+        "t1": 8.073,
+        "box": [
+          233,
+          1093,
+          613,
+          123
+        ],
+        "zone": "centre",
+        "text": "IS THIS WHAT YOU",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 8.073,
+        "t1": 8.713,
+        "box": [
+          376,
+          1081,
+          327,
+          146
+        ],
+        "zone": "centre",
+        "text": "SMELL?",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 8.713,
+        "t1": 9.353,
+        "box": [
+          296,
+          1120,
+          488,
+          126
+        ],
+        "zone": "centre",
+        "text": "I'm saving every",
+        "faces": [
+          [
+            467,
+            854,
+            153,
+            219
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 9.353,
+        "t1": 10.073,
+        "box": [
+          334,
+          1106,
+          412,
+          140
+        ],
+        "zone": "centre",
+        "text": "LAST BITE FOR",
+        "faces": [
+          [
+            467,
+            854,
+            153,
+            219
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 10.073,
+        "t1": 10.947,
+        "box": [
+          366,
+          1104,
+          348,
+          142
+        ],
+        "zone": "centre",
+        "text": "MYSELF.",
+        "faces": [
+          [
+            467,
+            854,
+            153,
+            219
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 10.947,
+        "t1": 11.747,
+        "box": [
+          339,
+          1091,
+          402,
+          126
+        ],
+        "zone": "centre",
+        "text": "Please just a",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 11.747,
+        "t1": 12.68,
+        "box": [
+          342,
+          1086,
+          396,
+          136
+        ],
+        "zone": "centre",
+        "text": "LITTLE BIT.",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 12.68,
+        "t1": 13.14,
+        "box": [
+          304,
+          1093,
+          472,
+          123
+        ],
+        "zone": "centre",
+        "text": "JUST GIVE ME A",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 13.14,
+        "t1": 14.04,
+        "box": [
+          386,
+          1046,
+          307,
+          200
+        ],
+        "zone": "centre",
+        "text": "LEG.",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 14.647,
+        "t1": 16.107,
+        "box": [
+          385,
+          1060,
+          309,
+          186
+        ],
+        "zone": "centre",
+        "text": "If you WANT TO",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 16.107,
+        "t1": 16.257,
+        "box": [
+          464,
+          1086,
+          152,
+          137
+        ],
+        "zone": "centre",
+        "text": "Go",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 16.227,
+        "t1": 16.947,
+        "box": [
+          441,
+          1077,
+          197,
+          154
+        ],
+        "zone": "centre",
+        "text": "UP,",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 16.947,
+        "t1": 17.627,
+        "box": [
+          381,
+          1062,
+          317,
+          184
+        ],
+        "zone": "centre",
+        "text": "Pull the LEVER ON",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 17.627,
+        "t1": 18.333,
+        "box": [
+          397,
+          1034,
+          285,
+          212
+        ],
+        "zone": "centre",
+        "text": "YOUR RIGHT.",
+        "faces": [],
+        "style": "S04"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 19,
+      "text": "COME ON. / You're hiding / Something AREN'T / YOU? / Show it TO ME. / IS THIS WHAT YOU / SMELL? / I'm saving every / LAST BITE FOR / MYSELF. / Please just a / LITTLE BIT. / JUST GIVE ME A / LEG. / If you WANT TO / Go / UP, / Pull the LEVER ON / YOUR RIGHT.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        0.78
+      ],
+      [
+        1.753,
+        3.933
+      ],
+      [
+        5.253,
+        8.333
+      ],
+      [
+        8.533,
+        13.6
+      ],
+      [
+        14.587,
+        18.127
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 13,
+      "src_start": 58.81,
+      "dur": 1.64,
+      "gemini_score": 9.2,
+      "reason": "gemini score 9.2"
+    },
+    {
+      "id": 13,
+      "src_start": 60.45,
+      "dur": 3.5,
+      "gemini_score": 9.2,
+      "reason": "gemini score 9.2"
+    },
+    {
+      "id": 14,
+      "src_start": 63.95,
+      "dur": 1.9,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 14,
+      "src_start": 65.59,
+      "dur": 1.52,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 16,
+      "src_start": 71.27,
+      "dur": 2.24,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 17,
+      "src_start": 73.41,
+      "dur": 1.74,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 17,
+      "src_start": 74.99,
+      "dur": 1.98,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 17,
+      "src_start": 76.97,
+      "dur": 3.88,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 10,
+      "src_start": 40.552,
+      "dur": 1.811,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 19,
+      "src_start": 83.047,
+      "dur": 1.881,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 7,
+      "src_start": 30.906,
+      "dur": 1.834,
+      "gemini_score": 7.8,
+      "reason": "gemini score 7.8"
+    },
+    {
+      "id": 6,
+      "src_start": 24.9,
+      "dur": 1.834,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 4,
+      "src_start": 13.624,
+      "dur": 2.239,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    }
+  ],
+  "qc_status": "pass"
+}
