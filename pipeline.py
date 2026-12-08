@@ -5412,9 +5412,17 @@ def main():
     qc = run_auto_qc(out)
     report["auto_qc"] = {k: qc.get(k) for k in ("ok", "issues", "blacklist", "meta", "mean_volume_db",
                                                  "banner_hits", "caption_hits", "checked") if k in qc}
-    for qc_i in range(2):
+    # Dec 8: 2 rounds were not enough (Stranger Things 11 -> 4 -> 3 bad frames, then the whole source was thrown
+    # away). Keep re-slicing while each round removes problems; stop as soon as a round stops improving.
+    prev_hits = None
+    for qc_i in range(int(os.environ.get("SKY_QC_RESLICE_ROUNDS") or 4)):
         if qc.get("ok") or not qc.get("blacklist"):
             break
+        hits_now = len(qc.get("blacklist") or [])
+        if prev_hits is not None and hits_now >= prev_hits:
+            print(f"  auto_qc re-slice not improving ({prev_hits} -> {hits_now} bad frame(s)); stopping")
+            break
+        prev_hits = hits_now
         marked = apply_qc_blacklist(scenes, edl, qc.get("blacklist") or [])
         if marked <= 0:
             print("  auto_qc blacklist could not map to scenes; stopping re-slice")
