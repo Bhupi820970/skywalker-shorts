@@ -99,4 +99,10 @@ def no_crop_alignment_ok(frame_corr, edge_corr, shift_px,
     # crop (a crop/zoom breaks edge alignment). Real crops still fail on edge corr or a big shift.
     if c > corr_min and e > high_edge:
         return s < shift_max_high_edge
+    # Dec 8 (BiBi item 6): many clean renders (Mad Max/JJK/Dragon Ball/Nightcrawler runs) failed with the SAME
+    # pattern: edges aligned (0.77-0.88), frame corr 0.70-0.90, a 5-6.5 px shift on a 1080 px plate (= ~1% of
+    # the picture, from seek/vidstab, invisible). A real crop/zoom breaks edge alignment or shifts far more
+    # (Re:Zero real fail: edge 0.54, 12 px), and those still fail.
+    if c > 0.65 and e > 0.76:
+        return s < 7.0
     return c > corr_min and e > edge_min and s < shift_max

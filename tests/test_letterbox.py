@@ -102,3 +102,11 @@ def test_no_crop_alignment_dark_scene_small_stab_shift_ok_but_crop_still_fails()
     assert pipeline.no_crop_alignment_ok(0.771, 0.898, 3.65) is True    # run 47359901886 false fail
     assert pipeline.no_crop_alignment_ok(0.771, 0.898, 8.0) is False    # bigger shift = real misalignment
     assert pipeline.no_crop_alignment_ok(0.771, 0.70, 3.65) is False    # edges off = crop/zoom
+
+
+def test_no_crop_small_shift_with_aligned_edges_passes():
+    import pipeline
+    assert pipeline.no_crop_alignment_ok(0.697, 0.883, 6.45) is True   # Mad Max false fail
+    assert pipeline.no_crop_alignment_ok(0.763, 0.779, 5.03) is True
+    assert pipeline.no_crop_alignment_ok(0.519, 0.542, 12.16) is False  # Re:Zero real misalignment
+    assert pipeline.no_crop_alignment_ok(0.80, 0.85, 9.0) is False
