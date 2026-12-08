@@ -287,7 +287,10 @@ def source_topic_slug(url_or_name: str) -> str:
     m = _ASSET_TOPIC_RE.match(name)
     slug = (m.group("slug") if m else name.rsplit(".", 1)[0]).lower()
     slug = re.sub(r"[^a-z0-9]+", "", slug)
-    if slug in _GENERIC_SOURCE_TOKENS or len(slug) < 4 or slug.isdigit():
+    # 3-letter titles (jjk, kgf, rrr, uri) are real topics when the name has a
+    # scene/trailer suffix; they were silently dropped as "no clips" before.
+    min_len = 3 if re.search(r"_(?:scene\d*|trailer|teaser|official|clip\d*|src)(?:_|\.|$)", name) else 4
+    if slug in _GENERIC_SOURCE_TOKENS or len(slug) < min_len or slug.isdigit():
         return ""
     return slug
 
