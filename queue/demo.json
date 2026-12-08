@@ -1870,5 +1870,44 @@
     "note": "Dec 4 demo v23: v22 conversation + bank-heist action clip for the song part; act-2 shots 1.5-3s, song part >=7s, total <=78s (t126u/t127u). no_publish.",
     "out_res": 1080,
     "status": null
+  },
+  {
+    "id": "demo-v27-jjk",
+    "pillar": "anime",
+    "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene1_h264.mp4",
+    "sources": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene3_h264.mp4"
+    ],
+    "fallback_mp4": [
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene1_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene2_h264.mp4",
+      "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jjk_scene3_h264.mp4"
+    ],
+    "template": "whitebar",
+    "hook": "This fight hits different",
+    "words": "JUJUTSU KAISEN",
+    "title": "This fight hits different | Jujutsu Kaisen | #edit",
+    "description": "DEMO (not published). Riyio-style Skywalker edit test.",
+    "tags": [
+      "jujutsukaisen",
+      "gojo",
+      "anime",
+      "edit",
+      "shorts",
+      "test"
+    ],
+    "target_dur": 45,
+    "market": "US/UK",
+    "demo": true,
+    "no_publish": true,
+    "fallback_release": "sources",
+    "fallback_asset": "jjk_scene1_h264.mp4",
+    "content_kind": "best scene",
+    "dialogue_edit": true,
+    "note": "Dec 8 demo v27: new 10 captions + engagement gate; JJK because darkknight clips are now posted. no_publish.",
+    "out_res": 1080,
+    "status": null
   }
 ]
