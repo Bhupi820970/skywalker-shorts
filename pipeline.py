@@ -36,6 +36,7 @@ import json
 import math
 import os
 SHOW_BANNER = os.environ.get("SKY_BANNER", "0") == "1"
+PLATE_ASPECT = float(os.environ.get("SKY_PLATE_ASPECT", "1.5") or 0)   # BiBi Dec 9: bigger picture (0 = old full-width fit)
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -4101,6 +4102,20 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
     if not bar.exists():
         draw_caption_bar(bar, hook_lines())
     pw, ph = _mezz_size(silent)
+    # BiBi Dec 9 (t700u): wide cinema scenes (2.4-2.8:1) fitted to 1080 wide were a thin strip in the middle of
+    # the Short. The plate is now centre-cropped at the sides to at most PLATE_ASPECT (1.5:1, about twice as tall).
+    # QA no_crop compares against the source cropped the same way (layout "plate_side_crop").
+    side_crop = None
+    if PLATE_ASPECT > 0 and pw > ph * PLATE_ASPECT + 4:
+        cw = even(int(ph * PLATE_ASPECT))
+        cx = even((pw - cw) // 2)
+        wide_silent = Path(silent)
+        silent = WORK / "silent_plate.mp4"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wide_silent), "-vf", f"crop={cw}:{ph}:{cx}:0",
+             "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(silent)])
+        side_crop = {"x_frac": cx / float(pw), "w_frac": cw / float(pw), "aspect": PLATE_ASPECT}
+        print(f"Plate side crop {pw}x{ph} -> {cw}x{ph} (x={cx}) for a bigger picture")
+        pw = cw
     # User (Nov 28): no white hook banner on screen. Clean frame; the hook goes
     # only in the title/description. Set SKY_BANNER=1 to bring the bar back.
     bar_h = Image.open(bar).size[1] if SHOW_BANNER else 0
@@ -4112,6 +4127,8 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
         "region_h": lay["region_h"], "block_h": lay["block_h"],
         "drop_t": DROP_T, "energy": ENERGY,
     }
+    if side_crop:
+        layout["plate_side_crop"] = side_crop
     (WORK / "layout.json").write_text(json.dumps(layout))
     fx = ""
     # HARD RULES: never crop (no punch-in zoompan) and no flat white/black
@@ -4594,7 +4611,8 @@ def qa_extra(out: Path, mezz: Path, src: Path, crop, edl: list[dict]) -> dict:
     sw, sh = [int(x) for x in subprocess.check_output(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
          "-of", "csv=p=0", str(src)], text=True).strip().split(",")[:2]]
-    ar_src, ar_plate = mw / mh, lay["plate_w"] / max(1, lay["plate_h"])
+    side = lay.get("plate_side_crop") or None      # BiBi Dec 9: intended side crop (bigger picture)
+    ar_src, ar_plate = (mw * float(side["w_frac"]) if side else mw) / mh, lay["plate_w"] / max(1, lay["plate_h"])
     plate_y = int(lay.get("plate_y", lay.get("video_y", -1)))
     bar_bottom = int(lay["bar_y"]) + int(lay["bar_h"])
     no_overlap = plate_y >= bar_bottom
@@ -4672,6 +4690,10 @@ def qa_extra(out: Path, mezz: Path, src: Path, crop, edl: list[dict]) -> dict:
             if m is None:
                 continue
             mim = Image.fromarray(m.astype(np.uint8))
+            if side:          # the intended plate side crop: compare against the same centre window
+                mw_, mh_ = mim.size
+                x0_ = int(round(mw_ * float(side["x_frac"])))
+                mim = mim.crop((x0_, 0, x0_ + int(round(mw_ * float(side["w_frac"]))), mh_))
             if zq > 1.0005:   # the intended slow push-in: centre-crop the source by the same zoom
                 mw_, mh_ = mim.size
                 cw_, ch_ = mw_ / zq, mh_ / zq

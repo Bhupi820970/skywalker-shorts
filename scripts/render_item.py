@@ -906,7 +906,11 @@ def _burn_logo(final):
     try:
         sys.path.insert(0, str(REPO))
         import sky_logo
-        sky_logo.apply(Path(final))
+        lay = None       # BiBi Dec 9: logo goes inside the picture -> needs this render's plate position
+        lays = sorted(OUT.glob("work_*/layout.json"), key=lambda q: q.stat().st_mtime)
+        if lays:
+            lay = json.loads(lays[-1].read_text())
+        sky_logo.apply(Path(final), layout=lay)
     except Exception as e:
         print(f"  glass logo skipped: {e}", flush=True)
 

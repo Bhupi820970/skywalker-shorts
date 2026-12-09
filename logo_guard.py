@@ -312,7 +312,7 @@ def scan_video(video: Path, work: Path, ask=None, layout: dict | None = None) ->
     try:
         import sky_logo   # our own SKYWALKER glass mark is never a logo hit
         if sky_logo.enabled():
-            boxes.append(sky_logo.guard_box())
+            boxes.append(sky_logo.guard_box(layout))
     except Exception:
         pass
     boxes = boxes or None

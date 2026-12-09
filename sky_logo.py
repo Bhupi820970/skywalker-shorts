@@ -20,7 +20,11 @@ REPO = Path(__file__).resolve().parent
 TEXT = "SKYWALKER"
 FONT = REPO / "fonts" / "Cinzel-Bold.ttf"
 HEIGHT = 0.027        # font size / frame height (Vice Cartel 0.034; BiBi: a bit smaller)
-BOTTOM = 0.14         # box bottom above the frame bottom (same spot as Vice Cartel)
+BOTTOM = 0.14         # old spot (box bottom above the frame bottom) - only used with SKY_LOGO_OLD_SPOT=1
+# BiBi Dec 9 (t700u): the mark sits INSIDE the picture, a little above the plate's bottom edge, never on the
+# blurred fill below it. Default plate = 1.5:1 plate centred in 1920 (pipeline.PLATE_ASPECT) -> bottom 0.6875.
+PLATE_BOTTOM = 0.6875  # plate bottom / frame height when layout.json is not at hand
+IN_PLATE = 0.018       # box bottom above the plate bottom (frame-height fraction, ~35 px at 1920)
 PAD_FRAC = 0.0062     # padding / frame height (12 px at 1920)
 BLUR_FRAC = 0.0052    # blur sigma / frame height (10 px at 1920)
 LIFT = 1.14           # brightness of the glass (Vice Cartel 1.18; lower = more see-through)
@@ -28,28 +32,40 @@ TINT = 14             # white tint 0..255 (Vice Cartel 22)
 GLASS = 0.48          # glass opacity (Vice Cartel 0.60; BiBi: more transparent)
 EDGE = 0.32           # white edge opacity (Vice Cartel 0.38)
 SHADOW = 0.08         # shadow opacity (Vice Cartel 0.12)
-# Relative box (x0, y0, x1, y1) with margin; logo_guard greys it.
-LOGO_BOX = (0.25, 0.80, 0.75, 0.875)
+# Relative box (x0, y0, x1, y1) with margin around the default spot; logo_guard greys it (guard_box(layout)).
+LOGO_BOX = (0.25, PLATE_BOTTOM - IN_PLATE - 0.055, 0.75, PLATE_BOTTOM - IN_PLATE + 0.012)
+
+
+def plate_bottom(layout: dict | None) -> float:
+    """Plate bottom edge as a frame fraction from pipeline layout.json (1080x1920 master coords)."""
+    try:
+        return (float(layout["plate_y"]) + float(layout["plate_h"])) / 1920.0
+    except Exception:
+        return PLATE_BOTTOM
 
 
 def enabled() -> bool:
     return os.environ.get("SKY_LOGO", "1") != "0" and FONT.exists()
 
 
-def box(W: int, H: int):
+def box(W: int, H: int, pb: float | None = None):
     f = ImageFont.truetype(str(FONT), max(8, int(H * HEIGHT)))
     bb = f.getbbox(TEXT)
     pad = max(4, int(H * PAD_FRAC))
     bw, bh = bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad
     bw, bh = bw + bw % 2, bh + bh % 2
     x = ((W - bw) // 2) & ~1
-    y = (H - bh - int(H * BOTTOM)) & ~1
+    if os.environ.get("SKY_LOGO_OLD_SPOT") == "1":
+        y = (H - bh - int(H * BOTTOM)) & ~1
+    else:
+        y = (int(H * (pb if pb is not None else PLATE_BOTTOM)) - bh - int(H * IN_PLATE)) & ~1
+    y = max(0, min(y, H - bh))
     return x, y, bw, bh, f, bb, pad
 
 
-def make_assets(W: int, H: int, work: Path):
+def make_assets(W: int, H: int, work: Path, pb: float | None = None):
     """Glass alpha mask (gray) and edge+shadow overlay (RGBA), both box-sized."""
-    x, y, bw, bh, f, bb, pad = box(W, H)
+    x, y, bw, bh, f, bb, pad = box(W, H, pb)
     m = Image.new("L", (bw, bh), 0)
     ImageDraw.Draw(m).text((pad - bb[0], pad - bb[1]), TEXT, font=f, fill=255)
     glass = m.point(lambda v: int(v * GLASS))
@@ -92,7 +108,7 @@ def _wh(p: Path):
     return int(w), int(h)
 
 
-def apply(video: Path, work: Path | None = None) -> bool:
+def apply(video: Path, work: Path | None = None, layout: dict | None = None) -> bool:
     """Burn the glass logo into `video` in place. Returns False (file untouched) on any error."""
     video = Path(video)
     if not enabled() or not video.exists():
@@ -102,7 +118,7 @@ def apply(video: Path, work: Path | None = None) -> bool:
     try:
         W, H = _wh(video)
         dur = _dur(video)
-        (x, y, bw, bh), gp, dp = make_assets(W, H, work)
+        (x, y, bw, bh), gp, dp = make_assets(W, H, work, plate_bottom(layout))
         crf = "18" if H >= 2160 else "17"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-loop", "1", "-i", str(gp),
                         "-loop", "1", "-i", str(dp), "-filter_complex", filter_graph(W, H, x, y, bw, bh),
@@ -120,8 +136,10 @@ def apply(video: Path, work: Path | None = None) -> bool:
         return False
 
 
-def guard_box() -> dict:
+def guard_box(layout: dict | None = None) -> dict:
     """logo_guard story_caption_boxes entry (1080x1920 coords) covering our mark for the whole video."""
     x0, y0, x1, y1 = LOGO_BOX
+    d = plate_bottom(layout) - PLATE_BOTTOM
+    y0, y1 = max(0.0, y0 + d), min(1.0, y1 + d)
     return {"t0": -1.0, "t1": 1e9, "box": [int(x0 * 1080), int(y0 * 1920), int((x1 - x0) * 1080),
                                           int((y1 - y0) * 1920)]}
