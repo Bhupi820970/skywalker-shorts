@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09 20:38 IST",
+ "generated_at": "2026-12-10 02:10 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 241,
+ "release_scene_clips": 234,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -315,10 +315,11 @@
     "dandadan_scene4_h264.mp4",
     "dandadan_scene5_h264.mp4",
     "dandadan_scene6_h264.mp4",
-    "dandadan_scene7_h264.mp4",
+    "dandadan_scene7_h264.mp4"
+   ],
+   "on_release": [
     "dandadan_scene8_h264.mp4"
    ],
-   "on_release": [],
    "hook": "Okarun was never ready for this",
    "title": "Okarun was never ready for this | Dandadan | #edit",
    "tags": [
@@ -517,11 +518,10 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
    "missing_assets": [
+    "drstone_scene2_h264.mp4",
     "drstone_scene3_h264.mp4"
    ],
-   "on_release": [
-    "drstone_scene2_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Senku rebuilt the world with science",
    "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
    "tags": [
@@ -1720,8 +1720,7 @@
     "spiritedaway_scene1_h264.mp4"
    ],
    "on_release": [
-    "spiritedaway_scene2_h264.mp4",
-    "spiritedaway_scene4_h264.mp4"
+    "spiritedaway_scene2_h264.mp4"
    ],
    "hook": "Chihiro had to forget her name",
    "title": "Chihiro had to forget her name | Spirited Away | #edit",
