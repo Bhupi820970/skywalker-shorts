@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09 11:05 IST",
+ "generated_at": "2026-12-09 11:49 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 429,
+ "release_scene_clips": 430,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -125,122 +125,6 @@
     "shorts",
     "trending",
     "suzume"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "windbreaker",
-   "slot": "2026-12-10T16:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261210-1600-windbreaker",
-   "pillar": "anime",
-   "words": "WIND BREAKER",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "WIND BREAKER fight scene official clip",
-    "WIND BREAKER best scene official clip",
-    "WIND BREAKER official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll India"
-   ],
-   "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "Nobody talks about this scene",
-   "title": "Nobody talks about this scene | WIND BREAKER | #edit",
-   "tags": [
-    "windbreaker",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "sakura",
-    "part3"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "haikyuudumpster",
-   "slot": "2026-12-11T06:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261211-0630-haikyuudumpster",
-   "pillar": "anime",
-   "words": "HAIKYU",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "HAIKYU fight scene official clip",
-    "HAIKYU best scene official clip",
-    "HAIKYU official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Sony Pictures New Zealand Official",
-    "TOHO animation チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "The rematch everyone waited for",
-   "title": "The rematch everyone waited for | Haikyu | #edit",
-   "tags": [
-    "haikyuudumpster",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "hinata"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "jujutsukaisencullinggame",
-   "slot": "2026-12-11T09:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261211-0900-jujutsukaisencullinggame",
-   "pillar": "anime",
-   "words": "JUJUTSU KAISEN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JUJUTSU KAISEN fight scene official clip",
-    "JUJUTSU KAISEN best scene official clip",
-    "JUJUTSU KAISEN official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Netflix Anime",
-    "TOHO animation チャンネル and 2 more"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
-   "missing_assets": [],
-   "on_release": [
-    "jujutsukaisencullinggame_scene2_h264.mp4"
-   ],
-   "hook": "Yuji has nothing left to lose",
-   "title": "Yuji has nothing left to lose | Jujutsu Kaisen | #edit",
-   "tags": [
-    "jujutsukaisencullinggame",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "yuji"
    ],
    "market": "US/UK"
   },
@@ -518,7 +402,8 @@
     "dandadan_scene6_h264.mp4"
    ],
    "on_release": [
-    "dandadan_scene7_h264.mp4"
+    "dandadan_scene7_h264.mp4",
+    "dandadan_scene8_h264.mp4"
    ],
    "hook": "Okarun was never ready for this",
    "title": "Okarun was never ready for this | Dandadan | #edit",
@@ -887,6 +772,44 @@
    "market": "US/UK"
   },
   {
+   "slug": "haikyuudumpster",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-haikyuudumpster",
+   "pillar": "anime",
+   "words": "HAIKYU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "HAIKYU fight scene official clip",
+    "HAIKYU best scene official clip",
+    "HAIKYU official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Sony Pictures New Zealand Official",
+    "TOHO animation チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "The rematch everyone waited for",
+   "title": "The rematch everyone waited for | Haikyu | #edit",
+   "tags": [
+    "haikyuudumpster",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "hinata"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "hellsparadise",
    "slot": "9999",
    "for": "backup_pool",
@@ -1028,6 +951,48 @@
     "animeedit",
     "anime",
     "gojo"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "jujutsukaisencullinggame",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-jujutsukaisencullinggame",
+   "pillar": "anime",
+   "words": "JUJUTSU KAISEN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "JUJUTSU KAISEN fight scene official clip",
+    "JUJUTSU KAISEN best scene official clip",
+    "JUJUTSU KAISEN official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime",
+    "TOHO animation チャンネル and 2 more"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
+   "missing_assets": [
+    "jujutsukaisencullinggame_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "jujutsukaisencullinggame_scene2_h264.mp4"
+   ],
+   "hook": "Yuji has nothing left to lose",
+   "title": "Yuji has nothing left to lose | Jujutsu Kaisen | #edit",
+   "tags": [
+    "jujutsukaisencullinggame",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "yuji"
    ],
    "market": "US/UK"
   },
@@ -1824,6 +1789,45 @@
     "trending",
     "hina",
     "hodaka"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "windbreaker",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-windbreaker",
+   "pillar": "anime",
+   "words": "WIND BREAKER",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WIND BREAKER fight scene official clip",
+    "WIND BREAKER best scene official clip",
+    "WIND BREAKER official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Crunchyroll India"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=AHx6LbgczvQ",
+   "missing_assets": [
+    "windbreaker_scene2_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Sakura only fights for his town",
+   "title": "Sakura only fights for his town | Wind Breaker | #edit",
+   "tags": [
+    "windbreaker",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "sakura"
    ],
    "market": "US/UK"
   },
