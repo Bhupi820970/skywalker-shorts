@@ -901,6 +901,16 @@ def run_pipeline(src, out, qa_json, work, *, relax=False, alt_scenes=False, excl
     checks = {k: v.get("ok") if isinstance(v, dict) else v for k, v in (qa.get("checks") or {}).items()}
     return rc, qa, credit, checks
 
+def _burn_logo(final):
+    """Transparent SKYWALKER glass logo on the published file (BiBi t687u). Never fails a render."""
+    try:
+        sys.path.insert(0, str(REPO))
+        import sky_logo
+        sky_logo.apply(Path(final))
+    except Exception as e:
+        print(f"  glass logo skipped: {e}", flush=True)
+
+
 def upscale(src, out_1080, final):
     sw, sh = probe_wh(src)
     out_res = int(item.get("out_res") or os.environ.get("SKY_OUT_RES") or 2160)
@@ -908,11 +918,13 @@ def upscale(src, out_1080, final):
         # Keep the 1080x1920 master as the published file (no 4K upscale).
         import shutil
         shutil.copy2(out_1080, final)
+        _burn_logo(final)
         fw, fh = probe_wh(final)
         return fw, fh, "1080x1920 (no upscale)"
     if chunked.chunked_active():
         try:
             chunked.upscale_4k_chunked(out_1080, final)
+            _burn_logo(final)
             up = f"chunked lanczos {sw}x{sh} source -> 2160x3840" if min(sw, sh) < 2160 else "4K source, scaled to 2160x3840 (chunked)"
             fw, fh = probe_wh(final)
             return fw, fh, up
@@ -927,6 +939,7 @@ def upscale(src, out_1080, final):
                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
                            "-c:a", "copy", "-movflags", "+faststart", str(final)])
     up = f"lanczos {sw}x{sh} source -> 2160x3840" if min(sw, sh) < 2160 else "4K source, scaled to 2160x3840"
+    _burn_logo(final)
     fw, fh = probe_wh(final)
     return fw, fh, up
 

@@ -104,6 +104,8 @@ _OURBAR_RX = re.compile(r"(gr[ae]y|blank|masked|empty)\s*(band|bar|box|area|stri
 def real_hit(what: str) -> bool:
     """False for in-scene text with no brand/logo word and for our masked bar."""
     w = str(what or "")
+    if "skywalker" in w.lower() and not _BRAND_RX.search(w):
+        return False   # our own glass channel mark (sky_logo.py)
     if _OURBAR_RX.search(w) and not _BRAND_RX.search(w):
         return False
     if _INSCENE_RX.search(w) and not _BRAND_RX.search(w):
@@ -306,6 +308,13 @@ def scan_video(video: Path, work: Path, ask=None, layout: dict | None = None) ->
         _grab(Path(video), min(1.0, dur / 2), probe_img, 540)
         band = detect_caption_band(probe_img)
         mask = [band] if band else None
-    boxes = (layout or {}).get("story_caption_boxes") or None
+    boxes = list((layout or {}).get("story_caption_boxes") or [])
+    try:
+        import sky_logo   # our own SKYWALKER glass mark is never a logo hit
+        if sky_logo.enabled():
+            boxes.append(sky_logo.guard_box())
+    except Exception:
+        pass
+    boxes = boxes or None
     return scan(video, [("final", 0.0, dur)], work, tag="final", fps=2.0, vertical=True, ask=ask, mask=mask,
                 boxes=boxes)

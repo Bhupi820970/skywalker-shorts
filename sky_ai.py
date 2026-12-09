@@ -937,7 +937,7 @@ Return JSON: {{"scores": {{"hook": n, "title": n, "speech_clarity": n, "shake": 
 "layout": n, "clean_footage": n, "captions": n, "post_worthy": n}}, "logos_seen": [str], "reject": bool, "reasons": [str],
 "captions_are_lyrics": bool}}
 captions_are_lyrics = true only if burned captions show song lyrics / sung words instead of what a character says.
-logos_seen lists every logo/watermark/corner bug/brand text you saw anywhere (empty list if none)."""
+logos_seen lists every logo/watermark/corner bug/brand text you saw anywhere (empty list if none). The faint see-through "SKYWALKER" glass text near the bottom centre is OUR OWN channel mark: never list it, never reject for it."""
     media = [p for p in (proxy, sheet) if p]
     out = gemini.generate_json(prompt, media, purpose="qc", temperature=0.1, timeout=150.0)
     if not isinstance(out, dict):
@@ -965,9 +965,9 @@ logos_seen lists every logo/watermark/corner bug/brand text you saw anywhere (em
     low = [k for k, v in scores.items() if k not in skip and v < hard.get(k, 4)]
     if scores.get("post_worthy") is not None and scores["post_worthy"] < 6:
         low.append("post_worthy")
-    logos = [str(x)[:80] for x in (out.get("logos_seen") or []) if str(x).strip()]
+    logos = [str(x)[:80] for x in (out.get("logos_seen") or []) if str(x).strip() and not own_mark(x)]
     reasons = [str(r)[:200] for r in (out.get("reasons") or [])][:6]
-    if logos or logo_mentioned(reasons):
+    if logos or logo_mentioned([r for r in reasons if not own_mark(r)]):
         low.append("logo")
     lyr = out.get("captions_are_lyrics")
     if (lyr.strip().lower() == "true") if isinstance(lyr, str) else bool(lyr):
@@ -983,6 +983,11 @@ logos_seen lists every logo/watermark/corner bug/brand text you saw anywhere (em
 _LOGO_WORDS = ("netflix", "crunchyroll", "prime video", "disney+", "hbo", "hulu", "aniplex", "toho", "watermark",
                "subscribe", "corner bug", "logo")
 _NEG = ("no ", "without ", "free of ", "absence of ", "not ", "zero ")
+
+
+def own_mark(text) -> bool:
+    """Our own SKYWALKER glass logo (sky_logo.py) is never a third-party logo."""
+    return "skywalker" in str(text or "").lower()
 
 
 def logo_mentioned(reasons: list[str]) -> bool:
