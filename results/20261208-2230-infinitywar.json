@@ -4,7 +4,7 @@
   "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to KUNG FU PANDA 4)",
   "at": "2026-12-09 05:43 IST",
   "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48158278004",
-  "slot": "2026-12-08T22:30:00+05:30",
+  "slot": "2026-12-09T17:30:00+05:30",
   "title": "Po: Hands Off My Father #kungfupanda4 #po #animated",
   "hook": "Hands Off The Goose",
   "description": "Hands Off The Goose. Po stands up to a pig tavern boss threatening to cook his father Mr Ping in the broth. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animated #shorts #edit",
@@ -550,8 +550,8 @@
   "energy": false,
   "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene4_h264.mp4",
   "music": "pr_fimdetardeslowed.mp3",
-  "music_credit": "Song: EnØch - Fim De Tarde (Slowed)\nOfficial link: https://www.youtube.com/watch?v=3jmvpFM-1fE",
-  "description_final": "Hands Off The Goose. Po stands up to a pig tavern boss threatening to cook his father Mr Ping in the broth. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animated #shorts #edit\n\nMusic:\nSong: EnØch - Fim De Tarde (Slowed)\nOfficial link: https://www.youtube.com/watch?v=3jmvpFM-1fE",
+  "music_credit": "Song: En\u00d8ch - Fim De Tarde (Slowed)\nOfficial link: https://www.youtube.com/watch?v=3jmvpFM-1fE",
+  "description_final": "Hands Off The Goose. Po stands up to a pig tavern boss threatening to cook his father Mr Ping in the broth. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animated #shorts #edit\n\nMusic:\nSong: En\u00d8ch - Fim De Tarde (Slowed)\nOfficial link: https://www.youtube.com/watch?v=3jmvpFM-1fE",
   "no_publish": false,
   "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-2230-infinitywar/render-20261208-2230-infinitywar-cover.jpg",
   "typo_style": "REF",
@@ -1547,5 +1547,7 @@
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
       "at": "2026-12-09 04:54 IST"
     }
-  ]
+  ],
+  "orig_slot": "2026-12-08T22:30:00+05:30",
+  "reslot_note": "BiBi approved (Dec 9 2026, t692u): post the missed video at a new slot today"
 }

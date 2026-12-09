@@ -4,7 +4,7 @@
   "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to TROLLS)",
   "at": "2026-12-09 05:54 IST",
   "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48158278004",
-  "slot": "2026-12-08T16:00:00+05:30",
+  "slot": "2026-12-09T15:00:00+05:30",
   "title": "Why Poppy Cannot Stop Being A Lot | Trolls #trollsbandtogether #poppy #animation",
   "hook": "She Is A Lot",
   "description": "She Is A Lot. Poppy admits she can be overwhelming while welcoming new Trolls with loud, chaotic energy. From the official Trolls trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#trollsbandtogether #poppy #animation #shorts #edit",
@@ -1436,5 +1436,7 @@
       "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.",
       "at": "2026-12-09 05:27 IST"
     }
-  ]
+  ],
+  "orig_slot": "2026-12-08T16:00:00+05:30",
+  "reslot_note": "BiBi approved (Dec 9 2026, t692u): post the missed video at a new slot today"
 }
