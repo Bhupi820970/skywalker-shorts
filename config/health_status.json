@@ -1,13 +1,7 @@
 {
-  "at": "2026-12-09 06:50 IST",
+  "at": "2026-12-09 09:00 IST",
   "slots_checked": 9,
-  "ready": [
-    {
-      "slot": "2026-12-09T06:30:00+05:30",
-      "id": "20261209-0630-arcane",
-      "how": "done"
-    }
-  ],
+  "ready": [],
   "short": [
     "2026-12-09T09:00:00+05:30",
     "2026-12-09T11:30:00+05:30",
@@ -16,7 +10,8 @@
     "2026-12-09T18:30:00+05:30",
     "2026-12-09T20:30:00+05:30",
     "2026-12-09T22:30:00+05:30",
-    "2026-12-10T06:30:00+05:30"
+    "2026-12-10T06:30:00+05:30",
+    "2026-12-10T09:00:00+05:30"
   ],
   "need_render": [
     "20261209-0900-twisters",
@@ -26,7 +21,8 @@
     "20261209-1830-spiderverse",
     "20261209-2030-blackcloverasta",
     "20261209-2230-jjk",
-    "20261210-0630-zootopia"
+    "20261210-0630-zootopia",
+    "20261210-0900-arcane2"
   ],
   "backup_pool_size": 68,
   "backup_pool_preuploaded": 68,
@@ -219,6 +215,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "9 slot(s) in the next 24h without a finished video"
   ]
 }
