@@ -91,10 +91,40 @@ def active_picture(frame: np.ndarray, luma_thr: float = 16.0,
     a = np.asarray(frame)
     if a.size == 0:
         return a
-    L = a.mean(axis=2) if a.ndim == 3 else a.astype(np.float32)
-    h, w = L.shape
-    row = L.mean(axis=1)
-    col = L.mean(axis=0)
+    hit = _AP_CACHE.get(id(a))
+    if hit is not None and hit[0] is a:
+        return hit[1]
+    res = _active_picture(a, luma_thr, min_bar, max_bar)
+    if len(_AP_CACHE) >= 8:
+        _AP_CACHE.clear()
+    _AP_CACHE[id(a)] = (a, res)
+    return res
+
+
+# Same frame is measured 3-4x per sample (dark / text / classify): reuse the result.
+# The cached array itself is held, so its id can not be recycled while cached.
+_AP_CACHE: dict = {}
+
+
+def _active_picture(a: np.ndarray, luma_thr: float, min_bar: float, max_bar: float) -> np.ndarray:
+    # Row/column luma means from integer sums: same numbers as L=a.mean(axis=2) then
+    # L.mean(axis=1/0), without building a float64 copy of the full 1080p frame (was ~46% of scoring).
+    if a.ndim == 3:
+        h, w, c = a.shape
+        try:   # cv2.reduce: exact integer sums, ~100x faster than numpy on a 1080p frame
+            m = np.ascontiguousarray(a, dtype=np.uint8).reshape(h, w * c)
+            row = cv2.reduce(m, 1, cv2.REDUCE_SUM, dtype=cv2.CV_32S).ravel().astype(np.float64) / float(w * c)
+            col = (cv2.reduce(m, 0, cv2.REDUCE_SUM, dtype=cv2.CV_32S).reshape(w, c).sum(axis=1)
+                   .astype(np.float64) / float(h * c))
+        except Exception:
+            row = a.sum(axis=(1, 2), dtype=np.int64) / float(w * c)
+            col = a.sum(axis=(0, 2), dtype=np.int64) / float(h * c)
+        L = None
+    else:
+        L = a.astype(np.float32)
+        h, w = L.shape
+        row = L.mean(axis=1)
+        col = L.mean(axis=0)
     top = 0
     while top < int(h * max_bar) and row[top] < luma_thr:
         top += 1
@@ -113,8 +143,13 @@ def active_picture(frame: np.ndarray, luma_thr: float = 16.0,
         return a
     if bot - top < 8 or right - left < 8:
         return a
-    interior = L[top:bot + 1, left:right + 1]
-    if float(interior.mean()) < float(L.mean()) + 4:
+    if L is None:
+        interior_mean = float(a[top:bot + 1, left:right + 1].mean(dtype=np.float64))
+        full_mean = float(row.mean())
+    else:
+        interior_mean = float(L[top:bot + 1, left:right + 1].mean())
+        full_mean = float(L.mean())
+    if interior_mean < full_mean + 4:
         return a
     return a[top:bot + 1, left:right + 1]
 
