@@ -1,103 +1,34 @@
 {
   "id": "20261209-1330-boyandheron",
   "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-  "at": "2026-12-09 08:42 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48199957214",
+  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-12-09 12:03 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48229238198",
   "slot": "2026-12-09T13:30:00+05:30",
-  "title": "Watch X-Men '97 | X-Men '97 | #edit",
-  "hook": "Watch X-Men '97",
-  "description": "Watch X-Men '97. From official X-Men '97 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #xmen97 #edit #shorts",
+  "title": "Watch Sing 2 | Sing 2 | #edit",
+  "hook": "Watch Sing 2",
+  "description": "Watch Sing 2. From official Sing 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #sing2 #edit #shorts",
   "tags": [
-    "xmen97",
+    "sing2",
     "edit",
     "shorts"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
+  "queue_meta": {
+    "hook": "Watch Sing 2",
+    "title": "Watch Sing 2 | Sing 2 | #edit",
+    "description": "Watch Sing 2. From official Sing 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #sing2 #edit #shorts",
+    "tags": [
+      "sing2",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
@@ -159,84 +90,6 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
@@ -293,26 +146,134 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
     }
   ],
   "backup_item": null,
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "X-MEN '97",
+  "words": "SING 2",
   "edit_format": "action",
   "title_swaps": [
     {
@@ -339,79 +300,380 @@
     {
       "from": "despicableme4",
       "from_words": "DESPICABLE ME 4",
-      "to": "trollsbandtogether",
-      "to_words": "TROLLS",
-      "reason": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit"
-    },
-    {
-      "from": "trollsbandtogether",
-      "from_words": "TROLLS",
-      "to": "xmen97",
-      "to_words": "X-MEN '97",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit"
+      "to": "sing2",
+      "to_words": "SING 2",
+      "reason": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback"
     }
   ],
-  "swapped_from": "trollsbandtogether",
-  "swapped_to": "xmen97",
-  "auto_retries": 0,
+  "swapped_from": "despicableme4",
+  "swapped_to": "sing2",
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261209-1330-boyandheron",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1330-boyandheron/render-20261209-1330-boyandheron.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 13.18,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene1_h264.mp4",
+  "music": "pr_montagembailo.mp3",
+  "music_credit": "Song: repsaj - MONTAGEM BAILÃO\nOfficial link: https://www.youtube.com/watch?v=yHcHGyg-mY0",
+  "description_final": "Watch Sing 2. From official Sing 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #sing2 #edit #shorts\n\nMusic:\nSong: repsaj - MONTAGEM BAILÃO\nOfficial link: https://www.youtube.com/watch?v=yHcHGyg-mY0",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1330-boyandheron/render-20261209-1330-boyandheron-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 13.18,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.42,
+        "box": [
+          284,
+          1091,
+          511,
+          126
+        ],
+        "zone": "centre",
+        "text": "YOU CAN RUN,",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 1.42,
+        "t1": 2.947,
+        "box": [
+          333,
+          1052,
+          413,
+          194
+        ],
+        "zone": "centre",
+        "text": "BUT YOU CAN'T HIDE!",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 2.947,
+        "t1": 3.507,
+        "box": [
+          429,
+          1045,
+          222,
+          201
+        ],
+        "zone": "centre",
+        "text": "Watch THIS,",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 3.507,
+        "t1": 4.213,
+        "box": [
+          391,
+          1086,
+          298,
+          137
+        ],
+        "zone": "centre",
+        "text": "Buddy!",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 4.213,
+        "t1": 6.113,
+        "box": [
+          180,
+          1088,
+          720,
+          133
+        ],
+        "zone": "centre",
+        "text": "I'M COMING FOR YOU!",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 6.113,
+        "t1": 7.213,
+        "box": [
+          283,
+          1051,
+          514,
+          195
+        ],
+        "zone": "centre",
+        "text": "Take WHATEVER YOU",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 7.213,
+        "t1": 8.08,
+        "box": [
+          395,
+          1083,
+          290,
+          142
+        ],
+        "zone": "centre",
+        "text": "WANT!",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 8.08,
+        "t1": 9.18,
+        "box": [
+          196,
+          1063,
+          687,
+          183
+        ],
+        "zone": "centre",
+        "text": "YOU'RE CRAZY!",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 9.18,
+        "t1": 10.14,
+        "box": [
+          371,
+          1088,
+          338,
+          133
+        ],
+        "zone": "centre",
+        "text": "Good job!",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 10.14,
+        "t1": 10.76,
+        "box": [
+          403,
+          1081,
+          274,
+          146
+        ],
+        "zone": "centre",
+        "text": "STOP!",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 11.08,
+        "t1": 11.98,
+        "box": [
+          238,
+          1071,
+          604,
+          167
+        ],
+        "zone": "centre",
+        "text": "I'M NOT TO FIND",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 11.98,
+        "t1": 12.14,
+        "box": [
+          446,
+          1083,
+          188,
+          142
+        ],
+        "zone": "centre",
+        "text": "THE",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 12.14,
+        "t1": 13.067,
+        "box": [
+          231,
+          1086,
+          618,
+          136
+        ],
+        "zone": "centre",
+        "text": "SECRET WEAPON!",
+        "faces": [],
+        "style": "S02"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 13,
+      "text": "YOU CAN RUN, / BUT YOU CAN'T HIDE! / Watch THIS, / Buddy! / I'M COMING FOR YOU! / Take WHATEVER YOU / WANT! / YOU'RE CRAZY! / Good job! / STOP! / I'M NOT TO FIND / THE / SECRET WEAPON!",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        2.56
+      ],
+      [
+        2.767,
+        3.827
+      ],
+      [
+        4.153,
+        5.713
+      ],
+      [
+        6.053,
+        8.74
+      ],
+      [
+        9.12,
+        10.32
+      ],
+      [
+        11.02,
+        12.88
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 46,
+      "src_start": 109.82,
+      "dur": 2.78
+    },
+    {
+      "id": 48,
+      "src_start": 119.82,
+      "dur": 1.28
+    },
+    {
+      "id": 57,
+      "src_start": 130.3,
+      "dur": 1.9
+    },
+    {
+      "id": 63,
+      "src_start": 137.6,
+      "dur": 1.98
+    },
+    {
+      "id": 64,
+      "src_start": 139.46,
+      "dur": 1.12
+    },
+    {
+      "id": 64,
+      "src_start": 140.58,
+      "dur": 1.92
+    },
+    {
+      "id": 65,
+      "src_start": 142.5,
+      "dur": 2.2
+    },
+    {
+      "id": 12,
+      "src_start": 27.26,
+      "dur": 1.37
+    },
+    {
+      "id": 8,
+      "src_start": 18.172,
+      "dur": 1.393
+    },
+    {
+      "id": 17,
+      "src_start": 37.253,
+      "dur": 1.37
+    },
+    {
+      "id": 72,
+      "src_start": 160.229,
+      "dur": 1.393
+    },
+    {
+      "id": 10,
+      "src_start": 22.46,
+      "dur": 1.393
+    },
+    {
+      "id": 23,
+      "src_start": 65.597,
+      "dur": 1.37
+    }
+  ],
+  "qc_status": "skipped",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
-      "music": "pr_montagemunknown.mp3",
+      "music": "pr_montagembailo.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
-      "music": "pr_heavenlyjumpstyleslowed.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
-      "music": "pr_heavenlyjumpstyleslowed.mp3",
-      "qc_status": null
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene1_h264.mp4",
+      "music": "pr_montagembailo.mp3",
+      "qc_status": "skipped"
     }
   ],
-  "last_error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "last_error": "gemini QC skipped",
+  "qc_pending": true,
+  "logo_pending": false,
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-09 07:43 IST"
+      "at": "2026-12-09 11:22 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
-      "at": "2026-12-09 07:46 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
-      "at": "2026-12-09 07:52 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
-      "at": "2026-12-09 08:18 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.4s from other clips): too short",
-      "at": "2026-12-09 08:31 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-      "at": "2026-12-09 08:41 IST"
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "at": "2026-12-09 11:30 IST"
     }
   ]
 }

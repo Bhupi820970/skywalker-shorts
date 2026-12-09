@@ -1,0 +1,620 @@
+{
+  "id": "20261209-1830-spiderverse",
+  "status": "retry_queued",
+  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-12-09 11:36 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48229238198",
+  "slot": "2026-12-09T18:30:00+05:30",
+  "title": "Watch Puss In Boots | Puss In Boots | #edit",
+  "hook": "Watch Puss In Boots",
+  "description": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts",
+  "tags": [
+    "pussinbootslastwish",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Puss In Boots",
+    "title": "Watch Puss In Boots | Puss In Boots | #edit",
+    "description": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts",
+    "tags": [
+      "pussinbootslastwish",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "PUSS IN BOOTS",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "spiderverse",
+      "from_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "to": "pussinbootslastwish",
+      "to_words": "PUSS IN BOOTS",
+      "reason": "queue_repair: spiderverse had 1 fresh clips"
+    }
+  ],
+  "swapped_from": "spiderverse",
+  "swapped_to": "pussinbootslastwish",
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261209-1830-spiderverse",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1830-spiderverse/render-20261209-1830-spiderverse.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 21.86,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene1_h264.mp4",
+  "music": "pr_montagembailo.mp3",
+  "music_credit": "Song: repsaj - MONTAGEM BAILÃO\nOfficial link: https://www.youtube.com/watch?v=yHcHGyg-mY0",
+  "description_final": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts\n\nMusic:\nSong: repsaj - MONTAGEM BAILÃO\nOfficial link: https://www.youtube.com/watch?v=yHcHGyg-mY0",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1830-spiderverse/render-20261209-1830-spiderverse-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "layout": {
+    "bar_y": 730,
+    "bar_h": 0,
+    "plate_y": 730,
+    "video_y": 730,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 458,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 21.86,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 2.28,
+        "box": [
+          196,
+          1044,
+          688,
+          123
+        ],
+        "zone": "centre",
+        "text": "FOR A DARK FOREST,",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 2.28,
+        "t1": 3.08,
+        "box": [
+          376,
+          973,
+          327,
+          202
+        ],
+        "zone": "centre",
+        "text": "THIS PLACE IS",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 3.08,
+        "t1": 4.88,
+        "box": [
+          321,
+          974,
+          438,
+          201
+        ],
+        "zone": "centre",
+        "text": "Pretty COLOURFUL.",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 4.88,
+        "t1": 5.66,
+        "box": [
+          318,
+          1039,
+          444,
+          133
+        ],
+        "zone": "centre",
+        "text": "I WISH I HAD",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 5.66,
+        "t1": 5.84,
+        "box": [
+          460,
+          1037,
+          159,
+          137
+        ],
+        "zone": "centre",
+        "text": "My",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 5.84,
+        "t1": 7.313,
+        "box": [
+          341,
+          969,
+          397,
+          206
+        ],
+        "zone": "centre",
+        "text": "Quinceanera HERE.",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 7.313,
+        "t1": 7.813,
+        "box": [
+          401,
+          975,
+          278,
+          200
+        ],
+        "zone": "centre",
+        "text": "NO.",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 7.813,
+        "t1": 8.773,
+        "box": [
+          303,
+          1007,
+          474,
+          142
+        ],
+        "zone": "centre",
+        "text": "SERIOUSLY?",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 8.78,
+        "t1": 9.42,
+        "box": [
+          253,
+          1042,
+          573,
+          126
+        ],
+        "zone": "centre",
+        "text": "YOU WON'T LET ME",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 9.42,
+        "t1": 10.04,
+        "box": [
+          289,
+          1044,
+          502,
+          123
+        ],
+        "zone": "centre",
+        "text": "Hold her for even",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 10.04,
+        "t1": 11.047,
+        "box": [
+          374,
+          974,
+          332,
+          201
+        ],
+        "zone": "centre",
+        "text": "One MINUTE?",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 11.047,
+        "t1": 11.667,
+        "box": [
+          415,
+          1038,
+          249,
+          134
+        ],
+        "zone": "centre",
+        "text": "NOPE.",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 11.667,
+        "t1": 12.327,
+        "box": [
+          215,
+          1044,
+          649,
+          123
+        ],
+        "zone": "centre",
+        "text": "NOT EVEN FOR ONE",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 12.327,
+        "t1": 13.08,
+        "box": [
+          398,
+          1038,
+          284,
+          135
+        ],
+        "zone": "centre",
+        "text": "Second.",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 13.08,
+        "t1": 13.66,
+        "box": [
+          368,
+          1041,
+          344,
+          128
+        ],
+        "zone": "centre",
+        "text": "Come on,",
+        "faces": [
+          [
+            517,
+            842,
+            176,
+            158
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 13.66,
+        "t1": 14.347,
+        "box": [
+          385,
+          1021,
+          310,
+          154
+        ],
+        "zone": "centre",
+        "text": "KITTY.",
+        "faces": [
+          [
+            517,
+            842,
+            176,
+            158
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 14.347,
+        "t1": 15.867,
+        "box": [
+          218,
+          1044,
+          643,
+          123
+        ],
+        "zone": "centre",
+        "text": "YOU'VE GOT TO TRUST",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 15.867,
+        "t1": 17.18,
+        "box": [
+          402,
+          975,
+          276,
+          200
+        ],
+        "zone": "centre",
+        "text": "ME.",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 17.18,
+        "t1": 17.58,
+        "box": [
+          428,
+          1033,
+          223,
+          142
+        ],
+        "zone": "centre",
+        "text": "Wait,",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 17.58,
+        "t1": 18.74,
+        "box": [
+          247,
+          1041,
+          585,
+          129
+        ],
+        "zone": "centre",
+        "text": "WHAT'S GOING ON",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 18.74,
+        "t1": 19.58,
+        "box": [
+          367,
+          980,
+          346,
+          195
+        ],
+        "zone": "centre",
+        "text": "With HIS EYES?",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 19.58,
+        "t1": 20.22,
+        "box": [
+          437,
+          1021,
+          205,
+          154
+        ],
+        "zone": "centre",
+        "text": "OH,",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 20.22,
+        "t1": 20.84,
+        "box": [
+          288,
+          1041,
+          503,
+          128
+        ],
+        "zone": "centre",
+        "text": "They're getting",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 20.84,
+        "t1": 21.766,
+        "box": [
+          410,
+          1038,
+          259,
+          134
+        ],
+        "zone": "centre",
+        "text": "Bigger.",
+        "faces": [],
+        "style": "S08"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 24,
+      "text": "FOR A DARK FOREST, / THIS PLACE IS / Pretty COLOURFUL. / I WISH I HAD / My / Quinceanera HERE. / NO. / SERIOUSLY? / YOU WON'T LET ME / Hold her for even / One MINUTE? / NOPE. / NOT EVEN FOR ONE / Second. / Come on, / KITTY. / YOU'VE GOT TO TRUST / ME. / Wait, / WHAT'S GOING ON / With HIS EYES? / OH, / They're getting / Bigger.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1216,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        16.787
+      ],
+      [
+        17.12,
+        21.56
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 52001,
+      "src_start": 133.62,
+      "dur": 4.7
+    },
+    {
+      "id": 52001,
+      "src_start": 138.16,
+      "dur": 2.44
+    },
+    {
+      "id": 53,
+      "src_start": 146.7,
+      "dur": 1.48
+    },
+    {
+      "id": 54,
+      "src_start": 148.18,
+      "dur": 2.28
+    },
+    {
+      "id": 54,
+      "src_start": 150.24,
+      "dur": 2.04
+    },
+    {
+      "id": 55,
+      "src_start": 152.16,
+      "dur": 1.28
+    },
+    {
+      "id": 56,
+      "src_start": 153.44,
+      "dur": 2.84
+    },
+    {
+      "id": 57,
+      "src_start": 157.88,
+      "dur": 2.42
+    },
+    {
+      "id": 58,
+      "src_start": 160.2,
+      "dur": 2.38
+    },
+    {
+      "id": 23,
+      "src_start": 59.709,
+      "dur": 1.37
+    },
+    {
+      "id": 4,
+      "src_start": 8.954,
+      "dur": 1.393
+    },
+    {
+      "id": 25,
+      "src_start": 64.985,
+      "dur": 1.37
+    },
+    {
+      "id": 37,
+      "src_start": 92.646,
+      "dur": 1.393
+    },
+    {
+      "id": 34,
+      "src_start": 85.66,
+      "dur": 1.393
+    },
+    {
+      "id": 18,
+      "src_start": 42.337,
+      "dur": 1.37
+    }
+  ],
+  "qc_status": "skipped",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene1_h264.mp4",
+      "music": "pr_montagembailo.mp3",
+      "qc_status": "skipped"
+    }
+  ],
+  "last_error": "gemini QC skipped",
+  "qc_pending": true,
+  "logo_pending": false
+}
