@@ -516,8 +516,12 @@ def main(argv=None):
         slot = datetime.fromisoformat(r["slot"])
         win_h = limit_defer_h if r.get("limit_deferred") else late_h
         if slot < now - timedelta(hours=win_h) and not (force and only and iid in only):
-            print(f"{iid}: slot {r['slot']} is more than {win_h}h past and not posted - needs a manual decision")
-            failed.append(f"{iid}: missed slot not auto-posted (>{win_h}h late)")
+            # BiBi t689u: a missed slot is not a publish failure. Never auto-post it late (FORCE+IDS can), mark it
+            # once so it stays visible, and keep the run green so real failures still stand out.
+            print(f"{iid}: slot {r['slot']} is more than {win_h}h past and not posted - kept for a manual decision (not posted)")
+            if not r.get("missed_slot") and not dry:
+                r["missed_slot"] = now.strftime("%Y-%m-%d %H:%M IST")
+                bp.save(p, r); changed.append(iid)
             continue
         if quota_hit:
             if not dry:

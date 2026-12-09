@@ -242,14 +242,15 @@ def test_title_already_on_channel_not_reuploaded(env, monkeypatch):
 
 def test_missed_slot_not_uploaded(env):
     env["write"](_result("i", _now() - timedelta(hours=8), "Why Luffy laughed"))
-    assert yt.main([]) == 1 and env["uploads"] == []
+    assert yt.main([]) == 0 and env["uploads"] == []   # not posted late, but not a red run either
+    assert env["read"]("i").get("missed_slot")
 
 
 def test_force_skips_late_guard_only_for_listed_ids(env, monkeypatch):
     env["write"](_result("late1", _now() - timedelta(hours=8), "Why Luffy laughed"))
     env["write"](_result("late2", _now() - timedelta(hours=8), "Why Zoro stayed"))
     monkeypatch.setenv("FORCE", "1")
-    assert yt.main([]) == 1 and env["uploads"] == []  # force without ids still blocked
+    assert yt.main([]) == 0 and env["uploads"] == []  # force without ids still blocked
     monkeypatch.setenv("IDS", "late1")
     assert yt.main([]) == 0
     assert len(env["uploads"]) == 1 and env["read"]("late1")["yt_video_id"]
