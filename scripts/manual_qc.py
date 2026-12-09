@@ -66,7 +66,10 @@ def apply(root: Path | None = None, now: datetime | None = None) -> list[str]:
             continue
         if not r.get("asset_url") or not (r.get("qc_pending") or r.get("qc_status") == "skipped"):
             continue
-        if r.get("status") not in ("retry_queued", "done") or r.get("no_publish") or r.get("demo"):
+        st = r.get("status")
+        # "failed" only when the sole reason was Gemini QC not running (render itself is fine) - BIBI Dec 9
+        qc_only_fail = st == "failed" and "gemini qc skipped" in str(r.get("last_error") or "").lower()
+        if (st not in ("retry_queued", "done") and not qc_only_fail) or r.get("no_publish") or r.get("demo"):
             continue
         if r.get("qa") and not all(bool(v) for v in r["qa"].values()):
             continue

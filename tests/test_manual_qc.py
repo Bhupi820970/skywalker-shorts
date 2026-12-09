@@ -34,3 +34,12 @@ def test_never_overrides_hard_failures_or_bad_entries(tmp_path):
     assert manual_qc.apply(tmp_path / "b") == []
     _setup(tmp_path / "c" if (tmp_path / "c").mkdir() is None else tmp_path, _held(qa={"audio": False}), {"id": "stock-x-01", "approved_by": "bibi", "checks": GOOD})
     assert manual_qc.apply(tmp_path / "c") == []
+
+
+def test_approves_failed_only_because_qc_skipped(tmp_path):
+    r = _held(status="failed", qc_pending=None, last_error="gemini QC skipped")
+    _setup(tmp_path, r, {"id": "stock-x-01", "approved_by": "bibi", "checks": GOOD})
+    assert manual_qc.apply(tmp_path) == ["stock-x-01"]
+    d = tmp_path / "d"; d.mkdir()
+    _setup(d, _held(status="failed", last_error="time budget reached"), {"id": "stock-x-01", "approved_by": "bibi", "checks": GOOD})
+    assert manual_qc.apply(d) == []

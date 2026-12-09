@@ -104,6 +104,34 @@
         "title_matches_footage"
       ],
       "at": "2026-11-27 11:45 IST"
+    },
+    {
+      "id": "20261209-1330-boyandheron",
+      "approved_by": "bibi",
+      "checks": [
+        "no_logo_or_watermark",
+        "no_burned_source_captions",
+        "no_black_or_frozen_frames",
+        "vertical_2160x3840",
+        "audio_present",
+        "captions_clear_of_faces",
+        "no_last_frame_freeze"
+      ],
+      "at": "2026-12-09 15:10 IST"
+    },
+    {
+      "id": "20261209-1830-spiderverse",
+      "approved_by": "bibi",
+      "checks": [
+        "no_logo_or_watermark",
+        "no_burned_source_captions",
+        "no_black_or_frozen_frames",
+        "vertical_2160x3840",
+        "audio_present",
+        "captions_clear_of_faces",
+        "no_last_frame_freeze"
+      ],
+      "at": "2026-12-09 15:10 IST"
     }
   ]
 }
