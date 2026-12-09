@@ -39,6 +39,32 @@ def slot_dt(item: dict) -> datetime | None:
         return None
 
 
+def posted_title_keys(root: Path) -> tuple[set[str], set[str]]:
+    """BiBi t195u: never swap in a title (or its franchise) that was already rendered/posted once."""
+    items = {}
+    for f in (root / "queue").glob("*.json"):
+        try:
+            for it in json.loads(f.read_text()):
+                if isinstance(it, dict) and it.get("id"):
+                    items[it["id"]] = it
+        except Exception:
+            pass
+    keys: set[str] = set()
+    fr: set[str] = set()
+    for f in (root / "results").glob("*.json"):
+        try:
+            r = json.loads(f.read_text())
+        except Exception:
+            continue
+        it = items.get(r.get("id") or f.stem)
+        if r.get("status") != "done" or not it or str(it.get("id", "")).startswith(("demo-", "backup-")):
+            continue
+        keys |= title_swap.item_keys(it)
+        fr.add(variety.franchise(it))
+    fr.discard("")
+    return keys, fr
+
+
 def pick_candidate(item: dict, root: Path, inv: dict[str, int], scheduled: set[str],
                    need: int, day_franchises: set[str] | None = None) -> dict | None:
     """One pass over the official pool (next_fallback_item costs ~5 s per call): same format first."""
@@ -47,8 +73,14 @@ def pick_candidate(item: dict, root: Path, inv: dict[str, int], scheduled: set[s
         blocked |= title_swap.recently_used_slugs(root)
     except Exception:
         pass
+    try:
+        pk, pf = posted_title_keys(root)
+    except Exception:
+        pk, pf = set(), set()
+    blocked |= pk
     pool = [c for c in title_swap._load_pool(root)
-            if inv.get(title_swap.title_slug(c), 0) >= need and not (title_swap.item_keys(c) & blocked)]
+            if inv.get(title_swap.title_slug(c), 0) >= need and not (title_swap.item_keys(c) & blocked)
+            and variety.franchise(c) not in pf]
     day_franchises = {f for f in (day_franchises or set()) if f}
     pool = [c for c in pool if variety.franchise(c) not in day_franchises]  # HARD: one franchise per IST day
     if not pool:
