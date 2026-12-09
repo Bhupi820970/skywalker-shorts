@@ -4,10 +4,28 @@
   "skipped": [
     {
       "slug": "gta6",
+      "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: Out Now",
+      "skip": "youtube_bot_check",
+      "words": "GRAND THEFT AUTO VI",
+      "hook": "The map just opened"
+    },
+    {
+      "slug": "gta6",
+      "url": "https://www.youtube.com/watch?v=qq76pQsI1iw",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: An Extended Look Coming August 27",
+      "skip": "youtube_bot_check",
+      "words": "GRAND THEFT AUTO VI",
+      "hook": "The map just opened"
+    },
+    {
+      "slug": "gta6",
       "url": "https://www.youtube.com/watch?v=uphThaa97ig",
       "channel": "Netflix",
       "title": "Grand Theft Auto VI: An Extended Look | Now Playing | Netflix",
-      "skip": "youtube_bot_check",
+      "skip": "known logo-burn official channel; looking for another official clip",
       "words": "GRAND THEFT AUTO VI",
       "hook": "The map just opened"
     },
@@ -16,79 +34,25 @@
       "url": "https://www.youtube.com/watch?v=JpIE4RnAkKU",
       "channel": "Netflix",
       "title": "Bridgerton | Exclusive Clip: Dinner with the Bridgertons | Netflix",
-      "skip": "youtube_bot_check",
+      "skip": "known logo-burn official channel; looking for another official clip",
       "words": "BRIDGERTON",
       "hook": "She already knew"
     },
     {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=rEIKmxr8z9E",
-      "channel": "Lionsgate Movies",
-      "title": "La La Land (2016 Movie) Official Clip – “Thanks For Coming”",
-      "skip": "youtube_bot_check",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=_8w9rOpV3gc",
-      "channel": "Movieclips",
-      "title": "La La Land (2016) - A Lovely Night Scene (5/11) | Movieclips",
+      "slug": "thesummeritp",
+      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
+      "channel": "Prime Video",
+      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
       "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=b65C_muXajk",
-      "channel": "Movieclips",
-      "title": "La La Land (2016) - I'm Not Good Enough Scene (9/11) | Movieclips",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=DOmIpiTMs2w",
-      "channel": "Movieclips",
-      "title": "La La Land (2016) - I Ran Scene (4/11) | Movieclips",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=RHz9rXVt3cQ",
-      "channel": "Movieclips",
-      "title": "La La Land (2016) - This is Not Your Dream Scene (8/11) | Movieclips",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=7CVfTd-_qbc",
-      "channel": "Movieclips",
-      "title": "La La Land (2016) - Another Day of Sun Scene (1/11) | Movieclips",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
-    },
-    {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=cmkZeTX5fq0",
-      "channel": "Movieclips",
-      "title": "La La Land (2016) - Someone in the Crowd Scene (2/11) | Movieclips",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "LA LA LAND",
-      "hook": "They almost said it"
+      "words": "THE SUMMER I TURNED PRETTY",
+      "hook": "This was the almost-kiss"
     },
     {
       "slug": "thesummeritp",
       "url": "https://www.youtube.com/watch?v=_w1YmoDdnk4",
       "channel": "Prime Video",
       "title": "Jeremiah Rescues Belly | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
+      "skip": "known logo-burn official channel; looking for another official clip",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
     },
@@ -97,126 +61,86 @@
       "url": "https://www.youtube.com/watch?v=8Jz7GGm-I8E",
       "channel": "Prime Video",
       "title": "Conrad Offers to Help Belly Wedding Shop | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
+      "skip": "known logo-burn official channel; looking for another official clip",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
+      "url": "https://www.youtube.com/watch?v=gqPptZPnpbc",
       "channel": "Prime Video",
-      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
+      "title": "Belly’s Birthday | The Summer I Turned Pretty | Prime Video",
+      "skip": "known logo-burn official channel; looking for another official clip",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
     },
     {
-      "slug": "purplehearts",
-      "url": "https://www.youtube.com/watch?v=MBsw8XvJpRY",
+      "slug": "gta6gameplay1",
+      "url": "https://www.youtube.com/watch?v=qq76pQsI1iw",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: An Extended Look Coming August 27",
+      "skip": "youtube_bot_check",
+      "words": "GTA VI Official Gameplay Chase",
+      "hook": "Lucia escapes the police in style"
+    },
+    {
+      "slug": "gta6gameplay1",
+      "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: Out Now",
+      "skip": "youtube_bot_check",
+      "words": "GTA VI Official Gameplay Chase",
+      "hook": "Lucia escapes the police in style"
+    },
+    {
+      "slug": "gta6gameplay1",
+      "url": "https://www.youtube.com/watch?v=uphThaa97ig",
       "channel": "Netflix",
-      "title": "Purple Hearts | Sneak Peek Exclusive Clip | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "PURPLE HEARTS",
-      "hook": "She did not plan this"
-    },
-    {
-      "slug": "crazyrichasians",
-      "url": "https://www.youtube.com/watch?v=2odn_xMxuXM",
-      "channel": "MOVIE CLIPS",
-      "title": "Crazy Rich Asians - The New Lady of the House (Opening Scene)",
-      "skip": "youtube_bot_check",
-      "words": "CRAZY RICH ASIANS",
-      "hook": "The room went quiet"
-    },
-    {
-      "slug": "crazyrichasians",
-      "url": "https://www.youtube.com/watch?v=ZrsYIthVY-Y",
-      "channel": "Movieclips",
-      "title": "Crazy Rich Asians (2018) - Rich Lunch Scene (2/9)",
+      "title": "Grand Theft Auto VI: An Extended Look | Now Playing | Netflix",
       "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "CRAZY RICH ASIANS",
-      "hook": "The room went quiet"
+      "words": "GTA VI Official Gameplay Chase",
+      "hook": "Lucia escapes the police in style"
     }
   ],
   "needs_box_sample": [
     {
       "slug": "gta6",
-      "url": "https://www.youtube.com/watch?v=uphThaa97ig",
-      "channel": "Netflix",
-      "title": "Grand Theft Auto VI: An Extended Look | Now Playing | Netflix",
+      "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: Out Now",
       "skip": "youtube_bot_check",
       "words": "GRAND THEFT AUTO VI",
       "hook": "The map just opened",
       "official": true
     },
     {
-      "slug": "bridgerton",
-      "url": "https://www.youtube.com/watch?v=JpIE4RnAkKU",
-      "channel": "Netflix",
-      "title": "Bridgerton | Exclusive Clip: Dinner with the Bridgertons | Netflix",
+      "slug": "gta6",
+      "url": "https://www.youtube.com/watch?v=qq76pQsI1iw",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: An Extended Look Coming August 27",
       "skip": "youtube_bot_check",
-      "words": "BRIDGERTON",
-      "hook": "She already knew",
+      "words": "GRAND THEFT AUTO VI",
+      "hook": "The map just opened",
       "official": true
     },
     {
-      "slug": "lalaland",
-      "url": "https://www.youtube.com/watch?v=rEIKmxr8z9E",
-      "channel": "Lionsgate Movies",
-      "title": "La La Land (2016 Movie) Official Clip – “Thanks For Coming”",
+      "slug": "gta6gameplay1",
+      "url": "https://www.youtube.com/watch?v=qq76pQsI1iw",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: An Extended Look Coming August 27",
       "skip": "youtube_bot_check",
-      "words": "LA LA LAND",
-      "hook": "They almost said it",
+      "words": "GTA VI Official Gameplay Chase",
+      "hook": "Lucia escapes the police in style",
       "official": true
     },
     {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=_w1YmoDdnk4",
-      "channel": "Prime Video",
-      "title": "Jeremiah Rescues Belly | The Summer I Turned Pretty | Prime Video",
+      "slug": "gta6gameplay1",
+      "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
+      "channel": "Rockstar Games",
+      "title": "Grand Theft Auto VI: Out Now",
       "skip": "youtube_bot_check",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss",
-      "official": true
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=8Jz7GGm-I8E",
-      "channel": "Prime Video",
-      "title": "Conrad Offers to Help Belly Wedding Shop | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss",
-      "official": true
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
-      "channel": "Prime Video",
-      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
-      "skip": "youtube_bot_check",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss",
-      "official": true
-    },
-    {
-      "slug": "purplehearts",
-      "url": "https://www.youtube.com/watch?v=MBsw8XvJpRY",
-      "channel": "Netflix",
-      "title": "Purple Hearts | Sneak Peek Exclusive Clip | Netflix",
-      "skip": "youtube_bot_check",
-      "words": "PURPLE HEARTS",
-      "hook": "She did not plan this",
-      "official": true
-    },
-    {
-      "slug": "crazyrichasians",
-      "url": "https://www.youtube.com/watch?v=2odn_xMxuXM",
-      "channel": "MOVIE CLIPS",
-      "title": "Crazy Rich Asians - The New Lady of the House (Opening Scene)",
-      "skip": "youtube_bot_check",
-      "words": "CRAZY RICH ASIANS",
-      "hook": "The room went quiet",
+      "words": "GTA VI Official Gameplay Chase",
+      "hook": "Lucia escapes the police in style",
       "official": true
     }
   ],
@@ -227,5 +151,5 @@
     "x_below_1080": 0,
     "x_unknown": 0
   },
-  "last_run_at": "2026-12-08 21:24 IST"
+  "last_run_at": "2026-12-09 23:52 IST"
 }
