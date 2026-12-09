@@ -183,6 +183,8 @@ def should_try_next_source(reason) -> bool:
     e = failure_blob(reason)
     if not e.strip():
         return False
+    if "1st precut" in e:  # every clip of this title already scanned silent: next clip is pointless, swap title
+        return False
     if any(w in e for w in _NO_SWAP) and not any(m in e for m in _SWAP_MARKERS):
         return False
     return True
@@ -201,7 +203,7 @@ def should_swap(reason) -> bool:
         return False
     if any(w in e for w in _NO_SWAP) and not any(m in e for m in _SWAP_MARKERS):
         return False
-    if sourcing.is_unrecoverable_source_error(e):
+    if sourcing.is_unrecoverable_source_error(e) or "1st precut" in e:
         return True
     if any(m in e for m in _SWAP_MARKERS):
         return True

@@ -505,7 +505,16 @@ def _precut_order(urls):
                                          for u in out if info.get(u))[:600], flush=True)
     if not talk:
         print("  precut: no clip of this title has a real conversation (>= 20s speech)", flush=True)
+        if not unknown and os.environ.get("SKY_PRECUT_FAILFAST", "1") != "0":
+            # BIBI Dec 9 (Twisters 16:00): every clip was already whisper-scanned by 1st and none talks.
+            # Fail fast so the title swaps now, instead of 2 h of renders + Gemini calls on a song-only source.
+            raise PrecutNoTalk("dialogue-first edit required: no usable conversation (1st precut: every clip of "
+                               "this title < 20s speech); swap title")
     return out
+
+
+class PrecutNoTalk(RuntimeError):
+    pass
 
 
 def _build_precut_transcript(src):
@@ -596,6 +605,8 @@ def download_scene_bundle(src, skip=None):
     if item.get("dialogue_edit") and os.environ.get("SKY_PRECUT", "1") != "0":
         try:
             urls = _precut_order(urls)
+        except PrecutNoTalk:
+            raise
         except Exception as e:
             print(f"  precut order skipped: {e}", flush=True)
     BUNDLE_PARTS.clear()
@@ -1128,7 +1139,11 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
                                    error="time budget reached; last: " + str((last or {}).get("error") or "none")[:500],
                                    capped=True)
         t_src = time.monotonic()
-        used, errors = download_source(src, force_fallback=force_fallback, skip=tried)
+        try:
+            used, errors = download_source(src, force_fallback=force_fallback, skip=tried)
+        except PrecutNoTalk as e:
+            print(f"  {e}", flush=True)
+            return False, {"attempt": n, "ok": False, "error": str(e), "source": None, "music": None}
         if not used:
             if last:
                 return False, last
