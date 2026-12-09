@@ -41,6 +41,9 @@ concurrency:
   group: render-${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.ids != '') && format('ids-{0}', github.run_id) || (github.event_name == 'push' && contains(toJSON(github.event.head_commit.modified), 'force_render.json') && format('force-{0}', github.run_id)) || 'auto' }}
   cancel-in-progress: false
 
+env:
+  PYTHONUNBUFFERED: "1"
+
 jobs:
   plan:
     runs-on: ubuntu-latest
