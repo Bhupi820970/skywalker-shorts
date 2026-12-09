@@ -357,37 +357,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "PUSS IN BOOTS",
-  "hook": "Watch Puss In Boots",
-  "title": "Watch Puss In Boots | Puss In Boots | #edit",
-  "description": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts",
-  "tags": [
-   "pussinbootslastwish",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=evMMJhhETok",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene3_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene3_h264.mp4"
-  ],
-  "fallback_asset": "pussinbootslastwish_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "pussinbootslastwish_scene1_h264.mp4",
-   "pussinbootslastwish_scene2_h264.mp4",
-   "pussinbootslastwish_scene3_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "cartoon",
-  "slug": "pussinbootslastwish",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -396,10 +365,45 @@
     "to": "pussinbootslastwish",
     "to_words": "PUSS IN BOOTS",
     "reason": "queue_repair: spiderverse had 1 fresh clips"
+   },
+   {
+    "from": "pussinbootslastwish",
+    "from_words": "PUSS IN BOOTS",
+    "to": "theavengers",
+    "to_words": "THE AVENGERS",
+    "reason": "queue_repair: pussinbootslastwish had 0 fresh clips"
    }
   ],
-  "swapped_from": "spiderverse",
-  "swapped_to": "pussinbootslastwish"
+  "swapped_from": "pussinbootslastwish",
+  "swapped_to": "theavengers",
+  "words": "THE AVENGERS",
+  "hook": "Watch The Avengers",
+  "title": "Watch The Avengers | The Avengers | #edit",
+  "description": "Watch The Avengers. From official The Avengers clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #theavengers #edit #shorts",
+  "tags": [
+   "theavengers",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=KYATf2A5GCQ",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene2_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene2_h264.mp4"
+  ],
+  "fallback_asset": "theavengers_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "theavengers_scene1_h264.mp4",
+   "theavengers_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "theavengers",
+  "edit_format": "action"
  },
  {
   "id": "20261209-2030-blackcloverasta",

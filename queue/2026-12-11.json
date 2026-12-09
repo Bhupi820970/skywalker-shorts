@@ -2,66 +2,110 @@
  {
   "id": "20261211-0630-haikyuudumpster",
   "slot": "2026-12-11T06:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
   "template": "whitebar",
-  "hook": "The rematch everyone waited for",
-  "words": "HAIKYU",
-  "title": "The rematch everyone waited for | Haikyu | #edit",
-  "description": "The rematch everyone waited for. From official Haikyu clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #haikyuudumpster",
-  "tags": [
-   "haikyuudumpster",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "hinata"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/haikyuudumpster_scene1_h264.mp4"
+  "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+  "hook": "Watch Mission: Impossible - The Final Reckoning",
+  "title": "Watch Mission: Impossible - The Final Reckoning | Mission: Impossible - The Final Reckoning | #edit",
+  "description": "Watch Mission: Impossible - The Final Reckoning. From official Mission: Impossible - The Final Reckoning clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #missionimpossible8 #edit #shorts",
+  "tags": [
+   "missionimpossible8",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=AP81nzJLS-c",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/haikyuudumpster_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_asset": "missionimpossible8_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "haikyuudumpster_scene1_h264.mp4"
+  "scene_assets": [
+   "missionimpossible8_scene1_h264.mp4",
+   "missionimpossible8_scene2_h264.mp4",
+   "missionimpossible8_scene3_h264.mp4",
+   "missionimpossible8_scene4_h264.mp4",
+   "missionimpossible8_scene5_h264.mp4",
+   "missionimpossible8_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "missionimpossible8",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "haikyuudumpster",
+    "from_words": "HAIKYU",
+    "to": "missionimpossible8",
+    "to_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "reason": "queue_repair: haikyuudumpster had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "haikyuudumpster",
+  "swapped_to": "missionimpossible8"
  },
  {
   "id": "20261211-0900-jujutsukaisencullinggame",
   "slot": "2026-12-11T09:00:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
   "template": "whitebar",
-  "hook": "Yuji has nothing left to lose",
-  "words": "JUJUTSU KAISEN",
-  "title": "Yuji has nothing left to lose | Jujutsu Kaisen | #edit",
-  "description": "Yuji has nothing left to lose. From official Jujutsu Kaisen clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #jujutsukaisencullinggame",
-  "tags": [
-   "jujutsukaisencullinggame",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "yuji"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jujutsukaisencullinggame_scene2_h264.mp4"
+  "words": "BALLERINA (JOHN WICK)",
+  "hook": "Watch Ballerina (John Wick)",
+  "title": "Watch Ballerina (John Wick) | Ballerina (John Wick) | #edit",
+  "description": "Watch Ballerina (John Wick). From official Ballerina (John Wick) clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ballerina #edit #shorts",
+  "tags": [
+   "ballerina",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=of9og7ukwLI",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jujutsukaisencullinggame_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene2_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene2_h264.mp4"
+  ],
+  "fallback_asset": "ballerina_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "jujutsukaisencullinggame_scene2_h264.mp4"
+  "scene_assets": [
+   "ballerina_scene1_h264.mp4",
+   "ballerina_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "ballerina",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "jujutsukaisencullinggame",
+    "from_words": "JUJUTSU KAISEN",
+    "to": "ballerina",
+    "to_words": "BALLERINA (JOHN WICK)",
+    "reason": "queue_repair: jujutsukaisencullinggame had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "jujutsukaisencullinggame",
+  "swapped_to": "ballerina"
  },
  {
   "id": "20261211-1130-infinitywar",
@@ -208,79 +252,61 @@
  {
   "id": "20261211-1830-furyroad",
   "slot": "2026-12-11T18:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=vhVDbJl8nBo",
   "template": "whitebar",
-  "hook": "Why Nux drove straight into the storm",
-  "words": "MAD MAX FURY ROAD SANDSTORM CHASE",
-  "title": "Why Nux drove straight into the storm 💀 | Sandstorm chase scene | #edit",
-  "description": "Why Nux drove straight into the storm. From official Mad Max Fury Road Sandstorm Chase clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #madmax #furyroad #tomhardy",
-  "tags": [
-   "madmax",
-   "furyroad",
-   "tomhardy",
-   "charlizetheron",
-   "action",
-   "movieedit",
-   "hollywood"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene2_h264.mp4"
+  "words": "THE CROW",
+  "hook": "Watch The Crow",
+  "title": "Watch The Crow | The Crow | #edit",
+  "description": "Watch The Crow. From official The Crow clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecrow #edit #shorts",
+  "tags": [
+   "thecrow",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=2wNOfSJDAoU",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/furyroad_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4"
+  ],
+  "fallback_asset": "thecrow_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "furyroad_scene2_h264.mp4"
+  "scene_assets": [
+   "thecrow_scene1_h264.mp4",
+   "thecrow_scene2_h264.mp4",
+   "thecrow_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thecrow",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "furyroad",
+    "from_words": "MAD MAX FURY ROAD SANDSTORM CHASE",
+    "to": "thecrow",
+    "to_words": "THE CROW",
+    "reason": "queue_repair: furyroad had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "furyroad",
+  "swapped_to": "thecrow"
  },
  {
   "id": "20261211-2030-godofwar",
   "slot": "2026-12-11T20:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
-  "alt_source_urls": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4"
-  ],
-  "scene_assets": [
-   "godofwar_scene1_h264.mp4",
-   "godofwar_scene2_h264.mp4",
-   "godofwar_scene3_h264.mp4"
-  ],
-  "fallback_release": "sources",
-  "fallback_asset": "godofwar_scene1_h264.mp4",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4"
-  ],
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4"
-  ],
   "template": "whitebar",
-  "hook": "Why Kratos finally forgave his past",
-  "words": "GOD OF WAR RAGNAROK",
-  "title": "Why Kratos finally forgave his past | GOD OF WAR RAGNAROK | #edit",
-  "description": "Why Kratos finally forgave his past. Official scene clip. Edit by Skywalker.",
-  "tags": [
-   "godofwar",
-   "kratos",
-   "atreus",
-   "godofwarragnarok",
-   "playstation",
-   "gameedit",
-   "part2",
-   "edit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
   "link_request": true,
   "demo": false,
   "no_publish": false,
@@ -289,7 +315,47 @@
   "series_slug": "godofwar",
   "avoid_sources": [
    "godofwar_scene4_h264.mp4"
-  ]
+  ],
+  "words": "DEN OF THIEVES 2: PANTERA",
+  "hook": "Watch Den Of Thieves 2: Pantera",
+  "title": "Watch Den Of Thieves 2: Pantera | Den Of Thieves 2: Pantera | #edit",
+  "description": "Watch Den Of Thieves 2: Pantera. From official Den Of Thieves 2: Pantera clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #denofthieves2 #edit #shorts",
+  "tags": [
+   "denofthieves2",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=DV9rjzM8Cgo",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene2_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene2_h264.mp4"
+  ],
+  "fallback_asset": "denofthieves2_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "denofthieves2_scene1_h264.mp4",
+   "denofthieves2_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "denofthieves2",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "godofwar",
+    "from_words": "GOD OF WAR RAGNAROK",
+    "to": "denofthieves2",
+    "to_words": "DEN OF THIEVES 2: PANTERA",
+    "reason": "queue_repair: godofwar had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "godofwar",
+  "swapped_to": "denofthieves2"
  },
  {
   "id": "20261211-2230-interstellarcooper",
