@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09 04:39 IST",
+ "generated_at": "2026-12-09 06:14 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 394,
@@ -73,6 +73,7 @@
     "drstone_scene3_h264.mp4"
    ],
    "on_release": [
+    "drstone_scene1_h264.mp4",
     "drstone_scene2_h264.mp4"
    ],
    "hook": "Senku rebuilt the world with science",
@@ -125,72 +126,6 @@
     "shorts",
     "trending",
     "suzume"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "jjk",
-   "slot": "2026-12-09T22:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261209-2230-jjk",
-   "pillar": "anime",
-   "words": "JUJUTSU KAISEN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JUJUTSU KAISEN fight scene official clip",
-    "JUJUTSU KAISEN best scene official clip",
-    "JUJUTSU KAISEN official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=5yb2N3pnztU",
-   "missing_assets": [],
-   "on_release": [
-    "jjk_scene2_h264.mp4"
-   ],
-   "hook": "Why everyone feared Gojo",
-   "title": "Why everyone feared Gojo | Jujutsu Kaisen | #edit",
-   "tags": [
-    "jjk",
-    "anime",
-    "edit",
-    "shorts"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "zootopia",
-   "slot": "2026-12-10T06:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261210-0630-zootopia",
-   "pillar": "anime",
-   "words": "ZOOTOPIA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ZOOTOPIA fight scene official clip",
-    "ZOOTOPIA best scene official clip",
-    "ZOOTOPIA official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
-   "missing_assets": [],
-   "on_release": [
-    "zootopia_scene3_h264.mp4"
-   ],
-   "hook": "Why Nick never trusted anyone",
-   "title": "Why Nick never trusted anyone | Zootopia | #edit",
-   "tags": [
-    "zootopia",
-    "anime",
-    "edit",
-    "shorts"
    ],
    "market": "US/UK"
   },
@@ -900,6 +835,39 @@
     "shorts",
     "trending",
     "gabimaru"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "jjk",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-jjk",
+   "pillar": "anime",
+   "words": "JUJUTSU KAISEN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "JUJUTSU KAISEN fight scene official clip",
+    "JUJUTSU KAISEN best scene official clip",
+    "JUJUTSU KAISEN official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=5yb2N3pnztU",
+   "missing_assets": [],
+   "on_release": [
+    "jjk_scene2_h264.mp4"
+   ],
+   "hook": "Why everyone feared Gojo",
+   "title": "Why everyone feared Gojo | Jujutsu Kaisen | #edit",
+   "tags": [
+    "jjk",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   },
@@ -1792,7 +1760,8 @@
     "yourname_scene1_h264.mp4"
    ],
    "on_release": [
-    "yourname_scene2_h264.mp4"
+    "yourname_scene2_h264.mp4",
+    "yourname_scene4_h264.mp4"
    ],
    "hook": "He forgot her name again",
    "title": "He forgot her name again | Your Name | #edit",
@@ -1804,6 +1773,39 @@
     "shorts",
     "trending",
     "taki"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "zootopia",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-zootopia",
+   "pillar": "anime",
+   "words": "ZOOTOPIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ZOOTOPIA fight scene official clip",
+    "ZOOTOPIA best scene official clip",
+    "ZOOTOPIA official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
+   "missing_assets": [],
+   "on_release": [
+    "zootopia_scene3_h264.mp4"
+   ],
+   "hook": "Why Nick never trusted anyone",
+   "title": "Why Nick never trusted anyone | Zootopia | #edit",
+   "tags": [
+    "zootopia",
+    "anime",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   }
