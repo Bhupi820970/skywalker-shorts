@@ -106,13 +106,56 @@ def save_manifest(man: dict, root: Path | None = None) -> None:
     p.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n")
 
 
-def load_pool(root: Path | None = None) -> list[dict]:
-    root = root or _repo()
+def _static_pool(root: Path) -> list[dict]:
     try:
-        import english_only   # BiBi t130u: English content only
-        return english_only.keep_english(json.loads((root / "config" / "backup_pool.json").read_text()).get("items") or [])
+        return json.loads((root / "config" / "backup_pool.json").read_text()).get("items") or []
     except Exception:
         return []
+
+
+def _title_pool_items(root: Path, have: set[str]) -> list[dict]:
+    """BiBi Dec 9 (t188u): stock was stuck at 0 for 3 days because it only used the 68 fixed
+    backup_pool topics (13 with clips left). Every official title the slots can use
+    (title_swap pool, clips on the sources release) is a stock topic too."""
+    try:
+        import title_swap
+        cands = title_swap._load_pool(root)
+    except Exception:
+        return []
+    out = []
+    for c in cands:
+        slug = str(c.get("slug") or "")
+        if not slug or f"backup-{slug}" in have:
+            continue
+        names = [n for n in (c.get("scene_assets") or []) if n]
+        if not names and c.get("fallback_asset"):
+            names = [c["fallback_asset"]]
+        if not names:
+            continue
+        b = dict(c)
+        b["id"] = f"backup-{slug}"
+        b["fallback_mp4"] = [title_swap.asset_url(n) for n in names]
+        b.setdefault("template", "whitebar")
+        out.append(b)
+        have.add(b["id"])
+    return out
+
+
+def load_pool(root: Path | None = None) -> list[dict]:
+    root = root or _repo()
+    items = _static_pool(root)
+    items = items + _title_pool_items(root, {b.get("id") for b in items})
+    try:
+        import english_only   # BiBi t130u: English content only
+        return english_only.keep_english(items)
+    except Exception:
+        return []
+
+
+def pool_item(slug: str, root: Path | None = None) -> dict | None:
+    """The stock topic backup-<slug> (static pool first, then the title pool)."""
+    bid = f"backup-{slug}"
+    return next((dict(b) for b in load_pool(root) if b.get("id") == bid), None)
 
 
 def release_clip_count(b: dict, assets: set[str]) -> int:

@@ -61,6 +61,13 @@ if iid.startswith("stock-"):
     _slug = _m.group(1)
     _pool = json.load(open(REPO / "config" / "backup_pool.json")).get("items") or []
     STOCK = next((dict(b) for b in _pool if b.get("id") == f"backup-{_slug}"), None)
+    if STOCK is None:  # Dec 9: stock also renders any release-backed slot title
+        try:
+            sys.path.insert(0, str(REPO / "scripts"))
+            import backup_stock as _bs
+            STOCK = _bs.pool_item(_slug, REPO)
+        except Exception as _e:
+            print(f"stock pool lookup failed: {type(_e).__name__}")
     if STOCK is None:
         _retired_topic_exit(iid, f"stock topic backup-{_slug} not in backup_pool (retired)")
     STOCK.pop("slot", None)
