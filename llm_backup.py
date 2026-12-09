@@ -24,6 +24,9 @@ MAX_HTTP = int(os.environ.get("SKY_BACKUP_MAX_HTTP", "60"))
 _http = 0
 _dead: set[str] = set()   # (provider|slot) auth-failed this process
 _cool: dict[str, float] = {}
+_gone: set[str] = set()    # tag|model that answered 404 (model not served): never retried this run
+_busy_until = 0.0          # every backup model was busy (429) twice in a row: skip backup calls until then
+BUSY_S = float(os.environ.get("SKY_BACKUP_BUSY_S", "300"))
 
 
 def _keys(prefix: str) -> list[tuple[str, str]]:
@@ -84,7 +87,8 @@ def _chat(prompt: str, images, *, json_mode: bool, temperature: float, timeout: 
     content = ([{"type": "text", "text": prompt}] + imgs) if want_img else prompt
     for prov, url, name, key, model, _vision in plans:
         tag = f"{prov}|{name}"
-        if tag in _dead or _cool.get(f"{tag}|{model}", 0) > time.time() or _http >= MAX_HTTP:
+        if tag in _dead or f"{tag}|{model}" in _gone or _cool.get(f"{tag}|{model}", 0) > time.time() \
+                or _http >= MAX_HTTP:
             continue
         body = {"model": model, "temperature": temperature,
                 "messages": [{"role": "system", "content": sysmsg}, {"role": "user", "content": content}]}
@@ -103,8 +107,8 @@ def _chat(prompt: str, images, *, json_mode: bool, temperature: float, timeout: 
             continue
         if kind == "http" and val in (429, 503, 502):
             _cool[f"{tag}|{model}"] = time.time() + 60
-        elif kind == "http" and val == 404:  # model not served: don't ask it again this run
-            _cool[f"{tag}|{model}"] = time.time() + 86400
+        elif kind == "http" and val == 404:  # model not served: don't ask it again this run (survives the busy retry)
+            _gone.add(f"{tag}|{model}")
         print(f"  backup[{purpose}]: {slot}/{model} {'HTTP ' + str(val) if kind == 'http' else val}; next")
     return None
 
@@ -141,6 +145,11 @@ def generate_json(prompt: str, images=None, *, purpose: str = "", temperature: f
                    "judge everything visible from the frames and the subtitle text above, and score audio criteria "
                    "neutrally (7) unless the text shows a problem.")
         print(f"  backup[{purpose}]: video dropped, judging from frame sheet")
+    global _busy_until
+    if time.time() < _busy_until:
+        # speed (BIBI Dec 9): all backup models were just busy; don't spend 25 s + dozens of calls per step again
+        print(f"  backup[{purpose}]: all backup models busy a moment ago; skipped for {_busy_until - time.time():.0f}s more")
+        return None
     for _ in range(2):
         txt = _chat(prompt, images, json_mode=True, temperature=temperature, timeout=timeout, purpose=purpose)
         if not txt:
@@ -149,6 +158,7 @@ def generate_json(prompt: str, images=None, *, purpose: str = "", temperature: f
             _cool.clear()
             txt = _chat(prompt, images, json_mode=True, temperature=temperature, timeout=timeout, purpose=purpose)
         if not txt:
+            _busy_until = time.time() + BUSY_S
             return None
         out = _parse_json(txt)
         if out is not None:

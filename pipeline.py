@@ -347,7 +347,8 @@ def stabilize(src: Path, dst: Path, trf: Path) -> Path:
         # BiBi Dec 6: windows ran one after another (vidstabdetect is mostly single-core) = ~16 min per source.
         # Same filters, same settings, same order -> same output, just SKY_STAB_PARALLEL windows at a time.
         try:
-            par = max(1, min(4, int(os.environ.get("SKY_STAB_PARALLEL") or 2)))
+            # speed (BIBI Dec 9): default = all runner cores (GitHub ubuntu-latest has 4); identical output
+            par = max(1, min(4, int(os.environ.get("SKY_STAB_PARALLEL") or (os.cpu_count() or 2))))
         except Exception:
             par = 2
         if par > 1 and len(windows) > 1:
