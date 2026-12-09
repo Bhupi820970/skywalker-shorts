@@ -1,0 +1,986 @@
+{
+  "id": "20261209-2030-blackcloverasta",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to PUSS IN BOOTS)",
+  "at": "2026-12-09 16:18 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48271927901",
+  "slot": "2026-12-09T20:30:00+05:30",
+  "title": "Puss did not expect Kitty to offer this #pussinboots #edit #animation",
+  "hook": "Nobody Shares The Wish",
+  "description": "Nobody Shares The Wish. Puss and Kitty Softpaws reluctantly attempt to form Team Friendship while negotiating over the Last Wish. From the official Puss In Boots trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#pussinboots #edit #animation #shorts",
+  "tags": [
+    "pussinboots",
+    "edit",
+    "animation",
+    "pussinbootslastwish",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Puss In Boots",
+    "title": "Watch Puss In Boots | Puss In Boots | #edit",
+    "description": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts",
+    "tags": [
+      "pussinbootslastwish",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Savage cold statement",
+  "title_candidates": [
+    {
+      "title": "Puss did not expect Kitty to offer this",
+      "click_score": 92.0
+    },
+    {
+      "title": "Puss in Boots realized nobody shares a wish",
+      "click_score": 90.0
+    },
+    {
+      "title": "The moment Team Friendship tried to negotiate",
+      "click_score": 88.0
+    },
+    {
+      "title": "Nobody suspected Kitty Softpaws would offer a deal",
+      "click_score": 85.0
+    },
+    {
+      "title": "When Kitty tried to play her cards right",
+      "click_score": 84.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 12.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 9.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 14.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 20.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 6.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 37.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 6.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 13.4,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 27.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 7.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 9.0,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 73.4,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 33.1,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 9.2,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 8.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 10.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 6.7,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "PUSS IN BOOTS",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "blackcloverasta",
+      "from_words": "BLACK CLOVER",
+      "to": "thebatman",
+      "to_words": "THE BATMAN",
+      "reason": "queue_repair: blackcloverasta had 1 fresh clips"
+    },
+    {
+      "from": "thebatman",
+      "from_words": "THE BATMAN",
+      "to": "marvelzombies",
+      "to_words": "MARVEL ZOMBIES",
+      "reason": "queue_repair: thebatman had 1 fresh clips"
+    },
+    {
+      "from": "marvelzombies",
+      "from_words": "MARVEL ZOMBIES",
+      "to": "boyandheron",
+      "to_words": "THE BOY AND THE HERON",
+      "reason": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected"
+    },
+    {
+      "from": "boyandheron",
+      "from_words": "THE BOY AND THE HERON",
+      "to": "sing2",
+      "to_words": "SING 2",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "sing2",
+      "from_words": "SING 2",
+      "to": "pussinbootslastwish",
+      "to_words": "PUSS IN BOOTS",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    }
+  ],
+  "swapped_from": "sing2",
+  "swapped_to": "pussinbootslastwish",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene3_h264.mp4",
+      "music": "bibi_purpose_is_glorious_natalie_holt.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "music": "bibi_funk_power_extremely_slowed_yatashi.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene3_h264.mp4",
+      "music": "bibi_funk_power_extremely_slowed_yatashi.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261209-2030-blackcloverasta",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-2030-blackcloverasta/render-20261209-2030-blackcloverasta.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 25.08,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene3_h264.mp4",
+  "music": "bibi_funk_power_extremely_slowed_yatashi.mp3",
+  "music_credit": "Song: yatashi - FUNK POWER (Extremely Slowed)\nOfficial link: https://www.youtube.com/watch?v=EMmBB-V9dV4",
+  "description_final": "Nobody Shares The Wish. Puss and Kitty Softpaws reluctantly attempt to form Team Friendship while negotiating over the Last Wish. From the official Puss In Boots trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#pussinboots #edit #animation #shorts\n\nMusic:\nSong: yatashi - FUNK POWER (Extremely Slowed)\nOfficial link: https://www.youtube.com/watch?v=EMmBB-V9dV4",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-2030-blackcloverasta/render-20261209-2030-blackcloverasta-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 33.533333,
+      "audio": true
+    },
+    "lufs": -12.3,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 24.93,
+      "act1_frac": 0.741,
+      "act1_voice_dbfs": -22.2,
+      "bed_under_voice_dbfs": -34.3,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -13.1,
+      "speech_segments": 5,
+      "bed_gain_db": -21.2
+    },
+    "subtitle_cues": 26,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 68
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 730,
+    "bar_h": 0,
+    "plate_y": 730,
+    "video_y": 730,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 458,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 25.08,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.68,
+        "box": [
+          253,
+          1046,
+          574,
+          119
+        ],
+        "zone": "centre",
+        "text": "WOULDN'T YOU JUST",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 0.68,
+        "t1": 2.48,
+        "box": [
+          348,
+          1051,
+          384,
+          108
+        ],
+        "zone": "centre",
+        "text": "Stay here and...",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 2.48,
+        "t1": 3.72,
+        "box": [
+          396,
+          1015,
+          287,
+          160
+        ],
+        "zone": "centre",
+        "text": "The guard OUR YEAH,",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 3.72,
+        "t1": 3.98,
+        "box": [
+          417,
+          1044,
+          245,
+          123
+        ],
+        "zone": "centre",
+        "text": "YEAH.",
+        "faces": [
+          [
+            144,
+            814,
+            147,
+            131
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 3.98,
+        "t1": 4.78,
+        "box": [
+          390,
+          1005,
+          299,
+          170
+        ],
+        "zone": "centre",
+        "text": "ON YOUR SIX,",
+        "faces": [
+          [
+            144,
+            814,
+            147,
+            131
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 4.78,
+        "t1": 5.46,
+        "box": [
+          369,
+          1012,
+          341,
+          163
+        ],
+        "zone": "centre",
+        "text": "Got YOUR REAR'S",
+        "faces": [
+          [
+            144,
+            814,
+            147,
+            131
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 5.46,
+        "t1": 5.94,
+        "box": [
+          317,
+          1046,
+          445,
+          119
+        ],
+        "zone": "centre",
+        "text": "EYEBALLED AND",
+        "faces": [
+          [
+            144,
+            814,
+            147,
+            131
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 5.94,
+        "t1": 6.68,
+        "box": [
+          399,
+          1044,
+          282,
+          123
+        ],
+        "zone": "centre",
+        "text": "Covered.",
+        "faces": [
+          [
+            144,
+            814,
+            147,
+            131
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 6.68,
+        "t1": 7.78,
+        "box": [
+          270,
+          1028,
+          539,
+          147
+        ],
+        "zone": "centre",
+        "text": "HANDS IN CREW.",
+        "faces": [
+          [
+            469,
+            928,
+            33,
+            36
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 7.78,
+        "t1": 8.26,
+        "box": [
+          424,
+          1044,
+          232,
+          123
+        ],
+        "zone": "centre",
+        "text": "GOOO!",
+        "faces": [
+          [
+            748,
+            736,
+            173,
+            168
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 8.26,
+        "t1": 9.06,
+        "box": [
+          256,
+          1047,
+          568,
+          116
+        ],
+        "zone": "centre",
+        "text": "TEAM FRIENDSHIP!",
+        "faces": [
+          [
+            748,
+            736,
+            173,
+            168
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 9.313,
+        "t1": 10.547,
+        "box": [
+          353,
+          1003,
+          374,
+          172
+        ],
+        "zone": "centre",
+        "text": "Team FRIENDSHIP?",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 10.547,
+        "t1": 11.327,
+        "box": [
+          386,
+          1010,
+          307,
+          165
+        ],
+        "zone": "centre",
+        "text": "I DID NOT AGREE",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 11.327,
+        "t1": 11.507,
+        "box": [
+          482,
+          1046,
+          115,
+          119
+        ],
+        "zone": "centre",
+        "text": "To",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 11.507,
+        "t1": 12.213,
+        "box": [
+          451,
+          1045,
+          178,
+          120
+        ],
+        "zone": "centre",
+        "text": "This.",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 12.213,
+        "t1": 12.733,
+        "box": [
+          419,
+          1039,
+          242,
+          133
+        ],
+        "zone": "centre",
+        "text": "YEAH,",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 12.733,
+        "t1": 13.713,
+        "box": [
+          375,
+          1047,
+          330,
+          116
+        ],
+        "zone": "centre",
+        "text": "DO BETTER.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 13.713,
+        "t1": 14.273,
+        "box": [
+          406,
+          1008,
+          267,
+          167
+        ],
+        "zone": "centre",
+        "text": "HEY!",
+        "faces": [
+          [
+            373,
+            729,
+            48,
+            39
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 14.273,
+        "t1": 15.513,
+        "box": [
+          379,
+          1050,
+          321,
+          111
+        ],
+        "zone": "centre",
+        "text": "Take it easy.",
+        "faces": [
+          [
+            373,
+            729,
+            48,
+            39
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 15.513,
+        "t1": 16.473,
+        "box": [
+          288,
+          1050,
+          504,
+          111
+        ],
+        "zone": "centre",
+        "text": "WE'RE READY TO GET",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 16.473,
+        "t1": 17.58,
+        "box": [
+          375,
+          1010,
+          330,
+          165
+        ],
+        "zone": "centre",
+        "text": "Our WISH BACK?",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 17.58,
+        "t1": 18.24,
+        "box": [
+          361,
+          1075,
+          357,
+          100
+        ],
+        "zone": "centre",
+        "text": "IF YOU PLAY YOUR",
+        "faces": [
+          [
+            345,
+            845,
+            194,
+            204
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 18.24,
+        "t1": 19.48,
+        "box": [
+          402,
+          1073,
+          276,
+          102
+        ],
+        "zone": "centre",
+        "text": "Cards right,",
+        "faces": [
+          [
+            345,
+            845,
+            194,
+            204
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 19.513,
+        "t1": 20.893,
+        "box": [
+          288,
+          1064,
+          503,
+          111
+        ],
+        "zone": "centre",
+        "text": "MAYBE WE COULD",
+        "faces": [
+          [
+            383,
+            750,
+            269,
+            279
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 20.893,
+        "t1": 22.413,
+        "box": [
+          759,
+          821,
+          222,
+          136
+        ],
+        "zone": "right",
+        "text": "Share THE WISH.",
+        "faces": [
+          [
+            383,
+            750,
+            269,
+            279
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 23.247,
+        "t1": 24.933,
+        "box": [
+          801,
+          900,
+          236,
+          137
+        ],
+        "zone": "right",
+        "text": "SHARE OF THE WISH?",
+        "faces": [
+          [
+            219,
+            723,
+            452,
+            491
+          ]
+        ],
+        "style": "S04"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 26,
+      "text": "WOULDN'T YOU JUST / Stay here and... / The guard OUR YEAH, / YEAH. / ON YOUR SIX, / Got YOUR REAR'S / EYEBALLED AND / Covered. / HANDS IN CREW. / GOOO! / TEAM FRIENDSHIP! / Team FRIENDSHIP? / I DID NOT AGREE / To / This. / YEAH, / DO BETTER. / HEY! / Take it easy. / WE'RE READY TO GET / Our WISH BACK? / IF YOU PLAY YOUR / Cards right, / MAYBE WE COULD / Share THE WISH. / SHARE OF THE WISH?",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1216,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        7.6
+      ],
+      [
+        7.72,
+        8.62
+      ],
+      [
+        9.253,
+        15.133
+      ],
+      [
+        15.453,
+        21.973
+      ],
+      [
+        23.187,
+        24.727
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 3,
+      "src_start": 7.28,
+      "dur": 3.1,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 3,
+      "src_start": 10.38,
+      "dur": 3.4,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 3,
+      "src_start": 13.78,
+      "dur": 1.1,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 4,
+      "src_start": 16.6,
+      "dur": 1.54,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 4,
+      "src_start": 18.14,
+      "dur": 1.26,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 4,
+      "src_start": 19.3,
+      "dur": 1.7,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 4,
+      "src_start": 20.74,
+      "dur": 1.5,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 5101,
+      "src_start": 26.16,
+      "dur": 1.82,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 7,
+      "src_start": 30.53,
+      "dur": 2.08
+    },
+    {
+      "id": 9,
+      "src_start": 34.93,
+      "dur": 1.96
+    },
+    {
+      "id": 9,
+      "src_start": 36.89,
+      "dur": 3.74
+    },
+    {
+      "id": 10,
+      "src_start": 40.63,
+      "dur": 1.88,
+      "gemini_score": 9.5,
+      "reason": "gemini score 9.5"
+    },
+    {
+      "id": 39,
+      "src_start": 104.8,
+      "dur": 1.277,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 35,
+      "src_start": 96.553,
+      "dur": 1.254,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 25,
+      "src_start": 67.858,
+      "dur": 1.254,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 51,
+      "src_start": 130.337,
+      "dur": 1.254,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 15:20 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "at": "2026-12-09 15:33 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/boyandheron_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 15:43 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 15:50 IST"
+    }
+  ]
+}
