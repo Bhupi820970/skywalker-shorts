@@ -134,12 +134,18 @@ def is_official(entry: dict, chans: set[str]) -> bool:
 
 def search(req: dict, youtube: bool) -> list[dict]:
     words = req.get("words") or req["slug"]
-    scene_q = [q for q in (req.get("search_queries") or []) if q and not TRAILER.search(q)][:6]
-    if not scene_q:
-        scene_q = [f"{words} {t} scene official clip" for t in (req.get("scene_types") or ["fight", "emotional", "aura"])]
-    if (req.get("pillar") or "").lower() == "anime":
-        # English audio only (BiBi t671u): look for the English dub first; foreign_audio() rejects Japanese tracks.
-        scene_q = [f"{words} english dub scene", f"{words} english dub clip"] + scene_q[:4]
+    off = int(req.get("_q_off") or 0)
+    if off == 0:
+        scene_q = [q for q in (req.get("search_queries") or []) if q and not TRAILER.search(q)][:6]
+        if not scene_q:
+            scene_q = [f"{words} {t} scene official clip" for t in (req.get("scene_types") or ["fight", "emotional", "aura"])]
+        if (req.get("pillar") or "").lower() == "anime":
+            # English audio only (BiBi t671u): look for the English dub first; foreign_audio() rejects Japanese tracks.
+            scene_q = [f"{words} english dub scene", f"{words} english dub clip"] + scene_q[:4]
+    else:
+        # BiBi t189u: every new try searches DIFFERENT scenes of the title (same video is never taken twice).
+        pool = scene_queries(words, req.get("pillar") or "")
+        scene_q = [pool[(off + i) % len(pool)] for i in range(QUERIES_PER_TRY)]
     prefixes = ([f"ytsearch{SEARCH_N}"] if youtube else []) + ["dmsearch5", "bilibilisearch3"]
     chans = official_set(req)
     found, seen = [], set()
@@ -206,6 +212,84 @@ def search(req: dict, youtube: bool) -> list[dict]:
     rest.sort(key=lambda c: (sourcing.channel_preference(c.get("channel") or ""),
                              0 if not eng or ENGLISH.search(c.get("title") or "") else 1))
     return head + rest
+
+
+# ---- BiBi t189u: never retake a used video; try another scene, then another title (all pillars) ----
+QUERIES_PER_TRY = 4
+EMPTY_TRIES_REST = 3          # 3 empty tries in a row -> the title rests
+REST_DAYS = 14
+FALLBACK_TITLES = int(os.environ.get("CLIP_FALLBACK_TITLES", "15"))
+DROPPED = REPO / "config" / "dropped_titles.json"
+TRIES: dict = {}
+
+_SCENES = {
+    "anime": ["english dub fight scene", "english dub emotional scene", "english dub funny scene",
+              "english dub best moment", "english dub final battle", "english dub iconic scene",
+              "english dub speech", "english dub argument scene", "dub clip", "english dub training scene"],
+    "cartoon": ["funny scene", "best scene", "emotional scene", "official clip", "best moments",
+                "iconic scene", "argument scene", "chase scene", "ending scene", "movie clip"],
+    "series": ["best scene", "fight scene", "emotional scene", "season clip", "official clip",
+               "confrontation scene", "funny moments", "iconic scene", "speech scene", "finale scene"],
+    "movie": ["best scene", "fight scene", "emotional scene", "final scene", "confrontation scene",
+              "funny scene", "iconic scene", "chase scene", "speech scene", "argument scene",
+              "movie clip", "official clip"],
+}
+
+
+def scene_queries(words: str, pillar: str) -> list[str]:
+    p = (pillar or "").lower()
+    key = "anime" if p == "anime" else "cartoon" if p == "cartoon" else "series" if p in ("series", "webseries", "tv") else "movie"
+    return [f"{words} {t}" for t in _SCENES[key]]
+
+
+def dropped_titles() -> set[str]:
+    try:
+        return {norm(x) for x in json.loads(DROPPED.read_text()).get("slugs") or []}
+    except Exception:
+        return set()
+
+
+def resting(slug: str, now: datetime) -> str | None:
+    u = (TRIES.get(slug) or {}).get("rest_until")
+    if u and u > now.strftime("%Y-%m-%dT%H:%M:%SZ"):
+        return u
+    return None
+
+
+def note_try(slug: str, got: int, now: datetime) -> None:
+    t = TRIES.setdefault(slug, {})
+    t["q"] = int(t.get("q") or 0) + QUERIES_PER_TRY   # next try searches other scenes
+    t["last"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if got:
+        t["empty"] = 0
+        t.pop("rest_until", None)
+        return
+    t["empty"] = int(t.get("empty") or 0) + 1
+    if t["empty"] >= EMPTY_TRIES_REST:
+        t["empty"] = 0
+        t["rest_until"] = (now + timedelta(days=REST_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        log(f"{slug}: {EMPTY_TRIES_REST} empty tries in a row; title rests {REST_DAYS} days, other titles go first")
+
+
+def fallback_requests(reqs: list[dict], drop: set[str]) -> list[dict]:
+    """Other catalog titles (anime, cartoon, series, movie) when the request list runs dry."""
+    have = {norm(r.get("slug") or "") for r in reqs}
+    try:
+        items = json.loads(CATALOG.read_text()).get("items") or []
+        bl = set(norm(x) for x in (json.loads((REPO / "config" / "release_title_blocklist.json").read_text()).get("titles") or {}))
+    except Exception:
+        return []
+    out = []
+    for t in items:
+        sl = t.get("slug") or ""
+        if not sl or norm(sl) in have or norm(sl) in drop or norm(sl) in bl:
+            continue
+        have.add(norm(sl))
+        out.append({"slug": sl, "pillar": t.get("pillar") or "movie", "words": t.get("words") or sl.upper(),
+                    "hook": t.get("hook") or "", "title": t.get("title") or "", "market": t.get("market") or "US/UK",
+                    "official_channels": t.get("official_channels") or [], "fallback": True, "_q_off": 1})
+    out.sort(key=lambda r: (TRIES.get(r["slug"]) or {}).get("last") or "")
+    return out
 
 
 PART_MAX_S = 11 * 60 + 30   # each part stays under 12 min
@@ -401,6 +485,8 @@ def apply_records(records: list[dict], who: str, requests_done: list[str]) -> No
         s["last_upload_at"] = now
     done = set(st.get("done_ids") or []) | {r["id"] for r in records}
     st["done_ids"] = sorted(done)[-3000:]
+    if TRIES:
+        st["title_tries"] = TRIES
     st["clips"] = (st.get("clips") or [])[-400:] + [{k: r[k] for k in ("asset", "id", "title", "channel", "kind", "res", "kbps")} | {"by": who, "at": now} for r in records]
     STATUS.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
 
@@ -509,6 +595,18 @@ def main() -> int:
         reqs = english_only.keep_english(reqs)
     except Exception:
         pass
+    st0 = json.loads(STATUS.read_text()) if STATUS.exists() else {}
+    TRIES.update(st0.get("title_tries") or {})
+    drop = dropped_titles()
+    reqs = [r for r in reqs if norm(r.get("slug") or "") not in drop]
+    if not a.slugs and REQ.resolve() == (REPO / "config" / "clip_requests.json").resolve():
+        fb = fallback_requests(reqs, drop)
+        try:
+            import english_only
+            fb = english_only.keep_english(fb)
+        except Exception:
+            pass
+        reqs = reqs + fb[:FALLBACK_TITLES]
     if a.slugs:
         want = {norm(s) for s in a.slugs.split(",") if s.strip()}
         reqs = [r for r in reqs if norm(r.get("slug") or "") in want]
@@ -537,6 +635,13 @@ def main() -> int:
         if fresh_scene_count(slug, have, blocked) >= per:
             log(f"{slug}: already has {per}+ unposted scene clips on the release; request done")
             continue
+        now = datetime.now(timezone.utc)
+        if not a.slugs and resting(slug, now):
+            log(f"{slug}: resting till {resting(slug, now)} (no new scenes found); next title")
+            continue
+        q = int((TRIES.get(slug) or {}).get("q") or 0)
+        if q:
+            req = dict(req, _q_off=q)
         try:
             cands = retry(lambda: search(req, not a.no_youtube) or None, 2, 10) or []
         except Exception as e:
@@ -633,6 +738,8 @@ def main() -> int:
                 for stem in set(stems):
                     for f in WORK.glob(stem + "*"):
                         f.unlink(missing_ok=True)
+        if records or not rate_limited():   # a throttled run is not the title's fault
+            note_try(slug, len(records), datetime.now(timezone.utc))
         if records:
             commit(records, who, [], push=not a.no_push, fp_db=fp_db if fp_dirty else None)
             fp_dirty = False
