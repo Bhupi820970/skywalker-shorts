@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09 06:22 IST",
+ "generated_at": "2026-12-09 06:50 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 397,
+ "release_scene_clips": 372,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -130,6 +130,45 @@
    "market": "US/UK"
   },
   {
+   "slug": "arcane2",
+   "slot": "2026-12-10T09:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261210-0900-arcane2",
+   "pillar": "anime",
+   "words": "ARCANE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ARCANE fight scene official clip",
+    "ARCANE best scene official clip",
+    "ARCANE official clip"
+   ],
+   "official_channels": [
+    "Netflix",
+    "Still Watching Netflix"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
+   "missing_assets": [],
+   "on_release": [
+    "arcane2_scene6_h264.mp4"
+   ],
+   "hook": "Jinx never wanted this war",
+   "title": "Jinx never wanted this war | Arcane | #edit",
+   "tags": [
+    "arcane2",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "jinx"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "windbreaker",
    "slot": "2026-12-10T11:30:00+05:30",
    "for": "slot",
@@ -164,6 +203,44 @@
     "trending",
     "sakura",
     "part2"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "haikyuudumpster",
+   "slot": "2026-12-11T06:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261211-0630-haikyuudumpster",
+   "pillar": "anime",
+   "words": "HAIKYU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "HAIKYU fight scene official clip",
+    "HAIKYU best scene official clip",
+    "HAIKYU official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Sony Pictures New Zealand Official",
+    "TOHO animation チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
+   "missing_assets": [],
+   "on_release": [],
+   "hook": "The rematch everyone waited for",
+   "title": "The rematch everyone waited for | Haikyu | #edit",
+   "tags": [
+    "haikyuudumpster",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "hinata"
    ],
    "market": "US/UK"
   },
@@ -251,45 +328,45 @@
    "market": "US/UK"
   },
   {
-   "slug": "arcane2",
+   "slug": "bleachtybw",
    "slot": "9999",
    "for": "backup_pool",
-   "item_id": "backup-arcane2",
+   "item_id": "backup-bleachtybw",
    "pillar": "anime",
-   "words": "ARCANE",
+   "words": "BLEACH",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "ARCANE fight scene official clip",
-    "ARCANE best scene official clip",
-    "ARCANE official clip"
+    "BLEACH fight scene official clip",
+    "BLEACH best scene official clip",
+    "BLEACH official clip"
    ],
    "official_channels": [
-    "Netflix",
-    "Still Watching Netflix"
+    "vizmedia",
+    "『BLEACH』アニメ公式チャンネル",
+    "『BLEACH』アニメ公式チャンネル and 2 more",
+    "アニプレックス チャンネル"
    ],
-   "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
+   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
    "missing_assets": [
-    "arcane2_scene1_h264.mp4",
-    "arcane2_scene2_h264.mp4"
+    "bleachtybw_scene1_h264.mp4"
    ],
    "on_release": [
-    "arcane2_scene3_h264.mp4",
-    "arcane2_scene6_h264.mp4"
+    "bleachtybw_scene3_h264.mp4"
    ],
-   "hook": "Jinx never wanted this war",
-   "title": "Jinx never wanted this war | Arcane | #edit",
+   "hook": "Ichigo was born for this war",
+   "title": "Ichigo was born for this war | Bleach | #edit",
    "tags": [
-    "arcane2",
+    "bleachtybw",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "jinx"
+    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -413,6 +490,50 @@
    "market": "US/UK"
   },
   {
+   "slug": "dandadan",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadan",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=iiwOVqGtZj4",
+   "missing_assets": [
+    "dandadan_scene1_h264.mp4",
+    "dandadan_scene2_h264.mp4",
+    "dandadan_scene3_h264.mp4",
+    "dandadan_scene6_h264.mp4"
+   ],
+   "on_release": [
+    "dandadan_scene7_h264.mp4"
+   ],
+   "hook": "Okarun was never ready for this",
+   "title": "Okarun was never ready for this | Dandadan | #edit",
+   "tags": [
+    "dandadan",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "okarun"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "dandadan2",
    "slot": "9999",
    "for": "backup_pool",
@@ -434,10 +555,11 @@
     "Netflix Anime"
    ],
    "source_url": "https://www.youtube.com/watch?v=_41-0Pj8IN8",
-   "missing_assets": [],
-   "on_release": [
+   "missing_assets": [
+    "dandadan2_scene1_h264.mp4",
     "dandadan2_scene2_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Momo never lets him go",
    "title": "Momo never lets him go | Dandadan | #edit",
    "tags": [
@@ -765,44 +887,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "haikyuudumpster",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-haikyuudumpster",
-   "pillar": "anime",
-   "words": "HAIKYU",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "HAIKYU fight scene official clip",
-    "HAIKYU best scene official clip",
-    "HAIKYU official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Sony Pictures New Zealand Official",
-    "TOHO animation チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
-   "missing_assets": [],
-   "on_release": [],
-   "hook": "The rematch everyone waited for",
-   "title": "The rematch everyone waited for | Haikyu | #edit",
-   "tags": [
-    "haikyuudumpster",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "hinata"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "hellsparadise",
    "slot": "9999",
    "for": "backup_pool",
@@ -970,7 +1054,9 @@
     "TOHO animation チャンネル and 2 more"
    ],
    "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
-   "missing_assets": [],
+   "missing_assets": [
+    "jujutsukaisencullinggame_scene1_h264.mp4"
+   ],
    "on_release": [
     "jujutsukaisencullinggame_scene2_h264.mp4"
    ],
@@ -1020,6 +1106,49 @@
    "title": "Kafka hides a monster inside | Kaiju No. 8 | #edit",
    "tags": [
     "kaiju8",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "kafka"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "kaiju8s2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-kaiju8s2",
+   "pillar": "anime",
+   "words": "KAIJU NO. 8",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "KAIJU NO. 8 fight scene official clip",
+    "KAIJU NO. 8 best scene official clip",
+    "KAIJU NO. 8 official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Crunchyroll India",
+    "TOHO animation チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=gd2pP8LgWVo",
+   "missing_assets": [
+    "kaiju8s2_scene1_h264.mp4",
+    "kaiju8s2_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "kaiju8s2_scene3_h264.mp4"
+   ],
+   "hook": "Kafka cannot control it anymore",
+   "title": "Kafka cannot control it anymore | Kaiju No. 8 | #edit",
+   "tags": [
+    "kaiju8s2",
     "anime",
     "animeedit",
     "edit",
@@ -1189,6 +1318,48 @@
     "shorts",
     "trending",
     "deku"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "mononoke",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-mononoke",
+   "pillar": "anime",
+   "words": "MONONOKE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "MONONOKE fight scene official clip",
+    "MONONOKE best scene official clip",
+    "MONONOKE official clip"
+   ],
+   "official_channels": [
+    "Netflix Anime",
+    "Netflix Philippines"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=xpJWvpumgxs",
+   "missing_assets": [
+    "mononoke_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "mononoke_scene2_h264.mp4",
+    "mononoke_scene3_h264.mp4"
+   ],
+   "hook": "The Medicine Seller sees everything",
+   "title": "The Medicine Seller sees everything | Mononoke | #edit",
+   "tags": [
+    "mononoke",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "medicineseller"
    ],
    "market": "US/UK"
   },
@@ -1374,10 +1545,11 @@
     "Netflix Anime"
    ],
    "source_url": "https://www.youtube.com/watch?v=BU--ttm4nYs",
-   "missing_assets": [],
-   "on_release": [
-    "princessmononoke_scene1_h264.mp4"
+   "missing_assets": [
+    "princessmononoke_scene1_h264.mp4",
+    "princessmononoke_scene2_h264.mp4"
    ],
+   "on_release": [],
    "hook": "San would die for the forest",
    "title": "San would die for the forest | Princess Mononoke | #edit",
    "tags": [
@@ -1515,6 +1687,49 @@
    "market": "US/UK"
   },
   {
+   "slug": "spiritedaway",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-spiritedaway",
+   "pillar": "anime",
+   "words": "SPIRITED AWAY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPIRITED AWAY fight scene official clip",
+    "SPIRITED AWAY best scene official clip",
+    "SPIRITED AWAY official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll Store Australia",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=70NhEBzLKU8",
+   "missing_assets": [
+    "spiritedaway_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "spiritedaway_scene2_h264.mp4",
+    "spiritedaway_scene4_h264.mp4"
+   ],
+   "hook": "Chihiro had to forget her name",
+   "title": "Chihiro had to forget her name | Spirited Away | #edit",
+   "tags": [
+    "spiritedaway",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "chihiro"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "spyxfamilycodewhite",
    "slot": "9999",
    "for": "backup_pool",
@@ -1641,7 +1856,9 @@
    ],
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=ZIQiMxCkxAg",
-   "missing_assets": [],
+   "missing_assets": [
+    "violetevergarden_scene4_h264.mp4"
+   ],
    "on_release": [],
    "hook": "Why Violet had to learn human emotions",
    "title": "Why Violet had to learn human emotions | Violet's final letter | #edit",
@@ -1677,7 +1894,10 @@
     "GKIDS Films"
    ],
    "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
-   "missing_assets": [],
+   "missing_assets": [
+    "weatheringwithyou_scene1_h264.mp4",
+    "weatheringwithyou_scene2_h264.mp4"
+   ],
    "on_release": [],
    "hook": "He chose her over the sky",
    "title": "He chose her over the sky | Weathering With You | #edit",
@@ -1757,7 +1977,8 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
    "missing_assets": [
-    "yourname_scene1_h264.mp4"
+    "yourname_scene1_h264.mp4",
+    "yourname_scene3_h264.mp4"
    ],
    "on_release": [
     "yourname_scene2_h264.mp4",
