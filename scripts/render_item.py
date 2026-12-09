@@ -106,6 +106,7 @@ if _hook_errs:
     sys.exit("English-only hook/title failed: " + "; ".join(_hook_errs))
 
 import gate
+import auto_qc
 import gemini
 import sky_ai
 import overlay_guard
@@ -982,6 +983,41 @@ def last_gemini_key() -> str | None:
     return gemini.last_key_from_log(gemini._budget().get("log") or [])
 
 
+LOCAL_QC = os.environ.get("SKY_LOCAL_QC", "1") != "0"
+
+
+def _strict_local_qc(final, work, qa, checks, g: dict) -> dict:
+    """Strict no-AI QC (BIBI Dec 9: "kuch bhi galti pass na honi chahiye"). Re-checks the FINAL file:
+    every pipeline QA check true, auto_qc per-second scan clean (logo/overlay text/empty-dark/captions/
+    duplicates), no last-frame/tail freeze. The only failure it may clear is the missing Gemini logo verdict,
+    and only when the local per-second logo scan of the final is clean."""
+    g = dict(g or {})
+    fails = [f for f in (g.get("failures") or [])]
+    local = []
+    bad = [k for k, v in (checks or {}).items() if v is False]
+    if bad:
+        local.append("pipeline QA false: " + ", ".join(bad[:6]))
+    aq = (qa or {}).get("auto_qc")
+    if not isinstance(aq, dict):
+        local.append("local auto_qc report missing (strict: no report = no pass)")
+    elif not aq.get("ok", False) or aq.get("issues"):
+        local.append("local auto_qc: " + "; ".join(map(str, (aq.get("issues") or ["failed"])[:3])))
+    try:
+        fz = auto_qc.check_tail_freeze(Path(final))
+        if fz:
+            local.append(f"tail/last-frame freeze: {fz}")
+    except Exception as e:
+        local.append(f"tail freeze check could not run: {e}")
+    soft = ("logo scan", "no verdict", "gemini")
+    if g.get("logo_pending_only") and not local:
+        fails = [f for f in fails if not any(w in str(f).lower() for w in soft)]
+    fails += local
+    g.update(ok=not fails, failures=fails, gemini_qc="local_pass (Gemini unavailable)" if not fails else
+             "local QC reject", local_qc={"checks": "pipeline QA + auto_qc + tail freeze", "issues": local})
+    g.pop("logo_pending_only", None) if not fails else None
+    return g
+
+
 def run_gemini_qc(out, work) -> dict | None:
     """Run Gemini QC, rotating to the next key when a reserved retry was requested."""
     try:  # no early return when Gemini is out: generate_json falls back to OpenRouter/Groq (BiBi Dec 5)
@@ -1244,6 +1280,12 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
             gemini.allow_qc_retry(after_key=last_gemini_key())
             gem_qc = run_gemini_qc(out, work)
             verdict = qc_verdict(gem_qc)
+        local_qc = False
+        if verdict == "skipped" and LOCAL_QC:
+            # BIBI Dec 9: Gemini + backups out -> the strict local QC is the gate (pipeline QA + auto_qc per
+            # second + tail freeze + publish gate). Any single failed check still rejects the cut.
+            local_qc, gem_qc = True, None
+            print("  gemini QC unavailable; strict local QC is the gate", flush=True)
         if gem_qc is not None:
             print("gemini QC:", json.dumps(gem_qc, ensure_ascii=False))
         if verdict == "fail":
@@ -1256,7 +1298,7 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
         try:
             final = OUT / f"render-{iid}.mp4"
             fw, fh, up = upscale(src, out, final)
-            if verdict == "skipped":
+            if verdict == "skipped" and not local_qc:
                 # Keep the cut for a later QC retry with the next key. Never mark pass/ready.
                 extra = publish(final, fw, fh, up, used, checks, credit, qa)
                 extra["gate"] = {"ok": False, "failures": ["gemini QC skipped (unavailable/budget)"],
@@ -1275,8 +1317,10 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
                 item["title"] = _cut.rstrip(" |-,")
                 print(f"  title clamped {len(_t)} -> {len(item['title'])} chars", flush=True)
             g = gate.run_gate(final, qa_obj=qa, checks=checks, item=item, work=work, gemini_qc=gem_qc, out_res=OUT_RES)
+            if local_qc:
+                g = _strict_local_qc(final, work, qa, checks, g)
             print("publish gate:", json.dumps(g, ensure_ascii=False, default=str))
-            if not g["ok"] and g.get("logo_pending_only"):
+            if not g["ok"] and g.get("logo_pending_only") and not local_qc:
                 # Everything passed except a missing logo verdict (Gemini outage). Keep this render
                 # (upload now) and re-check it later; never re-render a good cut for a transient error.
                 extra = publish(final, fw, fh, up, used, checks, credit, qa)
@@ -1300,7 +1344,7 @@ def attempt(n, *, force_fallback=False, relax=False, alt_scenes=False, exclude_m
             extra["layout"] = _layout(work)
             extra["scenes_picked"] = scenes_picked(work)
             extra["edit_mode"] = (qa or {}).get("edit_mode") or item.get("edit_mode")
-            extra["qc_status"] = "pass"
+            extra["qc_status"] = "local_pass" if local_qc else "pass"
         except Exception as e:
             return False, {"attempt": n, "ok": False, "error": f"upscale/release failed: {e}",
                            "source": used, "music": credit.get("file"), "qa": checks}
