@@ -53,80 +53,64 @@
  {
   "id": "20261210-0900-arcane2",
   "slot": "2026-12-10T09:00:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=MYY4fGzvAJY",
   "template": "whitebar",
-  "hook": "Jinx never wanted this war",
-  "words": "ARCANE",
-  "title": "Jinx never wanted this war | Arcane | #edit",
-  "description": "Jinx never wanted this war. From official Arcane clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #arcane2",
-  "tags": [
-   "arcane2",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "jinx"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene6_h264.mp4"
+  "words": "SHREK 2",
+  "hook": "Watch Shrek 2",
+  "title": "Watch Shrek 2 | Shrek 2 | #edit",
+  "description": "Watch Shrek 2. From official Shrek 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #shrek2 #edit #shorts",
+  "tags": [
+   "shrek2",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=ta8B0_RlJwM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/arcane2_scene6_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek2_scene4_h264.mp4"
+  ],
+  "fallback_asset": "shrek2_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "arcane2_scene4_h264.mp4"
+  "scene_assets": [
+   "shrek2_scene1_h264.mp4",
+   "shrek2_scene2_h264.mp4",
+   "shrek2_scene3_h264.mp4",
+   "shrek2_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "shrek2",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "arcane2",
+    "from_words": "ARCANE",
+    "to": "shrek2",
+    "to_words": "SHREK 2",
+    "reason": "queue_repair: arcane2 had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "arcane2",
+  "swapped_to": "shrek2"
  },
  {
   "id": "20261210-1130-windbreaker",
   "slot": "2026-12-10T11:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
-  "alt_source_urls": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4"
-  ],
-  "scene_assets": [
-   "windbreaker_scene1_h264.mp4",
-   "windbreaker_scene3_h264.mp4"
-  ],
-  "fallback_release": "sources",
-  "fallback_asset": "windbreaker_scene1_h264.mp4",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
-  ],
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/windbreaker_scene3_h264.mp4"
-  ],
   "template": "whitebar",
-  "hook": "This is the part they left out",
-  "words": "WIND BREAKER",
-  "title": "This is the part they left out | WIND BREAKER | #edit",
-  "description": "This is the part they left out. Official scene clip. Edit by Skywalker.",
-  "tags": [
-   "windbreaker",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "sakura",
-   "part2"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
   "link_request": true,
   "demo": false,
   "no_publish": false,
@@ -135,7 +119,50 @@
   "series_slug": "windbreaker",
   "avoid_sources": [
    "windbreaker_scene2_h264.mp4"
-  ]
+  ],
+  "words": "X-MEN '97",
+  "hook": "Watch X-Men '97",
+  "title": "Watch X-Men '97 | X-Men '97 | #edit",
+  "description": "Watch X-Men '97. From official X-Men '97 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #xmen97 #edit #shorts",
+  "tags": [
+   "xmen97",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=cGRHbwdRjNk",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4"
+  ],
+  "fallback_asset": "xmen97_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "xmen97_scene1_h264.mp4",
+   "xmen97_scene2_h264.mp4",
+   "xmen97_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "xmen97",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "windbreaker",
+    "from_words": "WIND BREAKER",
+    "to": "xmen97",
+    "to_words": "X-MEN '97",
+    "reason": "queue_repair: windbreaker had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "windbreaker",
+  "swapped_to": "xmen97"
  },
  {
   "id": "20261210-1330-dandadanevil",
