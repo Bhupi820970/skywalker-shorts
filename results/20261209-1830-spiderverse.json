@@ -1,9 +1,9 @@
 {
   "id": "20261209-1830-spiderverse",
-  "status": "retry_queued",
-  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
-  "at": "2026-12-09 11:36 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48229238198",
+  "status": "failed",
+  "detail": "gemini QC skipped after retries; not marking ready",
+  "at": "2026-12-09 12:08 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48244846675",
   "slot": "2026-12-09T18:30:00+05:30",
   "title": "Watch Puss In Boots | Puss In Boots | #edit",
   "hook": "Watch Puss In Boots",
@@ -13,79 +13,70 @@
     "edit",
     "shorts"
   ],
-  "queue_meta": {
-    "hook": "Watch Puss In Boots",
-    "title": "Watch Puss In Boots | Puss In Boots | #edit",
-    "description": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts",
-    "tags": [
-      "pussinbootslastwish",
-      "edit",
-      "shorts"
-    ]
-  },
-  "gemini_meta": true,
-  "hook_source": "queue",
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key6",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.5-flash",
       "key": "key7",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
       "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "qc",
       "model": "gemini-3.8-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
       "err": "HTTP 429"
     }
   ],
@@ -106,8 +97,23 @@
   ],
   "swapped_from": "spiderverse",
   "swapped_to": "pussinbootslastwish",
+  "auto_retries": 1,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene1_h264.mp4",
+      "music": "pr_montagembailo.mp3",
+      "qc_status": "skipped"
+    }
+  ],
+  "last_error": "gemini QC skipped",
+  "qc_status": "skipped",
   "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261209-1830-spiderverse",
   "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1830-spiderverse/render-20261209-1830-spiderverse.mp4",
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1830-spiderverse/render-20261209-1830-spiderverse-cover.jpg",
   "qa": {
     "no_crop": true,
     "caption": true,
@@ -122,10 +128,6 @@
   "music": "pr_montagembailo.mp3",
   "music_credit": "Song: repsaj - MONTAGEM BAILÃO\nOfficial link: https://www.youtube.com/watch?v=yHcHGyg-mY0",
   "description_final": "Watch Puss In Boots. From official Puss In Boots clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pussinbootslastwish #edit #shorts\n\nMusic:\nSong: repsaj - MONTAGEM BAILÃO\nOfficial link: https://www.youtube.com/watch?v=yHcHGyg-mY0",
-  "no_publish": false,
-  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1830-spiderverse/render-20261209-1830-spiderverse-cover.jpg",
-  "typo_style": "REF",
-  "caption_style": "REF",
   "gate": {
     "ok": false,
     "failures": [
@@ -133,6 +135,84 @@
     ],
     "gemini_qc": "skipped (unavailable/budget)"
   },
+  "no_publish": false,
+  "scenes_picked": [
+    {
+      "id": 52001,
+      "src_start": 133.62,
+      "dur": 4.7
+    },
+    {
+      "id": 52001,
+      "src_start": 138.16,
+      "dur": 2.44
+    },
+    {
+      "id": 53,
+      "src_start": 146.7,
+      "dur": 1.48
+    },
+    {
+      "id": 54,
+      "src_start": 148.18,
+      "dur": 2.28
+    },
+    {
+      "id": 54,
+      "src_start": 150.24,
+      "dur": 2.04
+    },
+    {
+      "id": 55,
+      "src_start": 152.16,
+      "dur": 1.28
+    },
+    {
+      "id": 56,
+      "src_start": 153.44,
+      "dur": 2.84
+    },
+    {
+      "id": 57,
+      "src_start": 157.88,
+      "dur": 2.42
+    },
+    {
+      "id": 58,
+      "src_start": 160.2,
+      "dur": 2.38
+    },
+    {
+      "id": 23,
+      "src_start": 59.709,
+      "dur": 1.37
+    },
+    {
+      "id": 4,
+      "src_start": 8.954,
+      "dur": 1.393
+    },
+    {
+      "id": 25,
+      "src_start": 64.985,
+      "dur": 1.37
+    },
+    {
+      "id": 37,
+      "src_start": 92.646,
+      "dur": 1.393
+    },
+    {
+      "id": 34,
+      "src_start": 85.66,
+      "dur": 1.393
+    },
+    {
+      "id": 18,
+      "src_start": 42.337,
+      "dur": 1.37
+    }
+  ],
   "layout": {
     "bar_y": 730,
     "bar_h": 0,
@@ -524,97 +604,6 @@
     "edit_format": "action",
     "blur_fill": true
   },
-  "scenes_picked": [
-    {
-      "id": 52001,
-      "src_start": 133.62,
-      "dur": 4.7
-    },
-    {
-      "id": 52001,
-      "src_start": 138.16,
-      "dur": 2.44
-    },
-    {
-      "id": 53,
-      "src_start": 146.7,
-      "dur": 1.48
-    },
-    {
-      "id": 54,
-      "src_start": 148.18,
-      "dur": 2.28
-    },
-    {
-      "id": 54,
-      "src_start": 150.24,
-      "dur": 2.04
-    },
-    {
-      "id": 55,
-      "src_start": 152.16,
-      "dur": 1.28
-    },
-    {
-      "id": 56,
-      "src_start": 153.44,
-      "dur": 2.84
-    },
-    {
-      "id": 57,
-      "src_start": 157.88,
-      "dur": 2.42
-    },
-    {
-      "id": 58,
-      "src_start": 160.2,
-      "dur": 2.38
-    },
-    {
-      "id": 23,
-      "src_start": 59.709,
-      "dur": 1.37
-    },
-    {
-      "id": 4,
-      "src_start": 8.954,
-      "dur": 1.393
-    },
-    {
-      "id": 25,
-      "src_start": 64.985,
-      "dur": 1.37
-    },
-    {
-      "id": 37,
-      "src_start": 92.646,
-      "dur": 1.393
-    },
-    {
-      "id": 34,
-      "src_start": 85.66,
-      "dur": 1.393
-    },
-    {
-      "id": 18,
-      "src_start": 42.337,
-      "dur": 1.37
-    }
-  ],
-  "qc_status": "skipped",
-  "auto_retries": 0,
-  "max_auto_retries": 1,
-  "attempts": [
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "gemini QC skipped",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene1_h264.mp4",
-      "music": "pr_montagembailo.mp3",
-      "qc_status": "skipped"
-    }
-  ],
-  "last_error": "gemini QC skipped",
-  "qc_pending": true,
-  "logo_pending": false
+  "typo_style": "REF",
+  "caption_style": "REF"
 }
