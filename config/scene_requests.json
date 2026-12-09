@@ -1,93 +1,10 @@
 {
- "generated_at": "2026-12-09 12:06 IST",
+ "generated_at": "2026-12-09 16:29 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 430,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "spyxfamily3",
-   "slot": "2026-12-09T06:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261209-0630-arcane",
-   "pillar": "anime",
-   "words": "SPY X FAMILY",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "SPY X FAMILY fight scene official clip",
-    "SPY X FAMILY best scene official clip",
-    "SPY X FAMILY official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll",
-    "Crunchyroll India",
-    "TOHO animation チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=hBgWzYapwi8",
-   "missing_assets": [
-    "spyxfamily3_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "spyxfamily3_scene2_h264.mp4"
-   ],
-   "hook": "Anya knows every single secret",
-   "title": "Anya knows every single secret | Spy x Family | #edit",
-   "tags": [
-    "spyxfamily3",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "anya",
-    "loid"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "drstone",
-   "slot": "2026-12-09T09:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261209-0900-twisters",
-   "pillar": "anime",
-   "words": "DR. STONE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DR. STONE fight scene official clip",
-    "DR. STONE best scene official clip",
-    "DR. STONE official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
-   "missing_assets": [
-    "drstone_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "drstone_scene2_h264.mp4"
-   ],
-   "hook": "Senku rebuilt the world with science",
-   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
-   "tags": [
-    "drstone",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "senku"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "suzume",
    "slot": "2026-12-09T11:30:00+05:30",
@@ -529,6 +446,46 @@
     "shorts",
     "trending",
     "goku"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "drstone",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-drstone",
+   "pillar": "anime",
+   "words": "DR. STONE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DR. STONE fight scene official clip",
+    "DR. STONE best scene official clip",
+    "DR. STONE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
+   "missing_assets": [
+    "drstone_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "drstone_scene2_h264.mp4"
+   ],
+   "hook": "Senku rebuilt the world with science",
+   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
+   "tags": [
+    "drstone",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "senku"
    ],
    "market": "US/UK"
   },
@@ -1649,6 +1606,49 @@
     "shorts",
     "trending",
     "chihiro"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "spyxfamily3",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-spyxfamily3",
+   "pillar": "anime",
+   "words": "SPY X FAMILY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPY X FAMILY fight scene official clip",
+    "SPY X FAMILY best scene official clip",
+    "SPY X FAMILY official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll",
+    "Crunchyroll India",
+    "TOHO animation チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=hBgWzYapwi8",
+   "missing_assets": [
+    "spyxfamily3_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "spyxfamily3_scene2_h264.mp4"
+   ],
+   "hook": "Anya knows every single secret",
+   "title": "Anya knows every single secret | Spy x Family | #edit",
+   "tags": [
+    "spyxfamily3",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "anya",
+    "loid"
    ],
    "market": "US/UK"
   },
