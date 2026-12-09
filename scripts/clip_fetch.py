@@ -292,6 +292,30 @@ def fallback_requests(reqs: list[dict], drop: set[str]) -> list[dict]:
     return out
 
 
+def discovery_requests(reqs: list[dict], drop: set[str]) -> list[dict]:
+    """BiBi t191u: new titles found by discover.yml (GitHub is blocked by YouTube's bot check there)
+    are downloaded here on the box, through every clip gate."""
+    try:
+        d = json.loads((REPO / "config" / "discover_status.json").read_text())
+    except Exception:
+        return []
+    have = {norm(r.get("slug") or "") for r in reqs}
+    by: dict[str, dict] = {}
+    for c in (d.get("needs_box_sample") or []) + (d.get("accepted") or []):
+        sl, url = c.get("slug") or "", c.get("url") or ""
+        if not sl or not url.startswith("https://") or norm(sl) in have or norm(sl) in drop or norm(sl).startswith("gta"):
+            continue
+        if TRAILER.search(c.get("title") or "") or sourcing.is_trailer_source(url):
+            continue
+        r = by.setdefault(sl, {"slug": sl, "pillar": c.get("pillar") or "movie", "words": c.get("words") or sl.upper(),
+                               "hook": c.get("hook") or "", "official_channels": [], "links": [], "discovered": True})
+        if c.get("channel") and c["channel"] not in r["official_channels"]:
+            r["official_channels"].append(c["channel"])
+        if url not in r["links"]:
+            r["links"].append(url)
+    return list(by.values())
+
+
 PART_MAX_S = 11 * 60 + 30   # each part stays under 12 min
 LONG_MAX_S = 45 * 60         # 30-40 min videos become 3-4 parts
 
@@ -600,6 +624,7 @@ def main() -> int:
     drop = dropped_titles()
     reqs = [r for r in reqs if norm(r.get("slug") or "") not in drop]
     if not a.slugs and REQ.resolve() == (REPO / "config" / "clip_requests.json").resolve():
+        reqs = reqs + discovery_requests(reqs, drop)
         fb = fallback_requests(reqs, drop)
         try:
             import english_only
