@@ -41,7 +41,7 @@ def test_old_or_wrong_orders_are_rejected(edl, why):
 
 
 def test_flashback_is_9_to_10_seconds_and_lead_only():
-    assert 9.0 <= P.DLG_ACT2_MIN_S < P.DLG_ACT2_TARGET_S < P.DLG_ACT2_MAX_S <= 10.5
+    assert 7.0 <= P.DLG_ACT2_MIN_S < P.DLG_ACT2_TARGET_S < P.DLG_ACT2_MAX_S <= 11.0   # BiBi Dec 9: 7-11 s
     assert P.LEAD_TAIL_S >= P.DLG_ACT2_MAX_S          # the whole ending montage may be the named lead
 
 

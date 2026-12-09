@@ -108,10 +108,11 @@ DLG_LINE_GAP_S = 6.0    # one sitting = clean lines within 6 s (2.5 s left only 
 DLG_FILL_GAP_S = 1.2    # pauses up to this long between lines play as-is, so the talk breathes
 DLG_DEFAULT_TOTAL = 46.0   # dialogue edits run like the refs (46-60 s) unless the item asks for more than 32 s
 SONG_TARGET_DUR = None     # song-only body target, used when a dialogue edit falls back (no usable dialogue)
-DLG_SHOT_MIN, DLG_SHOT_MAX = 1.5, 3.0   # owner Dec 4 (t126u/t127u): no millisecond flashes; act-2 shots show the character/flashback 1.5-3 s, beat-snapped
+DLG_SHOT_MIN, DLG_SHOT_MAX = 1.2, 1.4   # BiBi Dec 9 2026 (t684u): every flashback shot 1.2-1.4 s, never longer (was 1.5-3 s Dec 4)
 # BiBi Dec 8 2026 (t633u): strong dialogue scenes FIRST, then a ~9-10 s flashback/montage of the named lead at the END
 # (was 6-7 s on Dec 4). Below 9 s there is no video; the montage is never stretched past ~10 s either.
-DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S, DLG_ACT2_MAX_S = 9.0, 9.6, 10.4
+# BiBi Dec 9 2026 (t684u): flashback 7-11 s, each shot a DIFFERENT scene (no look-alike shots).
+DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S, DLG_ACT2_MAX_S = 7.0, 9.1, 11.0
 DIALOGUE_REQUIRED = False   # dialogue-first is mandatory for this item (every non game/sports item while SKY_DIALOGUE_EDIT=1)
 DLG_ACT2_SPEECH_RELAX = 0.6   # out of silent shots: flashback shots of the same character (song covers the audio)
 DLG_MAX_TOTAL = 78.0   # owner Dec 4 (t127u): dialogue edit never longer than 1.3 min; dialogue may be any length inside it
@@ -1342,7 +1343,7 @@ def act1_candidates(scenes: list[dict], transcript: dict | None) -> list[dict]:
     return out
 
 
-LEAD_TAIL_S = 10.4    # riyio + BiBi Dec 8: the WHOLE ending montage (~9-10 s) shows only the named lead
+LEAD_TAIL_S = 11.0    # riyio + BiBi Dec 8: the WHOLE ending montage (~9-10 s) shows only the named lead
 CONV_GAP_S = 6.0      # riyio: a new conversation only after a real jump in the source (>6 s of story skipped)
 MAX_CONVS = 2         # 1 or 2 conversations; a 3rd only when it is a genuinely separate sitting (see split_convs)
 
@@ -1653,6 +1654,8 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
     sp_lim = 0.18
     sim_on = True
     while t < body - 0.45:
+        if DIALOGUE_EDIT and body - t < DLG_SHOT_MIN - 0.02:
+            break        # BiBi Dec 9: no flashback shot shorter than 1.2 s
         nxt_i = min(len(grid) - 1, k + step)
         vis = float(grid[nxt_i] - t) if nxt_i > k else step * ibi
         remaining = body - t
@@ -1680,7 +1683,10 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             vis = max(FLASH_SHOT_MIN, min(vis, FLASH_SHOT_MAX, remaining))
         else:
             vis = max(MIN_SHOT_LEN, min(max(vis, MIN_SHOT_LEN), HERO_SHOT_MAX, remaining))
-        if remaining - vis < (DLG_SHOT_MIN if DIALOGUE_EDIT else 0.6):
+        if DIALOGUE_EDIT:
+            if remaining - vis < DLG_SHOT_MIN and remaining <= DLG_SHOT_MAX:
+                vis = remaining      # last shot takes the rest only while it stays 1.2-1.4 s
+        elif remaining - vis < 0.6:
             vis = remaining
         best, best_key = None, -1e9
         in_tail = lead_on and t >= body - LEAD_TAIL_S
@@ -1718,7 +1724,9 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             sp_lim = DLG_ACT2_SPEECH_RELAX
             print(f"  act 2: out of silent shots at {t - T:.1f}s -> flashback shots of the same character", flush=True)
             continue
-        if best is None and DIALOGUE_EDIT and sim_on:
+        if best is None and DIALOGUE_EDIT and sim_on and False:
+            # BiBi Dec 9 2026 (t684u): look-alike flashback shots are never allowed again (was the Dark Knight v24
+            # relaxation). Short of different scenes -> the bundle fetches another clip of the title instead.
             # Dark Knight v24: one interrogation clip, every other shot looks like the conversation set, so the
             # look-alike check left 0.0s. Other (non-overlapping) moments of the same scene are fine as flashbacks.
             sim_on = False

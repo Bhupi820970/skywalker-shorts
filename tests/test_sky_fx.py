@@ -29,6 +29,7 @@ def test_grade_has_no_darkening_filters():
     g = sky_fx.GRADE
     assert "contrast=" not in g and "gamma=" not in g and "brightness=-" not in g and "vignette" not in g
     assert "0.12/0.08" not in g and "noise=alls=4" in g
+    assert "eq=saturation=1.35" in g and "unsharp=5:5:0.6" in g      # BiBi Dec 9: look #2 Vibrant
     assert sky_fx.FILL_BRIGHTNESS >= -0.06 and sky_fx.LUMA_MAX_DROP <= 0.08
 
 

@@ -20,8 +20,11 @@ from pathlib import Path
 import numpy as np
 
 # ---------------------------------------------------------------- grade
-GRADE = ("eq=saturation=1.1,"
-         "curves=master='0/0.01 0.1/0.105 0.3/0.31 0.6/0.62 0.85/0.88 1/1',"
+# BiBi Dec 9 2026 picked look #2 "Vibrant": stronger colour (sat 1.35) + light sharpen; a gentle S-curve gives the
+# punch instead of eq contrast, so exposure stays at the source (Nov 24 rule: never darker).
+GRADE = ("eq=saturation=1.35,"
+         "curves=master='0/0.01 0.1/0.095 0.3/0.30 0.6/0.63 0.85/0.89 1/1',"
+         "unsharp=5:5:0.6,"
          "colorbalance=rs=-0.02:bs=0.03:rh=0.02:bh=-0.01,"
          "noise=alls=4:allf=t")
 FILL_BRIGHTNESS = -0.05        # blurred cover above / below the plate (was -0.14)
