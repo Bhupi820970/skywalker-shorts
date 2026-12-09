@@ -1,25 +1,36 @@
 {
   "id": "20261208-1330-ghidorah",
   "status": "retry_queued",
-  "detail": "all 5 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): missing frame at 32.07s; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-  "at": "2026-12-09 10:01 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48199957214",
+  "detail": "gemini QC skipped; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-12-09 13:22 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48242858734",
   "slot": "2026-12-08T13:30:00+05:30",
-  "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
-  "hook": "Senku rebuilt the world with science",
-  "description": "Senku rebuilt the world with science. From official Dr. Stone clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #drstone",
+  "title": "Why Joker wanted Batman to break 💀 | Joker interrogation scene | #edit",
+  "hook": "Why Joker wanted Batman to break",
+  "description": "Why Joker wanted Batman to break. From official The Dark Knight clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thedarkknight #joker #heathledger",
   "tags": [
-    "drstone",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "senku"
+    "thedarkknight",
+    "joker",
+    "heathledger",
+    "batman",
+    "movieedit",
+    "hollywood"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
+  "queue_meta": {
+    "hook": "Why Joker wanted Batman to break",
+    "title": "Why Joker wanted Batman to break 💀 | Joker interrogation scene | #edit",
+    "description": "Why Joker wanted Batman to break. From official The Dark Knight clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thedarkknight #joker #heathledger",
+    "tags": [
+      "thedarkknight",
+      "joker",
+      "heathledger",
+      "batman",
+      "movieedit",
+      "hollywood"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
   "hook_style": null,
   "title_candidates": null,
   "gemini_calls": [
@@ -69,72 +80,92 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key1",
-      "err": "HTTP 429"
+      "s": 92.2,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 79.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
       "err": "HTTP 429"
     },
     {
@@ -146,12 +177,6 @@
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
@@ -169,332 +194,811 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
+      "s": 93.7,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
+      "s": 27.7,
       "ok": true
     },
     {
       "purpose": "hook",
-      "model": "backup",
-      "key": "backup",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 66.4,
       "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     }
   ],
   "backup_item": null,
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "DR. STONE",
+  "words": "THE DARK KNIGHT",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "ghidorah",
       "from_words": "KING GHIDORAH",
-      "to": "xmen97",
-      "to_words": "X-MEN '97",
+      "to": "pussinbootslastwish",
+      "to_words": "PUSS IN BOOTS",
       "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: ghidorah_scene2_h264.mp4, ghidorah_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "xmen97",
-      "from_words": "X-MEN '97",
-      "to": "shrek2",
-      "to_words": "SHREK 2",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+      "from": "pussinbootslastwish",
+      "from_words": "PUSS IN BOOTS",
+      "to": "sing2",
+      "to_words": "SING 2",
+      "reason": "pipeline/QA failed (exit 1): missing frame at 36.00s"
     },
     {
-      "from": "shrek2",
-      "from_words": "SHREK 2",
-      "to": "trollsbandtogether",
-      "to_words": "TROLLS",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit"
+      "from": "sing2",
+      "from_words": "SING 2",
+      "to": "wednesday",
+      "to_words": "WEDNESDAY",
+      "reason": "pipeline/QA failed (exit 1): missing frame at 36.00s; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     },
     {
-      "from": "trollsbandtogether",
-      "from_words": "TROLLS",
-      "to": "drstone",
-      "to_words": "DR. STONE",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit"
+      "from": "wednesday",
+      "from_words": "WEDNESDAY",
+      "to": "fightclub",
+      "to_words": "FIGHT CLUB",
+      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "fightclub",
+      "from_words": "FIGHT CLUB",
+      "to": "thedarkknight",
+      "to_words": "THE DARK KNIGHT",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "trollsbandtogether",
-  "swapped_to": "drstone",
-  "auto_retries": 0,
+  "swapped_from": "fightclub",
+  "swapped_to": "thedarkknight",
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261208-1330-ghidorah",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-1330-ghidorah/render-20261208-1330-ghidorah.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 10.44,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene4_h264.mp4",
+  "music": "bibi_funk_mandala_dj_samir_zericxxn_nulteex.mp3",
+  "music_credit": "Song: dj Samir, Zericxxn & Nulteex - FUNK MANDALA\nOfficial link: https://www.youtube.com/watch?v=PDzb-faP4ug",
+  "description_final": "Why Joker wanted Batman to break. From official The Dark Knight clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thedarkknight #joker #heathledger\n\nMusic:\nSong: dj Samir, Zericxxn & Nulteex - FUNK MANDALA\nOfficial link: https://www.youtube.com/watch?v=PDzb-faP4ug",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-1330-ghidorah/render-20261208-1330-ghidorah-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "gemini QC skipped (unavailable/budget)"
+    ],
+    "gemini_qc": "skipped (unavailable/budget)"
+  },
+  "layout": {
+    "bar_y": 582,
+    "bar_h": 0,
+    "plate_y": 582,
+    "video_y": 582,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 756,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 10.44,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.82,
+        "box": [
+          295,
+          686,
+          490,
+          123
+        ],
+        "zone": "centre",
+        "text": "He thinks he can",
+        "faces": [
+          [
+            612,
+            893,
+            185,
+            200
+          ],
+          [
+            380,
+            988,
+            129,
+            201
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 0.82,
+        "t1": 1.06,
+        "box": [
+          454,
+          675,
+          171,
+          146
+        ],
+        "zone": "centre",
+        "text": "SIT",
+        "faces": [
+          [
+            612,
+            893,
+            185,
+            200
+          ],
+          [
+            380,
+            988,
+            129,
+            201
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 1.06,
+        "t1": 1.62,
+        "box": [
+          284,
+          686,
+          511,
+          123
+        ],
+        "zone": "centre",
+        "text": "IT OUT AND STILL",
+        "faces": [
+          [
+            612,
+            893,
+            185,
+            200
+          ],
+          [
+            380,
+            988,
+            129,
+            201
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 1.62,
+        "t1": 2.68,
+        "box": [
+          252,
+          662,
+          576,
+          172
+        ],
+        "zone": "centre",
+        "text": "TAKE A SLICE.",
+        "faces": [
+          [
+            612,
+            893,
+            185,
+            200
+          ],
+          [
+            380,
+            988,
+            129,
+            201
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 2.68,
+        "t1": 3.3,
+        "box": [
+          363,
+          655,
+          353,
+          186
+        ],
+        "zone": "centre",
+        "text": "I know WHY THEY",
+        "faces": [
+          [
+            -2,
+            873,
+            145,
+            203
+          ],
+          [
+            336,
+            915,
+            190,
+            303
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 3.3,
+        "t1": 3.54,
+        "box": [
+          444,
+          679,
+          192,
+          137
+        ],
+        "zone": "centre",
+        "text": "Call",
+        "faces": [
+          [
+            -2,
+            873,
+            145,
+            203
+          ],
+          [
+            336,
+            915,
+            190,
+            303
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 3.54,
+        "t1": 4.58,
+        "box": [
+          254,
+          680,
+          571,
+          136
+        ],
+        "zone": "centre",
+        "text": "HIM THE JOKER.",
+        "faces": [
+          [
+            -2,
+            873,
+            145,
+            203
+          ],
+          [
+            336,
+            915,
+            190,
+            303
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 4.613,
+        "t1": 5.113,
+        "box": [
+          391,
+          1109,
+          298,
+          184
+        ],
+        "zone": "centre",
+        "text": "So why DO THEY",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 5.113,
+        "t1": 5.273,
+        "box": [
+          437,
+          1134,
+          206,
+          134
+        ],
+        "zone": "centre",
+        "text": "CALL",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 5.273,
+        "t1": 6.113,
+        "box": [
+          246,
+          1138,
+          587,
+          126
+        ],
+        "zone": "centre",
+        "text": "HIM THE JOKER?",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 6.113,
+        "t1": 6.633,
+        "box": [
+          293,
+          1141,
+          493,
+          120
+        ],
+        "zone": "centre",
+        "text": "I heard he wears",
+        "faces": [
+          [
+            456,
+            811,
+            23,
+            36
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 6.633,
+        "t1": 7.513,
+        "box": [
+          329,
+          1124,
+          422,
+          154
+        ],
+        "zone": "centre",
+        "text": "MAKEUP.",
+        "faces": [
+          [
+            456,
+            811,
+            23,
+            36
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 7.513,
+        "t1": 8.253,
+        "box": [
+          377,
+          1134,
+          325,
+          135
+        ],
+        "zone": "centre",
+        "text": "Makeup?",
+        "faces": [
+          [
+            474,
+            831,
+            35,
+            51
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 8.253,
+        "t1": 8.473,
+        "box": [
+          389,
+          1130,
+          301,
+          142
+        ],
+        "zone": "centre",
+        "text": "YEAH,",
+        "faces": [
+          [
+            474,
+            831,
+            35,
+            51
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 8.473,
+        "t1": 9.447,
+        "box": [
+          276,
+          1100,
+          527,
+          202
+        ],
+        "zone": "centre",
+        "text": "TO SCARE PEOPLE.",
+        "faces": [
+          [
+            474,
+            831,
+            35,
+            51
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 9.447,
+        "t1": 10.367,
+        "box": [
+          358,
+          1109,
+          364,
+          184
+        ],
+        "zone": "centre",
+        "text": "You know WAR PAINT.",
+        "faces": [],
+        "style": "S08"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 16,
+      "text": "He thinks he can / SIT / IT OUT AND STILL / TAKE A SLICE. / I know WHY THEY / Call / HIM THE JOKER. / So why DO THEY / CALL / HIM THE JOKER? / I heard he wears / MAKEUP. / Makeup? / YEAH, / TO SCARE PEOPLE. / You know WAR PAINT.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1366,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        4.14
+      ],
+      [
+        4.553,
+        10.167
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 12,
+      "src_start": 43.0,
+      "dur": 2.5
+    },
+    {
+      "id": 12,
+      "src_start": 45.42,
+      "dur": 1.94
+    },
+    {
+      "id": 13,
+      "src_start": 47.36,
+      "dur": 1.52
+    },
+    {
+      "id": 13,
+      "src_start": 48.8,
+      "dur": 1.4
+    },
+    {
+      "id": 13,
+      "src_start": 50.18,
+      "dur": 1.96
+    },
+    {
+      "id": 13,
+      "src_start": 51.96,
+      "dur": 1.12
+    },
+    {
+      "id": 7,
+      "src_start": 25.501,
+      "dur": 1.4
+    },
+    {
+      "id": 4,
+      "src_start": 14.767,
+      "dur": 1.4
+    },
+    {
+      "id": 21,
+      "src_start": 76.708,
+      "dur": 1.4
+    },
+    {
+      "id": 5,
+      "src_start": 22.041,
+      "dur": 1.4
+    },
+    {
+      "id": 18,
+      "src_start": 65.159,
+      "dur": 1.4
+    },
+    {
+      "id": 37,
+      "src_start": 113.842,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "skipped",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -508,72 +1012,57 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene4_h264.mp4",
-      "music": "pr_aprovao.mp3",
+      "error": "pipeline/QA failed (exit 1): missing frame at 36.00s",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene3_h264.mp4",
+      "music": "bibi_funk_power_extremely_slowed_yatashi.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene4_h264.mp4",
-      "music": "pr_montagemunknown.mp3",
+      "error": "pipeline/QA failed (exit 1): missing frame at 36.00s; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "music": "bibi_funk_mandala_dj_samir_zericxxn_nulteex.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene4_h264.mp4",
-      "music": "pr_heavenlyjumpstyleslowed.mp3",
+      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 32.07s; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene1_h264.mp4",
-      "music": "pr_aprovao.mp3",
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "gemini QC skipped",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene4_h264.mp4",
+      "music": "bibi_funk_mandala_dj_samir_zericxxn_nulteex.mp3",
+      "qc_status": "skipped"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 32.07s; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
+  "last_error": "gemini QC skipped",
+  "qc_pending": true,
+  "logo_pending": false,
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short",
-      "at": "2026-12-09 08:05 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pussinbootslastwish_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 36.00s",
+      "at": "2026-12-09 12:25 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-09 08:15 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-onl",
-      "at": "2026-12-09 08:38 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
-      "at": "2026-12-09 08:56 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-onl",
-      "at": "2026-12-09 09:13 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.",
-      "at": "2026-12-09 09:20 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): missing frame at 32.07s; auto_qc: 1 frame(s) failed empty-dark/logo/text detectors",
-      "at": "2026-12-09 10:01 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 36.00s; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 12:39 IST"
     }
   ]
 }
