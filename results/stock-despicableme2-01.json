@@ -1,0 +1,890 @@
+{
+  "id": "stock-despicableme2-01",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-12-09 19:50 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48315697750",
+  "slot": null,
+  "title": "Nobody suspected Lucy was this dangerous in Despicable Me 2 #despicableme #gru #animationedit",
+  "hook": "She Took Control Instantly",
+  "description": "She Took Control Instantly. Lucy tries to clean up Gru before things quickly escalate into chaotic martial arts moves in Despicable Me 2. From the official Despicable Me 2 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#despicableme #gru #animationedit #shorts #edit",
+  "tags": [
+    "despicableme",
+    "gru",
+    "animationedit",
+    "despicableme2",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Despicable Me 2",
+    "title": "Watch Despicable Me 2 | Despicable Me 2 | #edit",
+    "description": "Watch Despicable Me 2. From official Despicable Me 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #despicableme2 #edit #shorts",
+    "tags": [
+      "despicableme2",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage cold statement",
+  "title_candidates": [
+    {
+      "title": "Nobody suspected Lucy was this dangerous in Despicable Me 2",
+      "click_score": 93.0
+    },
+    {
+      "title": "The moment Gru realized Lucy was built different",
+      "click_score": 91.0
+    },
+    {
+      "title": "Lucy did not expect Gru to pull this move",
+      "click_score": 88.0
+    },
+    {
+      "title": "Gru entering combat mode is pure chaos",
+      "click_score": 85.0
+    },
+    {
+      "title": "When Lucy tried to help Gru in Despicable Me 2",
+      "click_score": 82.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 52.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 25.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 7.5,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 22.4,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 10.3,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 15.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 21.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 4.4,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-despicableme2",
+  "stock": true,
+  "stock_topic": "backup-despicableme2",
+  "spare": true,
+  "words": "DESPICABLE ME 2",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene1_h264.mp4",
+      "music": "bibi_montagem_royal_slowed.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-despicableme2-01.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 19.16,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene1_h264.mp4",
+  "music": "bibi_montagem_royal_slowed.mp3",
+  "music_credit": "Song: NUEKI - MONTAGEM ROYAL (Slowed)\nOfficial link: https://www.youtube.com/watch?v=sV80bxeteYQ",
+  "description_final": "She Took Control Instantly. Lucy tries to clean up Gru before things quickly escalate into chaotic martial arts moves in Despicable Me 2. From the official Despicable Me 2 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#despicableme #gru #animationedit #shorts #edit\n\nMusic:\nSong: NUEKI - MONTAGEM ROYAL (Slowed)\nOfficial link: https://www.youtube.com/watch?v=sV80bxeteYQ",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-despicableme2-01-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 27.433333,
+      "audio": true
+    },
+    "lufs": -11.5,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 19.0,
+      "act1_frac": 0.694,
+      "act1_voice_dbfs": -27.4,
+      "bed_under_voice_dbfs": -39.5,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -12.2,
+      "speech_segments": 6,
+      "bed_gain_db": -26.1
+    },
+    "subtitle_cues": 23,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 56
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 19.16,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.66,
+        "box": [
+          428,
+          1091,
+          223,
+          127
+        ],
+        "zone": "centre",
+        "text": "HERE,",
+        "faces": [
+          [
+            544,
+            690,
+            256,
+            318
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 0.66,
+        "t1": 1.78,
+        "box": [
+          419,
+          1099,
+          241,
+          111
+        ],
+        "zone": "centre",
+        "text": "I'll get it.",
+        "faces": [
+          [
+            544,
+            690,
+            256,
+            318
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 1.78,
+        "t1": 2.22,
+        "box": [
+          427,
+          1071,
+          225,
+          167
+        ],
+        "zone": "centre",
+        "text": "OH,",
+        "faces": [
+          [
+            266,
+            689,
+            240,
+            261
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 2.22,
+        "t1": 2.84,
+        "box": [
+          400,
+          1096,
+          279,
+          116
+        ],
+        "zone": "centre",
+        "text": "IT'S JUST",
+        "faces": [
+          [
+            266,
+            689,
+            240,
+            261
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 2.84,
+        "t1": 3.613,
+        "box": [
+          387,
+          1095,
+          305,
+          119
+        ],
+        "zone": "centre",
+        "text": "Spreading.",
+        "faces": [
+          [
+            266,
+            689,
+            240,
+            261
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 3.613,
+        "t1": 4.133,
+        "box": [
+          366,
+          1092,
+          348,
+          124
+        ],
+        "zone": "centre",
+        "text": "ALL RIGHT,",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 4.133,
+        "t1": 4.533,
+        "box": [
+          415,
+          1098,
+          249,
+          113
+        ],
+        "zone": "centre",
+        "text": "All right.",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 4.533,
+        "t1": 5.213,
+        "box": [
+          409,
+          1099,
+          262,
+          111
+        ],
+        "zone": "centre",
+        "text": "I GOT IT,",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 5.213,
+        "t1": 5.693,
+        "box": [
+          430,
+          1073,
+          219,
+          163
+        ],
+        "zone": "centre",
+        "text": "I GOT IT.",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 5.693,
+        "t1": 6.667,
+        "box": [
+          420,
+          1072,
+          240,
+          165
+        ],
+        "zone": "centre",
+        "text": "STOP I'LL LET YOU",
+        "faces": [
+          [
+            510,
+            713,
+            252,
+            300
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 6.667,
+        "t1": 7.48,
+        "box": [
+          427,
+          1095,
+          226,
+          119
+        ],
+        "zone": "centre",
+        "text": "GET IT.",
+        "faces": [
+          [
+            510,
+            713,
+            252,
+            300
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 7.48,
+        "t1": 7.96,
+        "box": [
+          442,
+          1093,
+          196,
+          123
+        ],
+        "zone": "centre",
+        "text": "Yeah,",
+        "faces": [
+          [
+            748,
+            745,
+            100,
+            103
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 7.96,
+        "t1": 8.72,
+        "box": [
+          246,
+          1083,
+          588,
+          143
+        ],
+        "zone": "centre",
+        "text": "WHAT YOU JUST SAW",
+        "faces": [
+          [
+            748,
+            745,
+            100,
+            103
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 8.72,
+        "t1": 9.6,
+        "box": [
+          305,
+          1100,
+          469,
+          109
+        ],
+        "zone": "centre",
+        "text": "THERE WAS A LITTLE",
+        "faces": [
+          [
+            748,
+            745,
+            100,
+            103
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 9.6,
+        "t1": 10.54,
+        "box": [
+          411,
+          1072,
+          258,
+          165
+        ],
+        "zone": "centre",
+        "text": "Something NEW I'VE",
+        "faces": [
+          [
+            748,
+            745,
+            100,
+            103
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 10.54,
+        "t1": 11.38,
+        "box": [
+          269,
+          1095,
+          542,
+          119
+        ],
+        "zone": "centre",
+        "text": "BEEN WORKING ON.",
+        "faces": [
+          [
+            748,
+            745,
+            100,
+            103
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 11.38,
+        "t1": 12.053,
+        "box": [
+          322,
+          1100,
+          435,
+          108
+        ],
+        "zone": "centre",
+        "text": "It's a combination",
+        "faces": [
+          [
+            206,
+            755,
+            149,
+            138
+          ],
+          [
+            651,
+            804,
+            81,
+            106
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 12.053,
+        "t1": 13.247,
+        "box": [
+          335,
+          1099,
+          410,
+          111
+        ],
+        "zone": "centre",
+        "text": "OF A JUJITSU.",
+        "faces": [
+          [
+            206,
+            755,
+            149,
+            138
+          ],
+          [
+            651,
+            804,
+            81,
+            106
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 13.247,
+        "t1": 14.447,
+        "box": [
+          422,
+          1068,
+          236,
+          172
+        ],
+        "zone": "centre",
+        "text": "Crom MAGAL.",
+        "faces": [
+          [
+            616,
+            797,
+            103,
+            124
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 14.447,
+        "t1": 15.547,
+        "box": [
+          375,
+          1064,
+          329,
+          180
+        ],
+        "zone": "centre",
+        "text": "AZTEC WARFARE.",
+        "faces": [
+          [
+            428,
+            744,
+            153,
+            210
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 15.547,
+        "t1": 17.307,
+        "box": [
+          333,
+          1099,
+          414,
+          111
+        ],
+        "zone": "centre",
+        "text": "AND CROM PAN.",
+        "faces": [
+          [
+            629,
+            820,
+            107,
+            121
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 17.647,
+        "t1": 18.287,
+        "box": [
+          373,
+          1071,
+          334,
+          167
+        ],
+        "zone": "centre",
+        "text": "OKAY,",
+        "faces": [
+          [
+            193,
+            714,
+            290,
+            291
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 18.287,
+        "t1": 19.0,
+        "box": [
+          367,
+          1096,
+          346,
+          116
+        ],
+        "zone": "centre",
+        "text": "That's weird.",
+        "faces": [
+          [
+            193,
+            714,
+            290,
+            291
+          ]
+        ],
+        "style": "S06"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 23,
+      "text": "HERE, / I'll get it. / OH, / IT'S JUST / Spreading. / ALL RIGHT, / All right. / I GOT IT, / I GOT IT. / STOP I'LL LET YOU / GET IT. / Yeah, / WHAT YOU JUST SAW / THERE WAS A LITTLE / Something NEW I'VE / BEEN WORKING ON. / It's a combination / OF A JUJITSU. / Crom MAGAL. / AZTEC WARFARE. / AND CROM PAN. / OKAY, / That's weird.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        1.4
+      ],
+      [
+        1.72,
+        5.866
+      ],
+      [
+        5.987,
+        7.087
+      ],
+      [
+        7.42,
+        15.107
+      ],
+      [
+        15.487,
+        16.867
+      ],
+      [
+        17.587,
+        19.0
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 40,
+      "src_start": 128.33,
+      "dur": 1.62,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 41,
+      "src_start": 131.17,
+      "dur": 1.84,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 42,
+      "src_start": 132.87,
+      "dur": 2.46,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 44,
+      "src_start": 137.25,
+      "dur": 1.44,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 46,
+      "src_start": 140.13,
+      "dur": 4.18,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 46,
+      "src_start": 144.03,
+      "dur": 1.66,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 47,
+      "src_start": 145.69,
+      "dur": 1.2,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 47,
+      "src_start": 146.89,
+      "dur": 1.1,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 47,
+      "src_start": 147.99,
+      "dur": 2.1,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 48,
+      "src_start": 150.09,
+      "dur": 1.56,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 20,
+      "src_start": 63.664,
+      "dur": 1.4,
+      "gemini_score": 8.5,
+      "reason": "gemini score 8.5"
+    },
+    {
+      "id": 22,
+      "src_start": 71.572,
+      "dur": 1.4,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 4,
+      "src_start": 34.764,
+      "dur": 1.4,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 54,
+      "src_start": 162.269,
+      "dur": 1.4
+    },
+    {
+      "id": 17,
+      "src_start": 56.023,
+      "dur": 1.4,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 2,
+      "src_start": 22.973,
+      "dur": 1.4,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    }
+  ],
+  "qc_status": "pass"
+}
