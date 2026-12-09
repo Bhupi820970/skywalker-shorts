@@ -66,34 +66,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "BALLERINA (JOHN WICK)",
-  "hook": "Watch Ballerina (John Wick)",
-  "title": "Watch Ballerina (John Wick) | Ballerina (John Wick) | #edit",
-  "description": "Watch Ballerina (John Wick). From official Ballerina (John Wick) clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ballerina #edit #shorts",
-  "tags": [
-   "ballerina",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=of9og7ukwLI",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene2_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ballerina_scene2_h264.mp4"
-  ],
-  "fallback_asset": "ballerina_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "ballerina_scene1_h264.mp4",
-   "ballerina_scene2_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "hollywood",
-  "slug": "ballerina",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -102,10 +74,57 @@
     "to": "ballerina",
     "to_words": "BALLERINA (JOHN WICK)",
     "reason": "queue_repair: jujutsukaisencullinggame had 0 fresh clips"
+   },
+   {
+    "from": "ballerina",
+    "from_words": "BALLERINA (JOHN WICK)",
+    "to": "spiderverse",
+    "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+    "reason": "queue_repair: ballerina had 0 fresh clips"
    }
   ],
-  "swapped_from": "jujutsukaisencullinggame",
-  "swapped_to": "ballerina"
+  "swapped_from": "ballerina",
+  "swapped_to": "spiderverse",
+  "words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+  "hook": "Why did every Spider-Man chase him here?",
+  "title": "Why did every Spider-Man chase him here? | Spider-Man: Across The Spider-Verse | #edit",
+  "description": "Why did every Spider-Man chase him here?. From official Spider-Man: Across The Spider-Verse clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #spiderverse #milesmorales #spiderman",
+  "tags": [
+   "spiderverse",
+   "milesmorales",
+   "spiderman",
+   "animation",
+   "sony",
+   "spiderverseedit"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=GPitD0-mkYA",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4"
+  ],
+  "fallback_asset": "spiderverse_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "spiderverse_scene1_h264.mp4",
+   "spiderverse_scene2_h264.mp4",
+   "spiderverse_scene3_h264.mp4",
+   "spiderverse_scene4_h264.mp4",
+   "spiderverse_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "spiderverse",
+  "edit_format": "action"
  },
  {
   "id": "20261211-1130-infinitywar",
@@ -165,36 +184,56 @@
  {
   "id": "20261211-1330-deathnote",
   "slot": "2026-12-11T13:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=Z1mcQ6CzXo8",
   "template": "whitebar",
-  "hook": "Why Light thought he outsmarted everyone",
-  "words": "DEATH NOTE",
-  "title": "Why Light thought he outsmarted everyone | Light potato chip scene | #edit",
-  "description": "Why Light thought he outsmarted everyone. From official Death Note clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #deathnote #lightyagami #llawliet",
-  "tags": [
-   "deathnote",
-   "lightyagami",
-   "llawliet",
-   "animeedit",
-   "kira",
-   "deathnoteedit",
-   "psychological"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4"
+  "words": "THE WILD ROBOT",
+  "hook": "Watch The Wild Robot",
+  "title": "Watch The Wild Robot | The Wild Robot | #edit",
+  "description": "Watch The Wild Robot. From official The Wild Robot clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thewildrobot #edit #shorts",
+  "tags": [
+   "thewildrobot",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=7uM0qBn1nxs",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene4_h264.mp4"
+  ],
+  "fallback_asset": "thewildrobot_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "deathnote_scene1_h264.mp4"
+  "scene_assets": [
+   "thewildrobot_scene1_h264.mp4",
+   "thewildrobot_scene2_h264.mp4",
+   "thewildrobot_scene3_h264.mp4",
+   "thewildrobot_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "thewildrobot",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "deathnote",
+    "from_words": "DEATH NOTE",
+    "to": "thewildrobot",
+    "to_words": "THE WILD ROBOT",
+    "reason": "queue_repair: deathnote had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "deathnote",
+  "swapped_to": "thewildrobot"
  },
  {
   "id": "20261211-1600-infinitywar",
@@ -316,34 +355,6 @@
   "avoid_sources": [
    "godofwar_scene4_h264.mp4"
   ],
-  "words": "DEN OF THIEVES 2: PANTERA",
-  "hook": "Watch Den Of Thieves 2: Pantera",
-  "title": "Watch Den Of Thieves 2: Pantera | Den Of Thieves 2: Pantera | #edit",
-  "description": "Watch Den Of Thieves 2: Pantera. From official Den Of Thieves 2: Pantera clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #denofthieves2 #edit #shorts",
-  "tags": [
-   "denofthieves2",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=DV9rjzM8Cgo",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene2_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/denofthieves2_scene2_h264.mp4"
-  ],
-  "fallback_asset": "denofthieves2_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "denofthieves2_scene1_h264.mp4",
-   "denofthieves2_scene2_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "hollywood",
-  "slug": "denofthieves2",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -352,43 +363,107 @@
     "to": "denofthieves2",
     "to_words": "DEN OF THIEVES 2: PANTERA",
     "reason": "queue_repair: godofwar had 0 fresh clips"
+   },
+   {
+    "from": "denofthieves2",
+    "from_words": "DEN OF THIEVES 2: PANTERA",
+    "to": "thecreator",
+    "to_words": "THE CREATOR",
+    "reason": "queue_repair: denofthieves2 had 0 fresh clips"
    }
   ],
-  "swapped_from": "godofwar",
-  "swapped_to": "denofthieves2"
+  "swapped_from": "denofthieves2",
+  "swapped_to": "thecreator",
+  "words": "THE CREATOR",
+  "hook": "Watch The Creator",
+  "title": "Watch The Creator | The Creator | #edit",
+  "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
+  "tags": [
+   "thecreator",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=25qw7THuP_g",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4"
+  ],
+  "fallback_asset": "thecreator_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "thecreator_scene1_h264.mp4",
+   "thecreator_scene2_h264.mp4",
+   "thecreator_scene3_h264.mp4",
+   "thecreator_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thecreator",
+  "edit_format": "action"
  },
  {
   "id": "20261211-2230-interstellarcooper",
   "slot": "2026-12-11T22:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=c7dTavaNXYQ",
   "template": "whitebar",
-  "hook": "Why Cooper never gave up hope",
-  "words": "INTERSTELLAR",
-  "title": "Why Cooper never gave up hope 💀 | Docking sequence | #edit",
-  "description": "Why Cooper never gave up hope. From official Interstellar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #interstellar #cooper #nolan",
-  "tags": [
-   "interstellar",
-   "cooper",
-   "nolan",
-   "scifi",
-   "movieedit",
-   "space",
-   "cinema"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene2_h264.mp4"
+  "words": "KUNG FU PANDA 4",
+  "hook": "Watch Kung Fu Panda 4",
+  "title": "Watch Kung Fu Panda 4 | Kung Fu Panda 4 | #edit",
+  "description": "Watch Kung Fu Panda 4. From official Kung Fu Panda 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kungfupanda4 #edit #shorts",
+  "tags": [
+   "kungfupanda4",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=0k9poh1qd_o",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4"
+  ],
+  "fallback_asset": "kungfupanda4_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "interstellarcooper_scene1_h264.mp4"
+  "scene_assets": [
+   "kungfupanda4_scene1_h264.mp4",
+   "kungfupanda4_scene2_h264.mp4",
+   "kungfupanda4_scene3_h264.mp4",
+   "kungfupanda4_scene5_h264.mp4",
+   "kungfupanda4_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "kungfupanda4",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "interstellarcooper",
+    "from_words": "INTERSTELLAR",
+    "to": "kungfupanda4",
+    "to_words": "KUNG FU PANDA 4",
+    "reason": "queue_repair: interstellarcooper had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "interstellarcooper",
+  "swapped_to": "kungfupanda4"
  }
 ]

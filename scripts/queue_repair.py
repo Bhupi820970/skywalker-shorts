@@ -39,8 +39,12 @@ def slot_dt(item: dict) -> datetime | None:
         return None
 
 
+MOVIE_MAX_POSTS = 5  # BiBi t197u: a movie gives up to 4-5 edits; anime/cartoon/webseries can give many
+
+
 def posted_title_keys(root: Path) -> tuple[set[str], set[str]]:
-    """BiBi t195u: never swap in a title (or its franchise) that was already rendered/posted once."""
+    """BiBi t196u: titles MAY repeat with a new scene (fresh clips are already scene-checked);
+    only a movie that already has MOVIE_MAX_POSTS posts is not swapped in again."""
     items = {}
     for f in (root / "queue").glob("*.json"):
         try:
@@ -49,8 +53,7 @@ def posted_title_keys(root: Path) -> tuple[set[str], set[str]]:
                     items[it["id"]] = it
         except Exception:
             pass
-    keys: set[str] = set()
-    fr: set[str] = set()
+    n: dict[str, int] = {}
     for f in (root / "results").glob("*.json"):
         try:
             r = json.loads(f.read_text())
@@ -59,20 +62,21 @@ def posted_title_keys(root: Path) -> tuple[set[str], set[str]]:
         it = items.get(r.get("id") or f.stem)
         if r.get("status") != "done" or not it or str(it.get("id", "")).startswith(("demo-", "backup-")):
             continue
-        keys |= title_swap.item_keys(it)
-        fr.add(variety.franchise(it))
-    fr.discard("")
-    return keys, fr
+        if str(it.get("pillar", "")).lower() in ("movie", "hollywood"):
+            sl = title_swap.title_slug(it)
+            n[sl] = n.get(sl, 0) + 1
+    return {s for s, k in n.items() if k >= MOVIE_MAX_POSTS}, set()
 
 
 def pick_candidate(item: dict, root: Path, inv: dict[str, int], scheduled: set[str],
-                   need: int, day_franchises: set[str] | None = None) -> dict | None:
+                   need: int, day_franchises: set[str] | None = None, relaxed: bool = False) -> dict | None:
     """One pass over the official pool (next_fallback_item costs ~5 s per call): same format first."""
     blocked = set(scheduled) | title_swap.item_keys(item)
-    try:
-        blocked |= title_swap.recently_used_slugs(root)
-    except Exception:
-        pass
+    if not relaxed:
+        try:
+            blocked |= title_swap.recently_used_slugs(root)
+        except Exception:
+            pass
     try:
         pk, pf = posted_title_keys(root)
     except Exception:
@@ -128,6 +132,10 @@ def repair(root: Path, inv: dict[str, int], days: int = 3, now: datetime | None 
             day_fr = {variety.franchise(x) for x in items if isinstance(x, dict) and x is not it}
             cand = pick_candidate(it, root, inv, scheduled, need, day_fr)
             if not cand:
+                # BiBi t196u: titles may repeat with NEW scenes -> a title already queued elsewhere can fill
+                # this slot too if it has fresh clips for both (never the same day / same franchise that day)
+                cand = pick_candidate(it, root, inv, set(), need * 2, day_fr, relaxed=True)
+            if not cand:
                 if indian:  # never render it; slot-guardian covers the empty slot from stock
                     it["status"], it["retired_reason"] = "retired", "Hindi/Indian title (BiBi: English only)"
                     dirty = True
@@ -137,6 +145,7 @@ def repair(root: Path, inv: dict[str, int], days: int = 3, now: datetime | None 
                                                    else f"queue_repair: {slug} had {inv.get(slug, 0)} fresh clips"))
             new = title_swap.title_slug(it)
             scheduled |= title_swap.item_keys(it)
+            inv[new] = max(0, inv.get(new, 0) - need)  # these clips are now spoken for
             changes.append({"id": it["id"], "from": slug, "to": new, "fresh": inv.get(new, 0)})
             dirty = True
         if dirty:
