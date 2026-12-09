@@ -1,117 +1,104 @@
 {
   "id": "20261208-2230-infinitywar",
-  "status": "retry_queued",
-  "detail": "all 13 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-  "at": "2026-12-08 23:29 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48087631527",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to KUNG FU PANDA 4)",
+  "at": "2026-12-09 05:43 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48158278004",
   "slot": "2026-12-08T22:30:00+05:30",
-  "title": "He forgot her name again | Your Name | #edit",
-  "hook": "He forgot her name again",
-  "description": "He forgot her name again. From official Your Name clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #yourname",
+  "title": "Po: Hands Off My Father #kungfupanda4 #po #animated",
+  "hook": "Hands Off The Goose",
+  "description": "Hands Off The Goose. Po stands up to a pig tavern boss threatening to cook his father Mr Ping in the broth. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animated #shorts #edit",
   "tags": [
-    "yourname",
-    "anime",
-    "animeedit",
+    "kungfupanda4",
+    "po",
+    "animated",
     "edit",
-    "shorts",
-    "trending",
-    "taki"
+    "shorts"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Watch Kung Fu Panda 4",
+    "title": "Watch Kung Fu Panda 4 | Kung Fu Panda 4 | #edit",
+    "description": "Watch Kung Fu Panda 4. From official Kung Fu Panda 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kungfupanda4 #edit #shorts",
+    "tags": [
+      "kungfupanda4",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage dialogue hook",
+  "title_candidates": [
+    {
+      "title": "Po: Hands Off My Father",
+      "click_score": 92.0
+    },
+    {
+      "title": "Mr Ping Is Not The Broth",
+      "click_score": 88.0
+    },
+    {
+      "title": "The Moment Po Defended The Goose",
+      "click_score": 85.0
+    },
+    {
+      "title": "Po Vs The Pig Tavern Boss",
+      "click_score": 82.0
+    },
+    {
+      "title": "Why Po Refused To Let Them Cook Mr Ping",
+      "click_score": 78.0
+    }
+  ],
   "gemini_calls": [
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 23.2,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 85.9,
+      "s": 5.9,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 109.9,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 45.0,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 36.4,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "s": 37.2,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
-      "err": "JSONDecodeError"
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
@@ -123,87 +110,376 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 25.7,
+      "s": 6.4,
       "ok": true
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 503"
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 107.4,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 88.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "s": 15.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 15.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 50.1,
+      "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.8-flash",
       "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key3",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key3",
       "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
-      "ok": true
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
+      "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
-      "s": 13.0,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 6.5,
-      "ok": true
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
       "model": "backup",
       "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 56.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 51.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 25.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 74.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 69.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 45.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "s": 39.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 7.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 6.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 8.6,
       "ok": true
     }
   ],
@@ -211,97 +487,27 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "YOUR NAME",
-  "edit_format": "love",
+  "words": "KUNG FU PANDA 4",
+  "edit_format": "action",
   "title_swaps": [
     {
       "from": "infinitywar",
       "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "dune",
-      "to_words": "DUNE",
+      "to": "wakandaforever",
+      "to_words": "BLACK PANTHER: WAKANDA FOREVER",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "dune",
-      "from_words": "DUNE",
-      "to": "thedarkknight",
-      "to_words": "THE DARK KNIGHT",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "thedarkknight",
-      "from_words": "THE DARK KNIGHT",
-      "to": "thematrixneo",
-      "to_words": "THE MATRIX",
-      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage"
-    },
-    {
-      "from": "thematrixneo",
-      "from_words": "THE MATRIX",
-      "to": "titanic",
-      "to_words": "TITANIC",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "titanic",
-      "from_words": "TITANIC",
-      "to": "topgunmaverick",
-      "to_words": "TOP GUN MAVERICK",
-      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage"
-    },
-    {
-      "from": "topgunmaverick",
-      "from_words": "TOP GUN MAVERICK",
-      "to": "interstellarcooper",
-      "to_words": "INTERSTELLAR",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "interstellarcooper",
-      "from_words": "INTERSTELLAR",
-      "to": "cyberpunkedgerunners",
-      "to_words": "EDGERUNNERS",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "cyberpunkedgerunners",
-      "from_words": "EDGERUNNERS",
-      "to": "wednesday",
-      "to_words": "WEDNESDAY",
-      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering"
-    },
-    {
-      "from": "wednesday",
-      "from_words": "WEDNESDAY",
-      "to": "strangerthings",
-      "to_words": "STRANGER THINGS",
-      "reason": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "strangerthings",
-      "from_words": "STRANGER THINGS",
-      "to": "fightclub",
-      "to_words": "FIGHT CLUB",
-      "reason": "source rejected: burned-in subtitles on 55% of sampled frames"
-    },
-    {
-      "from": "fightclub",
-      "from_words": "FIGHT CLUB",
-      "to": "minecraftmovie",
-      "to_words": "MINECRAFT",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "minecraftmovie",
-      "from_words": "MINECRAFT",
-      "to": "yourname",
-      "to_words": "YOUR NAME",
-      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering"
+      "from": "wakandaforever",
+      "from_words": "BLACK PANTHER: WAKANDA FOREVER",
+      "to": "kungfupanda4",
+      "to_words": "KUNG FU PANDA 4",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     }
   ],
-  "swapped_from": "minecraftmovie",
-  "swapped_to": "yourname",
-  "auto_retries": 0,
+  "swapped_from": "wakandaforever",
+  "swapped_to": "kungfupanda4",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -315,131 +521,1031 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: dune_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene3_h264.mp4",
+      "music": "pr_turan2astxrzxguss.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene4_h264.mp4",
-      "music": "pr_provocarmunh0desyr.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene3_h264.mp4",
-      "music": "pr_montagemunknown.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene7_h264.mp4",
-      "music": "pr_provocarmunh0desyr.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 2 clip(s) that keep failing the logo/scene filter: wednesday_scene2_h264.mp4, wednesday_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "source rejected: burned-in subtitles on 55% of sampled frames",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
-      "music": "pr_montagemmizukijapanesefunkzirectxzxvn.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
-      "music": "sw_basscrusaderz2.mp3",
-      "qc_status": null
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene4_h264.mp4",
+      "music": "pr_fimdetardeslowed.mp3",
+      "qc_status": "pass"
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage; No usable scenes after filtering; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261208-2230-infinitywar",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-2230-infinitywar/render-20261208-2230-infinitywar.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 39.82,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene4_h264.mp4",
+  "music": "pr_fimdetardeslowed.mp3",
+  "music_credit": "Song: EnØch - Fim De Tarde (Slowed)\nOfficial link: https://www.youtube.com/watch?v=3jmvpFM-1fE",
+  "description_final": "Hands Off The Goose. Po stands up to a pig tavern boss threatening to cook his father Mr Ping in the broth. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animated #shorts #edit\n\nMusic:\nSong: EnØch - Fim De Tarde (Slowed)\nOfficial link: https://www.youtube.com/watch?v=3jmvpFM-1fE",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261208-2230-infinitywar/render-20261208-2230-infinitywar-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 49.1,
+      "audio": true
+    },
+    "lufs": -11.3,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 39.6,
+      "act1_frac": 0.807,
+      "act1_voice_dbfs": -19.2,
+      "bed_under_voice_dbfs": -31.1,
+      "voice_over_bed_db": 11.9,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -11.7,
+      "speech_segments": 14,
+      "bed_gain_db": -20.3
+    },
+    "subtitle_cues": 43,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 99
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 9.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 39.82,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.94,
+        "box": [
+          456,
+          1083,
+          167,
+          142
+        ],
+        "zone": "centre",
+        "text": "Oh,",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 0.94,
+        "t1": 1.88,
+        "box": [
+          355,
+          1086,
+          370,
+          136
+        ],
+        "zone": "centre",
+        "text": "MY DEAR.",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 1.88,
+        "t1": 2.56,
+        "box": [
+          375,
+          686,
+          329,
+          133
+        ],
+        "zone": "centre",
+        "text": "I'M SURE",
+        "faces": [
+          [
+            344,
+            874,
+            219,
+            276
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 2.56,
+        "t1": 3.22,
+        "box": [
+          223,
+          674,
+          634,
+          157
+        ],
+        "zone": "centre",
+        "text": "EVERYTHING IS",
+        "faces": [
+          [
+            344,
+            874,
+            219,
+            276
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 3.22,
+        "t1": 4.013,
+        "box": [
+          433,
+          684,
+          214,
+          137
+        ],
+        "zone": "centre",
+        "text": "Fine.",
+        "faces": [
+          [
+            344,
+            874,
+            219,
+            276
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 4.013,
+        "t1": 5.113,
+        "box": [
+          251,
+          1086,
+          577,
+          136
+        ],
+        "zone": "centre",
+        "text": "YOU WAIT HERE.",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 5.113,
+        "t1": 6.493,
+        "box": [
+          374,
+          1060,
+          332,
+          186
+        ],
+        "zone": "centre",
+        "text": "I'm so SORRY TO",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 6.493,
+        "t1": 7.393,
+        "box": [
+          277,
+          1083,
+          526,
+          142
+        ],
+        "zone": "centre",
+        "text": "INTERRUPT.",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 7.48,
+        "t1": 8.3,
+        "box": [
+          292,
+          1044,
+          496,
+          202
+        ],
+        "zone": "centre",
+        "text": "I KNOW YOU'RE",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 8.3,
+        "t1": 9.32,
+        "box": [
+          351,
+          1062,
+          378,
+          184
+        ],
+        "zone": "centre",
+        "text": "Having a GOOD TIME,",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 9.32,
+        "t1": 10.66,
+        "box": [
+          276,
+          1060,
+          527,
+          186
+        ],
+        "zone": "centre",
+        "text": "But I WAS WONDERING",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 10.66,
+        "t1": 11.78,
+        "box": [
+          235,
+          1094,
+          609,
+          120
+        ],
+        "zone": "centre",
+        "text": "If a panda happened",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 11.78,
+        "t1": 12.94,
+        "box": [
+          233,
+          1088,
+          613,
+          133
+        ],
+        "zone": "centre",
+        "text": "TO BE PASSING BY",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 12.94,
+        "t1": 14.313,
+        "box": [
+          263,
+          1088,
+          553,
+          133
+        ],
+        "zone": "centre",
+        "text": "THESE PARTS.",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 14.313,
+        "t1": 15.093,
+        "box": [
+          247,
+          815,
+          217,
+          150
+        ],
+        "zone": "left",
+        "text": "There was A PANDA",
+        "faces": [
+          [
+            565,
+            771,
+            251,
+            239
+          ],
+          [
+            640,
+            1140,
+            69,
+            77
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 15.093,
+        "t1": 15.953,
+        "box": [
+          275,
+          834,
+          189,
+          113
+        ],
+        "zone": "left",
+        "text": "HERE.",
+        "faces": [
+          [
+            565,
+            771,
+            251,
+            239
+          ],
+          [
+            640,
+            1140,
+            69,
+            77
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 16.047,
+        "t1": 17.713,
+        "box": [
+          313,
+          1091,
+          453,
+          126
+        ],
+        "zone": "centre",
+        "text": "You know him?",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 17.713,
+        "t1": 18.033,
+        "box": [
+          443,
+          1081,
+          194,
+          146
+        ],
+        "zone": "centre",
+        "text": "NO,",
+        "faces": [
+          [
+            418,
+            871,
+            41,
+            45
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 18.033,
+        "t1": 18.183,
+        "box": [
+          446,
+          1083,
+          188,
+          142
+        ],
+        "zone": "centre",
+        "text": "NO,",
+        "faces": [
+          [
+            418,
+            871,
+            41,
+            45
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 18.153,
+        "t1": 18.353,
+        "box": [
+          401,
+          1046,
+          278,
+          200
+        ],
+        "zone": "centre",
+        "text": "NO,",
+        "faces": [
+          [
+            418,
+            871,
+            41,
+            45
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 18.353,
+        "t1": 18.503,
+        "box": [
+          441,
+          1083,
+          198,
+          142
+        ],
+        "zone": "centre",
+        "text": "NO,",
+        "faces": [
+          [
+            418,
+            871,
+            41,
+            45
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 18.473,
+        "t1": 19.113,
+        "box": [
+          461,
+          1087,
+          157,
+          134
+        ],
+        "zone": "centre",
+        "text": "No.",
+        "faces": [
+          [
+            418,
+            871,
+            41,
+            45
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 19.113,
+        "t1": 21.133,
+        "box": [
+          231,
+          819,
+          225,
+          157
+        ],
+        "zone": "left",
+        "text": "YOU NEED TO PAY",
+        "faces": [
+          [
+            588,
+            731,
+            328,
+            333
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 21.133,
+        "t1": 21.313,
+        "box": [
+          461,
+          1111,
+          158,
+          135
+        ],
+        "zone": "centre",
+        "text": "For",
+        "faces": [
+          [
+            588,
+            731,
+            328,
+            333
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 21.313,
+        "t1": 22.593,
+        "box": [
+          192,
+          1113,
+          696,
+          133
+        ],
+        "zone": "centre",
+        "text": "WHAT YOUR SON DID",
+        "faces": [
+          [
+            588,
+            731,
+            328,
+            333
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 22.593,
+        "t1": 22.813,
+        "box": [
+          470,
+          1109,
+          140,
+          137
+        ],
+        "zone": "centre",
+        "text": "To",
+        "faces": [
+          [
+            588,
+            731,
+            328,
+            333
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 22.813,
+        "t1": 24.113,
+        "box": [
+          43,
+          824,
+          454,
+          147
+        ],
+        "zone": "left",
+        "text": "MY TAVERN.",
+        "faces": [
+          [
+            588,
+            731,
+            328,
+            333
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 24.113,
+        "t1": 25.253,
+        "box": [
+          251,
+          1091,
+          577,
+          126
+        ],
+        "zone": "centre",
+        "text": "MY BOY WOULDN'T",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 25.253,
+        "t1": 26.113,
+        "box": [
+          222,
+          1091,
+          636,
+          126
+        ],
+        "zone": "centre",
+        "text": "HAVE DONE THIS FOR",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 26.113,
+        "t1": 27.413,
+        "box": [
+          353,
+          1088,
+          373,
+          133
+        ],
+        "zone": "centre",
+        "text": "No reason.",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 27.513,
+        "t1": 28.353,
+        "box": [
+          281,
+          1052,
+          518,
+          194
+        ],
+        "zone": "centre",
+        "text": "IS IT POSSIBLE YOUR",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 28.353,
+        "t1": 29.593,
+        "box": [
+          333,
+          1054,
+          414,
+          192
+        ],
+        "zone": "centre",
+        "text": "Broth WAS BLAND?",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 29.613,
+        "t1": 30.693,
+        "box": [
+          810,
+          867,
+          227,
+          111
+        ],
+        "zone": "right",
+        "text": "TRY IT.",
+        "faces": [
+          [
+            365,
+            745,
+            321,
+            355
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 30.713,
+        "t1": 31.193,
+        "box": [
+          456,
+          1086,
+          167,
+          137
+        ],
+        "zone": "centre",
+        "text": "No,",
+        "faces": [
+          [
+            302,
+            693,
+            211,
+            205
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 31.193,
+        "t1": 32.073,
+        "box": [
+          436,
+          1077,
+          207,
+          154
+        ],
+        "zone": "centre",
+        "text": "NO!",
+        "faces": [
+          [
+            302,
+            693,
+            211,
+            205
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 32.147,
+        "t1": 33.067,
+        "box": [
+          290,
+          1051,
+          499,
+          195
+        ],
+        "zone": "centre",
+        "text": "The BROTH SMELLS",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 33.067,
+        "t1": 34.28,
+        "box": [
+          312,
+          1083,
+          455,
+          142
+        ],
+        "zone": "centre",
+        "text": "EXCELLENT.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 34.28,
+        "t1": 35.1,
+        "box": [
+          158,
+          1071,
+          763,
+          167
+        ],
+        "zone": "centre",
+        "text": "YOU SHOULD NOT ADD",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 35.1,
+        "t1": 35.25,
+        "box": [
+          487,
+          1083,
+          105,
+          142
+        ],
+        "zone": "centre",
+        "text": "A",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 35.24,
+        "t1": 36.06,
+        "box": [
+          280,
+          1086,
+          520,
+          136
+        ],
+        "zone": "centre",
+        "text": "SINGLE THING,",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 36.06,
+        "t1": 37.96,
+        "box": [
+          230,
+          1091,
+          619,
+          126
+        ],
+        "zone": "centre",
+        "text": "ESPECIALLY NOT ME.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 37.98,
+        "t1": 38.98,
+        "box": [
+          249,
+          1068,
+          582,
+          172
+        ],
+        "zone": "centre",
+        "text": "HANDS OFF THE",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 38.98,
+        "t1": 39.6,
+        "box": [
+          398,
+          1083,
+          284,
+          142
+        ],
+        "zone": "centre",
+        "text": "Goose.",
+        "faces": [],
+        "style": "S06"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 43,
+      "text": "Oh, / MY DEAR. / I'M SURE / EVERYTHING IS / Fine. / YOU WAIT HERE. / I'm so SORRY TO / INTERRUPT. / I KNOW YOU'RE / Having a GOOD TIME, / But I WAS WONDERING / If a panda happened / TO BE PASSING BY / THESE PARTS. / There was A PANDA / HERE. / You know him? / NO, / NO, / NO, / NO, / No. / YOU NEED TO PAY / For / WHAT YOUR SON DID / To / MY TAVERN. / MY BOY WOULDN'T / HAVE DONE THIS FOR / No reason. / IS IT POSSIBLE YOUR / Broth WAS BLAND? / TRY IT. / No, / NO! / The BROTH SMELLS / EXCELLENT. / YOU SHOULD NOT ADD / A / SINGLE THING, / ESPECIALLY NOT ME. / HANDS OFF THE / Goose.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        1.48
+      ],
+      [
+        1.82,
+        3.64
+      ],
+      [
+        3.953,
+        4.673
+      ],
+      [
+        5.053,
+        6.953
+      ],
+      [
+        7.42,
+        13.88
+      ],
+      [
+        14.253,
+        15.513
+      ],
+      [
+        15.987,
+        17.534
+      ],
+      [
+        17.653,
+        23.713
+      ],
+      [
+        24.053,
+        26.973
+      ],
+      [
+        27.453,
+        29.153
+      ],
+      [
+        29.553,
+        30.253
+      ],
+      [
+        30.653,
+        31.633
+      ],
+      [
+        32.087,
+        37.52
+      ],
+      [
+        37.92,
+        39.4
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 2,
+      "src_start": 4.22,
+      "dur": 1.7
+    },
+    {
+      "id": 2,
+      "src_start": 8.14,
+      "dur": 2.16
+    },
+    {
+      "id": 5,
+      "src_start": 14.76,
+      "dur": 1.1,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 8,
+      "src_start": 19.77,
+      "dur": 2.38
+    },
+    {
+      "id": 9,
+      "src_start": 22.15,
+      "dur": 6.86
+    },
+    {
+      "id": 12,
+      "src_start": 29.01,
+      "dur": 1.74
+    },
+    {
+      "id": 12,
+      "src_start": 30.75,
+      "dur": 1.68
+    },
+    {
+      "id": 15,
+      "src_start": 37.54,
+      "dur": 1.4,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 15,
+      "src_start": 38.92,
+      "dur": 5.0,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 18,
+      "src_start": 47.54,
+      "dur": 3.42,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 19,
+      "src_start": 50.96,
+      "dur": 2.12,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 20,
+      "src_start": 53.08,
+      "dur": 1.1,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 22,
+      "src_start": 55.52,
+      "dur": 1.46
+    },
+    {
+      "id": 22,
+      "src_start": 56.98,
+      "dur": 2.16
+    },
+    {
+      "id": 22,
+      "src_start": 59.04,
+      "dur": 3.72
+    },
+    {
+      "id": 22,
+      "src_start": 62.76,
+      "dur": 1.82
+    }
+  ],
+  "qc_status": "pass",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short",
-      "at": "2026-12-08 22:08 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 04:08 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-only montage",
-      "at": "2026-12-08 22:29 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 04:33 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-onl",
-      "at": "2026-12-08 22:58 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene7_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-onl",
-      "at": "2026-12-08 23:06 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-onl",
-      "at": "2026-12-08 23:22 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short; act 2 flashback needs another clip of this title (bundle has 1 clip(s), 0.0s from other clips): too short; dialogue-first edit required, not making the old song-onl",
-      "at": "2026-12-08 23:29 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 04:54 IST"
     }
   ]
 }
