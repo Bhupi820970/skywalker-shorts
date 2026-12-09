@@ -1,43 +1,62 @@
 {
   "id": "20261209-2230-jjk",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.2s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-  "at": "2026-12-09 17:42 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48271927901",
+  "status": "failed",
+  "detail": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 5.6s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "at": "2026-12-09 19:01 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48299400582",
   "slot": "2026-12-09T22:30:00+05:30",
-  "title": "Watch Your Friendly Neighborhood Spider-Man | Your Friendly Neighborhood Spider-Man | #edit",
-  "hook": "Watch Your Friendly Neighborhood Spider-Man",
-  "description": "Watch Your Friendly Neighborhood Spider-Man. From official Your Friendly Neighborhood Spider-Man clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #friendlyspiderman #edit #shorts",
+  "title": "Peter Parker Did Not Expect That From Nika Minoru | #edit #spiderman #peterparker #animation",
+  "hook": "Sparks Never Ask Permission",
+  "description": "Sparks Never Ask Permission. Peter Parker and Nika Minoru exchange sharp remarks during an unexpected encounter outside Midtown High. From the official Your Friendly Neighborhood Spider-Man trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#spiderman #peterparker #animation #shorts #edit",
   "tags": [
+    "spiderman",
+    "peterparker",
+    "animation",
     "friendlyspiderman",
     "edit",
     "shorts"
   ],
-  "queue_meta": null,
-  "gemini_meta": false,
-  "hook_source": null,
-  "hook_style": null,
-  "title_candidates": null,
+  "queue_meta": {
+    "hook": "Watch Your Friendly Neighborhood Spider-Man",
+    "title": "Watch Your Friendly Neighborhood Spider-Man | Your Friendly Neighborhood Spider-Man | #edit",
+    "description": "Watch Your Friendly Neighborhood Spider-Man. From official Your Friendly Neighborhood Spider-Man clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #friendlyspiderman #edit #shorts",
+    "tags": [
+      "friendlyspiderman",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Character-specific dialogue contrast",
+  "title_candidates": [
+    {
+      "title": "Peter Parker Did Not Expect That From Nika Minoru | #edit",
+      "click_score": 95.0
+    },
+    {
+      "title": "The Moment Peter Met His New Classmate | #spiderman",
+      "click_score": 91.0
+    },
+    {
+      "title": "Nika Minoru Steals The Whole Conversation | #edit",
+      "click_score": 88.0
+    },
+    {
+      "title": "When Freshman Orientation Goes Completely Wrong | #spiderman",
+      "click_score": 85.0
+    },
+    {
+      "title": "Peter Parker Learns Who Runs Midtown High | #edit",
+      "click_score": 82.0
+    }
+  ],
   "gemini_calls": [
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 9.1,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 8.3,
-      "ok": true
     },
     {
       "purpose": "logo_scenes",
@@ -49,179 +68,209 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 15.7,
+      "s": 8.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 9.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 8.5,
       "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "s": 18.4,
+      "s": 17.0,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key4",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 5.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
       "key": "key1",
-      "s": 8.4,
+      "s": 86.4,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key5",
-      "s": 87.6,
+      "s": 15.6,
       "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key5",
-      "s": 19.0,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key5",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.6-flash",
-      "key": "key3",
-      "err": "HTTP 503"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 21.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 12.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 7.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
       "err": "HTTP 503"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.8-flash",
-      "key": "key5",
+      "key": "key4",
       "err": "HTTP 503"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.7-flash",
-      "key": "key5",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key4",
       "err": "HTTP 503"
     },
     {
       "purpose": "scenes",
       "model": "gemini-3-flash-preview",
-      "key": "key5",
-      "s": 41.2,
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-flash-latest",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 3.9,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 1.8,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 5.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 4.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 2.0,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key5",
-      "s": 33.9,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key5",
-      "s": 60.4,
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 4.6,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key5",
-      "s": 30.5,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key5",
-      "s": 19.4,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key5",
-      "s": 29.0,
+      "model": "gemini-3.5-flash-lite",
+      "key": "key4",
+      "s": 3.4,
       "ok": true
     }
   ],
@@ -242,39 +291,39 @@
   ],
   "swapped_from": "jjk",
   "swapped_to": "friendlyspiderman",
-  "auto_retries": 0,
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.2s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 5.6s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene4_h264.mp4",
-      "music": "bibi_just_another_day_in_nyc.mp3",
+      "music": "bibi_purpose_is_glorious_natalie_holt.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.2s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "last_error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 5.6s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene1_h264.mp4",
       "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short",
-      "at": "2026-12-09 16:50 IST"
+      "at": "2026-12-09 18:05 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene2_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-09 17:17 IST"
+      "at": "2026-12-09 18:24 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 1.4s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-      "at": "2026-12-09 17:34 IST"
+      "error": "publish gate failed: logo scan: {\"final\": [\"9.54s text 'WELCOME TO MIDTOWN HIGH' printed on a banner in the ba\"]}",
+      "at": "2026-12-09 18:55 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.2s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-      "at": "2026-12-09 17:42 IST"
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 5.6s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "at": "2026-12-09 19:01 IST"
     }
   ]
 }
