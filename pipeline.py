@@ -36,7 +36,7 @@ import json
 import math
 import os
 SHOW_BANNER = os.environ.get("SKY_BANNER", "0") == "1"
-PLATE_ASPECT = float(os.environ.get("SKY_PLATE_ASPECT", "1.5") or 0)   # BiBi Dec 9: bigger picture (0 = old full-width fit)
+PLATE_ASPECT = float(os.environ.get("SKY_PLATE_ASPECT", "0") or 0)   # BiBi Dec 9 (t703u): keep the old full-width picture; >0 = side crop (off)
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -3988,6 +3988,81 @@ def _loudnorm_final(audio: Path, dur: float) -> Path:
     return audio
 
 
+
+def _subject_crop_segments(video, pw: int, ph: int, cw: int) -> list:
+    """BiBi Dec 9 (t701u): "character na cut hone chaye". Per shot, slide the side-crop window onto the
+    people instead of always cutting the centre. Shots come from a frame-difference cut scan; inside each
+    shot faces (frontal + profile Haar) decide the window, falling back to where the detail/motion is.
+    Returns [[t0, t1, cx], ...] in seconds of `video` with cx = left edge in pixels (even)."""
+    cap = cv2.VideoCapture(str(video))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    small, frames, prev, cuts, i = [], [], None, [0], 0
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        g = cv2.cvtColor(cv2.resize(fr, (96, 54)), cv2.COLOR_BGR2GRAY).astype(np.float32)
+        if prev is not None and float(np.abs(g - prev).mean()) > 28 and i - cuts[-1] > fps * 0.25:
+            cuts.append(i)
+        prev = g
+        if i % max(1, int(fps / 4)) == 0:          # keep ~4 frames/s at analysis size for detection
+            frames.append((i, cv2.resize(fr, (pw // 2, ph // 2))))
+        i += 1
+    cap.release()
+    n = i
+    if n == 0:
+        return []
+    cuts.append(n)
+    half_cw, mid, maxx = cw / 2.0, (pw - cw) / 2.0, pw - cw
+    aw = pw // 2                                    # analysis width (frames were halved)
+    segs = []
+    for a, b in zip(cuts[:-1], cuts[1:]):
+        fs = [f for (k, f) in frames if a <= k < b] or [f for (k, f) in frames if k >= a][:1]
+        if len(fs) > 3:
+            fs = [fs[0], fs[len(fs) // 2], fs[-1]]
+        col = np.zeros(aw, np.float64)                  # how much "character" each column holds
+        faces = []
+        for f in fs:
+            rgb = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
+            for (x0, y0, x1, y1) in _detect_faces(rgb):
+                faces.append((x0, x1))
+            try:                                        # u2netp salient subject (people, animals, cars)
+                m = segment_subject(rgb)
+                col += m.sum(0) / max(1.0, float(m.sum()))
+            except Exception:
+                ex = np.abs(cv2.Sobel(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), cv2.CV_32F, 1, 0, ksize=3)).sum(0)
+                col += ex / max(1.0, float(ex.sum()))
+        for (x0, x1) in faces:                          # a face outweighs everything else
+            col[int(x0):int(math.ceil(x1))] += 4.0 / max(1.0, x1 - x0)
+        win = max(1, int(round(cw / 2.0)))
+        if col.sum() > 0 and aw > win:
+            cs = np.concatenate([[0.0], np.cumsum(col)])
+            inside = cs[win:] - cs[:-win]               # subject mass inside each window position
+            best = float(inside.max())
+            ok = np.flatnonzero(inside >= best * 0.995)   # among near-ties stay closest to the centre
+            pos = int(ok[np.argmin(np.abs(ok - mid / 2.0))])
+            cx = pos * 2.0
+        else:
+            cx = mid
+        cx = int(max(0, min(maxx, cx))) & ~1
+        segs.append([a / fps, b / fps, cx])
+    return segs
+
+
+def _crop_x_expr(segs: list, default: int) -> str:
+    expr = str(default)
+    for t0, t1, cx in reversed(segs):
+        expr = f"if(lt(t\\,{t1:.3f})\\,{cx}\\,{expr})"
+    return expr
+
+
+def side_crop_x_frac(side: dict, t: float) -> float:
+    """x_frac of the plate side crop at output time t (per-shot subject crop, else the fixed one)."""
+    for t0, t1, xf in side.get("segments") or []:
+        if t < t1:
+            return float(xf)
+    return float(side["x_frac"])
+
 def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: float,
               overlay_text: bool = OVERLAY_TEXT, src: Path | None = None,
               edl: list[dict] | None = None) -> Path:
@@ -4111,10 +4186,17 @@ def mux_final(silent: Path, music: dict, ass: Path, grad: Path, out: Path, dur: 
         cx = even((pw - cw) // 2)
         wide_silent = Path(silent)
         silent = WORK / "silent_plate.mp4"
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wide_silent), "-vf", f"crop={cw}:{ph}:{cx}:0",
+        try:      # BiBi Dec 9: follow the characters per shot so nobody is cut off
+            segs = _subject_crop_segments(wide_silent, pw, ph, cw)
+        except Exception as e:
+            print(f"subject crop scan failed ({e}); centre crop")
+            segs = []
+        xexpr = _crop_x_expr(segs, cx) if segs else str(cx)
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wide_silent), "-vf", f"crop={cw}:{ph}:{xexpr}:0",
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(silent)])
-        side_crop = {"x_frac": cx / float(pw), "w_frac": cw / float(pw), "aspect": PLATE_ASPECT}
-        print(f"Plate side crop {pw}x{ph} -> {cw}x{ph} (x={cx}) for a bigger picture")
+        side_crop = {"x_frac": cx / float(pw), "w_frac": cw / float(pw), "aspect": PLATE_ASPECT,
+                     "segments": [[round(a, 3), round(b, 3), x / float(pw)] for a, b, x in segs]}
+        print(f"Plate side crop {pw}x{ph} -> {cw}x{ph} ({len(segs)} shots, subject-following) for a bigger picture")
         pw = cw
     # User (Nov 28): no white hook banner on screen. Clean frame; the hook goes
     # only in the title/description. Set SKY_BANNER=1 to bring the bar back.
@@ -4692,7 +4774,7 @@ def qa_extra(out: Path, mezz: Path, src: Path, crop, edl: list[dict]) -> dict:
             mim = Image.fromarray(m.astype(np.uint8))
             if side:          # the intended plate side crop: compare against the same centre window
                 mw_, mh_ = mim.size
-                x0_ = int(round(mw_ * float(side["x_frac"])))
+                x0_ = int(round(mw_ * side_crop_x_frac(side, t_out)))
                 mim = mim.crop((x0_, 0, x0_ + int(round(mw_ * float(side["w_frac"]))), mh_))
             if zq > 1.0005:   # the intended slow push-in: centre-crop the source by the same zoom
                 mw_, mh_ = mim.size

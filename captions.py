@@ -19,7 +19,7 @@ DEFAULT_Y = H - SAFE_BOTTOM_PAD - 90  # ~1590 — lower third, still above UI
 INTERVAL = 4.0
 N_MIN, N_MAX = 4, 5
 # Phone-readable: larger than the old 52px, heavy outline.
-FONT_SIZE = 78
+FONT_SIZE = 60   # was 78; BiBi Dec 9: captions smaller
 OUTLINE = 8
 SHADOW = 3
 

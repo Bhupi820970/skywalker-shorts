@@ -210,11 +210,14 @@ def _overlap(a, b) -> int:
     return max(0, dx) * max(0, dy)
 
 
+CAP_SCALE = 2.0   # was 2.6; BiBi Dec 9: captions smaller
+
+
 def place(words, pat, lay, faces, idx) -> dict | None:
     """Beside the biggest face on the side away from it; alternate sides without a face; never over a face."""
     px, py, pw, ph = int(lay["plate_x"]), int(lay["plate_y"]), int(lay["plate_w"]), int(lay["plate_h"])
-    key_px = int(pat["key"] * ph * 2.6) if len(words) <= 2 else int(pat["key_long"] * ph * 2.6)
-    fil_px = int(pat["filler"] * ph * 2.6)
+    key_px = int(pat["key"] * ph * CAP_SCALE) if len(words) <= 2 else int(pat["key_long"] * ph * CAP_SCALE)
+    fil_px = int(pat["filler"] * ph * CAP_SCALE)
     tw, th = measure(words, key_px, fil_px)
     margin = int(0.025 * pw)
     if tw > pw - 2 * margin:

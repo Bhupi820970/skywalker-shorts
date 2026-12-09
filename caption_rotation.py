@@ -191,8 +191,8 @@ def _font(name: str, size: int):
 
 # Caption text sizes on the 1080x1350 frame, matched to the reference edits (ref1/ref2: caption cap height
 # ~5-6% of the frame, ~45-70 px keys on 1080 wide). Never bigger than this, never unreadably small.
-SIZE_LIMITS = {"filler": (34, 60), "key": (52, 96), "punch": (64, 112)}
-BASE_FRAC = 0.62      # size_h = W * BASE_FRAC -> pro-edit key .098 ~ 66 px
+SIZE_LIMITS = {"filler": (26, 46), "key": (40, 74), "punch": (50, 86)}   # BiBi Dec 9: captions ~22% smaller
+BASE_FRAC = 0.48      # size_h = W * BASE_FRAC (was 0.62; BiBi Dec 9 "caption bade bekar lagte")
 WORDS_SCALE = {1: 1.22, 2: 1.1, 3: 1.0}   # fewer words -> bigger, 4 words -> 0.92
 
 

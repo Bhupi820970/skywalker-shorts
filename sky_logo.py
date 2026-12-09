@@ -22,8 +22,8 @@ FONT = REPO / "fonts" / "Cinzel-Bold.ttf"
 HEIGHT = 0.027        # font size / frame height (Vice Cartel 0.034; BiBi: a bit smaller)
 BOTTOM = 0.14         # old spot (box bottom above the frame bottom) - only used with SKY_LOGO_OLD_SPOT=1
 # BiBi Dec 9 (t700u): the mark sits INSIDE the picture, a little above the plate's bottom edge, never on the
-# blurred fill below it. Default plate = 1.5:1 plate centred in 1920 (pipeline.PLATE_ASPECT) -> bottom 0.6875.
-PLATE_BOTTOM = 0.6875  # plate bottom / frame height when layout.json is not at hand
+# blurred fill below it. Real position comes from layout.json (plate_y + plate_h).
+PLATE_BOTTOM = 0.60    # plate bottom / frame height when layout.json is not at hand (old full-width 2.4-2.7:1 plate)
 IN_PLATE = 0.018       # box bottom above the plate bottom (frame-height fraction, ~35 px at 1920)
 PAD_FRAC = 0.0062     # padding / frame height (12 px at 1920)
 BLUR_FRAC = 0.0052    # blur sigma / frame height (10 px at 1920)

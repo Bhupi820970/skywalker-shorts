@@ -54,7 +54,7 @@ your his its our their this that these those in on at for with as by from up out
 huh hey just got get gonna gotta will would can could should there here what who how why when where if then than all
 some kind i'm it's that's don't you're i'll we're""".split())
 WORDS_PER_PHRASE = 4          # one short phrase at a time (reference: 1-5 words)
-BASE_PX = 54                  # key size on the 1080-wide frame (reference ~55-70 px)
+BASE_PX = 42                  # key size on the 1080-wide frame (was 54; BiBi Dec 9: captions smaller)
 MAX_LINE_FRAC = 0.84          # a line never wider than 84 % of the picture
 FADE_IN_S, FADE_OUT_S = 0.0, 0.0   # instant pop, like the reference edits
 

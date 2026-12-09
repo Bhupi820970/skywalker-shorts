@@ -10,7 +10,7 @@ import perf
 
 
 def test_caption_style_is_big_and_safe():
-    assert captions.FONT_SIZE >= 70
+    assert 54 <= captions.FONT_SIZE <= 66   # BiBi Dec 9: smaller captions, still readable
     assert captions.OUTLINE >= 6
     assert captions.DEFAULT_Y >= 1500
     # Stay above Shorts bottom UI (~240px pad).
