@@ -946,6 +946,50 @@ def _probe_duration(path: Path) -> float:
         return 0.0
 
 
+def stream_order(path: Path) -> list[str]:
+    """codec_type of each track in file order (e.g. ['audio', 'video'])."""
+    try:
+        o = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=index,codec_type",
+             "-of", "csv=p=0", str(path)], text=True, timeout=30)
+    except Exception:
+        return []
+    rows = []
+    for line in o.splitlines():
+        parts = [x.strip() for x in line.split(",") if x.strip()]
+        if len(parts) >= 2 and parts[0].isdigit():
+            rows.append((int(parts[0]), parts[1]))
+    return [t for _i, t in sorted(rows)]
+
+
+def audio_first(path: Path) -> bool:
+    """Remux so the audio track is track 0 and the video track is track 1 (no re-encode).
+
+    The concat demuxer joins tracks by index. Official clips are audio-first, but an ffmpeg
+    stream-copy trim can rewrite them video-first; joining a video-first clip with an audio-first
+    clip drops the second clip's picture (merged file shows ~306 s for a 210 s bundle).
+    Returns True when the file is audio-first afterwards."""
+    order = [t for t in stream_order(path) if t in ("audio", "video")]
+    if order[:2] == ["audio", "video"]:
+        return True
+    if "audio" not in order or "video" not in order:
+        return False
+    tmp = path.with_suffix(path.suffix + ".af.mp4")
+    tmp.unlink(missing_ok=True)
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(path),
+         "-map", "0:a:0", "-map", "0:v:0", "-c", "copy", "-video_track_timescale", "90000",
+         "-movflags", "+faststart", str(tmp)],
+        capture_output=True, text=True,
+    )
+    if r.returncode == 0 and _ok_src(tmp) and [t for t in stream_order(tmp) if t in ("audio", "video")][:2] == ["audio", "video"]:
+        tmp.replace(path)
+        return True
+    tmp.unlink(missing_ok=True)
+    return False
+
+
+
 def trim_source_length(path: Path, max_s: float | None = None) -> bool:
     """If a downloaded official clip is longer than max_s, keep the first window. Never crop the frame."""
     max_s = float(max_s if max_s is not None else max_source_seconds())
@@ -964,9 +1008,12 @@ def trim_source_length(path: Path, max_s: float | None = None) -> bool:
     tmp = path.with_suffix(path.suffix + ".trim.mp4")
     tmp.unlink(missing_ok=True)
     r = subprocess.run(
+        # -map 0 keeps the source track order. Without it ffmpeg writes video as track 0, and the
+        # concat demuxer (joins by track index) then crosses audio/video with an untrimmed clip
+        # (9 Dec: demo-v29 KFP4 merged "306s", 2nd clip picture lost).
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
          "-ss", "0", "-t", f"{max_s:.3f}", "-i", str(path),
-         "-c", "copy", "-movflags", "+faststart", str(tmp)],
+         "-map", "0", "-c", "copy", "-movflags", "+faststart", str(tmp)],
         capture_output=True, text=True,
     )
     if r.returncode != 0 or not _ok_src(tmp):
@@ -974,7 +1021,7 @@ def trim_source_length(path: Path, max_s: float | None = None) -> bool:
         r = subprocess.run(
             ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
              "-ss", "0", "-t", f"{max_s:.3f}", "-i", str(path),
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+             "-map", "0", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
              "-c:a", "aac", "-movflags", "+faststart", str(tmp)],
             capture_output=True, text=True,
         )

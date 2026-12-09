@@ -409,6 +409,14 @@ def _concat_scene_files(paths, dest):
         if srcp.resolve() != dest.resolve():
             dest.write_bytes(srcp.read_bytes())
         return _ok_src(dest)
+    # 9 Dec root cause: a stream-copy trim can rewrite a clip video-first while the others are
+    # audio-first; concat joins by track index and drops the next clip's picture. Put every part
+    # audio-first (lossless remux) before joining.
+    for pth in paths:
+        try:
+            sourcing.audio_first(Path(pth))
+        except Exception as e:
+            print(f"  track-order check skipped: {e}", flush=True)
     lst = dest.parent / f"{dest.stem}_concat.txt"
     lst.write_text("".join(f"file '{Path(p).resolve()}'\n" for p in paths))
     r = subprocess.run(
@@ -425,7 +433,7 @@ def _concat_scene_files(paths, dest):
         q = dest.parent / f"{dest.stem}_n{i}.mp4"
         q.unlink(missing_ok=True)
         rr = subprocess.run(
-            ["ffmpeg", "-y", "-i", str(pth),
+            ["ffmpeg", "-y", "-i", str(pth), "-map", "0:a:0", "-map", "0:v:0",
              "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
              "-c:a", "aac", "-ar", "44100", "-ac", "2", str(q)],
