@@ -1,0 +1,417 @@
+{
+  "id": "20261209-1330-boyandheron",
+  "status": "retry_queued",
+  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "at": "2026-12-09 08:42 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48199957214",
+  "slot": "2026-12-09T13:30:00+05:30",
+  "title": "Watch X-Men '97 | X-Men '97 | #edit",
+  "hook": "Watch X-Men '97",
+  "description": "Watch X-Men '97. From official X-Men '97 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #xmen97 #edit #shorts",
+  "tags": [
+    "xmen97",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": null,
+  "gemini_meta": false,
+  "hook_source": null,
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "X-MEN '97",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "boyandheron",
+      "from_words": "THE BOY AND THE HERON",
+      "to": "don2",
+      "to_words": "DON 2",
+      "reason": "queue_repair: boyandheron had 1 fresh clips"
+    },
+    {
+      "from": "don2",
+      "from_words": "DON 2",
+      "to": "sakamotodays",
+      "to_words": "SAKAMOTO DAYS",
+      "reason": "queue_repair: don2 is Hindi/Indian (BiBi: English only)"
+    },
+    {
+      "from": "sakamotodays",
+      "from_words": "SAKAMOTO DAYS",
+      "to": "despicableme4",
+      "to_words": "DESPICABLE ME 4",
+      "reason": "queue_repair: sakamotodays had 1 fresh clips"
+    },
+    {
+      "from": "despicableme4",
+      "from_words": "DESPICABLE ME 4",
+      "to": "trollsbandtogether",
+      "to_words": "TROLLS",
+      "reason": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit"
+    },
+    {
+      "from": "trollsbandtogether",
+      "from_words": "TROLLS",
+      "to": "xmen97",
+      "to_words": "X-MEN '97",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit"
+    }
+  ],
+  "swapped_from": "trollsbandtogether",
+  "swapped_to": "xmen97",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
+      "music": "pr_montagemunknown.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
+      "music": "pr_heavenlyjumpstyleslowed.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
+      "music": "pr_heavenlyjumpstyleslowed.mp3",
+      "qc_status": null
+    }
+  ],
+  "last_error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 07:43 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-09 07:46 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-09 07:52 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-09 08:18 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.4s from other clips): too short",
+      "at": "2026-12-09 08:31 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 4.1s (< 9s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "at": "2026-12-09 08:41 IST"
+    }
+  ]
+}

@@ -1,0 +1,1425 @@
+{
+  "id": "20261209-1130-dragonballdaima",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to SHREK 2)",
+  "at": "2026-12-09 07:32 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48199957214",
+  "slot": "2026-12-09T11:30:00+05:30",
+  "title": "The Moment Shrek Declares Himself Fine | Shrek 2 #shrek2 #shrek #comedy",
+  "hook": "Shrek Won't Die",
+  "description": "Shrek Won't Die. Shrek calmly insists he's fine while Fiona and Donkey panic that he's dying, then he demands a blue flower with red thorns. From the official Shrek 2 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#shrek2 #shrek #comedy #shorts #edit",
+  "tags": [
+    "shrek2",
+    "shrek",
+    "comedy",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Shrek 2",
+    "title": "Watch Shrek 2 | Shrek 2 | #edit",
+    "description": "Watch Shrek 2. From official Shrek 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #shrek2 #edit #shorts",
+    "tags": [
+      "shrek2",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "bold claim",
+  "title_candidates": [
+    {
+      "title": "The Moment Shrek Declares Himself Fine | Shrek 2",
+      "click_score": 85.0
+    },
+    {
+      "title": "Why Fiona Cannot Stop Screaming For Shrek | Shrek 2",
+      "click_score": 83.0
+    },
+    {
+      "title": "Shrek Says I'm Okay While Everyone Panics | Shrek 2",
+      "click_score": 80.0
+    },
+    {
+      "title": "Fiona Thought Shrek Was Dying Until He Spoke | Shrek 2",
+      "click_score": 78.0
+    },
+    {
+      "title": "Donkey Believes Shrek Is Dying And It's Funny | Shrek 2",
+      "click_score": 72.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 47.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 96.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 5.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "SHREK 2",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "dragonballdaima",
+      "from_words": "DRAGON BALL DAIMA",
+      "to": "suzume",
+      "to_words": "SUZUME",
+      "reason": "queue_repair: dragonballdaima had 1 fresh clips"
+    },
+    {
+      "from": "suzume",
+      "from_words": "SUZUME",
+      "to": "thematrixneo",
+      "to_words": "THE MATRIX",
+      "reason": "source rejected: burned-in subtitles on 35% of sampled frames"
+    },
+    {
+      "from": "thematrixneo",
+      "from_words": "THE MATRIX",
+      "to": "trollsbandtogether",
+      "to_words": "TROLLS",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "trollsbandtogether",
+      "from_words": "TROLLS",
+      "to": "shrek2",
+      "to_words": "SHREK 2",
+      "reason": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit"
+    }
+  ],
+  "swapped_from": "trollsbandtogether",
+  "swapped_to": "shrek2",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source rejected: burned-in subtitles on 35% of sampled frames",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene2_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
+      "music": "pr_montagemunknown.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
+      "music": "pr_aprovao.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261209-1130-dragonballdaima",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1130-dragonballdaima/render-20261209-1130-dragonballdaima.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 19.86,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
+  "music": "pr_aprovao.mp3",
+  "music_credit": "Song: Appys - Topic - APROVAÇÃO\nOfficial link: https://www.youtube.com/watch?v=dEnnT8eYc7o",
+  "description_final": "Shrek Won't Die. Shrek calmly insists he's fine while Fiona and Donkey panic that he's dying, then he demands a blue flower with red thorns. From the official Shrek 2 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#shrek2 #shrek #comedy #shorts #edit\n\nMusic:\nSong: Appys - Topic - APROVAÇÃO\nOfficial link: https://www.youtube.com/watch?v=dEnnT8eYc7o",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261209-1130-dragonballdaima/render-20261209-1130-dragonballdaima-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 29.378,
+      "audio": true
+    },
+    "lufs": -12.2,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 19.77,
+      "act1_frac": 0.675,
+      "act1_voice_dbfs": -22.8,
+      "bed_under_voice_dbfs": -35.1,
+      "voice_over_bed_db": 12.3,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -13.8,
+      "speech_segments": 2,
+      "bed_gain_db": -19.5
+    },
+    "subtitle_cues": 34,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 60
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 7.0,
+        "title": 8.0,
+        "speech_clarity": 7.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 8.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 8.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 19.86,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.38,
+        "box": [
+          416,
+          1087,
+          248,
+          135
+        ],
+        "zone": "centre",
+        "text": "What?",
+        "faces": [
+          [
+            330,
+            727,
+            59,
+            88
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 0.38,
+        "t1": 0.84,
+        "box": [
+          211,
+          1083,
+          657,
+          143
+        ],
+        "zone": "centre",
+        "text": "WHAT'S WRONG?",
+        "faces": [
+          [
+            330,
+            727,
+            59,
+            88
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 0.84,
+        "t1": 1.98,
+        "box": [
+          328,
+          1090,
+          423,
+          128
+        ],
+        "zone": "centre",
+        "text": "Shrek's hurt.",
+        "faces": [
+          [
+            330,
+            727,
+            59,
+            88
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 1.98,
+        "t1": 2.6,
+        "box": [
+          410,
+          1045,
+          259,
+          201
+        ],
+        "zone": "centre",
+        "text": "Shrek's HURT?",
+        "faces": [
+          [
+            354,
+            717,
+            66,
+            82
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 2.6,
+        "t1": 3.547,
+        "box": [
+          394,
+          1034,
+          292,
+          212
+        ],
+        "zone": "centre",
+        "text": "SHREK'S HURT!",
+        "faces": [
+          [
+            354,
+            717,
+            66,
+            82
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 3.547,
+        "t1": 4.227,
+        "box": [
+          388,
+          1088,
+          303,
+          133
+        ],
+        "zone": "centre",
+        "text": "OH NO,",
+        "faces": [
+          [
+            277,
+            721,
+            65,
+            89
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 4.227,
+        "t1": 4.567,
+        "box": [
+          240,
+          1090,
+          599,
+          129
+        ],
+        "zone": "centre",
+        "text": "SHREK'S GOING TO",
+        "faces": [
+          [
+            277,
+            721,
+            65,
+            89
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 4.567,
+        "t1": 5.18,
+        "box": [
+          446,
+          1083,
+          187,
+          142
+        ],
+        "zone": "centre",
+        "text": "Die!",
+        "faces": [
+          [
+            277,
+            721,
+            65,
+            89
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 5.18,
+        "t1": 5.88,
+        "box": [
+          247,
+          1046,
+          585,
+          200
+        ],
+        "zone": "centre",
+        "text": "DONKEY,",
+        "faces": [
+          [
+            492,
+            767,
+            184,
+            225
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 5.88,
+        "t1": 6.42,
+        "box": [
+          362,
+          1088,
+          356,
+          133
+        ],
+        "zone": "centre",
+        "text": "I'M OKAY.",
+        "faces": [
+          [
+            492,
+            767,
+            184,
+            225
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 6.42,
+        "t1": 6.94,
+        "box": [
+          440,
+          1083,
+          199,
+          142
+        ],
+        "zone": "centre",
+        "text": "OH,",
+        "faces": [
+          [
+            492,
+            767,
+            184,
+            225
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 6.94,
+        "t1": 7.52,
+        "box": [
+          401,
+          1062,
+          278,
+          184
+        ],
+        "zone": "centre",
+        "text": "You can't DO THIS",
+        "faces": [
+          [
+            492,
+            767,
+            184,
+            225
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 7.52,
+        "t1": 7.67,
+        "box": [
+          470,
+          1087,
+          140,
+          134
+        ],
+        "zone": "centre",
+        "text": "TO",
+        "faces": [
+          [
+            492,
+            767,
+            184,
+            225
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 7.62,
+        "t1": 7.78,
+        "box": [
+          457,
+          1087,
+          165,
+          135
+        ],
+        "zone": "centre",
+        "text": "Me.",
+        "faces": [
+          [
+            267,
+            738,
+            57,
+            81
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 7.78,
+        "t1": 8.02,
+        "box": [
+          407,
+          1086,
+          266,
+          137
+        ],
+        "zone": "centre",
+        "text": "Shrek,",
+        "faces": [
+          [
+            267,
+            738,
+            57,
+            81
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 8.02,
+        "t1": 8.52,
+        "box": [
+          210,
+          1088,
+          660,
+          133
+        ],
+        "zone": "centre",
+        "text": "I'M TOO YOUNG FOR",
+        "faces": [
+          [
+            267,
+            738,
+            57,
+            81
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 8.52,
+        "t1": 9.12,
+        "box": [
+          347,
+          1091,
+          386,
+          126
+        ],
+        "zone": "centre",
+        "text": "YOU TO DIE.",
+        "faces": [
+          [
+            267,
+            738,
+            57,
+            81
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 9.12,
+        "t1": 9.78,
+        "box": [
+          228,
+          1068,
+          623,
+          172
+        ],
+        "zone": "centre",
+        "text": "KEEP YOUR LEGS",
+        "faces": [
+          [
+            271,
+            717,
+            62,
+            84
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 9.78,
+        "t1": 10.26,
+        "box": [
+          359,
+          1083,
+          362,
+          142
+        ],
+        "zone": "centre",
+        "text": "Elevated.",
+        "faces": [
+          [
+            271,
+            717,
+            62,
+            84
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 10.26,
+        "t1": 10.66,
+        "box": [
+          202,
+          1091,
+          676,
+          126
+        ],
+        "zone": "centre",
+        "text": "TURN YOUR HEAD AND",
+        "faces": [
+          [
+            271,
+            717,
+            62,
+            84
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 10.66,
+        "t1": 11.48,
+        "box": [
+          454,
+          1040,
+          171,
+          206
+        ],
+        "zone": "centre",
+        "text": "Call ME.",
+        "faces": [
+          [
+            271,
+            717,
+            62,
+            84
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 11.48,
+        "t1": 12.0,
+        "box": [
+          174,
+          1086,
+          732,
+          136
+        ],
+        "zone": "centre",
+        "text": "DOES ANYONE KNOW",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 12.0,
+        "t1": 12.813,
+        "box": [
+          304,
+          1090,
+          471,
+          128
+        ],
+        "zone": "centre",
+        "text": "The heimlich?",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 12.813,
+        "t1": 13.573,
+        "box": [
+          337,
+          1083,
+          406,
+          142
+        ],
+        "zone": "centre",
+        "text": "DONKEY,",
+        "faces": [
+          [
+            318,
+            766,
+            97,
+            146
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 13.593,
+        "t1": 14.88,
+        "box": [
+          406,
+          1045,
+          267,
+          201
+        ],
+        "zone": "centre",
+        "text": "Calm DOWN.",
+        "faces": [
+          [
+            318,
+            766,
+            97,
+            146
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 14.88,
+        "t1": 15.46,
+        "box": [
+          376,
+          1052,
+          328,
+          194
+        ],
+        "zone": "centre",
+        "text": "IF YOU WANT TO",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 15.46,
+        "t1": 15.64,
+        "box": [
+          423,
+          1081,
+          234,
+          146
+        ],
+        "zone": "centre",
+        "text": "HELP",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 15.64,
+        "t1": 16.58,
+        "box": [
+          405,
+          1083,
+          270,
+          142
+        ],
+        "zone": "centre",
+        "text": "Shrek,",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 16.58,
+        "t1": 17.3,
+        "box": [
+          131,
+          1071,
+          817,
+          167
+        ],
+        "zone": "centre",
+        "text": "RUN INTO THE WOODS",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 17.3,
+        "t1": 17.9,
+        "box": [
+          310,
+          1093,
+          459,
+          123
+        ],
+        "zone": "centre",
+        "text": "AND FIND ME A",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 17.9,
+        "t1": 18.2,
+        "box": [
+          437,
+          1086,
+          205,
+          137
+        ],
+        "zone": "centre",
+        "text": "Blue",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 18.2,
+        "t1": 19.14,
+        "box": [
+          219,
+          1086,
+          642,
+          136
+        ],
+        "zone": "centre",
+        "text": "FLOWER WITH RED",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 19.14,
+        "t1": 19.58,
+        "box": [
+          399,
+          1087,
+          282,
+          135
+        ],
+        "zone": "centre",
+        "text": "Thorns.",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 19.58,
+        "t1": 19.766,
+        "box": [
+          434,
+          1087,
+          212,
+          134
+        ],
+        "zone": "centre",
+        "text": "BLUE",
+        "faces": [
+          [
+            371,
+            768,
+            92,
+            157
+          ]
+        ],
+        "style": "S04"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 34,
+      "text": "What? / WHAT'S WRONG? / Shrek's hurt. / Shrek's HURT? / SHREK'S HURT! / OH NO, / SHREK'S GOING TO / Die! / DONKEY, / I'M OKAY. / OH, / You can't DO THIS / TO / Me. / Shrek, / I'M TOO YOUNG FOR / YOU TO DIE. / KEEP YOUR LEGS / Elevated. / TURN YOUR HEAD AND / Call ME. / DOES ANYONE KNOW / The heimlich? / DONKEY, / Calm DOWN. / IF YOU WANT TO / HELP / Shrek, / RUN INTO THE WOODS / AND FIND ME A / Blue / FLOWER WITH RED / Thorns. / BLUE",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        11.06
+      ],
+      [
+        11.42,
+        19.766
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 7,
+      "src_start": 22.3,
+      "dur": 1.8,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 7,
+      "src_start": 24.08,
+      "dur": 1.58,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 7,
+      "src_start": 25.58,
+      "dur": 1.66,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 8,
+      "src_start": 26.94,
+      "dur": 2.6,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 9,
+      "src_start": 29.54,
+      "dur": 1.6
+    },
+    {
+      "id": 9,
+      "src_start": 30.88,
+      "dur": 2.1
+    },
+    {
+      "id": 11,
+      "src_start": 32.98,
+      "dur": 1.36,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 11,
+      "src_start": 34.14,
+      "dur": 2.08,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 11,
+      "src_start": 36.18,
+      "dur": 5.08,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 48,
+      "src_start": 157.398,
+      "dur": 2.229,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 46,
+      "src_start": 149.527,
+      "dur": 2.206,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 39,
+      "src_start": 128.223,
+      "dur": 2.229,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 45,
+      "src_start": 143.406,
+      "dur": 2.936,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/suzume_scene2_h264.mp4",
+      "error": "source rejected: burned-in subtitles on 35% of sampled frames",
+      "at": "2026-12-09 06:39 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-09 06:53 IST"
+    }
+  ]
+}
