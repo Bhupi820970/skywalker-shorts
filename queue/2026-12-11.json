@@ -345,37 +345,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "THE CROW",
-  "hook": "Watch The Crow",
-  "title": "Watch The Crow | The Crow | #edit",
-  "description": "Watch The Crow. From official The Crow clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecrow #edit #shorts",
-  "tags": [
-   "thecrow",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=2wNOfSJDAoU",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4"
-  ],
-  "fallback_asset": "thecrow_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "thecrow_scene1_h264.mp4",
-   "thecrow_scene2_h264.mp4",
-   "thecrow_scene3_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "hollywood",
-  "slug": "thecrow",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -384,10 +353,54 @@
     "to": "thecrow",
     "to_words": "THE CROW",
     "reason": "queue_repair: furyroad had 1 fresh clips"
+   },
+   {
+    "from": "thecrow",
+    "from_words": "THE CROW",
+    "to": "civilwar",
+    "to_words": "CIVIL WAR",
+    "reason": "queue_repair: thecrow had 0 fresh clips"
    }
   ],
-  "swapped_from": "furyroad",
-  "swapped_to": "thecrow"
+  "swapped_from": "thecrow",
+  "swapped_to": "civilwar",
+  "words": "CIVIL WAR",
+  "hook": "America split in front of their lens",
+  "title": "America split in front of their lens | Civil War | #edit",
+  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
+  "tags": [
+   "civilwar",
+   "a24",
+   "alexgarland",
+   "edit",
+   "shorts",
+   "trending"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=aDyQxtg0V2w",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "civilwar_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "civilwar_scene1_h264.mp4",
+   "civilwar_scene2_h264.mp4",
+   "civilwar_scene3_h264.mp4",
+   "civilwar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "movie",
+  "slug": "civilwar",
+  "edit_format": "action"
  },
  {
   "id": "20261211-2030-godofwar",
