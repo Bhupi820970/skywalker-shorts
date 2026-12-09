@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-09 18:15 IST",
+ "generated_at": "2026-12-09 19:14 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 431,
+ "release_scene_clips": 236,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -41,6 +41,73 @@
     "shorts",
     "trending",
     "okarun"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "ballerina",
+   "slot": "2026-12-11T09:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261211-0900-jujutsukaisencullinggame",
+   "pillar": "hollywood",
+   "words": "BALLERINA (JOHN WICK)",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "BALLERINA (JOHN WICK) fight scene official clip",
+    "BALLERINA (JOHN WICK) best scene official clip",
+    "BALLERINA (JOHN WICK) official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=of9og7ukwLI",
+   "missing_assets": [
+    "ballerina_scene1_h264.mp4",
+    "ballerina_scene2_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Watch Ballerina (John Wick)",
+   "title": "Watch Ballerina (John Wick) | Ballerina (John Wick) | #edit",
+   "tags": [
+    "ballerina",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "thecrow",
+   "slot": "2026-12-11T18:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261211-1830-furyroad",
+   "pillar": "hollywood",
+   "words": "THE CROW",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "THE CROW fight scene official clip",
+    "THE CROW best scene official clip",
+    "THE CROW official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=2wNOfSJDAoU",
+   "missing_assets": [
+    "thecrow_scene1_h264.mp4",
+    "thecrow_scene2_h264.mp4",
+    "thecrow_scene3_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Watch The Crow",
+   "title": "Watch The Crow | The Crow | #edit",
+   "tags": [
+    "thecrow",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   },
@@ -128,6 +195,45 @@
    "market": "US/UK"
   },
   {
+   "slug": "arcane",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-arcane",
+   "pillar": "anime",
+   "words": "ARCANE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ARCANE fight scene official clip",
+    "ARCANE best scene official clip",
+    "ARCANE official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=ZVTDEZvFU6k",
+   "missing_assets": [
+    "arcane_scene1_h264.mp4",
+    "arcane_scene2_h264.mp4",
+    "arcane_scene3_h264.mp4",
+    "arcane_scene4_h264.mp4",
+    "arcane_scene5_h264.mp4",
+    "arcane_scene6_h264.mp4",
+    "arcane_scene7_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Jinx finally loses her mind",
+   "title": "Jinx finally loses her mind | Arcane | #edit",
+   "tags": [
+    "arcane",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "arcane2",
    "slot": "9999",
    "for": "backup_pool",
@@ -154,9 +260,7 @@
     "arcane2_scene2_h264.mp4",
     "arcane2_scene3_h264.mp4"
    ],
-   "on_release": [
-    "arcane2_scene6_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "Jinx never wanted this war",
    "title": "Jinx never wanted this war | Arcane | #edit",
    "tags": [
@@ -194,11 +298,10 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=KaB7tTJ2T5o",
    "missing_assets": [
+    "bluegiant_scene1_h264.mp4",
     "bluegiant_scene2_h264.mp4"
    ],
-   "on_release": [
-    "bluegiant_scene1_h264.mp4"
-   ],
+   "on_release": [],
    "hook": "His saxophone hits like thunder",
    "title": "His saxophone hits like thunder | Blue Giant | #edit",
    "tags": [
@@ -272,10 +375,10 @@
    ],
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=ckEUVyKanhw",
-   "missing_assets": [],
-   "on_release": [
+   "missing_assets": [
     "bluelockisagi_scene1_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Why Isagi predicted Rin next move",
    "title": "Why Isagi predicted Rin next move 💀 | Isagi Metavision | #edit",
    "tags": [
@@ -315,12 +418,13 @@
     "dandadan_scene1_h264.mp4",
     "dandadan_scene2_h264.mp4",
     "dandadan_scene3_h264.mp4",
-    "dandadan_scene6_h264.mp4"
-   ],
-   "on_release": [
+    "dandadan_scene4_h264.mp4",
+    "dandadan_scene5_h264.mp4",
+    "dandadan_scene6_h264.mp4",
     "dandadan_scene7_h264.mp4",
     "dandadan_scene8_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Okarun was never ready for this",
    "title": "Okarun was never ready for this | Dandadan | #edit",
    "tags": [
@@ -358,7 +462,8 @@
    "source_url": "https://www.youtube.com/watch?v=_41-0Pj8IN8",
    "missing_assets": [
     "dandadan2_scene1_h264.mp4",
-    "dandadan2_scene2_h264.mp4"
+    "dandadan2_scene2_h264.mp4",
+    "dandadan2_scene3_h264.mp4"
    ],
    "on_release": [],
    "hook": "Momo never lets him go",
@@ -397,7 +502,10 @@
     "Sony Pictures India"
    ],
    "source_url": "https://www.youtube.com/watch?v=fAfLl6_0h7Y",
-   "missing_assets": [],
+   "missing_assets": [
+    "dbsuperhero_scene1_h264.mp4",
+    "dbsuperhero_scene2_h264.mp4"
+   ],
    "on_release": [],
    "hook": "Gohan woke up the beast",
    "title": "Gohan woke up the beast | Dragon Ball Super | #edit",
@@ -433,7 +541,10 @@
     "Netflix Anime"
    ],
    "source_url": "https://www.youtube.com/watch?v=j5dwAVn4eJM",
-   "missing_assets": [],
+   "missing_assets": [
+    "dragonballdaima_scene1_h264.mp4",
+    "dragonballdaima_scene2_h264.mp4"
+   ],
    "on_release": [],
    "hook": "Goku got small, not weak",
    "title": "Goku got small, not weak | Dragon Ball Daima | #edit",
@@ -485,6 +596,79 @@
     "shorts",
     "trending",
     "senku"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "dune",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dune",
+   "pillar": "anime",
+   "words": "DUNE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DUNE fight scene official clip",
+    "DUNE best scene official clip",
+    "DUNE official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=2HSKZhb3J_M",
+   "missing_assets": [
+    "dune_scene1_h264.mp4",
+    "dune_scene2_h264.mp4",
+    "dune_scene3_h264.mp4",
+    "dune_scene4_h264.mp4",
+    "dune_scene5_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Why Paul stopped being human",
+   "title": "Why Paul stopped being human | Dune | #edit",
+   "tags": [
+    "dune",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "dune2",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dune2",
+   "pillar": "movie",
+   "words": "DUNE PART TWO",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DUNE PART TWO fight scene official clip",
+    "DUNE PART TWO best scene official clip",
+    "DUNE PART TWO official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=bV1Unml2PuM",
+   "missing_assets": [
+    "dune2_scene1_h264.mp4",
+    "dune2_scene2_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Paul Atreides became something else",
+   "title": "Paul Atreides became something else | the desert answers | #edit",
+   "tags": [
+    "dune",
+    "duneparttwo",
+    "timotheechalamet",
+    "edit",
+    "shorts",
+    "trending"
    ],
    "market": "US/UK"
   },
@@ -551,10 +735,10 @@
     "東映アニメーション公式YouTubeチャンネル"
    ],
    "source_url": "https://www.youtube.com/watch?v=84D05D2KMHk",
-   "missing_assets": [],
-   "on_release": [
+   "missing_assets": [
     "firstslamdunk_scene1_h264.mp4"
    ],
+   "on_release": [],
    "hook": "The shortest player wanted it most",
    "title": "The shortest player wanted it most | The First Slam Dunk | #edit",
    "tags": [
@@ -750,7 +934,9 @@
     "TOHO animation チャンネル"
    ],
    "source_url": "https://www.youtube.com/watch?v=pl4a2eQUgpc",
-   "missing_assets": [],
+   "missing_assets": [
+    "haikyuudumpster_scene1_h264.mp4"
+   ],
    "on_release": [],
    "hook": "The rematch everyone waited for",
    "title": "The rematch everyone waited for | Haikyu | #edit",
@@ -786,7 +972,9 @@
     "Netflix Anime"
    ],
    "source_url": "https://www.youtube.com/watch?v=JKvNlvV6ZW4",
-   "missing_assets": [],
+   "missing_assets": [
+    "hellsparadise_scene1_h264.mp4"
+   ],
    "on_release": [],
    "hook": "Gabimaru fights to go home",
    "title": "Gabimaru fights to go home | Hell's Paradise | #edit",
@@ -857,10 +1045,11 @@
     "Prime Video India"
    ],
    "source_url": "https://www.youtube.com/watch?v=9xnSDHDW5QQ",
-   "missing_assets": [],
-   "on_release": [
-    "jjk0_scene1_h264.mp4"
+   "missing_assets": [
+    "jjk0_scene1_h264.mp4",
+    "jjk0_scene2_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Yuta only fights for her",
    "title": "Yuta only fights for her | Jujutsu Kaisen 0 | #edit",
    "tags": [
@@ -893,10 +1082,10 @@
    ],
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=7LzDcr20SHc",
-   "missing_assets": [],
-   "on_release": [
+   "missing_assets": [
     "jjkgojovstoji_scene1_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Why Toji could not break Gojo",
    "title": "Why Toji could not break Gojo 💀 | Gojo Awakening | #edit",
    "tags": [
@@ -934,11 +1123,10 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=w1YzClnTZ8c",
    "missing_assets": [
-    "jujutsukaisencullinggame_scene1_h264.mp4"
-   ],
-   "on_release": [
+    "jujutsukaisencullinggame_scene1_h264.mp4",
     "jujutsukaisencullinggame_scene2_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Yuji has nothing left to lose",
    "title": "Yuji has nothing left to lose | Jujutsu Kaisen | #edit",
    "tags": [
@@ -1019,11 +1207,10 @@
    "source_url": "https://www.youtube.com/watch?v=gd2pP8LgWVo",
    "missing_assets": [
     "kaiju8s2_scene1_h264.mp4",
-    "kaiju8s2_scene2_h264.mp4"
-   ],
-   "on_release": [
+    "kaiju8s2_scene2_h264.mp4",
     "kaiju8s2_scene3_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Kafka cannot control it anymore",
    "title": "Kafka cannot control it anymore | Kaiju No. 8 | #edit",
    "tags": [
@@ -1103,6 +1290,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=_z6rvtx3tps",
    "missing_assets": [
+    "mashle_scene1_h264.mp4",
     "mashle_scene2_h264.mp4",
     "mashle_scene3_h264.mp4"
    ],
@@ -1144,6 +1332,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=3BgfbZt2GXY",
    "missing_assets": [
+    "mhafinal_scene1_h264.mp4",
     "mhafinal_scene2_h264.mp4",
     "mhafinal_scene3_h264.mp4"
    ],
@@ -1346,7 +1535,9 @@
     "vizmedia"
    ],
    "source_url": "https://www.youtube.com/watch?v=lgZDNZbggVg",
-   "missing_assets": [],
+   "missing_assets": [
+    "onepunchman3_scene1_h264.mp4"
+   ],
    "on_release": [],
    "hook": "Saitama ends fights in one hit",
    "title": "Saitama ends fights in one hit | One Punch Man | #edit",
@@ -1466,6 +1657,7 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=TG-HGj5V5TM",
    "missing_assets": [
+    "rezero3_scene1_h264.mp4",
     "rezero3_scene2_h264.mp4",
     "rezero3_scene3_h264.mp4"
    ],
@@ -1670,10 +1862,13 @@
    ],
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=_rs3OAp2SFM",
-   "missing_assets": [],
-   "on_release": [
-    "squidgame_scene3_h264.mp4"
+   "missing_assets": [
+    "squidgame_scene1_h264.mp4",
+    "squidgame_scene2_h264.mp4",
+    "squidgame_scene3_h264.mp4",
+    "squidgame_scene4_h264.mp4"
    ],
+   "on_release": [],
    "hook": "Why Gi-hun went back in",
    "title": "Why Gi-hun went back in | Squid Game | #edit",
    "tags": [
@@ -1780,7 +1975,9 @@
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=ZIQiMxCkxAg",
    "missing_assets": [
-    "violetevergarden_scene4_h264.mp4"
+    "violetevergarden_scene4_h264.mp4",
+    "violetevergarden_scene5_h264.mp4",
+    "violetevergarden_scene6_h264.mp4"
    ],
    "on_release": [],
    "hook": "Why Violet had to learn human emotions",
@@ -1834,6 +2031,45 @@
    "market": "US/UK"
   },
   {
+   "slug": "wednesday",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-wednesday",
+   "pillar": "anime",
+   "words": "WEDNESDAY",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WEDNESDAY fight scene official clip",
+    "WEDNESDAY best scene official clip",
+    "WEDNESDAY official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=NakTu_VZxJ0",
+   "missing_assets": [
+    "wednesday_scene1_h264.mp4",
+    "wednesday_scene2_h264.mp4",
+    "wednesday_scene3_h264.mp4",
+    "wednesday_scene4_h264.mp4",
+    "wednesday_scene5_h264.mp4",
+    "wednesday_scene6_h264.mp4",
+    "wednesday_scene7_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Why Wednesday never smiles",
+   "title": "Why Wednesday never smiles | Wednesday | #edit",
+   "tags": [
+    "wednesday",
+    "anime",
+    "edit",
+    "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "windbreaker",
    "slot": "9999",
    "for": "backup_pool",
@@ -1856,7 +2092,9 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=AHx6LbgczvQ",
    "missing_assets": [
-    "windbreaker_scene2_h264.mp4"
+    "windbreaker_scene1_h264.mp4",
+    "windbreaker_scene2_h264.mp4",
+    "windbreaker_scene3_h264.mp4"
    ],
    "on_release": [],
    "hook": "Sakura only fights for his town",
@@ -1895,7 +2133,11 @@
     "TVアニメ「とんがり帽子のアトリエ」公式 and 2 more"
    ],
    "source_url": "https://www.youtube.com/watch?v=uNprGrZfkkQ",
-   "missing_assets": [],
+   "missing_assets": [
+    "witchhatatelier_scene1_h264.mp4",
+    "witchhatatelier_scene2_h264.mp4",
+    "witchhatatelier_scene3_h264.mp4"
+   ],
    "on_release": [],
    "hook": "Coco drew her first spell",
    "title": "Coco drew her first spell | Witch Hat Atelier | #edit",
