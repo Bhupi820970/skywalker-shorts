@@ -1,0 +1,707 @@
+{
+  "id": "20261210-0630-zootopia",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to KUNG FU PANDA 4)",
+  "at": "2026-12-09 16:28 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48275279258",
+  "slot": "2026-12-10T06:30:00+05:30",
+  "title": "Nobody suspected Po's dad was this bold #kungfupanda4 #mrping #movieedit",
+  "hook": "Nobody Touches His Son",
+  "description": "Nobody Touches His Son. Po's dads step into a sketchy tavern to pay off his damage, only for Mr. Ping to critique the owner's bland cooking. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #mrping #movieedit #shorts #edit",
+  "tags": [
+    "kungfupanda4",
+    "mrping",
+    "movieedit",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Kung Fu Panda 4",
+    "title": "Watch Kung Fu Panda 4 | Kung Fu Panda 4 | #edit",
+    "description": "Watch Kung Fu Panda 4. From official Kung Fu Panda 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kungfupanda4 #edit #shorts",
+    "tags": [
+      "kungfupanda4",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Savage Dialogue Cut",
+  "title_candidates": [
+    {
+      "title": "Nobody suspected Po's dad was this bold",
+      "click_score": 92.0
+    },
+    {
+      "title": "Watch Po's dad turn a tavern brawl into a broth review",
+      "click_score": 89.0
+    },
+    {
+      "title": "Mr. Ping entering the tavern is peak comedy in Kung Fu Panda 4",
+      "click_score": 88.0
+    },
+    {
+      "title": "The moment Po's dad defended him in Kung Fu Panda 4",
+      "click_score": 85.0
+    },
+    {
+      "title": "They did not expect Po's dad to handle the bill like this",
+      "click_score": 84.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 8.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 6.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 8.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 24.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 13.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 5.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 4.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 80.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 7.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 42.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 131.7,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 40.8,
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 14.9,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 6.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 31.9,
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "KUNG FU PANDA 4",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "zootopia",
+      "from_words": "ZOOTOPIA",
+      "to": "kungfupanda4",
+      "to_words": "KUNG FU PANDA 4",
+      "reason": "queue_repair: zootopia had 1 fresh clips"
+    }
+  ],
+  "swapped_from": "zootopia",
+  "swapped_to": "kungfupanda4",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4",
+      "music": "bibi_funk_power_extremely_slowed_yatashi.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261210-0630-zootopia",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261210-0630-zootopia/render-20261210-0630-zootopia.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 17.62,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4",
+  "music": "bibi_funk_power_extremely_slowed_yatashi.mp3",
+  "music_credit": "Song: yatashi - FUNK POWER (Extremely Slowed)\nOfficial link: https://www.youtube.com/watch?v=EMmBB-V9dV4",
+  "description_final": "Nobody Touches His Son. Po's dads step into a sketchy tavern to pay off his damage, only for Mr. Ping to critique the owner's bland cooking. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #mrping #movieedit #shorts #edit\n\nMusic:\nSong: yatashi - FUNK POWER (Extremely Slowed)\nOfficial link: https://www.youtube.com/watch?v=EMmBB-V9dV4",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261210-0630-zootopia/render-20261210-0630-zootopia-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 26.333333,
+      "audio": true
+    },
+    "lufs": -12.3,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 17.57,
+      "act1_frac": 0.669,
+      "act1_voice_dbfs": -16.9,
+      "bed_under_voice_dbfs": -29.0,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -8.0,
+      "speech_segments": 4,
+      "bed_gain_db": -20.9
+    },
+    "subtitle_cues": 16,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 54
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 10.0,
+        "title": 9.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 17.62,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.12,
+        "box": [
+          266,
+          1100,
+          547,
+          109
+        ],
+        "zone": "centre",
+        "text": "THERE WAS A PANDA",
+        "faces": [
+          [
+            569,
+            803,
+            239,
+            223
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 1.12,
+        "t1": 2.02,
+        "box": [
+          449,
+          1096,
+          181,
+          117
+        ],
+        "zone": "centre",
+        "text": "HERE",
+        "faces": [
+          [
+            569,
+            803,
+            239,
+            223
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 2.213,
+        "t1": 4.033,
+        "box": [
+          399,
+          1076,
+          281,
+          157
+        ],
+        "zone": "centre",
+        "text": "You know HIM KNOW",
+        "faces": [
+          [
+            402,
+            710,
+            294,
+            326
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 4.033,
+        "t1": 5.393,
+        "box": [
+          313,
+          1096,
+          454,
+          116
+        ],
+        "zone": "centre",
+        "text": "HIM WHY I'M HIS",
+        "faces": [
+          [
+            402,
+            710,
+            294,
+            326
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 5.393,
+        "t1": 6.413,
+        "box": [
+          457,
+          1094,
+          165,
+          120
+        ],
+        "zone": "centre",
+        "text": "Dad",
+        "faces": [
+          [
+            402,
+            710,
+            294,
+            326
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 6.413,
+        "t1": 7.813,
+        "box": [
+          210,
+          834,
+          170,
+          133
+        ],
+        "zone": "left",
+        "text": "You need TO PAY",
+        "faces": [
+          [
+            530,
+            674,
+            375,
+            454
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 7.813,
+        "t1": 8.013,
+        "box": [
+          194,
+          832,
+          186,
+          137
+        ],
+        "zone": "left",
+        "text": "FOR",
+        "faces": [
+          [
+            530,
+            674,
+            375,
+            454
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 8.013,
+        "t1": 9.273,
+        "box": [
+          43,
+          853,
+          367,
+          95
+        ],
+        "zone": "left",
+        "text": "WHAT YOUR SON DID",
+        "faces": [
+          [
+            530,
+            674,
+            375,
+            454
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 9.273,
+        "t1": 9.493,
+        "box": [
+          268,
+          847,
+          112,
+          108
+        ],
+        "zone": "left",
+        "text": "TO",
+        "faces": [
+          [
+            530,
+            674,
+            375,
+            454
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 9.493,
+        "t1": 10.813,
+        "box": [
+          160,
+          851,
+          220,
+          100
+        ],
+        "zone": "left",
+        "text": "My tavern",
+        "faces": [
+          [
+            530,
+            674,
+            375,
+            454
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 10.813,
+        "t1": 12.153,
+        "box": [
+          298,
+          1097,
+          484,
+          114
+        ],
+        "zone": "centre",
+        "text": "MY BOY WOULDN'T",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 12.153,
+        "t1": 12.973,
+        "box": [
+          327,
+          1100,
+          425,
+          109
+        ],
+        "zone": "centre",
+        "text": "Have done this for",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 12.973,
+        "t1": 14.213,
+        "box": [
+          286,
+          1077,
+          507,
+          155
+        ],
+        "zone": "centre",
+        "text": "NO REASON.",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 14.213,
+        "t1": 15.373,
+        "box": [
+          300,
+          1100,
+          480,
+          109
+        ],
+        "zone": "centre",
+        "text": "IS IT POSSIBLE YOUR",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 15.373,
+        "t1": 16.913,
+        "box": [
+          233,
+          1096,
+          614,
+          116
+        ],
+        "zone": "centre",
+        "text": "BROTH WAS BLAND TRY",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 16.913,
+        "t1": 17.567,
+        "box": [
+          493,
+          1094,
+          93,
+          120
+        ],
+        "zone": "centre",
+        "text": "It",
+        "faces": [],
+        "style": "S05"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 16,
+      "text": "THERE WAS A PANDA / HERE / You know HIM KNOW / HIM WHY I'M HIS / Dad / You need TO PAY / FOR / WHAT YOUR SON DID / TO / My tavern / MY BOY WOULDN'T / Have done this for / NO REASON. / IS IT POSSIBLE YOUR / BROTH WAS BLAND TRY / It",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        1.58
+      ],
+      [
+        2.153,
+        6.013
+      ],
+      [
+        6.353,
+        10.413
+      ],
+      [
+        10.753,
+        17.353
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 42,
+      "src_start": 102.92,
+      "dur": 2.06
+    },
+    {
+      "id": 43,
+      "src_start": 104.98,
+      "dur": 4.2,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 45,
+      "src_start": 113.62,
+      "dur": 4.4,
+      "gemini_score": 7.5,
+      "reason": "gemini score 7.5"
+    },
+    {
+      "id": 48,
+      "src_start": 121.47,
+      "dur": 3.42
+    },
+    {
+      "id": 49,
+      "src_start": 124.73,
+      "dur": 3.54,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 19,
+      "src_start": 36.899,
+      "dur": 1.277,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 31,
+      "src_start": 74.948,
+      "dur": 1.254,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 24,
+      "src_start": 53.016,
+      "dur": 1.254,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 27,
+      "src_start": 59.85,
+      "dur": 1.254,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 9,
+      "src_start": 19.214,
+      "dur": 1.277
+    },
+    {
+      "id": 28,
+      "src_start": 63.104,
+      "dur": 1.254,
+      "gemini_score": 6.5,
+      "reason": "gemini score 6.5"
+    },
+    {
+      "id": 15,
+      "src_start": 28.298,
+      "dur": 1.254
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 15:36 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 0.0s from other clips): too short",
+      "at": "2026-12-09 15:53 IST"
+    }
+  ]
+}
