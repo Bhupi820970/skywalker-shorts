@@ -1,0 +1,1323 @@
+{
+  "id": "stock-kikisdelivery-01",
+  "status": "retry_queued",
+  "detail": "final logo scan: no Gemini verdict; render kept, will re-check with the next key (no re-render)",
+  "at": "2026-12-09 22:24 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48338306741",
+  "slot": null,
+  "title": "Watch Kiki'S Delivery Service | Kiki'S Delivery Service | #edit",
+  "hook": "Watch Kiki'S Delivery Service",
+  "description": "Watch Kiki'S Delivery Service. From official Kiki'S Delivery Service clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kikisdelivery #edit #shorts",
+  "tags": [
+    "kikisdelivery",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Kiki'S Delivery Service",
+    "title": "Watch Kiki'S Delivery Service | Kiki'S Delivery Service | #edit",
+    "description": "Watch Kiki'S Delivery Service. From official Kiki'S Delivery Service clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kikisdelivery #edit #shorts",
+    "tags": [
+      "kikisdelivery",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 71.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "s": 24.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 49.1,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 38.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.6-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 7.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    }
+  ],
+  "backup_item": "backup-kikisdelivery",
+  "stock": true,
+  "stock_topic": "backup-kikisdelivery",
+  "spare": true,
+  "words": "KIKI'S DELIVERY SERVICE",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-kikisdelivery-01.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 17.18,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene2_h264.mp4",
+  "music": "bibi_headlights_alok_alan_walker_ft_kiddo.mp3",
+  "music_credit": "Song: Alok & Alan Walker ft. KIDDO - Headlights\nOfficial link: https://www.youtube.com/watch?v=6OhGIif_-R8",
+  "description_final": "Watch Kiki'S Delivery Service. From official Kiki'S Delivery Service clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kikisdelivery #edit #shorts\n\nMusic:\nSong: Alok & Alan Walker ft. KIDDO - Headlights\nOfficial link: https://www.youtube.com/watch?v=6OhGIif_-R8",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-kikisdelivery-01-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": false,
+    "failures": [
+      "logo scan: no verdict: no gemini verdict"
+    ],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 26.242,
+      "audio": true
+    },
+    "lufs": -12.8,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 17.1,
+      "act1_frac": 0.654,
+      "act1_voice_dbfs": -19.5,
+      "bed_under_voice_dbfs": -31.6,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -14.7,
+      "speech_segments": 7,
+      "bed_gain_db": -15.0
+    },
+    "subtitle_cues": 24,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 54,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 7.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 9.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": true
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 17.18,
+    "energy": true,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.78,
+        "box": [
+          315,
+          1095,
+          450,
+          119
+        ],
+        "zone": "centre",
+        "text": "I'LL EXPECT YOU",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 0.78,
+        "t1": 1.2,
+        "box": [
+          439,
+          1094,
+          201,
+          120
+        ],
+        "zone": "centre",
+        "text": "Then.",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 1.2,
+        "t1": 1.813,
+        "box": [
+          420,
+          1095,
+          239,
+          119
+        ],
+        "zone": "centre",
+        "text": "Thanks.",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 1.813,
+        "t1": 2.173,
+        "box": [
+          475,
+          1096,
+          129,
+          117
+        ],
+        "zone": "centre",
+        "text": "HI,",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 2.173,
+        "t1": 2.453,
+        "box": [
+          447,
+          1096,
+          185,
+          117
+        ],
+        "zone": "centre",
+        "text": "Mom.",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 2.453,
+        "t1": 2.973,
+        "box": [
+          405,
+          1096,
+          270,
+          116
+        ],
+        "zone": "centre",
+        "text": "IT'S ME.",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 2.973,
+        "t1": 3.633,
+        "box": [
+          303,
+          1099,
+          473,
+          111
+        ],
+        "zone": "centre",
+        "text": "I WANTED TO MAKE",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 3.633,
+        "t1": 4.393,
+        "box": [
+          317,
+          1100,
+          446,
+          109
+        ],
+        "zone": "centre",
+        "text": "Sure you knew that",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 4.393,
+        "t1": 5.053,
+        "box": [
+          274,
+          1081,
+          531,
+          147
+        ],
+        "zone": "centre",
+        "text": "KIKI IS LEAVING",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 5.053,
+        "t1": 5.933,
+        "box": [
+          384,
+          1093,
+          312,
+          123
+        ],
+        "zone": "centre",
+        "text": "TONIGHT.",
+        "faces": [
+          [
+            635,
+            695,
+            33,
+            60
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 5.98,
+        "t1": 6.42,
+        "box": [
+          459,
+          1093,
+          162,
+          123
+        ],
+        "zone": "centre",
+        "text": "Yes,",
+        "faces": [
+          [
+            637,
+            699,
+            32,
+            52
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 6.42,
+        "t1": 7.08,
+        "box": [
+          359,
+          1091,
+          362,
+          127
+        ],
+        "zone": "centre",
+        "text": "MIDNIGHT.",
+        "faces": [
+          [
+            637,
+            699,
+            32,
+            52
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 7.08,
+        "t1": 8.42,
+        "box": [
+          348,
+          1096,
+          384,
+          116
+        ],
+        "zone": "centre",
+        "text": "VERY PRETTY.",
+        "faces": [
+          [
+            592,
+            714,
+            58,
+            89
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 8.78,
+        "t1": 9.52,
+        "box": [
+          253,
+          1081,
+          574,
+          147
+        ],
+        "zone": "centre",
+        "text": "LYLEK WOULD LOOK",
+        "faces": [
+          [
+            565,
+            720,
+            61,
+            95
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 9.52,
+        "t1": 10.5,
+        "box": [
+          431,
+          1072,
+          217,
+          165
+        ],
+        "zone": "centre",
+        "text": "Prettier ON ME,",
+        "faces": [
+          [
+            565,
+            720,
+            61,
+            95
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 10.5,
+        "t1": 10.96,
+        "box": [
+          409,
+          1098,
+          262,
+          113
+        ],
+        "zone": "centre",
+        "text": "Or white.",
+        "faces": [
+          [
+            565,
+            720,
+            61,
+            95
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 10.96,
+        "t1": 11.853,
+        "box": [
+          351,
+          1127,
+          378,
+          119
+        ],
+        "zone": "centre",
+        "text": "WE JUST OH,",
+        "faces": [
+          [
+            325,
+            944,
+            115,
+            140
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 11.853,
+        "t1": 12.413,
+        "box": [
+          447,
+          1129,
+          186,
+          117
+        ],
+        "zone": "centre",
+        "text": "Mom,",
+        "faces": [
+          [
+            325,
+            944,
+            115,
+            140
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 12.413,
+        "t1": 14.08,
+        "box": [
+          379,
+          1100,
+          322,
+          146
+        ],
+        "zone": "centre",
+        "text": "I LOOK REALLY DUMB.",
+        "faces": [
+          [
+            325,
+            944,
+            115,
+            140
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 14.08,
+        "t1": 14.84,
+        "box": [
+          305,
+          1099,
+          470,
+          111
+        ],
+        "zone": "centre",
+        "text": "IT'S NOT REALLY",
+        "faces": [
+          [
+            646,
+            778,
+            132,
+            170
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 14.84,
+        "t1": 15.66,
+        "box": [
+          199,
+          1077,
+          682,
+          155
+        ],
+        "zone": "centre",
+        "text": "IMPORTANT WHAT",
+        "faces": [
+          [
+            646,
+            778,
+            132,
+            170
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 15.66,
+        "t1": 16.5,
+        "box": [
+          295,
+          1099,
+          489,
+          111
+        ],
+        "zone": "centre",
+        "text": "COLOR YOUR DRESS",
+        "faces": [
+          [
+            646,
+            778,
+            132,
+            170
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 16.5,
+        "t1": 16.96,
+        "box": [
+          472,
+          1091,
+          136,
+          127
+        ],
+        "zone": "centre",
+        "text": "IS.",
+        "faces": [
+          [
+            646,
+            778,
+            132,
+            170
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 16.96,
+        "t1": 17.1,
+        "box": [
+          444,
+          1093,
+          192,
+          123
+        ],
+        "zone": "centre",
+        "text": "What",
+        "faces": [
+          [
+            646,
+            778,
+            132,
+            170
+          ]
+        ],
+        "style": "S06"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 24,
+      "text": "I'LL EXPECT YOU / Then. / Thanks. / HI, / Mom. / IT'S ME. / I WANTED TO MAKE / Sure you knew that / KIKI IS LEAVING / TONIGHT. / Yes, / MIDNIGHT. / VERY PRETTY. / LYLEK WOULD LOOK / Prettier ON ME, / Or white. / WE JUST OH, / Mom, / I LOOK REALLY DUMB. / IT'S NOT REALLY / IMPORTANT WHAT / COLOR YOUR DRESS / IS. / What",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        1.42
+      ],
+      [
+        1.753,
+        5.493
+      ],
+      [
+        5.92,
+        6.66
+      ],
+      [
+        7.02,
+        7.98
+      ],
+      [
+        8.72,
+        11.233
+      ],
+      [
+        11.353,
+        13.673
+      ],
+      [
+        14.02,
+        17.1
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 15,
+      "src_start": 54.74,
+      "dur": 1.64
+    },
+    {
+      "id": 15,
+      "src_start": 60.69,
+      "dur": 4.18
+    },
+    {
+      "id": 15,
+      "src_start": 64.87,
+      "dur": 1.1
+    },
+    {
+      "id": 16,
+      "src_start": 70.75,
+      "dur": 1.72
+    },
+    {
+      "id": 16,
+      "src_start": 72.47,
+      "dur": 2.64
+    },
+    {
+      "id": 17,
+      "src_start": 78.87,
+      "dur": 2.68
+    },
+    {
+      "id": 18,
+      "src_start": 81.55,
+      "dur": 3.22
+    },
+    {
+      "id": 7,
+      "src_start": 30.531,
+      "dur": 1.207
+    },
+    {
+      "id": 14,
+      "src_start": 50.823,
+      "dur": 1.207
+    },
+    {
+      "id": 3,
+      "src_start": 10.745,
+      "dur": 1.2
+    },
+    {
+      "id": 2,
+      "src_start": 5.786,
+      "dur": 1.4
+    },
+    {
+      "id": 11,
+      "src_start": 45.429,
+      "dur": 1.4
+    },
+    {
+      "id": 5,
+      "src_start": 20.05,
+      "dur": 1.4
+    },
+    {
+      "id": 4,
+      "src_start": 15.624,
+      "dur": 1.285
+    }
+  ],
+  "qc_status": "pass",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "final logo scan: no Gemini verdict",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene2_h264.mp4",
+      "music": "bibi_headlights_alok_alan_walker_ft_kiddo.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": "final logo scan: no Gemini verdict",
+  "qc_pending": true,
+  "logo_pending": true,
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-09 21:35 IST"
+    }
+  ]
+}
