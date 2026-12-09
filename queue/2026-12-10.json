@@ -2,35 +2,53 @@
  {
   "id": "20261210-0630-zootopia",
   "slot": "2026-12-10T06:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
   "template": "whitebar",
-  "hook": "Why Nick never trusted anyone",
-  "words": "ZOOTOPIA",
-  "title": "Why Nick never trusted anyone | Zootopia | #edit",
-  "description": "Why Nick never trusted anyone. From official Zootopia clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #zootopia #anime #edit",
-  "tags": [
-   "zootopia",
-   "anime",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  "words": "KUNG FU PANDA 4",
+  "hook": "Watch Kung Fu Panda 4",
+  "title": "Watch Kung Fu Panda 4 | Kung Fu Panda 4 | #edit",
+  "description": "Watch Kung Fu Panda 4. From official Kung Fu Panda 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kungfupanda4 #edit #shorts",
+  "tags": [
+   "kungfupanda4",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=0k9poh1qd_o",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene3_h264.mp4"
+  ],
+  "fallback_asset": "kungfupanda4_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "zootopia_scene1_h264.mp4"
+  "scene_assets": [
+   "kungfupanda4_scene1_h264.mp4",
+   "kungfupanda4_scene2_h264.mp4",
+   "kungfupanda4_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "kungfupanda4",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "zootopia",
+    "from_words": "ZOOTOPIA",
+    "to": "kungfupanda4",
+    "to_words": "KUNG FU PANDA 4",
+    "reason": "queue_repair: zootopia had 1 fresh clips"
+   }
+  ],
+  "swapped_from": "zootopia",
+  "swapped_to": "kungfupanda4"
  },
  {
   "id": "20261210-0900-arcane2",
