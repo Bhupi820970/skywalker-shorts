@@ -19,8 +19,11 @@
       "market": "US/UK",
       "source_url": "https://www.youtube.com/watch?v=dSDpoobO6yM",
       "fallback_asset": "fnaf2_trailer_h264.mp4",
-      "content_kind": "trailer",
-      "category": "movie"
+      "content_kind": "best scene",
+      "category": "movie",
+      "scene_assets": [
+        "fnaf2_scene1_h264.mp4"
+      ]
     },
     {
       "slug": "jurassicworldrebirth",

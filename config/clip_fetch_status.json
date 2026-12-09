@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-09T15:00:13Z",
-  "last_upload_at": "2026-12-09T15:00:13Z"
+  "last_run_at": "2026-12-09T15:04:48Z",
+  "last_upload_at": "2026-12-09T15:04:48Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -143,6 +143,7 @@
   "yt:HtkYBLLx0Mc",
   "yt:Hv9scUWXzMg",
   "yt:HyFzn8JjmpA",
+  "yt:I-ieGsris8w",
   "yt:I8OiDqpoUDE",
   "yt:IChtQ1ft8xQ",
   "yt:IDxFrIfaUbE",
@@ -498,17 +499,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "bleachthbw_scene2_h264.mp4",
-   "id": "yt:1HBGXgjZEGk",
-   "title": "Ichigo Unleashes His Getsugatensho | BLEACH: Thousand-Year Blood War - The Calamity | VIZ",
-   "channel": "vizmedia",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 2853,
-   "by": "box",
-   "at": "2026-11-28T02:46:16Z"
-  },
   {
    "asset": "bleachthbw_scene3_h264.mp4",
    "id": "yt:IyQzMB5QGQU",
@@ -4750,6 +4740,17 @@
    "kbps": 1792,
    "by": "box",
    "at": "2026-12-09T15:00:13Z"
+  },
+  {
+   "asset": "fnaf2_scene1_h264.mp4",
+   "id": "yt:I-ieGsris8w",
+   "title": "Five Nights At Freddy's | Afton's Entrapment (Matthew Lillard)",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1356,
+   "by": "box",
+   "at": "2026-12-09T15:04:48Z"
   }
  ],
  "github": {
@@ -4914,6 +4915,16 @@
   "purplehearts": {
    "q": 4,
    "last": "2026-12-09T15:00:13Z",
+   "empty": 0
+  },
+  "crazyrichasians": {
+   "q": 4,
+   "last": "2026-12-09T15:02:00Z",
+   "empty": 1
+  },
+  "fnaf2": {
+   "q": 4,
+   "last": "2026-12-09T15:04:48Z",
    "empty": 0
   }
  }
