@@ -725,6 +725,287 @@ def shot_jitter(mezz: Path, scene: dict) -> float:
     return worst
 
 
+def _score_one(mezz: Path, s: dict, trailer_dur: float, min_dur: float = 0.45) -> list[dict]:
+    """One scene of score_scenes (independent of every other scene; may return 0..n shots)."""
+    out = []
+    if s["dur"] < min_dur:
+        s.update(score=0, skip=True, reason="too_short", motion=0,
+                 luma=0, black=1, spectacle=0, skin=0, graphic=1,
+                 card_reason="too_short")
+        out.append(s)
+        return out
+    # Sample at >= 4 fps so short title flashes / black frames cannot slip between ticks.
+    try:
+        import scene_filter as _sf_fps
+        qc_fps = float(getattr(_sf_fps, "QC_FPS", 4.0)) * 2.0  # 8 fps: split on text flashes
+    except Exception:
+        qc_fps = 8.0
+    n_samp = max(5, int(round(float(s["dur"]) * qc_fps)) + 1)
+    timed = _sample_timed(mezz, s["start"], s["dur"], n=n_samp)
+    extra = _sample_timed(mezz, s["start"], min(0.12, max(s["dur"] * 0.15, 0.04)), n=1)
+    extra += _sample_timed(mezz, max(s["start"], s["end"] - 0.08), 0.08, n=1)
+    if extra:
+        timed = extra[:1] + timed + extra[1:]
+    # de-dupe by timestamp
+    seen_t = []
+    uniq = []
+    for t, fr in timed:
+        if seen_t and abs(t - seen_t[-1]) < 0.02:
+            continue
+        seen_t.append(t)
+        uniq.append((t, fr))
+    timed = uniq
+    frames = [fr for _t, fr in timed]
+    if not frames:
+        s.update(score=0, skip=True, reason="no_frames", motion=0,
+                 luma=0, black=1, spectacle=0, skin=0, graphic=1,
+                 card_reason="no_frames")
+        out.append(s)
+        return out
+    arrs = [f.astype(np.float32) for f in frames]
+    diffs = [np.mean(np.abs(arrs[i] - arrs[i - 1])) for i in range(1, len(arrs))]
+    motion = float(np.mean(diffs)) if diffs else 0.0
+    mid = arrs[len(arrs) // 2]
+    luma = float(mid.mean())
+    black = float((mid.mean(axis=2) < 18).mean())
+    r, g, b = mid[:, :, 0], mid[:, :, 1], mid[:, :, 2]
+    skin = float((((r > 80) & (r > g) & (g > b * 0.7) & (r - b > 15)).mean()))
+    # classify every sample; HARD rule: logo / title / date / credit / empty dark out
+    card_reason = _scene_card_reason(frames, s["start"], s["end"], float(trailer_dur or 0))
+    if not card_reason:
+        try:
+            why = overlay_guard.assess_frames(frames)
+        except Exception:
+            why = None
+        if why == "logo/watermark":
+            card_reason = "logo"
+        elif why:
+            card_reason = "text_overlay"
+    reasons, st = classify_shot(mid)
+    graphic = 1.0 if (card_reason or reasons) else 0.0
+    contrast = float(mid.std())
+    # Best-scene extras: sharpness, visual interest, faces/characters, mid brightness.
+    mid_u8 = frames[len(frames) // 2]
+    try:
+        import similarity as _sim
+        fp = _sim.fingerprint_frame(mid_u8)
+    except Exception:
+        fp = {"phash": 0, "hist": []}
+    try:
+        import scene_filter as _sf
+        sharp = _sf.sharpness(mid_u8)
+        interest = _sf.visual_interest(mid_u8)
+        faces = _sf.face_or_character_score(mid_u8, YUNET_MODEL if YUNET_MODEL.exists() else None)
+        bright = _sf.brightness_score(float(luma))
+    except Exception:
+        sharp = float(cv2.Laplacian(cv2.cvtColor(mid_u8, cv2.COLOR_RGB2GRAY), cv2.CV_64F).var()) if mid_u8.ndim == 3 else 0.0
+        interest = 0.0
+        faces = float(skin)
+        bright = max(0.0, 1.0 - abs(luma - 95) / 95.0)
+    spectacle = (
+        motion * 0.45
+        + min(sharp, 800.0) / 80.0 * 12.0
+        + interest * 0.30
+        + faces * 28.0
+        + bright * 18.0
+        + contrast * 0.25
+        + (1.0 - black) * 6.0
+        + (1.0 - skin) * 4.0
+    )
+    skip = bool(card_reason)
+    reason = card_reason
+    if (not skip) and s["dur"] < 0.55:
+        skip, reason = True, "too_short"
+    # Drop only the dirty slices (text/logo/black), keep the clean leftovers
+    # as their own shots instead of throwing the whole scene-detect cut away.
+    if skip and reason not in ("too_short", "no_frames") and timed:
+        try:
+            import scene_filter as _sf_split
+            hard_rs = set(LOGO_REASONS)
+            samples_td = []
+            for t, fr in timed:
+                rs, _st = classify_shot(fr)
+                try:
+                    rs = list(dict.fromkeys(rs + _sf_split.detect_frame(fr)))
+                except Exception:
+                    pass
+                samples_td.append((float(t), any(r in hard_rs for r in rs)))
+            runs = _sf_split.clean_intervals(float(s["start"]), float(s["end"]), samples_td, min_dur=0.55)
+        except Exception:
+            runs = []
+        if len(runs) == 1:
+            a, b = runs[0]
+            s = dict(s)
+            s["start"], s["end"], s["dur"] = round(a, 3), round(b, 3), round(b - a, 3)
+            s["split_from"] = True
+            skip, reason, card_reason = False, "", ""
+            frames = [fr for t, fr in timed if a - 0.02 <= t <= b + 0.02] or frames
+            print(f"  scene {s['id']:02d} kept clean {s['start']:.2f}-{s['end']:.2f} (dropped dirty slices)")
+        elif len(runs) > 1:
+            print(f"  scene {s['id']:02d} split into {len(runs)} clean sub-shots "
+                  + ", ".join(f"{a:.2f}-{b:.2f}" for a, b in runs))
+            for i, (a, b) in enumerate(runs):
+                piece = dict(s)
+                if i:
+                    piece["id"] = int(s["id"]) * 1000 + i
+                    piece["parent_id"] = s["id"]
+                piece["start"], piece["end"], piece["dur"] = round(a, 3), round(b, 3), round(b - a, 3)
+                piece["split_from"] = True
+                pframes = [fr for t, fr in timed if a - 0.02 <= t <= b + 0.02] or frames
+                if not pframes or piece["dur"] < 0.55:
+                    continue
+                mid_u8 = pframes[len(pframes) // 2]
+                arrs_p = [f.astype(np.float32) for f in pframes]
+                diffs_p = [np.mean(np.abs(arrs_p[j] - arrs_p[j - 1])) for j in range(1, len(arrs_p))]
+                motion_p = float(np.mean(diffs_p)) if diffs_p else float(motion)
+                luma_p = float(arrs_p[len(arrs_p) // 2].mean())
+                midp = arrs_p[len(arrs_p) // 2]
+                black_p = float((midp.mean(axis=2) < 18).mean())
+                rp, gp, bp = midp[:, :, 0], midp[:, :, 1], midp[:, :, 2]
+                skin_p = float((((rp > 80) & (rp > gp) & (gp > bp * 0.7) & (rp - bp > 15)).mean()))
+                try:
+                    import similarity as _sim_p
+                    fp_p = _sim_p.fingerprint_frame(mid_u8)
+                except Exception:
+                    fp_p = {"phash": 0, "hist": []}
+                try:
+                    import scene_filter as _sf_p
+                    sharp_p = _sf_p.sharpness(mid_u8)
+                    interest_p = _sf_p.visual_interest(mid_u8)
+                    faces_p = _sf_p.face_or_character_score(mid_u8, YUNET_MODEL if YUNET_MODEL.exists() else None)
+                    bright_p = _sf_p.brightness_score(float(luma_p))
+                except Exception:
+                    sharp_p, interest_p, faces_p, bright_p = sharp, interest, faces, bright
+                spectacle_p = (
+                    motion_p * 0.45
+                    + min(sharp_p, 800.0) / 80.0 * 12.0
+                    + interest_p * 0.30
+                    + faces_p * 28.0
+                    + bright_p * 18.0
+                    + float(midp.std()) * 0.25
+                    + (1.0 - black_p) * 6.0
+                    + (1.0 - skin_p) * 4.0
+                )
+                piece.update(
+                    score=float(spectacle_p), skip=False, reason="",
+                    motion=float(motion_p), luma=float(luma_p), black=float(black_p),
+                    spectacle=float(spectacle_p), skin=float(skin_p), graphic=0.0,
+                    card_reason="",
+                    sharp=float(sharp_p), interest=float(interest_p), faces=float(faces_p),
+                    bright=float(bright_p),
+                    uniq=int(st.get("uniq") or 0), textish=float(st.get("horiz") or 0),
+                    sat=float(st.get("sat") or 0), flatg=float(st.get("flatg") or 0),
+                    phash=int(fp_p.get("phash") or 0), hist=list(fp_p.get("hist") or []),
+                )
+                out.append(piece)
+                print(
+                    f"  scene {piece['id']:02d} {piece['start']:6.2f}-{piece['end']:6.2f} "
+                    f"({piece['dur']:.2f}s) mot={motion_p:5.1f} faces={faces_p:.2f} "
+                    f"spec={spectacle_p:6.1f} OK (sub-shot)"
+                )
+            return out
+    # Auto-shift +4.5s when a hard card might be followed by usable footage.
+    if skip and reason not in ("too_short", "no_frames"):
+        try:
+            import scene_filter as _sf
+            shifted = _sf.auto_shift(float(s["start"]), float(s["end"]), float(trailer_dur or 0))
+        except Exception:
+            shifted = None
+        if shifted:
+            s2, e2 = float(shifted[0]), float(shifted[1])
+            n2 = max(5, int(round(float(e2 - s2) * qc_fps)) + 1)
+            frames2 = _sample_frames(mezz, s2, e2 - s2, n=n2)
+            reason2 = _scene_card_reason(frames2, s2, e2, float(trailer_dur or 0)) if frames2 else "no_frames"
+            if not reason2 and frames2:
+                print(f"  scene {s['id']:02d} auto-shift {s['start']:.2f}-{s['end']:.2f} -> {s2:.2f}-{e2:.2f}")
+                s = dict(s)
+                s["start"], s["end"], s["dur"] = s2, e2, round(e2 - s2, 3)
+                s["shifted_from"] = True
+                skip, reason, card_reason = False, "", ""
+                mid2 = frames2[len(frames2) // 2]
+                reasons, st = classify_shot(mid2)
+    if not skip:
+        # Trim a fade-from-black lead-in so the first visible frame is real footage.
+        try:
+            r0, _st0 = classify_shot(frames[0])
+            try:
+                import scene_filter as _sf_lead
+                r0 = list(dict.fromkeys(r0 + _sf_lead.detect_frame(frames[0])))
+            except Exception:
+                pass
+            if "near_black" in r0 or "empty_dark" in r0:
+                t0 = float(s["start"]) + 0.12
+                end = float(s["end"])
+                while t0 < end - 0.70:
+                    frs = _sample_frames(mezz, t0, 0.08, n=1)
+                    if not frs:
+                        break
+                    rr, _ = classify_shot(frs[0])
+                    try:
+                        rr = list(dict.fromkeys(rr + _sf_lead.detect_frame(frs[0])))
+                    except Exception:
+                        pass
+                    if "near_black" not in rr and "empty_dark" not in rr:
+                        s["start"] = round(t0, 3)
+                        s["dur"] = round(end - s["start"], 3)
+                        s["trimmed_lead"] = True
+                        break
+                    t0 += 0.12
+        except Exception:
+            pass
+    score = 0.0 if skip else float(spectacle)
+    s.update(
+        score=float(score), skip=skip, reason=reason or "",
+        motion=float(motion), luma=float(luma), black=float(black),
+        spectacle=float(spectacle), skin=float(skin), graphic=float(graphic),
+        card_reason=reason or "",
+        sharp=float(sharp), interest=float(interest), faces=float(faces),
+        bright=float(bright),
+        uniq=int(st.get("uniq") or 0), textish=float(st.get("horiz") or 0),
+        sat=float(st.get("sat") or 0), flatg=float(st.get("flatg") or 0),
+        phash=int(fp.get("phash") or 0), hist=list(fp.get("hist") or []),
+    )
+    out.append(s)
+    print(
+        f"  scene {s['id']:02d} {s['start']:6.2f}-{s['end']:6.2f} "
+        f"({s['dur']:.2f}s) mot={motion:5.1f} faces={faces:.2f} "
+        f"spec={spectacle:6.1f} "
+        f"{'SKIP '+reason if skip else 'OK'}"
+    )
+    return out
+
+
+def _score_one_logged(args):
+    import contextlib, io
+    mezz, s, trailer_dur, min_dur = args
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        items = _score_one(Path(mezz), s, trailer_dur, min_dur)
+    return items, buf.getvalue()
+
+
+def _map_scenes(mezz: Path, scenes: list[dict], trailer_dur: float, min_dur: float):
+    """speed (BIBI Dec 9): scenes are scored independently, so SKY_SCORE_PARALLEL worker processes
+    (default: all runner cores, max 4) score them at once. Same code per scene, results and logs kept
+    in scene order, so the output is identical to the old one-by-one loop. Processes (not threads): the
+    face detector / OCR objects are per-process globals."""
+    jobs = [(str(mezz), s, trailer_dur, min_dur) for s in scenes]
+    try:
+        par = max(1, min(4, int(os.environ.get("SKY_SCORE_PARALLEL") or (os.cpu_count() or 1))))
+    except Exception:
+        par = 1
+    if par > 1 and len(jobs) > 1:
+        try:
+            import multiprocessing as _mp
+            ctx = _mp.get_context("fork")
+            with ctx.Pool(par) as pool:
+                return pool.map(_score_one_logged, jobs, chunksize=1)
+        except Exception as e:
+            print(f"  parallel scoring off ({type(e).__name__}: {e}); scoring one by one", flush=True)
+    return [_score_one_logged(j) for j in jobs]
+
+
+
 def score_scenes(mezz: Path, scenes: list[dict], trailer_dur: float | None = None) -> list[dict]:
     """Motion, luma, spectacle vs talking-head, plus HARD logo/title/dark-card skip."""
     if trailer_dur is None:
@@ -734,251 +1015,10 @@ def score_scenes(mezz: Path, scenes: list[dict], trailer_dur: float | None = Non
             trailer_dur = 0.0
     out = []
     min_dur = 0.45
-    for s in scenes:
-        if s["dur"] < min_dur:
-            s.update(score=0, skip=True, reason="too_short", motion=0,
-                     luma=0, black=1, spectacle=0, skin=0, graphic=1,
-                     card_reason="too_short")
-            out.append(s)
-            continue
-        # Sample at >= 4 fps so short title flashes / black frames cannot slip between ticks.
-        try:
-            import scene_filter as _sf_fps
-            qc_fps = float(getattr(_sf_fps, "QC_FPS", 4.0)) * 2.0  # 8 fps: split on text flashes
-        except Exception:
-            qc_fps = 8.0
-        n_samp = max(5, int(round(float(s["dur"]) * qc_fps)) + 1)
-        timed = _sample_timed(mezz, s["start"], s["dur"], n=n_samp)
-        extra = _sample_timed(mezz, s["start"], min(0.12, max(s["dur"] * 0.15, 0.04)), n=1)
-        extra += _sample_timed(mezz, max(s["start"], s["end"] - 0.08), 0.08, n=1)
-        if extra:
-            timed = extra[:1] + timed + extra[1:]
-        # de-dupe by timestamp
-        seen_t = []
-        uniq = []
-        for t, fr in timed:
-            if seen_t and abs(t - seen_t[-1]) < 0.02:
-                continue
-            seen_t.append(t)
-            uniq.append((t, fr))
-        timed = uniq
-        frames = [fr for _t, fr in timed]
-        if not frames:
-            s.update(score=0, skip=True, reason="no_frames", motion=0,
-                     luma=0, black=1, spectacle=0, skin=0, graphic=1,
-                     card_reason="no_frames")
-            out.append(s)
-            continue
-        arrs = [f.astype(np.float32) for f in frames]
-        diffs = [np.mean(np.abs(arrs[i] - arrs[i - 1])) for i in range(1, len(arrs))]
-        motion = float(np.mean(diffs)) if diffs else 0.0
-        mid = arrs[len(arrs) // 2]
-        luma = float(mid.mean())
-        black = float((mid.mean(axis=2) < 18).mean())
-        r, g, b = mid[:, :, 0], mid[:, :, 1], mid[:, :, 2]
-        skin = float((((r > 80) & (r > g) & (g > b * 0.7) & (r - b > 15)).mean()))
-        # classify every sample; HARD rule: logo / title / date / credit / empty dark out
-        card_reason = _scene_card_reason(frames, s["start"], s["end"], float(trailer_dur or 0))
-        if not card_reason:
-            try:
-                why = overlay_guard.assess_frames(frames)
-            except Exception:
-                why = None
-            if why == "logo/watermark":
-                card_reason = "logo"
-            elif why:
-                card_reason = "text_overlay"
-        reasons, st = classify_shot(mid)
-        graphic = 1.0 if (card_reason or reasons) else 0.0
-        contrast = float(mid.std())
-        # Best-scene extras: sharpness, visual interest, faces/characters, mid brightness.
-        mid_u8 = frames[len(frames) // 2]
-        try:
-            import similarity as _sim
-            fp = _sim.fingerprint_frame(mid_u8)
-        except Exception:
-            fp = {"phash": 0, "hist": []}
-        try:
-            import scene_filter as _sf
-            sharp = _sf.sharpness(mid_u8)
-            interest = _sf.visual_interest(mid_u8)
-            faces = _sf.face_or_character_score(mid_u8, YUNET_MODEL if YUNET_MODEL.exists() else None)
-            bright = _sf.brightness_score(float(luma))
-        except Exception:
-            sharp = float(cv2.Laplacian(cv2.cvtColor(mid_u8, cv2.COLOR_RGB2GRAY), cv2.CV_64F).var()) if mid_u8.ndim == 3 else 0.0
-            interest = 0.0
-            faces = float(skin)
-            bright = max(0.0, 1.0 - abs(luma - 95) / 95.0)
-        spectacle = (
-            motion * 0.45
-            + min(sharp, 800.0) / 80.0 * 12.0
-            + interest * 0.30
-            + faces * 28.0
-            + bright * 18.0
-            + contrast * 0.25
-            + (1.0 - black) * 6.0
-            + (1.0 - skin) * 4.0
-        )
-        skip = bool(card_reason)
-        reason = card_reason
-        if (not skip) and s["dur"] < 0.55:
-            skip, reason = True, "too_short"
-        # Drop only the dirty slices (text/logo/black), keep the clean leftovers
-        # as their own shots instead of throwing the whole scene-detect cut away.
-        if skip and reason not in ("too_short", "no_frames") and timed:
-            try:
-                import scene_filter as _sf_split
-                hard_rs = set(LOGO_REASONS)
-                samples_td = []
-                for t, fr in timed:
-                    rs, _st = classify_shot(fr)
-                    try:
-                        rs = list(dict.fromkeys(rs + _sf_split.detect_frame(fr)))
-                    except Exception:
-                        pass
-                    samples_td.append((float(t), any(r in hard_rs for r in rs)))
-                runs = _sf_split.clean_intervals(float(s["start"]), float(s["end"]), samples_td, min_dur=0.55)
-            except Exception:
-                runs = []
-            if len(runs) == 1:
-                a, b = runs[0]
-                s = dict(s)
-                s["start"], s["end"], s["dur"] = round(a, 3), round(b, 3), round(b - a, 3)
-                s["split_from"] = True
-                skip, reason, card_reason = False, "", ""
-                frames = [fr for t, fr in timed if a - 0.02 <= t <= b + 0.02] or frames
-                print(f"  scene {s['id']:02d} kept clean {s['start']:.2f}-{s['end']:.2f} (dropped dirty slices)")
-            elif len(runs) > 1:
-                print(f"  scene {s['id']:02d} split into {len(runs)} clean sub-shots "
-                      + ", ".join(f"{a:.2f}-{b:.2f}" for a, b in runs))
-                for i, (a, b) in enumerate(runs):
-                    piece = dict(s)
-                    if i:
-                        piece["id"] = int(s["id"]) * 1000 + i
-                        piece["parent_id"] = s["id"]
-                    piece["start"], piece["end"], piece["dur"] = round(a, 3), round(b, 3), round(b - a, 3)
-                    piece["split_from"] = True
-                    pframes = [fr for t, fr in timed if a - 0.02 <= t <= b + 0.02] or frames
-                    if not pframes or piece["dur"] < 0.55:
-                        continue
-                    mid_u8 = pframes[len(pframes) // 2]
-                    arrs_p = [f.astype(np.float32) for f in pframes]
-                    diffs_p = [np.mean(np.abs(arrs_p[j] - arrs_p[j - 1])) for j in range(1, len(arrs_p))]
-                    motion_p = float(np.mean(diffs_p)) if diffs_p else float(motion)
-                    luma_p = float(arrs_p[len(arrs_p) // 2].mean())
-                    midp = arrs_p[len(arrs_p) // 2]
-                    black_p = float((midp.mean(axis=2) < 18).mean())
-                    rp, gp, bp = midp[:, :, 0], midp[:, :, 1], midp[:, :, 2]
-                    skin_p = float((((rp > 80) & (rp > gp) & (gp > bp * 0.7) & (rp - bp > 15)).mean()))
-                    try:
-                        import similarity as _sim_p
-                        fp_p = _sim_p.fingerprint_frame(mid_u8)
-                    except Exception:
-                        fp_p = {"phash": 0, "hist": []}
-                    try:
-                        import scene_filter as _sf_p
-                        sharp_p = _sf_p.sharpness(mid_u8)
-                        interest_p = _sf_p.visual_interest(mid_u8)
-                        faces_p = _sf_p.face_or_character_score(mid_u8, YUNET_MODEL if YUNET_MODEL.exists() else None)
-                        bright_p = _sf_p.brightness_score(float(luma_p))
-                    except Exception:
-                        sharp_p, interest_p, faces_p, bright_p = sharp, interest, faces, bright
-                    spectacle_p = (
-                        motion_p * 0.45
-                        + min(sharp_p, 800.0) / 80.0 * 12.0
-                        + interest_p * 0.30
-                        + faces_p * 28.0
-                        + bright_p * 18.0
-                        + float(midp.std()) * 0.25
-                        + (1.0 - black_p) * 6.0
-                        + (1.0 - skin_p) * 4.0
-                    )
-                    piece.update(
-                        score=float(spectacle_p), skip=False, reason="",
-                        motion=float(motion_p), luma=float(luma_p), black=float(black_p),
-                        spectacle=float(spectacle_p), skin=float(skin_p), graphic=0.0,
-                        card_reason="",
-                        sharp=float(sharp_p), interest=float(interest_p), faces=float(faces_p),
-                        bright=float(bright_p),
-                        uniq=int(st.get("uniq") or 0), textish=float(st.get("horiz") or 0),
-                        sat=float(st.get("sat") or 0), flatg=float(st.get("flatg") or 0),
-                        phash=int(fp_p.get("phash") or 0), hist=list(fp_p.get("hist") or []),
-                    )
-                    out.append(piece)
-                    print(
-                        f"  scene {piece['id']:02d} {piece['start']:6.2f}-{piece['end']:6.2f} "
-                        f"({piece['dur']:.2f}s) mot={motion_p:5.1f} faces={faces_p:.2f} "
-                        f"spec={spectacle_p:6.1f} OK (sub-shot)"
-                    )
-                continue
-        # Auto-shift +4.5s when a hard card might be followed by usable footage.
-        if skip and reason not in ("too_short", "no_frames"):
-            try:
-                import scene_filter as _sf
-                shifted = _sf.auto_shift(float(s["start"]), float(s["end"]), float(trailer_dur or 0))
-            except Exception:
-                shifted = None
-            if shifted:
-                s2, e2 = float(shifted[0]), float(shifted[1])
-                n2 = max(5, int(round(float(e2 - s2) * qc_fps)) + 1)
-                frames2 = _sample_frames(mezz, s2, e2 - s2, n=n2)
-                reason2 = _scene_card_reason(frames2, s2, e2, float(trailer_dur or 0)) if frames2 else "no_frames"
-                if not reason2 and frames2:
-                    print(f"  scene {s['id']:02d} auto-shift {s['start']:.2f}-{s['end']:.2f} -> {s2:.2f}-{e2:.2f}")
-                    s = dict(s)
-                    s["start"], s["end"], s["dur"] = s2, e2, round(e2 - s2, 3)
-                    s["shifted_from"] = True
-                    skip, reason, card_reason = False, "", ""
-                    mid2 = frames2[len(frames2) // 2]
-                    reasons, st = classify_shot(mid2)
-        if not skip:
-            # Trim a fade-from-black lead-in so the first visible frame is real footage.
-            try:
-                r0, _st0 = classify_shot(frames[0])
-                try:
-                    import scene_filter as _sf_lead
-                    r0 = list(dict.fromkeys(r0 + _sf_lead.detect_frame(frames[0])))
-                except Exception:
-                    pass
-                if "near_black" in r0 or "empty_dark" in r0:
-                    t0 = float(s["start"]) + 0.12
-                    end = float(s["end"])
-                    while t0 < end - 0.70:
-                        frs = _sample_frames(mezz, t0, 0.08, n=1)
-                        if not frs:
-                            break
-                        rr, _ = classify_shot(frs[0])
-                        try:
-                            rr = list(dict.fromkeys(rr + _sf_lead.detect_frame(frs[0])))
-                        except Exception:
-                            pass
-                        if "near_black" not in rr and "empty_dark" not in rr:
-                            s["start"] = round(t0, 3)
-                            s["dur"] = round(end - s["start"], 3)
-                            s["trimmed_lead"] = True
-                            break
-                        t0 += 0.12
-            except Exception:
-                pass
-        score = 0.0 if skip else float(spectacle)
-        s.update(
-            score=float(score), skip=skip, reason=reason or "",
-            motion=float(motion), luma=float(luma), black=float(black),
-            spectacle=float(spectacle), skin=float(skin), graphic=float(graphic),
-            card_reason=reason or "",
-            sharp=float(sharp), interest=float(interest), faces=float(faces),
-            bright=float(bright),
-            uniq=int(st.get("uniq") or 0), textish=float(st.get("horiz") or 0),
-            sat=float(st.get("sat") or 0), flatg=float(st.get("flatg") or 0),
-            phash=int(fp.get("phash") or 0), hist=list(fp.get("hist") or []),
-        )
-        out.append(s)
-        print(
-            f"  scene {s['id']:02d} {s['start']:6.2f}-{s['end']:6.2f} "
-            f"({s['dur']:.2f}s) mot={motion:5.1f} faces={faces:.2f} "
-            f"spec={spectacle:6.1f} "
-            f"{'SKIP '+reason if skip else 'OK'}"
-        )
+    for items, log in _map_scenes(mezz, scenes, float(trailer_dur or 0), min_dur):
+        if log:
+            print(log, end="")
+        out.extend(items)
     # Short scene sandwiched between two logo/title/dark cards is almost certainly a card transition
     cardish = set(LOGO_REASONS + ("card_transition",))
     for i, s in enumerate(out):
