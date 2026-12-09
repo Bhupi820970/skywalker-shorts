@@ -21,6 +21,10 @@ import scene_precheck  # noqa: E402
 import clip_dupes  # noqa: E402
 import clip_claims  # noqa: E402
 import sourcing  # noqa: E402
+try:
+    import edit_ready  # noqa: E402  (BiBi t194u: edit needs checked at 1st)
+except Exception:  # pragma: no cover
+    edit_ready = None
 
 GH_REPO = "Bhupi820970/skywalker-shorts"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -146,6 +150,10 @@ def search(req: dict, youtube: bool) -> list[dict]:
         # BiBi t189u: every new try searches DIFFERENT scenes of the title (same video is never taken twice).
         pool = scene_queries(words, req.get("pillar") or "")
         scene_q = [pool[(off + i) % len(pool)] for i in range(QUERIES_PER_TRY)]
+    need = req.get("_need") or []
+    if need:
+        dub = " english dub" if (req.get("pillar") or "").lower() == "anime" else ""
+        scene_q = [f"{words}{dub} {t}" for k in need for t in _NEED_Q[k][:2]] + scene_q[:2]
     prefixes = ([f"ytsearch{SEARCH_N}"] if youtube else []) + ["dmsearch5", "bilibilisearch3"]
     chans = official_set(req)
     found, seen = [], set()
@@ -314,6 +322,42 @@ def discovery_requests(reqs: list[dict], drop: set[str]) -> list[dict]:
         if url not in r["links"]:
             r["links"].append(url)
     return list(by.values())
+
+
+# ---- BiBi t194u: every edit need is checked at 1st ----
+KINDS_FILE = REPO / "config" / "clip_kinds.json"
+PRECUT_DIR = Path(os.environ.get("SKY_PRECUT_DIR", "/workspace/sky_box/precut"))
+KINDS: dict = {}
+NEW_KINDS: dict = {}
+_NEED_Q = {"talk": ["conversation scene", "dialogue scene", "argument scene"],
+           "action": ["fight scene", "action scene", "chase scene"]}
+
+
+def load_kinds() -> None:
+    try:
+        KINDS.update(json.loads(KINDS_FILE.read_text()).get("assets") or {})
+    except Exception:
+        pass
+    if edit_ready is None or not PRECUT_DIR.is_dir():
+        return
+    for f in PRECUT_DIR.glob("*.speech.json"):
+        a = f.name[: -len(".speech.json")] + ".mp4"
+        if a in KINDS:
+            continue
+        try:
+            d = json.loads(f.read_text())
+            KINDS[a] = d.get("kind") if "kind" in d else (edit_ready.clip_kind(d)[0] or "junk")
+        except Exception:
+            pass
+
+
+def title_needs(slug: str, have: set[str], blocked: set[str] | None) -> list[str]:
+    """Which clip kinds this title still lacks among its unposted clips ([] = edit-ready or unknown)."""
+    mine = [a for a in have if a.startswith(f"{slug}_scene") and a.endswith(".mp4") and not (blocked and a in blocked)]
+    ks = {KINDS.get(a) for a in mine if KINDS.get(a)}
+    if not ks:
+        return [] if not mine else ["talk", "action"] if all(KINDS.get(a) == "junk" for a in mine) else []
+    return [k for k in ("talk", "action") if k not in ks]
 
 
 PART_MAX_S = 11 * 60 + 30   # each part stays under 12 min
@@ -511,6 +555,14 @@ def apply_records(records: list[dict], who: str, requests_done: list[str]) -> No
     st["done_ids"] = sorted(done)[-3000:]
     if TRIES:
         st["title_tries"] = TRIES
+    if KINDS:
+        try:
+            kd = json.loads(KINDS_FILE.read_text())
+        except Exception:
+            kd = {"note": "1st edit-ready gate (BiBi t194u): talk = act 1 conversation clip, action = act 2 montage clip.",
+                  "assets": {}}
+        kd.setdefault("assets", {}).update({a: k for a, k in KINDS.items() if k})
+        KINDS_FILE.write_text(json.dumps(kd, indent=1, sort_keys=True) + "\n")
     st["clips"] = (st.get("clips") or [])[-400:] + [{k: r[k] for k in ("asset", "id", "title", "channel", "kind", "res", "kbps")} | {"by": who, "at": now} for r in records]
     STATUS.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
 
@@ -575,7 +627,8 @@ def commit(records, who, done, push: bool, fp_db: dict | None = None) -> None:
         run(["git", "fetch", "-q", "origin", "main"], timeout=120)
         run(["git", "reset", "-q", "--hard", "origin/main"], timeout=60)
         apply_records(records, who, done)
-        run(["git", "add", str(CATALOG), str(STATUS), str(POOL), *_merge_fingerprints(fp_db)])
+        run(["git", "add", str(CATALOG), str(STATUS), str(POOL), *_merge_fingerprints(fp_db),
+             *([str(KINDS_FILE)] if KINDS_FILE.exists() else [])])
         msg = f"clips({who}): +{len(records)} official clip(s) " + ",".join(sorted({r['req']['slug'] for r in records}))[:120]
         c = run(["git", "-c", "user.name=skywalker-clips", "-c", "user.email=actions@users.noreply.github.com",
                  "commit", "-q", "-m", msg])
@@ -644,6 +697,7 @@ def main() -> int:
     per = max(per, 3)  # always grab 3-5 official scene clips per title when they exist
     st = json.loads(STATUS.read_text()) if STATUS.exists() else {}
     done_ids = set(st.get("done_ids") or [])
+    load_kinds()
     have = retry(release_assets, 3, 5) or set()
     blocked = posted_blocked()
     fp_db, fp_dirty = clip_dupes.load(), False
@@ -657,9 +711,13 @@ def main() -> int:
             log(f"{slug}: source rate-limited ({_RL['hits']} throttled downloads); stopping this run")
             break
         # Count only UNPOSTED clips: a title whose clips were all posted needs new scenes.
-        if fresh_scene_count(slug, have, blocked) >= per:
-            log(f"{slug}: already has {per}+ unposted scene clips on the release; request done")
+        need = title_needs(slug, have, blocked)
+        if fresh_scene_count(slug, have, blocked) >= per and not need:
+            log(f"{slug}: already has {per}+ unposted edit-ready clips (talk + action); request done")
             continue
+        if need:
+            log(f"{slug}: edit still needs a {' + '.join(need)} clip; searching for it")
+            req = dict(req, _need=need)
         now = datetime.now(timezone.utc)
         if not a.slugs and resting(slug, now):
             log(f"{slug}: resting till {resting(slug, now)} (no new scenes found); next title")
@@ -725,6 +783,10 @@ def main() -> int:
                             bad = f"same scene as {dup} (already have / posted)" if dup else None
                     if not bad:
                         bad = foreign_audio(part)
+                    kind = "unknown"
+                    if not bad and edit_ready is not None:
+                        kind, why = edit_ready.check(part)
+                        bad = f"not usable for the edit: {why}" if why else None
                     if not bad:
                         # other downloaders' clips from this run (not in our fp snapshot yet)
                         dup = clip_dupes.find_duplicate(sinfo.get("phash") or [], clip_claims.shared_fingerprints())
@@ -745,13 +807,15 @@ def main() -> int:
                         continue
                     clip_claims.name_uploaded(part.name, sinfo.get("phash") or [])
                     have.add(part.name)
+                    if kind != "unknown":
+                        KINDS[part.name] = NEW_KINDS[part.name] = kind
                     clip_dupes.record(fp_db, part.name, sinfo.get("phash") or [])
                     fp_dirty = True
                     up += 1
                     records.append({"req": req, "id": c["id"], "url": c["url"], "title": c["title"][:120],
                                     "channel": c["channel"], "kind": c["kind"], "asset": part.name,
                                     "res": f"{m['w']}x{m['h']}", "kbps": m["kbps"]})
-                    log(f"{slug}: uploaded {part.name} {m['w']}x{m['h']} {m['codec']} {m['kbps']}kbps [{c['kind']}] {c['channel']}: {c['title'][:60]}")
+                    log(f"{slug}: uploaded {part.name} {m['w']}x{m['h']} {m['codec']} {m['kbps']}kbps [{c['kind']}/{kind}] {c['channel']}: {c['title'][:60]}")
                 done_ids.add(c["id"])
                 clip_claims.finish_video(c["id"])
                 if up:

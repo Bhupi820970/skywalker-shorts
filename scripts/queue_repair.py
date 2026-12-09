@@ -112,6 +112,25 @@ def repair(root: Path, inv: dict[str, int], days: int = 3, now: datetime | None 
     return changes
 
 
+def edit_ready_inventory(inv: dict[str, int], fresh, root: Path) -> dict[str, int]:
+    """BiBi t194u: a title is renderable only with a talk clip (act 1) AND an action clip (act 2 montage).
+    Titles 1st has scanned that lack one count as 0 fresh, so their slot is swapped before it fails."""
+    try:
+        kinds = json.loads((root / "config" / "clip_kinds.json").read_text()).get("assets") or {}
+    except Exception:
+        return inv
+    by: dict[str, set] = {}
+    for a in fresh:
+        k = kinds.get(a)
+        if k and "_scene" in a:
+            by.setdefault(a.split("_scene")[0], set()).add(k)
+    out = dict(inv)
+    for slug, ks in by.items():
+        if not {"talk", "action"} <= ks:
+            out[slug] = 0
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=3)
@@ -121,7 +140,8 @@ def main(argv=None) -> int:
     if assets is None:
         print("queue_repair: release asset list unavailable -> no changes")
         return 0
-    inv = FR.inventory(FR.fresh_assets(assets, REPO))
+    fresh = FR.fresh_assets(assets, REPO)
+    inv = edit_ready_inventory(FR.inventory(fresh), fresh, REPO)
     if a.dry_run:
         import shutil
         import tempfile
