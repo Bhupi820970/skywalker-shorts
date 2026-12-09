@@ -423,7 +423,28 @@ def is_best_song(t: dict) -> bool:
     return src != "archive.org" and str(t.get("safety") or "").lower() == "claim_risk"
 
 
+def bibi_songs_on() -> bool:
+    """BiBi Dec 9 2026 (t694u): his own song list replaces the old songs. Old tracks stay in the 'music' release
+    and library.json (backup), they are just not picked while BiBi songs exist. SKY_BIBI_SONGS_ONLY=0 turns it off."""
+    return os.environ.get("SKY_BIBI_SONGS_ONLY", "1").strip() != "0"
+
+
+def bibi_only(tracks: list[dict], *, mood: str | None = None) -> list[dict]:
+    """BiBi's songs that fit this edit's category (any BiBi song if none fits); the input when there are none."""
+    if not bibi_songs_on():
+        return tracks
+    mine = [t for t in tracks if t.get("bibi")]
+    if not mine:
+        return tracks
+    g = forced_genre()
+    want = (g,) if g else cats_for(mood)
+    fit = [t for t in mine if track_cat(t) in want]
+    return fit or mine
+
+
 def curated_tracks(tracks: list[dict], *, mood: str | None = None) -> list[dict]:
+    if bibi_songs_on() and any(t.get("bibi") for t in tracks):
+        return bibi_only(tracks, mood=mood)
     g = forced_genre()
     if g:
         only = [t for t in tracks if track_cat(t) == g]
@@ -446,6 +467,8 @@ def _curated_tracks(tracks: list[dict], *, mood: str | None = None) -> list[dict
     fitting category are always kept. A forced genre (SKY_MUSIC_GENRE) narrows
     the pool to that category when it has tracks.
     """
+    if bibi_songs_on() and any(t.get("bibi") for t in tracks):
+        return bibi_only(tracks, mood=mood)
     g = forced_genre()
     if g:
         only = [t for t in tracks if track_cat(t) == g]

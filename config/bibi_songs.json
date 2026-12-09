@@ -1,0 +1,976 @@
+{
+ "note": "BiBi's own song list (Dec 9 2026). Only these songs are used while any exist; the old songs stay in the release as backup. Audio is on the release (never in git). Added by the box script bibi-songs/add_all.py.",
+ "songs": [
+  {
+   "title": "Dracula",
+   "artist": "Tame Impala",
+   "mood": "dark",
+   "yt_id": "xnP7qKxwzjg",
+   "file": "bibi_dracula_tame_impala.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "marvel",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "epic"
+   ]
+  },
+  {
+   "title": "Purpose Is Glorious",
+   "artist": "Natalie Holt",
+   "mood": "epic",
+   "yt_id": "0KOZ3VbPB0k",
+   "file": "bibi_purpose_is_glorious_natalie_holt.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "action",
+    "dark_villain",
+    "epic"
+   ]
+  },
+  {
+   "title": "FUNK POWER (Extremely Slowed)",
+   "artist": "yatashi",
+   "mood": "hype",
+   "yt_id": "EMmBB-V9dV4",
+   "file": "bibi_funk_power_extremely_slowed_yatashi.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "celebrity",
+    "comedy",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "comedy",
+    "hype"
+   ]
+  },
+  {
+   "title": "MONTAGEM ZORA (Ultra Slowed)",
+   "artist": "WUYS & KIT",
+   "mood": "hype",
+   "yt_id": "FRDE83umrdg",
+   "file": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "celebrity",
+    "comedy",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "comedy",
+    "hype"
+   ]
+  },
+  {
+   "title": "Headlights (Slowed)",
+   "artist": "Alok & Alan Walker",
+   "mood": "hype",
+   "yt_id": "R3nSZ1zLl8E",
+   "file": "bibi_headlights_slowed_alok_alan_walker.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "epic",
+    "hype"
+   ]
+  },
+  {
+   "title": "Papaoutai (Slowed Reverb Instrumental)",
+   "artist": "dopuu",
+   "mood": "dark",
+   "yt_id": "7aVAiKeEShQ",
+   "file": "bibi_papaoutai_slowed_reverb_instrumental_dopuu.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "SEM DEMORA (Slowed)",
+   "artist": "Dj Samir",
+   "mood": "hype",
+   "yt_id": "HnA2R2oaQFw",
+   "file": "bibi_sem_demora_slowed.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "celebrity",
+    "comedy",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "comedy",
+    "hype"
+   ]
+  },
+  {
+   "title": "Can't Stop",
+   "artist": "Bare Up",
+   "mood": "hype",
+   "yt_id": "pbwXcSaYits",
+   "file": "bibi_can_t_stop_bare_up.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "celebrity",
+    "comedy",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "comedy",
+    "hype"
+   ]
+  },
+  {
+   "title": "MONTAGEM ROYAL (Slowed)",
+   "artist": "NUEKI",
+   "mood": "hype",
+   "yt_id": "sV80bxeteYQ",
+   "file": "bibi_montagem_royal_slowed.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "celebrity",
+    "comedy",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "comedy",
+    "hype"
+   ]
+  },
+  {
+   "title": "Criminal",
+   "artist": "Britney Spears",
+   "mood": "dark",
+   "yt_id": "7WvJFe_cRjI",
+   "file": "bibi_criminal_britney_spears.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "Just Another Day in NYC",
+   "artist": "BeyGaga",
+   "mood": "fun",
+   "yt_id": "0AGgFeVAocI",
+   "file": "bibi_just_another_day_in_nyc.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Headlights",
+   "artist": "Alok & Alan Walker ft. KIDDO",
+   "mood": "hype",
+   "yt_id": "6OhGIif_-R8",
+   "file": "bibi_headlights_alok_alan_walker_ft_kiddo.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "epic",
+    "hype"
+   ]
+  },
+  {
+   "title": "INTERWORLD - METAMORPHOSIS",
+   "artist": "INTERWORLD",
+   "mood": "hype",
+   "yt_id": "NS9z2QHcZdY",
+   "file": "bibi_interworld_metamorphosis_interworld.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "epic",
+    "hype"
+   ]
+  },
+  {
+   "title": "Theme from A Summer Place",
+   "artist": "Percy Faith",
+   "mood": "romance",
+   "yt_id": "vaBLJDjqg0Y",
+   "file": "bibi_theme_from_a_summer_place_percy_faith.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Moon River",
+   "artist": "Henry Mancini",
+   "mood": "romance",
+   "yt_id": "CYcSiHRPYKA",
+   "file": "bibi_moon_river_henry_mancini.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Unchained Melody",
+   "artist": "The Righteous Brothers",
+   "mood": "romance",
+   "yt_id": "qiiyq2xrSI0",
+   "file": "bibi_unchained_melody_the_righteous_brothers.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Can't Help Falling in Love",
+   "artist": "Elvis Presley",
+   "mood": "romance",
+   "yt_id": "vGJTaP6anOU",
+   "file": "bibi_can_t_help_falling_in_love_elvis_presley.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "What a Wonderful World",
+   "artist": "Louis Armstrong",
+   "mood": "fun",
+   "yt_id": "rBrd_3VMC3c",
+   "file": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Sunsetz",
+   "artist": "Cigarettes After Sex",
+   "mood": "romance",
+   "yt_id": "5-rbSNzU_b8",
+   "file": "bibi_sunsetz_cigarettes_after_sex.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Sweater Weather (Slowed)",
+   "artist": "The Neighbourhood",
+   "mood": "dark",
+   "yt_id": "zRCYSzfFDuU",
+   "file": "bibi_sweater_weather_slowed_the_neighbourhood.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "Another Love (Slowed)",
+   "artist": "Tom Odell",
+   "mood": "dark",
+   "yt_id": "ziB7VFfq_xQ",
+   "file": "bibi_another_love_slowed_tom_odell.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "Summertime Sadness (Slowed)",
+   "artist": "Lana Del Rey",
+   "mood": "dark",
+   "yt_id": "bVJlGD6PKFY",
+   "file": "bibi_summertime_sadness_slowed_lana_del_rey.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "Creep (Slowed)",
+   "artist": "Radiohead",
+   "mood": "dark",
+   "yt_id": "B2RuLZ-KQWQ",
+   "file": "bibi_creep_slowed_radiohead.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "Little Dark Age (Slowed)",
+   "artist": "MGMT",
+   "mood": "dark",
+   "yt_id": "oc8ZYCKBxaQ",
+   "file": "bibi_little_dark_age_slowed_mgmt.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "marvel",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "epic"
+   ]
+  },
+  {
+   "title": "The Perfect Girl (Slowed)",
+   "artist": "Mareux",
+   "mood": "dark",
+   "yt_id": "dErw5firoxc",
+   "file": "bibi_the_perfect_girl_slowed_mareux.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "Apocalypse",
+   "artist": "Cigarettes After Sex",
+   "mood": "romance",
+   "yt_id": "sElE_BfQ67s",
+   "file": "bibi_apocalypse_cigarettes_after_sex.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "The Night We Met",
+   "artist": "Lord Huron",
+   "mood": "romance",
+   "yt_id": "KtlgYxa6BMU",
+   "file": "bibi_the_night_we_met_lord_huron.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "I Wanna Be Yours (Slowed)",
+   "artist": "Arctic Monkeys",
+   "mood": "romance",
+   "yt_id": "dvy01-W9lN4",
+   "file": "bibi_i_wanna_be_yours_slowed_arctic_monkeys.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "Can We Kiss Forever?",
+   "artist": "Kina ft. Adriana Proenza",
+   "mood": "romance",
+   "yt_id": "3Soht3ISW-E",
+   "file": "bibi_can_we_kiss_forever_kina_ft_adriana_proenza.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "My Love Mine All Mine",
+   "artist": "Mitski",
+   "mood": "romance",
+   "yt_id": "Qy9LTRu89FA",
+   "file": "bibi_my_love_mine_all_mine_mitski.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Heather",
+   "artist": "Conan Gray",
+   "mood": "romance",
+   "yt_id": "24u3NoPvgMw",
+   "file": "bibi_heather_conan_gray.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "The Perfect Girl",
+   "artist": "Mareux",
+   "mood": "dark",
+   "yt_id": "W5Sq71VTJ9Q",
+   "file": "bibi_the_perfect_girl_mareux.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "Way Down We Go (Slowed)",
+   "artist": "Kaleo",
+   "mood": "dark",
+   "yt_id": "pM2dBedAFZE",
+   "file": "bibi_way_down_we_go_slowed_kaleo.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "marvel",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain",
+    "epic",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "The Night We Met (Slowed)",
+   "artist": "Lord Huron",
+   "mood": "romance",
+   "yt_id": "saDIIGYqsOo",
+   "file": "bibi_the_night_we_met_slowed_lord_huron.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance",
+    "sad_emotional"
+   ]
+  },
+  {
+   "title": "Nothing's Gonna Hurt You Baby",
+   "artist": "Cigarettes After Sex",
+   "mood": "romance",
+   "yt_id": "QI8VrXkffcg",
+   "file": "bibi_nothing_s_gonna_hurt_you_baby_cigarettes_after_sex.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "FUNK MANDALA",
+   "artist": "dj Samir, Zericxxn & Nulteex",
+   "mood": "hype",
+   "yt_id": "PDzb-faP4ug",
+   "file": "bibi_funk_mandala_dj_samir_zericxxn_nulteex.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "celebrity",
+    "comedy",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "comedy",
+    "hype"
+   ]
+  },
+  {
+   "title": "Immigrant Song",
+   "artist": "Led Zeppelin",
+   "mood": "epic",
+   "yt_id": "y8OtzJtp-EM",
+   "file": "bibi_immigrant_song_led_zeppelin.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "action",
+    "dark_villain",
+    "epic"
+   ]
+  },
+  {
+   "title": "Levitating",
+   "artist": "Dua Lipa",
+   "mood": "fun",
+   "yt_id": "TUVcZfQe-Kw",
+   "file": "bibi_levitating_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Don't Start Now",
+   "artist": "Dua Lipa",
+   "mood": "hype",
+   "yt_id": "oygrmJFKYZY",
+   "file": "bibi_don_t_start_now_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "hype"
+   ]
+  },
+  {
+   "title": "Houdini",
+   "artist": "Dua Lipa",
+   "mood": "hype",
+   "yt_id": "suAR1PYFNYA",
+   "file": "bibi_houdini_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "hype"
+   ]
+  },
+  {
+   "title": "New Rules",
+   "artist": "Dua Lipa",
+   "mood": "dark",
+   "yt_id": "AyWsHs5QdiY",
+   "file": "bibi_new_rules_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "Physical",
+   "artist": "Dua Lipa",
+   "mood": "hype",
+   "yt_id": "u5vtgpt5nmg",
+   "file": "bibi_physical_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "gaming",
+    "gta",
+    "marvel"
+   ],
+   "skywalker_cat": "action",
+   "riyio_lists": [
+    "action",
+    "hype"
+   ]
+  },
+  {
+   "title": "Dance The Night",
+   "artist": "Dua Lipa",
+   "mood": "romance",
+   "yt_id": "hCLkVrp_4CE",
+   "file": "bibi_dance_the_night_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "One Kiss",
+   "artist": "Calvin Harris & Dua Lipa",
+   "mood": "fun",
+   "yt_id": "DkeiKbqa02g",
+   "file": "bibi_one_kiss_calvin_harris_dua_lipa.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Roar",
+   "artist": "Katy Perry",
+   "mood": "epic",
+   "yt_id": "CevxZvSJLk8",
+   "file": "bibi_roar_katy_perry.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "action",
+    "dark_villain",
+    "epic"
+   ]
+  },
+  {
+   "title": "Dark Horse",
+   "artist": "Katy Perry",
+   "mood": "dark",
+   "yt_id": "ONb4aTtG6Ps",
+   "file": "bibi_dark_horse_katy_perry.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "Firework",
+   "artist": "Katy Perry",
+   "mood": "epic",
+   "yt_id": "QGJuMBdaqIw",
+   "file": "bibi_firework_katy_perry.mp3",
+   "pro_edit_genres": [
+    "anime",
+    "dc",
+    "marvel",
+    "movie"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "action",
+    "dark_villain",
+    "epic"
+   ]
+  },
+  {
+   "title": "E.T.",
+   "artist": "Katy Perry",
+   "mood": "dark",
+   "yt_id": "fMkrHU98JlY",
+   "file": "bibi_e_t_katy_perry.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "Last Friday Night (T.G.I.F.)",
+   "artist": "Katy Perry",
+   "mood": "fun",
+   "yt_id": "od6c8G3-r8Y",
+   "file": "bibi_last_friday_night_t_g_i_f_katy_perry.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Teenage Dream",
+   "artist": "Katy Perry",
+   "mood": "romance",
+   "yt_id": "4-4lclep19A",
+   "file": "bibi_teenage_dream_katy_perry.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Hot N Cold",
+   "artist": "Katy Perry",
+   "mood": "fun",
+   "yt_id": "LG558yBrNfk",
+   "file": "bibi_hot_n_cold_katy_perry.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Attention",
+   "artist": "Charlie Puth",
+   "mood": "dark",
+   "yt_id": "nfs8NYg7yQM",
+   "file": "bibi_attention_charlie_puth.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "dc",
+    "movie",
+    "series"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "dark_villain"
+   ]
+  },
+  {
+   "title": "We Don't Talk Anymore",
+   "artist": "Charlie Puth ft. Selena Gomez",
+   "mood": "romance",
+   "yt_id": "Pvcc5yEPpTc",
+   "file": "bibi_we_don_t_talk_anymore_charlie_puth_ft_selena_gomez.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "One Call Away",
+   "artist": "Charlie Puth",
+   "mood": "romance",
+   "yt_id": "BxuY9FET9Y4",
+   "file": "bibi_one_call_away_charlie_puth.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "How Long",
+   "artist": "Charlie Puth",
+   "mood": "romance",
+   "yt_id": "PualrOj7DaI",
+   "file": "bibi_how_long_charlie_puth.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  },
+  {
+   "title": "Light Switch",
+   "artist": "Charlie Puth",
+   "mood": "fun",
+   "yt_id": "WFsAon_TWPQ",
+   "file": "bibi_light_switch_charlie_puth.mp3",
+   "pro_edit_genres": [
+    "celebrity",
+    "comedy"
+   ],
+   "skywalker_cat": "cinematic",
+   "riyio_lists": [
+    "comedy"
+   ]
+  },
+  {
+   "title": "Left And Right",
+   "artist": "Charlie Puth ft. Jung Kook",
+   "mood": "romance",
+   "yt_id": "UZp9i1F-jPk",
+   "file": "bibi_left_and_right_charlie_puth_ft_jung_kook.mp3",
+   "pro_edit_genres": [
+    "romance"
+   ],
+   "skywalker_cat": "love",
+   "riyio_lists": [
+    "love_romance"
+   ]
+  }
+ ]
+}

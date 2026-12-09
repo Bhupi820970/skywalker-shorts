@@ -239,6 +239,7 @@ def test_gemini_song_choice_respects_exclude(tmp_path, monkeypatch):
     for tr in lib["tracks"]:
         (tmp_path / "music" / "lib" / tr["file"]).write_bytes(b"x")
     monkeypatch.setenv("SKY_MARKET", "US")
+    monkeypatch.setenv("SKY_BIBI_SONGS_ONLY", "0")   # this test checks prefer/exclude on the old library
     pick = music_lib.pick(tmp_path, "movie", "seed1", prefer="sw_metamorphosis.mp3")
     assert pick["file"] == "sw_metamorphosis.mp3"
     assert pick["picked_by"] == "gemini"
