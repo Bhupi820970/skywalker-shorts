@@ -114,6 +114,7 @@ DLG_SHOT_MIN, DLG_SHOT_MAX = 1.2, 1.4   # BiBi Dec 9 2026 (t684u): every flashba
 # BiBi Dec 9 2026 (t684u): flashback 7-11 s, each shot a DIFFERENT scene (no look-alike shots).
 DLG_ACT2_MIN_S, DLG_ACT2_TARGET_S, DLG_ACT2_MAX_S = 7.0, 9.1, 11.0
 DIALOGUE_REQUIRED = False   # dialogue-first is mandatory for this item (every non game/sports item while SKY_DIALOGUE_EDIT=1)
+DLG_ACT2_CONV_MAX = 4   # BiBi Dec 9 2026 (t685u): flashback short of other clips -> at most 4 shots (other scenes, lead only) from the edited clip
 DLG_ACT2_SPEECH_RELAX = 0.6   # out of silent shots: flashback shots of the same character (song covers the audio)
 DLG_MAX_TOTAL = 78.0   # owner Dec 4 (t127u): dialogue edit never longer than 1.3 min; dialogue may be any length inside it
 PILLAR_MOOD = {"anime": "anime", "movie": "movie", "celeb": "anime", "romance": "romance", "funny": "funny"}
@@ -1653,6 +1654,7 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
     flashes = heroes = 0
     sp_lim = 0.18
     sim_on = True
+    conv_ok, conv_n = False, 0
     while t < body - 0.45:
         if DIALOGUE_EDIT and body - t < DLG_SHOT_MIN - 0.02:
             break        # BiBi Dec 9: no flashback shot shorter than 1.2 s
@@ -1693,8 +1695,11 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         for s in usable:
             if s["id"] in used_ids or float(s["dur"]) < vis + 0.04:
                 continue
-            if conv_parts and _part_of(float(s["start"]), parts) in conv_parts:
-                continue  # never a shot from the conversation clip in the flashback
+            is_conv = bool(conv_parts and _part_of(float(s["start"]), parts) in conv_parts)
+            if is_conv and (not conv_ok or conv_n >= DLG_ACT2_CONV_MAX):
+                continue  # conversation clip only as the last resort, at most DLG_ACT2_CONV_MAX shots
+            if is_conv and lead_set and f"{float(s['start']):.2f}-{float(s['end']):.2f}" not in lead_set:
+                continue  # from the edited clip only shots of the named lead
             if float(s.get("speech") or 0) > sp_lim:
                 continue  # act 2 is song + action only; leftover dialogue fails Gemini QC
             if in_tail and f"{float(s['start']):.2f}-{float(s['end']):.2f}" not in lead_set:
@@ -1732,6 +1737,12 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
             sim_on = False
             print(f"  act 2: only look-alike shots left at {t - T:.1f}s -> allowing other moments of the same scene", flush=True)
             continue
+        if best is None and DIALOGUE_EDIT and conv_parts and not conv_ok:
+            # BiBi Dec 9 2026 (t685u): other clips ran out -> 2-4 shots of the same character from the edited clip,
+            # different scenes than the dialogue (used_ids / used_ranges / look-alike check still apply).
+            conv_ok = True
+            print(f"  act 2: other clips ran out at {t - T:.1f}s -> up to {DLG_ACT2_CONV_MAX} lead shots from the edited clip", flush=True)
+            continue
         if best is None and DIALOGUE_EDIT and sp_lim < 1e8:
             # last resort: any clean shot of this title (the song replaces its audio). "speech" is a
             # dialogue.speech_bonus SCORE (one word ~0.8, a full line 24+), not a 0-1 fraction (v25 0.0s).
@@ -1748,6 +1759,8 @@ def plan_two_act(scenes: list[dict], music: dict, target: float, transcript: dic
         elif vis < MIN_SHOT_LEN:
             flashes += 1
         used_ids.add(best["id"]); used_ranges.append((best_a, best_a + vis)); used_scenes.append(best)
+        if conv_parts and _part_of(float(best["start"]), parts) in conv_parts:
+            conv_n += 1
         prev = best
         t += vis
         k = int(np.searchsorted(grid, t - 1e-3))
