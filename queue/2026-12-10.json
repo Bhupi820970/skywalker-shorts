@@ -105,6 +105,51 @@
   "swapped_to": "shrek2"
  },
  {
+  "id": "20261210-0900-despicableme4",
+  "slot": "2026-12-10T09:00:00+05:30",
+  "pillar": "cartoon",
+  "source_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
+  "alt_source_urls": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4"
+  ],
+  "scene_assets": [
+   "despicableme4_scene1_h264.mp4",
+   "despicableme4_scene2_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "despicableme4_scene1_h264.mp4",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4"
+  ],
+  "template": "whitebar",
+  "hook": "Watch Despicable Me 4",
+  "words": "DESPICABLE ME 4",
+  "title": "Watch Despicable Me 4 | DESPICABLE ME 4 | #edit",
+  "description": "Watch Despicable Me 4. Official scene clip. Edit by Skywalker.",
+  "tags": [
+   "despicableme4",
+   "edit",
+   "shorts",
+   "part2"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "link_request": true,
+  "demo": false,
+  "no_publish": false,
+  "series_part": 2,
+  "series_parent": "20261114-1130-despicableme4",
+  "series_slug": "despicableme4",
+  "avoid_sources": []
+ },
+ {
   "id": "20261210-1130-windbreaker",
   "slot": "2026-12-10T11:30:00+05:30",
   "template": "whitebar",
