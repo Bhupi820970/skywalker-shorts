@@ -1,50 +1,10 @@
 {
- "generated_at": "2026-12-09 17:20 IST",
+ "generated_at": "2026-12-09 17:35 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 430,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "suzume",
-   "slot": "2026-12-09T11:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261209-1130-dragonballdaima",
-   "pillar": "romance",
-   "words": "SUZUME",
-   "scene_types": [
-    "romantic",
-    "emotional",
-    "confession"
-   ],
-   "search_queries": [
-    "SUZUME romantic scene",
-    "SUZUME emotional scene",
-    "SUZUME official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll India",
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
-   "missing_assets": [],
-   "on_release": [
-    "suzume_scene2_h264.mp4"
-   ],
-   "hook": "She keeps closing doors alone",
-   "title": "She keeps closing doors alone | Suzume | #edit",
-   "tags": [
-    "suzume",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "suzume"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "aotfinal",
    "slot": "9999",
@@ -1672,7 +1632,9 @@
    "official_channels": [],
    "source_url": "https://www.youtube.com/watch?v=_rs3OAp2SFM",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "squidgame_scene3_h264.mp4"
+   ],
    "hook": "Why Gi-hun went back in",
    "title": "Why Gi-hun went back in | Squid Game | #edit",
    "tags": [
@@ -1680,6 +1642,46 @@
     "anime",
     "edit",
     "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "suzume",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-suzume",
+   "pillar": "anime",
+   "words": "SUZUME",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SUZUME fight scene official clip",
+    "SUZUME best scene official clip",
+    "SUZUME official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
+   "missing_assets": [],
+   "on_release": [
+    "suzume_scene2_h264.mp4"
+   ],
+   "hook": "She keeps closing doors alone",
+   "title": "She keeps closing doors alone | Suzume | #edit",
+   "tags": [
+    "suzume",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "suzume"
    ],
    "market": "US/UK"
   },
