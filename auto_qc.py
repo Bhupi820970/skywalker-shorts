@@ -489,6 +489,14 @@ def check(path: Path, layout: dict | None = None, caption_y: int = 1420) -> dict
                 speech_vols.append(mv)
         if speech_vols and max(speech_vols) <= -32:
             issues.append(f"dialogue inaudible during speech (mean_volume={sum(speech_vols)/len(speech_vols):.1f} dB)")
+    # Same footage as a video already on the channel (overlapping official clips, Dec 9-10 Kung Fu Panda 4).
+    try:
+        import posted_scene_guard
+        rep = posted_scene_guard.check(path)
+        if rep:
+            issues.append(rep)
+    except Exception as e:  # guard must never crash QC
+        print(f"posted_scene_guard skipped: {e}")
     frz = check_tail_freeze(path)
     if frz:
         issues.append(f"tail freeze {frz['duration']:.1f}s in the last 3s (held frame)")
