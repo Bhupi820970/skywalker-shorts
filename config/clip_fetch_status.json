@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-10T11:15:35Z",
-  "last_upload_at": "2026-12-10T09:24:39Z"
+  "last_run_at": "2026-12-10T13:49:42Z",
+  "last_upload_at": "2026-12-10T13:49:42Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -55,6 +55,7 @@
   "yt:4rjOp217lBk",
   "yt:54qbDXVGBDI",
   "yt:5EBEiQVgj5o",
+  "yt:5FpO7ERNbxY",
   "yt:5RIUT-M-Qtw",
   "yt:5_C1WUoY8cc",
   "yt:5bIBjrjVl8M",
@@ -4742,6 +4743,17 @@
    "kbps": 7399,
    "by": "box",
    "at": "2026-12-10T09:24:39Z"
+  },
+  {
+   "asset": "shrek_scene7_h264.mp4",
+   "id": "yt:5FpO7ERNbxY",
+   "title": "Shrek the Third - Artie gets the wrong idea",
+   "channel": "Shrek Clips",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2118,
+   "by": "box",
+   "at": "2026-12-10T13:49:42Z"
   }
  ],
  "github": {
@@ -5099,8 +5111,8 @@
    "rest_until": "2026-12-24T06:43:17Z"
   },
   "shrek": {
-   "q": 4,
-   "last": "2026-12-10T04:03:10Z",
+   "q": 8,
+   "last": "2026-12-10T13:49:40Z",
    "empty": 0
   },
   "shrek2": {
