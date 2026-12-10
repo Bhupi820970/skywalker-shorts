@@ -1,0 +1,529 @@
+{
+  "id": "20261210-2030-shahrukhkhan",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to THE CREATOR)",
+  "at": "2026-12-10 13:24 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48483929752",
+  "slot": "2026-12-10T20:30:00+05:30",
+  "title": "Watch The Creator | The Creator | #edit",
+  "hook": "Watch The Creator",
+  "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
+  "tags": [
+    "thecreator",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch The Creator",
+    "title": "Watch The Creator | The Creator | #edit",
+    "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
+    "tags": [
+      "thecreator",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "THE CREATOR",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "shahrukhkhan",
+      "from_words": "JAWAN",
+      "to": "thecreator",
+      "to_words": "THE CREATOR",
+      "reason": "queue_repair: Hindi slot refilled with English title (BiBi t196u)"
+    }
+  ],
+  "swapped_from": "shahrukhkhan",
+  "swapped_to": "thecreator",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+      "music": "bibi_physical_dua_lipa.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261210-2030-shahrukhkhan",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261210-2030-shahrukhkhan/render-20261210-2030-shahrukhkhan.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 11.1,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+  "music": "bibi_physical_dua_lipa.mp3",
+  "music_credit": "Song: Dua Lipa - Physical\nOfficial link: https://www.youtube.com/watch?v=u5vtgpt5nmg",
+  "description_final": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts\n\nMusic:\nSong: Dua Lipa - Physical\nOfficial link: https://www.youtube.com/watch?v=u5vtgpt5nmg",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261210-2030-shahrukhkhan/render-20261210-2030-shahrukhkhan-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 19.433333,
+      "audio": true
+    },
+    "lufs": -12.7,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 11.0,
+      "act1_frac": 0.567,
+      "act1_voice_dbfs": -20.7,
+      "bed_under_voice_dbfs": -33.1,
+      "voice_over_bed_db": 12.4,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -13.5,
+      "speech_segments": 1,
+      "bed_gain_db": -18.1
+    },
+    "subtitle_cues": 13,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 40,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 764,
+    "bar_h": 0,
+    "plate_y": 764,
+    "video_y": 764,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 392,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 11.1,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.78,
+        "box": [
+          459,
+          1025,
+          161,
+          119
+        ],
+        "zone": "centre",
+        "text": "Hey,",
+        "faces": [
+          [
+            549,
+            842,
+            46,
+            65
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 0.78,
+        "t1": 1.38,
+        "box": [
+          353,
+          1025,
+          374,
+          119
+        ],
+        "zone": "centre",
+        "text": "IT'LL BE FUN.",
+        "faces": [
+          [
+            549,
+            842,
+            46,
+            65
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 1.38,
+        "t1": 1.833,
+        "box": [
+          433,
+          1028,
+          214,
+          113
+        ],
+        "zone": "centre",
+        "text": "It's like",
+        "faces": [
+          [
+            561,
+            840,
+            43,
+            62
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 1.833,
+        "t1": 2.78,
+        "box": [
+          333,
+          1022,
+          414,
+          123
+        ],
+        "zone": "centre",
+        "text": "CARTOONS.",
+        "faces": [
+          [
+            561,
+            840,
+            43,
+            62
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 2.78,
+        "t1": 3.8,
+        "box": [
+          601,
+          856,
+          136,
+          142
+        ],
+        "zone": "right",
+        "text": "Be FUN,",
+        "faces": [
+          [
+            440,
+            846,
+            115,
+            162
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 3.8,
+        "t1": 4.38,
+        "box": [
+          431,
+          1026,
+          218,
+          117
+        ],
+        "zone": "centre",
+        "text": "OKAY?",
+        "faces": [
+          [
+            440,
+            846,
+            115,
+            162
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 4.38,
+        "t1": 5.02,
+        "box": [
+          441,
+          1018,
+          197,
+          127
+        ],
+        "zone": "centre",
+        "text": "LIKE,",
+        "faces": [
+          [
+            579,
+            812,
+            91,
+            139
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 5.42,
+        "t1": 6.38,
+        "box": [
+          357,
+          1029,
+          366,
+          111
+        ],
+        "zone": "centre",
+        "text": "Hide and seek.",
+        "faces": [
+          [
+            579,
+            812,
+            91,
+            139
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 6.647,
+        "t1": 7.913,
+        "box": [
+          287,
+          998,
+          505,
+          147
+        ],
+        "zone": "centre",
+        "text": "I'LL DRIVE FAST.",
+        "faces": [
+          [
+            542,
+            801,
+            104,
+            131
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 7.913,
+        "t1": 8.193,
+        "box": [
+          378,
+          1030,
+          324,
+          109
+        ],
+        "zone": "centre",
+        "text": "IT'S A LOT OF",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 8.193,
+        "t1": 8.913,
+        "box": [
+          438,
+          1022,
+          203,
+          123
+        ],
+        "zone": "centre",
+        "text": "FUN.",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 9.08,
+        "t1": 10.32,
+        "box": [
+          392,
+          980,
+          296,
+          165
+        ],
+        "zone": "centre",
+        "text": "GET IN THE DAMN",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 10.32,
+        "t1": 11.0,
+        "box": [
+          461,
+          1003,
+          157,
+          117
+        ],
+        "zone": "centre",
+        "text": "Car.",
+        "faces": [],
+        "style": "S08"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 13,
+      "text": "Hey, / IT'LL BE FUN. / It's like / CARTOONS. / Be FUN, / OKAY? / LIKE, / Hide and seek. / I'LL DRIVE FAST. / IT'S A LOT OF / FUN. / GET IN THE DAMN / Car.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1200,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        10.8
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 39,
+      "src_start": 87.26,
+      "dur": 1.44
+    },
+    {
+      "id": 39,
+      "src_start": 88.46,
+      "dur": 1.18
+    },
+    {
+      "id": 40,
+      "src_start": 89.54,
+      "dur": 1.6
+    },
+    {
+      "id": 41,
+      "src_start": 90.92,
+      "dur": 2.28
+    },
+    {
+      "id": 42,
+      "src_start": 93.2,
+      "dur": 1.28
+    },
+    {
+      "id": 48,
+      "src_start": 103.34,
+      "dur": 1.2
+    },
+    {
+      "id": 49,
+      "src_start": 104.54,
+      "dur": 2.12
+    },
+    {
+      "id": 7,
+      "src_start": 12.501,
+      "dur": 1.4
+    },
+    {
+      "id": 22,
+      "src_start": 51.164,
+      "dur": 1.4
+    },
+    {
+      "id": 14,
+      "src_start": 26.718,
+      "dur": 1.4
+    },
+    {
+      "id": 16,
+      "src_start": 33.876,
+      "dur": 1.4
+    },
+    {
+      "id": 19,
+      "src_start": 42.881,
+      "dur": 1.4
+    },
+    {
+      "id": 34,
+      "src_start": 74.558,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "local_pass"
+}
