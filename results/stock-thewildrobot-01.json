@@ -1,0 +1,797 @@
+{
+  "id": "stock-thewildrobot-01",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-12-11 00:27 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48610690340",
+  "slot": null,
+  "title": "Here's a free sticker | The Wild Robot #thewildrobot #movieedit",
+  "hook": "\"Here's a free sticker\"",
+  "description": "Here's a free sticker. From the official The Wild Robot trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thewildrobot #movieedit #shorts #edit",
+  "tags": [
+    "thewildrobot",
+    "movieedit",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch The Wild Robot",
+    "title": "Watch The Wild Robot | The Wild Robot | #edit",
+    "description": "Watch The Wild Robot. From official The Wild Robot clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thewildrobot #edit #shorts",
+    "tags": [
+      "thewildrobot",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "fallback",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": "backup-thewildrobot",
+  "stock": true,
+  "stock_topic": "backup-thewildrobot",
+  "spare": true,
+  "words": "THE WILD ROBOT",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene3_h264.mp4",
+      "music": "bibi_sem_demora_slowed.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-thewildrobot-01.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 15.82,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene3_h264.mp4",
+  "music": "bibi_sem_demora_slowed.mp3",
+  "music_credit": "Song: Dj Samir - SEM DEMORA (Slowed)\nOfficial link: https://www.youtube.com/watch?v=HnA2R2oaQFw",
+  "description_final": "Here's a free sticker. From the official The Wild Robot trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thewildrobot #movieedit #shorts #edit\n\nMusic:\nSong: Dj Samir - SEM DEMORA (Slowed)\nOfficial link: https://www.youtube.com/watch?v=HnA2R2oaQFw",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-thewildrobot-01-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 24.172,
+      "audio": true
+    },
+    "lufs": -11.3,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 15.73,
+      "act1_frac": 0.653,
+      "act1_voice_dbfs": -26.6,
+      "bed_under_voice_dbfs": -38.7,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -16.8,
+      "speech_segments": 4,
+      "bed_gain_db": -20.8
+    },
+    "subtitle_cues": 17,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 50,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 452,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 15.82,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.5,
+        "box": [
+          338,
+          1010,
+          403,
+          163
+        ],
+        "zone": "centre",
+        "text": "If YOU'RE UNSURE",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 1.5,
+        "t1": 2.44,
+        "box": [
+          399,
+          1008,
+          282,
+          165
+        ],
+        "zone": "centre",
+        "text": "ABOUT HOW I CAN",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 2.44,
+        "t1": 3.16,
+        "box": [
+          395,
+          1043,
+          289,
+          123
+        ],
+        "zone": "centre",
+        "text": "ASSIST,",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 3.16,
+        "t1": 4.2,
+        "box": [
+          401,
+          1013,
+          277,
+          160
+        ],
+        "zone": "centre",
+        "text": "Try asking ME ABOUT",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 4.2,
+        "t1": 5.18,
+        "box": [
+          419,
+          1044,
+          241,
+          120
+        ],
+        "zone": "centre",
+        "text": "Myself.",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 5.18,
+        "t1": 5.98,
+        "box": [
+          317,
+          1046,
+          445,
+          116
+        ],
+        "zone": "centre",
+        "text": "DID YOU KNOW I",
+        "faces": [
+          [
+            341,
+            890,
+            21,
+            25
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 5.98,
+        "t1": 6.13,
+        "box": [
+          453,
+          1043,
+          173,
+          123
+        ],
+        "zone": "centre",
+        "text": "CAN",
+        "faces": [
+          [
+            341,
+            890,
+            21,
+            25
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 6.1,
+        "t1": 6.92,
+        "box": [
+          221,
+          1026,
+          638,
+          147
+        ],
+        "zone": "centre",
+        "text": "ASSIST IN GROCERY",
+        "faces": [
+          [
+            341,
+            890,
+            21,
+            25
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 6.92,
+        "t1": 7.913,
+        "box": [
+          382,
+          1043,
+          315,
+          123
+        ],
+        "zone": "centre",
+        "text": "Shopping,",
+        "faces": [
+          [
+            341,
+            890,
+            21,
+            25
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 7.913,
+        "t1": 8.553,
+        "box": [
+          307,
+          1047,
+          466,
+          114
+        ],
+        "zone": "centre",
+        "text": "DID YOU PERHAPS",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 8.553,
+        "t1": 9.533,
+        "box": [
+          362,
+          1049,
+          356,
+          111
+        ],
+        "zone": "centre",
+        "text": "Order a rosam",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 9.533,
+        "t1": 10.68,
+        "box": [
+          315,
+          1045,
+          450,
+          119
+        ],
+        "zone": "centre",
+        "text": "HELPER ROBOT?",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 10.68,
+        "t1": 11.72,
+        "box": [
+          357,
+          1049,
+          365,
+          111
+        ],
+        "zone": "centre",
+        "text": "HERE'S A FREE",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 11.72,
+        "t1": 12.66,
+        "box": [
+          306,
+          1006,
+          468,
+          167
+        ],
+        "zone": "centre",
+        "text": "STICKER.",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 12.68,
+        "t1": 13.54,
+        "box": [
+          324,
+          1051,
+          431,
+          106
+        ],
+        "zone": "centre",
+        "text": "Scan the code and",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 13.54,
+        "t1": 14.8,
+        "box": [
+          292,
+          1046,
+          496,
+          116
+        ],
+        "zone": "centre",
+        "text": "RECEIVE 10 OFF OF",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 14.8,
+        "t1": 15.733,
+        "box": [
+          434,
+          1045,
+          211,
+          119
+        ],
+        "zone": "centre",
+        "text": "Your...",
+        "faces": [],
+        "style": "S09"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 17,
+      "text": "If YOU'RE UNSURE / ABOUT HOW I CAN / ASSIST, / Try asking ME ABOUT / Myself. / DID YOU KNOW I / CAN / ASSIST IN GROCERY / Shopping, / DID YOU PERHAPS / Order a rosam / HELPER ROBOT? / HERE'S A FREE / STICKER. / Scan the code and / RECEIVE 10 OFF OF / Your...",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1214,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        4.8
+      ],
+      [
+        5.12,
+        10.293
+      ],
+      [
+        10.5,
+        12.22
+      ],
+      [
+        12.62,
+        15.54
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 9,
+      "src_start": 28.28,
+      "dur": 5.02
+    },
+    {
+      "id": 10,
+      "src_start": 42.53,
+      "dur": 2.74
+    },
+    {
+      "id": 13,
+      "src_start": 56.28,
+      "dur": 2.78
+    },
+    {
+      "id": 15,
+      "src_start": 61.62,
+      "dur": 2.02
+    },
+    {
+      "id": 16,
+      "src_start": 63.64,
+      "dur": 3.26
+    },
+    {
+      "id": 36001,
+      "src_start": 155.311,
+      "dur": 1.4
+    },
+    {
+      "id": 37,
+      "src_start": 162.074,
+      "dur": 1.4
+    },
+    {
+      "id": 33,
+      "src_start": 137.917,
+      "dur": 1.4
+    },
+    {
+      "id": 20,
+      "src_start": 86.784,
+      "dur": 1.4
+    },
+    {
+      "id": 12,
+      "src_start": 51.373,
+      "dur": 1.4
+    },
+    {
+      "id": 6,
+      "src_start": 19.466,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "local_pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-10 23:49 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 00:04 IST"
+    }
+  ]
+}
