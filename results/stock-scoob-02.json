@@ -1,0 +1,591 @@
+{
+  "id": "stock-scoob-02",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-12-10 13:42 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48497456661",
+  "slot": null,
+  "title": "But it's all good | Scoob! #scoob #movieedit",
+  "hook": "\"But it's all good\"",
+  "description": "But it's all good. From the official Scoob! trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#scoob #movieedit #shorts #edit",
+  "tags": [
+    "scoob",
+    "movieedit",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Scoob!",
+    "title": "Watch Scoob! | Scoob! | #edit",
+    "description": "Watch Scoob!. From official Scoob! clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #scoob #edit #shorts",
+    "tags": [
+      "scoob",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "fallback",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 4.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 9.7,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-scoob",
+  "stock": true,
+  "stock_topic": "backup-scoob",
+  "spare": true,
+  "words": "SCOOB!",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene2_h264.mp4",
+      "music": "bibi_don_t_start_now_dua_lipa.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-scoob-02.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 14.24,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene2_h264.mp4",
+  "music": "bibi_don_t_start_now_dua_lipa.mp3",
+  "music_credit": "Song: Dua Lipa - Don't Start Now\nOfficial link: https://www.youtube.com/watch?v=oygrmJFKYZY",
+  "description_final": "But it's all good. From the official Scoob! trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#scoob #movieedit #shorts #edit\n\nMusic:\nSong: Dua Lipa - Don't Start Now\nOfficial link: https://www.youtube.com/watch?v=oygrmJFKYZY",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-scoob-02-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 22.6,
+      "audio": true
+    },
+    "lufs": -13.2,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 14.17,
+      "act1_frac": 0.628,
+      "act1_voice_dbfs": -19.0,
+      "bed_under_voice_dbfs": -31.1,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -18.8,
+      "speech_segments": 6,
+      "bed_gain_db": -16.3
+    },
+    "subtitle_cues": 15,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 46
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 8.0,
+        "speech_clarity": 10.0,
+        "shake": 10.0,
+        "crop": 10.0,
+        "length": 10.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 10.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 14.24,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.52,
+        "box": [
+          337,
+          1101,
+          405,
+          106
+        ],
+        "zone": "centre",
+        "text": "Nice to meet you,",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 1.52,
+        "t1": 3.08,
+        "box": [
+          261,
+          1095,
+          558,
+          119
+        ],
+        "zone": "centre",
+        "text": "SHELLY AND SANDY.",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 3.08,
+        "t1": 4.16,
+        "box": [
+          416,
+          1067,
+          248,
+          174
+        ],
+        "zone": "centre",
+        "text": "How POLITE,",
+        "faces": [
+          [
+            105,
+            938,
+            65,
+            91
+          ],
+          [
+            774,
+            768,
+            146,
+            178
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 4.16,
+        "t1": 4.94,
+        "box": [
+          402,
+          1093,
+          276,
+          123
+        ],
+        "zone": "centre",
+        "text": "SANDY.",
+        "faces": [
+          [
+            105,
+            938,
+            65,
+            91
+          ],
+          [
+            774,
+            768,
+            146,
+            178
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 5.347,
+        "t1": 6.067,
+        "box": [
+          440,
+          1096,
+          200,
+          117
+        ],
+        "zone": "centre",
+        "text": "WELL,",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 6.067,
+        "t1": 6.967,
+        "box": [
+          422,
+          1076,
+          236,
+          157
+        ],
+        "zone": "centre",
+        "text": "I told MY MOM",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 6.967,
+        "t1": 7.147,
+        "box": [
+          503,
+          1093,
+          74,
+          123
+        ],
+        "zone": "centre",
+        "text": "I",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 7.147,
+        "t1": 7.967,
+        "box": [
+          261,
+          1099,
+          557,
+          111
+        ],
+        "zone": "centre",
+        "text": "WAS MEETING MY PALS",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 7.967,
+        "t1": 8.947,
+        "box": [
+          351,
+          1099,
+          378,
+          111
+        ],
+        "zone": "centre",
+        "text": "AT THE BEACH.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 8.947,
+        "t1": 10.613,
+        "box": [
+          255,
+          1083,
+          570,
+          143
+        ],
+        "zone": "centre",
+        "text": "BUT IT'S ALL GOOD.",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 10.613,
+        "t1": 11.633,
+        "box": [
+          402,
+          1074,
+          276,
+          160
+        ],
+        "zone": "centre",
+        "text": "And hanging OUT BY",
+        "faces": [
+          [
+            356,
+            742,
+            164,
+            236
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 11.633,
+        "t1": 12.647,
+        "box": [
+          419,
+          1094,
+          241,
+          120
+        ],
+        "zone": "centre",
+        "text": "Myself.",
+        "faces": [
+          [
+            356,
+            742,
+            164,
+            236
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 12.647,
+        "t1": 13.527,
+        "box": [
+          367,
+          1096,
+          346,
+          116
+        ],
+        "zone": "centre",
+        "text": "I LOSE A LOT",
+        "faces": [
+          [
+            275,
+            740,
+            170,
+            221
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 13.527,
+        "t1": 13.677,
+        "box": [
+          483,
+          1096,
+          114,
+          117
+        ],
+        "zone": "centre",
+        "text": "Of",
+        "faces": [
+          [
+            275,
+            740,
+            170,
+            221
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 13.647,
+        "t1": 14.167,
+        "box": [
+          428,
+          1096,
+          224,
+          117
+        ],
+        "zone": "centre",
+        "text": "BALLS.",
+        "faces": [
+          [
+            275,
+            740,
+            170,
+            221
+          ]
+        ],
+        "style": "S04"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 15,
+      "text": "Nice to meet you, / SHELLY AND SANDY. / How POLITE, / SANDY. / WELL, / I told MY MOM / I / WAS MEETING MY PALS / AT THE BEACH. / BUT IT'S ALL GOOD. / And hanging OUT BY / Myself. / I LOSE A LOT / Of / BALLS.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        2.68
+      ],
+      [
+        3.02,
+        4.5
+      ],
+      [
+        5.287,
+        8.767
+      ],
+      [
+        8.887,
+        10.227
+      ],
+      [
+        10.553,
+        12.273
+      ],
+      [
+        12.587,
+        13.947
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 43001,
+      "src_start": 97.63,
+      "dur": 2.9
+    },
+    {
+      "id": 46002,
+      "src_start": 106.69,
+      "dur": 2.28
+    },
+    {
+      "id": 47,
+      "src_start": 108.97,
+      "dur": 3.62
+    },
+    {
+      "id": 50,
+      "src_start": 116.75,
+      "dur": 1.68
+    },
+    {
+      "id": 51,
+      "src_start": 121.17,
+      "dur": 2.06
+    },
+    {
+      "id": 53,
+      "src_start": 128.78,
+      "dur": 1.7
+    },
+    {
+      "id": 65,
+      "src_start": 158.459,
+      "dur": 1.4
+    },
+    {
+      "id": 3,
+      "src_start": 9.394,
+      "dur": 1.4
+    },
+    {
+      "id": 33,
+      "src_start": 69.433,
+      "dur": 1.4
+    },
+    {
+      "id": 36,
+      "src_start": 76.502,
+      "dur": 1.4
+    },
+    {
+      "id": 24,
+      "src_start": 44.617,
+      "dur": 1.4
+    },
+    {
+      "id": 67,
+      "src_start": 162.922,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "pass"
+}
