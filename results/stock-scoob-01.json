@@ -1141,5 +1141,9 @@
       "error": "pipeline/QA failed (exit 1): dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
       "at": "2026-12-10 12:41 IST"
     }
-  ]
+  ],
+  "stock_used": true,
+  "assigned_slot": "2026-12-10T13:30:00+05:30",
+  "assigned_result": "20261210-1330-scoob",
+  "used_at": "2026-12-10 13:08 IST"
 }
