@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-10T04:28:54Z",
-  "last_upload_at": "2026-12-10T04:28:54Z"
+  "last_run_at": "2026-12-10T04:31:09Z",
+  "last_upload_at": "2026-12-10T04:31:09Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -495,6 +495,7 @@
   "yt:ymQ3wEIq84Y",
   "yt:yxoCN7TkmEo",
   "yt:zBrkG3aeWCc",
+  "yt:zFiE3U2kT4Y",
   "yt:zK5WODAqP4w",
   "yt:zP7AGWiw8Uw",
   "yt:zhsAd5ORk1Y",
@@ -504,17 +505,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "undeadunluck_scene3_h264.mp4",
-   "id": "yt:SH9HRJFl0oM",
-   "title": "Victor Remains Unmatched | UNDEAD UNLUCK",
-   "channel": "Anime! on TMS Official Channel",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 2554,
-   "by": "box",
-   "at": "2026-11-28T08:33:35Z"
-  },
   {
    "asset": "undeadunluck_scene4_h264.mp4",
    "id": "yt:MWEQ-6iQSUM",
@@ -4751,6 +4741,17 @@
    "kbps": 16774,
    "by": "box",
    "at": "2026-12-10T04:28:54Z"
+  },
+  {
+   "asset": "alienromulus_scene1_h264.mp4",
+   "id": "yt:zFiE3U2kT4Y",
+   "title": "Alien: Romulus | Introducing Rain",
+   "channel": "20th Century Studios",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2067,
+   "by": "box",
+   "at": "2026-12-10T04:31:09Z"
   }
  ],
  "github": {
@@ -4850,9 +4851,9 @@
    "empty": 2
   },
   "alienromulus": {
-   "q": 4,
-   "last": "2026-12-09T14:42:15Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:31:07Z",
+   "empty": 0
   },
   "sonic3": {
    "q": 4,

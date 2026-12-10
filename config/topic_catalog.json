@@ -169,7 +169,11 @@
       "market": "US/UK",
       "source_url": "https://www.youtube.com/watch?v=x0XDEhP4MQs",
       "fallback_asset": "alienromulus_trailer_h264.mp4",
-      "category": "movie"
+      "category": "movie",
+      "scene_assets": [
+        "alienromulus_scene1_h264.mp4"
+      ],
+      "content_kind": "best scene"
     },
     {
       "slug": "twisters",
