@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-10T09:10:47Z",
-  "last_upload_at": "2026-12-10T09:10:47Z"
+  "last_run_at": "2026-12-10T09:24:39Z",
+  "last_upload_at": "2026-12-10T09:24:39Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -122,6 +122,7 @@
   "yt:FH44_pDxs-A",
   "yt:F_ftAIUnCjI",
   "yt:FfrhAqjQUFI",
+  "yt:Fg-FXVnp5KY",
   "yt:Fn9gKhU_2_Q",
   "yt:FpBJih02aYU",
   "yt:FpR2IaKqF64",
@@ -509,17 +510,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "madmaxfuryroad_scene2_h264.mp4",
-   "id": "yt:AWvRcWDr5y8",
-   "title": "Mad Max: Fury Road - Max Retaliates Scene (6/10) | Movieclips",
-   "channel": "Movieclips",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 1403,
-   "by": "box",
-   "at": "2026-11-28T09:11:07Z"
-  },
   {
    "asset": "madmaxfuryroad_scene3_h264.mp4",
    "id": "yt:us2H4xQD6cw",
@@ -4752,6 +4742,17 @@
    "kbps": 2504,
    "by": "box",
    "at": "2026-12-10T09:10:47Z"
+  },
+  {
+   "asset": "ironman2_scene1_h264.mp4",
+   "id": "yt:Fg-FXVnp5KY",
+   "title": "Iron Man Suits Save Tony and Rhodey | Iron Man 3 | Official Clip",
+   "channel": "Marvel Entertainment",
+   "kind": "scene",
+   "res": "3840x2160",
+   "kbps": 7399,
+   "by": "box",
+   "at": "2026-12-10T09:24:39Z"
   }
  ],
  "github": {
@@ -4800,49 +4801,56 @@
    "rest_until": "2026-12-24T09:07:58Z"
   },
   "pussinbootslastwish": {
-   "q": 8,
-   "last": "2026-12-10T04:09:36Z",
-   "empty": 0
+   "q": 12,
+   "last": "2026-12-10T09:11:30Z",
+   "empty": 1
   },
   "despicableme4": {
-   "q": 8,
-   "last": "2026-12-10T04:10:20Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:12:30Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:12:30Z"
   },
   "scoob": {
-   "q": 8,
-   "last": "2026-12-10T04:10:56Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:13:08Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:13:08Z"
   },
   "legobatman": {
-   "q": 8,
-   "last": "2026-12-10T04:11:33Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:13:45Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:13:45Z"
   },
   "spacejam": {
-   "q": 8,
-   "last": "2026-12-10T04:12:09Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:14:23Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:14:23Z"
   },
   "theavengers": {
-   "q": 8,
-   "last": "2026-12-10T04:12:48Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:15:05Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:15:05Z"
   },
   "fantasticfour": {
-   "q": 8,
-   "last": "2026-12-10T04:13:29Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:16:07Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:16:07Z"
   },
   "wakandaforever": {
-   "q": 8,
-   "last": "2026-12-10T04:14:08Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:16:48Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:16:48Z"
   },
   "ironman2": {
-   "q": 8,
-   "last": "2026-12-10T04:14:46Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:24:36Z",
+   "empty": 0
   },
   "marvelzombies": {
    "q": 8,
@@ -5229,6 +5237,16 @@
   "jjk": {
    "q": 4,
    "last": "2026-12-10T09:04:07Z",
+   "empty": 1
+  },
+  "kungfupanda4": {
+   "q": 4,
+   "last": "2026-12-10T09:11:49Z",
+   "empty": 1
+  },
+  "xmen97": {
+   "q": 4,
+   "last": "2026-12-10T09:19:24Z",
    "empty": 1
   }
  }
