@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10 09:38 IST",
+  "at": "2026-12-10 10:11 IST",
   "slots_checked": 9,
   "ready": [
     {
@@ -129,6 +129,7 @@
     "stock-weatheringwithyou-07",
     "stock-dandadanevil-01",
     "stock-haikyuudumpster-01",
+    "stock-kungfupanda4-02",
     "stock-avatarfireandash-02",
     "stock-despicableme4-04",
     "20261114-1600-furiosa",
@@ -211,11 +212,11 @@
     "stock-twisters-06"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 0,
-  "stock_pending": 4,
+  "stock_ready": 1,
+  "stock_pending": 3,
   "stock_used": 66,
   "stock_target": 30,
-  "stock_need_refill": false,
+  "stock_need_refill": true,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
@@ -223,7 +224,7 @@
   "stock_assigned": [],
   "ok": false,
   "issues": [
-    "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
+    "backup stock 1 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
     "8 slot(s) in the next 24h without a finished video"
   ]
 }
