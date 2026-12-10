@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-10T14:20:55Z",
-  "last_upload_at": "2026-12-10T14:12:17Z"
+  "last_run_at": "2026-12-10T14:46:42Z",
+  "last_upload_at": "2026-12-10T14:46:42Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -198,6 +198,7 @@
   "yt:N9U1M-1A2Z8",
   "yt:NI-UqDxyhJo",
   "yt:NakTu_VZxJ0",
+  "yt:NbGzu0Bb3pw",
   "yt:OJixXuR7Xcc",
   "yt:OSqS2ESN_ys",
   "yt:OifiVCnFKzM",
@@ -4747,6 +4748,17 @@
    "kbps": 2354,
    "by": "box",
    "at": "2026-12-10T14:12:17Z"
+  },
+  {
+   "asset": "gladiatormaximus_scene4_h264.mp4",
+   "id": "yt:NbGzu0Bb3pw",
+   "title": "Gladiator’s Last Battle: Maximus vs. Commodus | Gladiator",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1957,
+   "by": "box",
+   "at": "2026-12-10T14:46:42Z"
   }
  ],
  "github": {
@@ -4755,24 +4767,27 @@
  "title_tries": {
   "strangerthings": {
    "q": 12,
-   "last": "2026-12-10T14:12:14Z",
-   "empty": 0
+   "last": "2026-12-10T06:10:00Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T06:10:00Z"
   },
   "dandadan": {
    "q": 12,
-   "last": "2026-12-09T19:13:26Z",
+   "last": "2026-12-10T03:46:47Z",
    "empty": 0,
-   "rest_until": "2026-12-23T19:13:26Z"
+   "rest_until": "2026-12-24T03:46:47Z"
   },
   "thebatman": {
-   "q": 8,
-   "last": "2026-12-09T15:39:12Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T06:11:53Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T06:11:53Z"
   },
   "godofwar": {
-   "q": 8,
-   "last": "2026-12-10T02:49:12Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T05:48:46Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T05:48:46Z"
   },
   "thelastofus": {
    "q": 4,
@@ -4781,94 +4796,108 @@
   },
   "spiritedaway": {
    "q": 12,
-   "last": "2026-12-10T12:03:09Z",
+   "last": "2026-12-10T03:58:32Z",
    "empty": 0,
-   "rest_until": "2026-12-24T12:03:09Z"
+   "rest_until": "2026-12-24T03:58:32Z"
   },
   "kikisdelivery": {
-   "q": 8,
-   "last": "2026-12-09T18:30:08Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T09:07:58Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:07:58Z"
   },
   "pussinbootslastwish": {
-   "q": 8,
-   "last": "2026-12-09T18:30:47Z",
+   "q": 16,
+   "last": "2026-12-10T13:50:44Z",
    "empty": 2
   },
   "despicableme4": {
-   "q": 8,
-   "last": "2026-12-09T18:36:48Z",
-   "empty": 0
+   "q": 12,
+   "last": "2026-12-10T09:12:30Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:12:30Z"
   },
   "scoob": {
-   "q": 4,
-   "last": "2026-12-09T14:36:57Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T09:13:08Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:13:08Z"
   },
   "legobatman": {
-   "q": 4,
-   "last": "2026-12-09T14:37:17Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T09:13:45Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:13:45Z"
   },
   "spacejam": {
-   "q": 4,
-   "last": "2026-12-09T14:37:26Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T09:14:23Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:14:23Z"
   },
   "theavengers": {
-   "q": 4,
-   "last": "2026-12-09T14:40:03Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T09:15:05Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:15:05Z"
   },
   "fantasticfour": {
-   "q": 4,
-   "last": "2026-12-09T14:40:25Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T09:16:07Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:16:07Z"
   },
   "wakandaforever": {
-   "q": 4,
-   "last": "2026-12-09T14:40:48Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T09:16:48Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T09:16:48Z"
   },
   "ironman2": {
-   "q": 4,
-   "last": "2026-12-09T14:41:11Z",
+   "q": 16,
+   "last": "2026-12-10T13:58:57Z",
    "empty": 1
   },
   "marvelzombies": {
-   "q": 4,
-   "last": "2026-12-09T14:41:33Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T13:59:38Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T13:59:38Z"
   },
   "thunderbolts": {
-   "q": 4,
-   "last": "2026-12-09T14:41:55Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T14:01:08Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T14:01:08Z"
   },
   "alienromulus": {
-   "q": 4,
-   "last": "2026-12-09T14:42:15Z",
+   "q": 12,
+   "last": "2026-12-10T14:03:39Z",
    "empty": 1
   },
   "sonic3": {
-   "q": 4,
-   "last": "2026-12-09T14:42:37Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T14:04:58Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T14:04:58Z"
   },
   "transformersone": {
-   "q": 4,
-   "last": "2026-12-09T14:42:58Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T14:05:39Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T14:05:39Z"
   },
   "greenland2": {
-   "q": 4,
-   "last": "2026-12-09T14:43:21Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T14:06:21Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T14:06:21Z"
   },
   "sing2": {
-   "q": 4,
-   "last": "2026-12-09T14:43:40Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T14:08:34Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T14:08:34Z"
   },
   "onepunchmansaitama": {
    "q": 4,
@@ -4961,9 +4990,10 @@
    "empty": 1
   },
   "sololeveling2": {
-   "q": 8,
-   "last": "2026-12-10T12:02:15Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-10T06:01:23Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T06:01:23Z"
   },
   "demonslayerinfinitycastle": {
    "q": 4,
@@ -4986,119 +5016,305 @@
    "empty": 1
   },
   "frieren": {
-   "q": 8,
-   "last": "2026-12-09T19:23:14Z",
-   "empty": 2
-  },
-  "twisters": {
-   "q": 4,
-   "last": "2026-12-09T15:33:39Z",
-   "empty": 1
-  },
-  "cyberpunk2077": {
-   "q": 4,
-   "last": "2026-12-09T15:34:50Z",
-   "empty": 1
-  },
-  "spiderverse": {
-   "q": 4,
-   "last": "2026-12-09T15:40:37Z",
-   "empty": 1
-  },
-  "eldenring": {
-   "q": 8,
-   "last": "2026-12-10T13:57:48Z",
-   "empty": 2
-  },
-  "houseofthedragon": {
-   "q": 4,
-   "last": "2026-12-09T15:43:14Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T05:44:59Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T05:44:59Z"
   },
   "apothecarydiaries2": {
-   "q": 4,
-   "last": "2026-12-09T19:08:38Z",
+   "q": 12,
+   "last": "2026-12-10T08:30:27Z",
    "empty": 1
   },
   "bluelock2": {
-   "q": 4,
-   "last": "2026-12-09T19:11:04Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:32:30Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:32:30Z"
   },
   "drstone": {
-   "q": 4,
-   "last": "2026-12-09T19:15:52Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:34:34Z",
+   "empty": 2
   },
   "firforce3": {
-   "q": 4,
-   "last": "2026-12-09T19:18:16Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:36:36Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:36:36Z"
   },
   "frieren2": {
-   "q": 4,
-   "last": "2026-12-09T19:20:55Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:38:49Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:38:49Z"
   },
   "gachiakuta": {
-   "q": 4,
-   "last": "2026-12-09T19:25:38Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:40:52Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:40:52Z"
   },
   "kaiju8": {
-   "q": 4,
-   "last": "2026-12-10T03:33:27Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:42:54Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:42:54Z"
   },
   "mhayourenext": {
-   "q": 4,
-   "last": "2026-12-10T05:48:14Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:44:58Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:44:58Z"
   },
   "mononoke": {
-   "q": 4,
-   "last": "2026-12-10T08:03:58Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:47:07Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:47:07Z"
   },
   "mushokutensei2": {
-   "q": 4,
-   "last": "2026-12-10T10:44:28Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:49:08Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:49:08Z"
   },
   "oshinoko2": {
-   "q": 4,
-   "last": "2026-12-10T11:57:49Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:51:09Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:51:09Z"
   },
   "shangrilafrontier": {
-   "q": 4,
-   "last": "2026-12-10T12:00:12Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:53:12Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:53:12Z"
   },
   "spyxfamily3": {
-   "q": 4,
-   "last": "2026-12-10T13:52:30Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:55:25Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:55:25Z"
   },
   "vinlandsagathorfinn": {
-   "q": 4,
-   "last": "2026-12-10T13:54:43Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-10T08:57:21Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:57:21Z"
   },
   "yourname": {
+   "q": 12,
+   "last": "2026-12-10T08:59:40Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T08:59:40Z"
+  },
+  "eldenring": {
+   "q": 12,
+   "last": "2026-12-10T06:28:34Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T06:28:34Z"
+  },
+  "houseofthedragon": {
+   "q": 12,
+   "last": "2026-12-10T06:43:17Z",
+   "empty": 0,
+   "rest_until": "2026-12-24T06:43:17Z"
+  },
+  "shrek": {
+   "q": 8,
+   "last": "2026-12-10T13:49:40Z",
+   "empty": 0
+  },
+  "shrek2": {
+   "q": 8,
+   "last": "2026-12-10T09:10:46Z",
+   "empty": 0
+  },
+  "friendlyspiderman": {
+   "q": 8,
+   "last": "2026-12-10T14:02:48Z",
+   "empty": 1
+  },
+  "despicableme2": {
+   "q": 8,
+   "last": "2026-12-10T14:06:59Z",
+   "empty": 2
+  },
+  "joker": {
+   "q": 8,
+   "last": "2026-12-10T14:10:36Z",
+   "empty": 2
+  },
+  "demonslayermuzan": {
+   "q": 8,
+   "last": "2026-12-10T14:13:01Z",
+   "empty": 2
+  },
+  "attackontitaneros": {
+   "q": 8,
+   "last": "2026-12-10T14:15:08Z",
+   "empty": 2
+  },
+  "starwarsaaw": {
+   "q": 8,
+   "last": "2026-12-10T14:21:56Z",
+   "empty": 1
+  },
+  "bleachyoruichi": {
+   "q": 8,
+   "last": "2026-12-10T14:23:57Z",
+   "empty": 2
+  },
+  "blackpanhedron": {
+   "q": 8,
+   "last": "2026-12-10T14:24:37Z",
+   "empty": 2
+  },
+  "sakamotodays": {
    "q": 4,
-   "last": "2026-12-10T13:55:36Z",
+   "last": "2026-12-10T05:02:35Z",
+   "empty": 1
+  },
+  "onepieceegghead": {
+   "q": 4,
+   "last": "2026-12-10T05:04:28Z",
+   "empty": 1
+  },
+  "onepiecered": {
+   "q": 4,
+   "last": "2026-12-10T05:06:21Z",
+   "empty": 1
+  },
+  "spyxfamilycodewhite": {
+   "q": 4,
+   "last": "2026-12-10T05:08:13Z",
+   "empty": 1
+  },
+  "suzume": {
+   "q": 4,
+   "last": "2026-12-10T05:10:27Z",
+   "empty": 1
+  },
+  "weatheringwithyou": {
+   "q": 4,
+   "last": "2026-12-10T05:11:05Z",
+   "empty": 1
+  },
+  "aotlastattack": {
+   "q": 4,
+   "last": "2026-12-10T05:12:57Z",
+   "empty": 1
+  },
+  "aotfinal": {
+   "q": 4,
+   "last": "2026-12-10T05:14:48Z",
+   "empty": 1
+  },
+  "vinlandsaga2": {
+   "q": 4,
+   "last": "2026-12-10T05:16:40Z",
+   "empty": 1
+  },
+  "bleachtybw": {
+   "q": 4,
+   "last": "2026-12-10T05:18:32Z",
+   "empty": 1
+  },
+  "boyandheron": {
+   "q": 4,
+   "last": "2026-12-10T05:19:08Z",
+   "empty": 1
+  },
+  "cyberpunkedgerunners": {
+   "q": 4,
+   "last": "2026-12-10T05:21:00Z",
+   "empty": 1
+  },
+  "lookback": {
+   "q": 4,
+   "last": "2026-12-10T05:23:02Z",
+   "empty": 1
+  },
+  "tokyorevengers": {
+   "q": 4,
+   "last": "2026-12-10T05:24:54Z",
    "empty": 1
   },
   "gta5": {
-   "q": 4,
-   "last": "2026-12-10T14:14:06Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T11:13:32Z",
+   "empty": 2
   },
   "jjk": {
+   "q": 8,
+   "last": "2026-12-10T11:15:34Z",
+   "empty": 2
+  },
+  "kungfupanda4": {
+   "q": 8,
+   "last": "2026-12-10T13:51:22Z",
+   "empty": 2
+  },
+  "xmen97": {
+   "q": 8,
+   "last": "2026-12-10T13:58:08Z",
+   "empty": 0
+  },
+  "thecreator": {
    "q": 4,
-   "last": "2026-12-10T14:16:04Z",
+   "last": "2026-12-10T14:03:58Z",
    "empty": 1
+  },
+  "undeadunluck": {
+   "q": 4,
+   "last": "2026-12-10T14:26:32Z",
+   "empty": 1
+  },
+  "summerhikarudied": {
+   "q": 4,
+   "last": "2026-12-10T14:28:27Z",
+   "empty": 1
+  },
+  "castlevanianocturne": {
+   "q": 4,
+   "last": "2026-12-10T14:30:21Z",
+   "empty": 1
+  },
+  "dandadanevil": {
+   "q": 4,
+   "last": "2026-12-10T14:32:38Z",
+   "empty": 1
+  },
+  "mobpsycho100per": {
+   "q": 4,
+   "last": "2026-12-10T14:34:33Z",
+   "empty": 1
+  },
+  "thedarkknight": {
+   "q": 4,
+   "last": "2026-12-10T14:36:29Z",
+   "empty": 1
+  },
+  "johnwick": {
+   "q": 4,
+   "last": "2026-12-10T14:38:24Z",
+   "empty": 1
+  },
+  "zootopia": {
+   "q": 4,
+   "last": "2026-12-10T14:39:57Z",
+   "empty": 1
+  },
+  "deathnote": {
+   "q": 4,
+   "last": "2026-12-10T14:41:52Z",
+   "empty": 1
+  },
+  "gladiatormaximus": {
+   "q": 4,
+   "last": "2026-12-10T14:46:39Z",
+   "empty": 0
   }
  }
 }
