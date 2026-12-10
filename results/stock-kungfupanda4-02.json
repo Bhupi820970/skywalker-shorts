@@ -1,0 +1,633 @@
+{
+  "id": "stock-kungfupanda4-02",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok",
+  "at": "2026-12-10 08:58 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48459986644",
+  "slot": null,
+  "title": "Zhen did not expect Po to catch her like this #kungfupanda4 #po #animation",
+  "hook": "Nobody Hides From Justice",
+  "description": "Nobody Hides From Justice. Po catches Zhen red-handed trying to steal the ancient Dagger of Dengwa. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animation #shorts #edit",
+  "tags": [
+    "kungfupanda4",
+    "po",
+    "animation",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch Kung Fu Panda 4",
+    "title": "Watch Kung Fu Panda 4 | Kung Fu Panda 4 | #edit",
+    "description": "Watch Kung Fu Panda 4. From official Kung Fu Panda 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kungfupanda4 #edit #shorts",
+    "tags": [
+      "kungfupanda4",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "Character confrontation statement",
+  "title_candidates": [
+    {
+      "title": "Zhen did not expect Po to catch her like this",
+      "click_score": 93.0
+    },
+    {
+      "title": "The moment Po catches a master thief red handed",
+      "click_score": 89.0
+    },
+    {
+      "title": "Why Zhen could never escape the Dragon Warrior",
+      "click_score": 85.0
+    },
+    {
+      "title": "Po catching a rogue thief is pure comedy",
+      "click_score": 81.0
+    },
+    {
+      "title": "Po entering the room to deliver instant justice",
+      "click_score": 77.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "s": 21.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 33.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 25.6,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 41.9,
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 27.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 68.1,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-kungfupanda4",
+  "stock": true,
+  "stock_topic": "backup-kungfupanda4",
+  "spare": true,
+  "words": "KUNG FU PANDA 4",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+      "music": "bibi_immigrant_song_led_zeppelin.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-kungfupanda4-02.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 11.76,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene1_h264.mp4",
+  "music": "bibi_immigrant_song_led_zeppelin.mp3",
+  "music_credit": "Song: Led Zeppelin - Immigrant Song\nOfficial link: https://www.youtube.com/watch?v=y8OtzJtp-EM",
+  "description_final": "Nobody Hides From Justice. Po catches Zhen red-handed trying to steal the ancient Dagger of Dengwa. From the official Kung Fu Panda 4 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#kungfupanda4 #po #animation #shorts #edit\n\nMusic:\nSong: Led Zeppelin - Immigrant Song\nOfficial link: https://www.youtube.com/watch?v=y8OtzJtp-EM",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-kungfupanda4-02-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 18.733,
+      "audio": true
+    },
+    "lufs": -12.9,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 11.67,
+      "act1_frac": 0.625,
+      "act1_voice_dbfs": -20.0,
+      "bed_under_voice_dbfs": -32.2,
+      "voice_over_bed_db": 12.2,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -18.4,
+      "speech_segments": 5,
+      "bed_gain_db": -10.7
+    },
+    "subtitle_cues": 13,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 39
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 8.0,
+        "speech_clarity": 9.0,
+        "shake": 9.0,
+        "crop": 9.0,
+        "length": 9.0,
+        "layout": 10.0,
+        "clean_footage": 10.0,
+        "captions": 8.0,
+        "post_worthy": 9.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 730,
+    "bar_h": 0,
+    "plate_y": 730,
+    "video_y": 730,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 458,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 11.76,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.88,
+        "box": [
+          408,
+          1003,
+          263,
+          172
+        ],
+        "zone": "centre",
+        "text": "The DRAGON",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 0.88,
+        "t1": 2.64,
+        "box": [
+          379,
+          1005,
+          321,
+          170
+        ],
+        "zone": "centre",
+        "text": "WARRIORS HERE TOOK",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 2.64,
+        "t1": 4.147,
+        "box": [
+          249,
+          1020,
+          582,
+          116
+        ],
+        "zone": "centre",
+        "text": "PERFORM JUSTICE!",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 4.147,
+        "t1": 4.887,
+        "box": [
+          391,
+          1015,
+          298,
+          160
+        ],
+        "zone": "centre",
+        "text": "Just a MATTER OF",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 4.887,
+        "t1": 5.907,
+        "box": [
+          284,
+          1047,
+          512,
+          116
+        ],
+        "zone": "centre",
+        "text": "TIME BEFORE I FIND",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 5.907,
+        "t1": 6.813,
+        "box": [
+          452,
+          1045,
+          176,
+          120
+        ],
+        "zone": "centre",
+        "text": "You!",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 6.813,
+        "t1": 7.713,
+        "box": [
+          236,
+          1032,
+          608,
+          143
+        ],
+        "zone": "centre",
+        "text": "YOU CAN'T HIDE FROM",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 7.713,
+        "t1": 9.047,
+        "box": [
+          293,
+          1047,
+          493,
+          116
+        ],
+        "zone": "centre",
+        "text": "JUSTICE FOREVER!",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 9.047,
+        "t1": 10.167,
+        "box": [
+          301,
+          1050,
+          478,
+          111
+        ],
+        "zone": "centre",
+        "text": "I'LL GIVE YOU THAT.",
+        "faces": [
+          [
+            592,
+            818,
+            139,
+            136
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 10.247,
+        "t1": 11.127,
+        "box": [
+          362,
+          1051,
+          356,
+          109
+        ],
+        "zone": "centre",
+        "text": "But I can't give",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 11.127,
+        "t1": 11.277,
+        "box": [
+          452,
+          1042,
+          176,
+          127
+        ],
+        "zone": "centre",
+        "text": "YOU",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 11.247,
+        "t1": 11.547,
+        "box": [
+          433,
+          1044,
+          214,
+          123
+        ],
+        "zone": "centre",
+        "text": "THAT.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 11.547,
+        "t1": 11.667,
+        "box": [
+          410,
+          1008,
+          260,
+          167
+        ],
+        "zone": "centre",
+        "text": "GIVE",
+        "faces": [],
+        "style": "S07"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 13,
+      "text": "The DRAGON / WARRIORS HERE TOOK / PERFORM JUSTICE! / Just a MATTER OF / TIME BEFORE I FIND / You! / YOU CAN'T HIDE FROM / JUSTICE FOREVER! / I'LL GIVE YOU THAT. / But I can't give / YOU / THAT. / GIVE",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1216,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        3.76
+      ],
+      [
+        3.967,
+        6.427
+      ],
+      [
+        6.753,
+        8.673
+      ],
+      [
+        8.867,
+        9.727
+      ],
+      [
+        10.187,
+        11.667
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 2,
+      "src_start": 3.27,
+      "dur": 3.98,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 5,
+      "src_start": 13.21,
+      "dur": 2.68
+    },
+    {
+      "id": 8,
+      "src_start": 27.12,
+      "dur": 2.26
+    },
+    {
+      "id": 12,
+      "src_start": 38.28,
+      "dur": 1.22,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 13,
+      "src_start": 39.5,
+      "dur": 1.62,
+      "gemini_score": 2.0,
+      "reason": "gemini score 2.0"
+    },
+    {
+      "id": 17,
+      "src_start": 48.286,
+      "dur": 1.4,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 29,
+      "src_start": 81.98,
+      "dur": 1.4,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 52,
+      "src_start": 136.353,
+      "dur": 1.4,
+      "gemini_score": 9.0,
+      "reason": "gemini score 9.0"
+    },
+    {
+      "id": 23,
+      "src_start": 66.242,
+      "dur": 1.4,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    },
+    {
+      "id": 60,
+      "src_start": 153.308,
+      "dur": 1.4,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    }
+  ],
+  "qc_status": "pass"
+}
