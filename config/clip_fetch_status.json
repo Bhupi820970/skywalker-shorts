@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-10T04:03:12Z",
-  "last_upload_at": "2026-12-10T04:03:12Z"
+  "last_run_at": "2026-12-10T04:09:39Z",
+  "last_upload_at": "2026-12-10T04:09:39Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -263,6 +263,7 @@
   "yt:X4r796TmduQ",
   "yt:X5Q2GEcl62w",
   "yt:X5npfFNjrgU",
+  "yt:XY-XgQ25fKM",
   "yt:XnseVYTF8_0",
   "yt:XxFyjEtUock",
   "yt:Y8ItxZDgwF8",
@@ -502,17 +503,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "vinlandsaga2_scene4_h264.mp4",
-   "id": "yt:wkUbExsii2Y",
-   "title": "Thorfinn: Journey of the Lost Child | Vinland Saga | Netflix Anime",
-   "channel": "Netflix Anime",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 1696,
-   "by": "box",
-   "at": "2026-11-28T06:15:05Z"
-  },
   {
    "asset": "dbsuperhero_scene2_h264.mp4",
    "id": "yt:m3G3Z6HYNE0",
@@ -4749,6 +4739,17 @@
    "kbps": 1674,
    "by": "box",
    "at": "2026-12-10T04:03:12Z"
+  },
+  {
+   "asset": "pussinbootslastwish_scene4_h264.mp4",
+   "id": "yt:XY-XgQ25fKM",
+   "title": "PUSS IN BOOTS: THE LAST WISH | All Clips [OFFICIAL]",
+   "channel": "Universal Kids",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2240,
+   "by": "box",
+   "at": "2026-12-10T04:09:39Z"
   }
  ],
  "github": {
@@ -4793,9 +4794,9 @@
    "empty": 2
   },
   "pussinbootslastwish": {
-   "q": 4,
-   "last": "2026-12-09T14:36:28Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:09:36Z",
+   "empty": 0
   },
   "despicableme4": {
    "q": 4,
@@ -5081,6 +5082,11 @@
    "q": 4,
    "last": "2026-12-10T04:03:10Z",
    "empty": 0
+  },
+  "shrek2": {
+   "q": 4,
+   "last": "2026-12-10T04:03:43Z",
+   "empty": 1
   }
  }
 }
