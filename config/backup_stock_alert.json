@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10 08:51 IST",
+  "at": "2026-12-10 09:38 IST",
   "alert": true,
   "ready": 0,
   "pending": 4,
@@ -14,10 +14,11 @@
     "2026-12-10T18:30:00+05:30",
     "2026-12-10T20:30:00+05:30",
     "2026-12-10T22:30:00+05:30",
-    "2026-12-11T06:30:00+05:30"
+    "2026-12-11T06:30:00+05:30",
+    "2026-12-11T09:00:00+05:30"
   ],
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "7 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
