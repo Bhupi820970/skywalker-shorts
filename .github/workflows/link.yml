@@ -45,7 +45,7 @@ concurrency:
 
 jobs:
   queue:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
       ids: ${{ steps.go.outputs.ids }}

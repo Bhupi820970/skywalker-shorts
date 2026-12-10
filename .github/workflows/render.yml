@@ -46,7 +46,7 @@ env:
 
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       ids: ${{ steps.p.outputs.ids }}
       count: ${{ steps.p.outputs.count }}
@@ -91,7 +91,7 @@ jobs:
   render:
     needs: plan
     if: needs.plan.outputs.count != '0'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
       fail-fast: false
@@ -277,7 +277,7 @@ jobs:
   commit-results:
     needs: [plan, render]
     if: always() && needs.plan.result != 'skipped' && needs.plan.outputs.count != '0'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
