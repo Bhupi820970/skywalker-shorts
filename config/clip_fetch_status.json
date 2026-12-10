@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-10T04:09:39Z",
-  "last_upload_at": "2026-12-10T04:09:39Z"
+  "last_run_at": "2026-12-10T04:28:54Z",
+  "last_upload_at": "2026-12-10T04:28:54Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -211,6 +211,7 @@
   "yt:Q1pA75e4hk8",
   "yt:Q4Tr7giZaXM",
   "yt:QEF3FA5sj0g",
+  "yt:QJFLmJpY0lg",
   "yt:QTQVG5rSMkQ",
   "yt:QV9Ug-7vmsE",
   "yt:QeSym53bZYg",
@@ -503,17 +504,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "dbsuperhero_scene2_h264.mp4",
-   "id": "yt:m3G3Z6HYNE0",
-   "title": "The Battle Against Majin Buu | Dragon Ball DAIMA | Clip | Netflix Anime",
-   "channel": "Netflix Anime",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 3491,
-   "by": "box",
-   "at": "2026-11-28T06:48:23Z"
-  },
   {
    "asset": "undeadunluck_scene3_h264.mp4",
    "id": "yt:SH9HRJFl0oM",
@@ -4750,6 +4740,17 @@
    "kbps": 2240,
    "by": "box",
    "at": "2026-12-10T04:09:39Z"
+  },
+  {
+   "asset": "friendlyspiderman_scene5_h264.mp4",
+   "id": "yt:QJFLmJpY0lg",
+   "title": "Peter Parker's Journey to Your Friendly Neighborhood Spider-Man | BTS Commentary w/ Jeff Trammell",
+   "channel": "Marvel Entertainment",
+   "kind": "scene",
+   "res": "3840x2160",
+   "kbps": 16774,
+   "by": "box",
+   "at": "2026-12-10T04:28:54Z"
   }
  ],
  "github": {
@@ -4799,54 +4800,54 @@
    "empty": 0
   },
   "despicableme4": {
-   "q": 4,
-   "last": "2026-12-09T14:36:38Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:10:20Z",
+   "empty": 2
   },
   "scoob": {
-   "q": 4,
-   "last": "2026-12-09T14:36:57Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:10:56Z",
+   "empty": 2
   },
   "legobatman": {
-   "q": 4,
-   "last": "2026-12-09T14:37:17Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:11:33Z",
+   "empty": 2
   },
   "spacejam": {
-   "q": 4,
-   "last": "2026-12-09T14:37:26Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:12:09Z",
+   "empty": 2
   },
   "theavengers": {
-   "q": 4,
-   "last": "2026-12-09T14:40:03Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:12:48Z",
+   "empty": 2
   },
   "fantasticfour": {
-   "q": 4,
-   "last": "2026-12-09T14:40:25Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:13:29Z",
+   "empty": 2
   },
   "wakandaforever": {
-   "q": 4,
-   "last": "2026-12-09T14:40:48Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:14:08Z",
+   "empty": 2
   },
   "ironman2": {
-   "q": 4,
-   "last": "2026-12-09T14:41:11Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:14:46Z",
+   "empty": 2
   },
   "marvelzombies": {
-   "q": 4,
-   "last": "2026-12-09T14:41:33Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:16:23Z",
+   "empty": 2
   },
   "thunderbolts": {
-   "q": 4,
-   "last": "2026-12-09T14:41:55Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-10T04:19:16Z",
+   "empty": 2
   },
   "alienromulus": {
    "q": 4,
@@ -5087,6 +5088,11 @@
    "q": 4,
    "last": "2026-12-10T04:03:43Z",
    "empty": 1
+  },
+  "friendlyspiderman": {
+   "q": 4,
+   "last": "2026-12-10T04:28:53Z",
+   "empty": 0
   }
  }
 }
