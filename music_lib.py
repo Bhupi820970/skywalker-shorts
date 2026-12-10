@@ -560,7 +560,11 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
     all_tracks = list(tracks)
     curated = curated_tracks(tracks, mood=mood)
     _ex0 = {x for x in (exclude or []) if x}
-    if best_songs_on() and curated and not [t for t in curated if t["file"] not in _ex0]:
+    mine_only = bibi_songs_on() and any(t.get("bibi") for t in all_tracks)
+    if mine_only and curated and not [t for t in curated if t["file"] not in _ex0]:
+        # BiBi Dec 10 (t217u): only his own songs, a repeat is fine - never fall back to other songs
+        print("  music library: all of BiBi's fitting songs used recently; repeating one of his songs")
+    elif best_songs_on() and curated and not [t for t in curated if t["file"] not in _ex0]:
         # every best song is on its no-repeat cool-down: a fresh curated song beats repeating one (BiBi Dec 4 rule)
         wider = _curated_tracks(all_tracks, mood=mood)
         if [t for t in wider if t["file"] not in _ex0]:
@@ -652,7 +656,7 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
     pool = [t for t in tracks if t["file"] not in excl] or tracks
     by_file = {t["file"]: t for t in pool}
     # Gemini only sees the best-songs catalog; a named song it picks from the wider curated list is still honoured.
-    for t in _curated_tracks(all_tracks, mood=mood):
+    for t in ([] if mine_only else _curated_tracks(all_tracks, mood=mood)):
         if t["file"] not in excl:
             by_file.setdefault(t["file"], t)
 
