@@ -708,11 +708,13 @@
   "publish_via": "youtube",
   "yt_video_id": "ZRu0s8K20sk",
   "yt_uploaded_at": "2026-12-09 16:29 IST",
-  "yt_privacy": "private",
+  "yt_privacy": "public",
   "yt_publish_at": "2026-12-10T06:30:00+05:30",
-  "yt_status": "scheduled",
+  "yt_status": "public",
   "youtube_url": "https://youtube.com/shorts/ZRu0s8K20sk",
   "buffer_post_id": "yt:ZRu0s8K20sk",
-  "buffer_status": "scheduled",
-  "buffer_due_at": "2026-12-10T01:00:00.000Z"
+  "buffer_status": "sent",
+  "buffer_due_at": "2026-12-10T01:00:00.000Z",
+  "yt_checked_public": true,
+  "buffer_posted_at": "2026-12-10T01:00:00.000Z"
 }
