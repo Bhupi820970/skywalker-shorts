@@ -1,0 +1,920 @@
+{
+  "id": "20261210-1130-windbreaker",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to X-MEN '97)",
+  "at": "2026-12-10 09:46 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48462593979",
+  "slot": "2026-12-10T11:30:00+05:30",
+  "title": "Lilandra Terrified Ronan In Three Seconds | X-Men 97 #xmen97 #lilandra #marvel",
+  "hook": "Your Forces Shall Suffer",
+  "description": "Your Forces Shall Suffer. Lilandra demands Ronan locate the fleeing Supreme Intelligence, threatens his army, and snaps at anyone interrupting her glory. From the official X-Men '97 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#xmen97 #lilandra #marvel #shorts #edit",
+  "tags": [
+    "xmen97",
+    "lilandra",
+    "marvel",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch X-Men '97",
+    "title": "Watch X-Men '97 | X-Men '97 | #edit",
+    "description": "Watch X-Men '97. From official X-Men '97 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #xmen97 #edit #shorts",
+    "tags": [
+      "xmen97",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "gemini",
+  "hook_style": "savage imperial threat hook",
+  "title_candidates": [
+    {
+      "title": "Lilandra Terrified Ronan In Three Seconds | X-Men 97",
+      "click_score": 88.0
+    },
+    {
+      "title": "Why Lilandra Commands The Accuser | X-Men 97",
+      "click_score": 85.0
+    },
+    {
+      "title": "The Moment Lilandra Threatened Ronan's Army | X-Men 97",
+      "click_score": 82.0
+    },
+    {
+      "title": "Lilandra Did Not Ask For Permission | X-Men 97",
+      "click_score": 80.0
+    },
+    {
+      "title": "Ronan Learned Who Rules The Empire | X-Men 97",
+      "click_score": 78.0
+    }
+  ],
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "hook",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "qc",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    }
+  ],
+  "backup_item": null,
+  "stock": null,
+  "stock_topic": null,
+  "spare": null,
+  "words": "X-MEN '97",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "windbreaker",
+      "from_words": "WIND BREAKER",
+      "to": "xmen97",
+      "to_words": "X-MEN '97",
+      "reason": "queue_repair: windbreaker had 0 fresh clips"
+    }
+  ],
+  "swapped_from": "windbreaker",
+  "swapped_to": "xmen97",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
+      "music": "bibi_immigrant_song_led_zeppelin.mp3",
+      "qc_status": "pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/render-20261210-1130-windbreaker",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261210-1130-windbreaker/render-20261210-1130-windbreaker.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 20.94,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene3_h264.mp4",
+  "music": "bibi_immigrant_song_led_zeppelin.mp3",
+  "music_credit": "Song: Led Zeppelin - Immigrant Song\nOfficial link: https://www.youtube.com/watch?v=y8OtzJtp-EM",
+  "description_final": "Your Forces Shall Suffer. Lilandra demands Ronan locate the fleeing Supreme Intelligence, threatens his army, and snaps at anyone interrupting her glory. From the official X-Men '97 trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#xmen97 #lilandra #marvel #shorts #edit\n\nMusic:\nSong: Led Zeppelin - Immigrant Song\nOfficial link: https://www.youtube.com/watch?v=y8OtzJtp-EM",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/render-20261210-1130-windbreaker/render-20261210-1130-windbreaker-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 27.933333,
+      "audio": true
+    },
+    "lufs": -13.6,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 20.87,
+      "act1_frac": 0.749,
+      "act1_voice_dbfs": -19.1,
+      "bed_under_voice_dbfs": -31.0,
+      "voice_over_bed_db": 11.9,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -17.5,
+      "speech_segments": 7,
+      "bed_gain_db": -13.1
+    },
+    "subtitle_cues": 21,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 57
+    },
+    "logo_verdict": true,
+    "gemini_qc": {
+      "pass": true,
+      "scores": {
+        "hook": 8.0,
+        "title": 9.0,
+        "speech_clarity": 9.0,
+        "shake": 8.0,
+        "crop": 10.0,
+        "length": 9.0,
+        "layout": 9.0,
+        "clean_footage": 10.0,
+        "captions": 10.0,
+        "post_worthy": 9.0
+      },
+      "reasons": [],
+      "low": [],
+      "logos_seen": [],
+      "watched_video": true
+    },
+    "logo_pending_only": false
+  },
+  "layout": {
+    "bar_y": 714,
+    "bar_h": 0,
+    "plate_y": 714,
+    "video_y": 714,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 492,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 20.94,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.24,
+        "box": [
+          448,
+          1020,
+          184,
+          172
+        ],
+        "zone": "centre",
+        "text": "Thank YOU,",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 1.24,
+        "t1": 2.44,
+        "box": [
+          368,
+          1058,
+          344,
+          117
+        ],
+        "zone": "centre",
+        "text": "GLADIATOR.",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 2.713,
+        "t1": 3.293,
+        "box": [
+          392,
+          1055,
+          295,
+          123
+        ],
+        "zone": "centre",
+        "text": "RONAN,",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 3.293,
+        "t1": 4.033,
+        "box": [
+          446,
+          1057,
+          187,
+          119
+        ],
+        "zone": "centre",
+        "text": "Dear.",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 4.947,
+        "t1": 5.647,
+        "box": [
+          279,
+          1059,
+          522,
+          116
+        ],
+        "zone": "centre",
+        "text": "TELL ME WHERE THE",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 5.647,
+        "t1": 5.967,
+        "box": [
+          392,
+          1057,
+          296,
+          120
+        ],
+        "zone": "centre",
+        "text": "Supreme",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 5.967,
+        "t1": 7.047,
+        "box": [
+          256,
+          1037,
+          567,
+          155
+        ],
+        "zone": "centre",
+        "text": "INTELLIGENCE HAS",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 7.047,
+        "t1": 7.947,
+        "box": [
+          438,
+          1055,
+          204,
+          123
+        ],
+        "zone": "centre",
+        "text": "FLED.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 8.88,
+        "t1": 10.12,
+        "box": [
+          316,
+          1060,
+          447,
+          114
+        ],
+        "zone": "centre",
+        "text": "OR YOUR FORCES",
+        "faces": [
+          [
+            776,
+            790,
+            65,
+            82
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 10.12,
+        "t1": 11.58,
+        "box": [
+          374,
+          1059,
+          331,
+          116
+        ],
+        "zone": "centre",
+        "text": "Shall suffer.",
+        "faces": [
+          [
+            776,
+            790,
+            65,
+            82
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 11.58,
+        "t1": 12.7,
+        "box": [
+          362,
+          1057,
+          355,
+          119
+        ],
+        "zone": "centre",
+        "text": "SAVE THEM,",
+        "faces": [
+          [
+            339,
+            788,
+            51,
+            65
+          ],
+          [
+            116,
+            946,
+            29,
+            37
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 12.7,
+        "t1": 13.64,
+        "box": [
+          422,
+          1055,
+          236,
+          123
+        ],
+        "zone": "centre",
+        "text": "Ronan.",
+        "faces": [
+          [
+            339,
+            788,
+            51,
+            65
+          ],
+          [
+            116,
+            946,
+            29,
+            37
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 13.68,
+        "t1": 14.94,
+        "box": [
+          286,
+          1045,
+          508,
+          143
+        ],
+        "zone": "centre",
+        "text": "ALL YOU NEED TO",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 14.94,
+        "t1": 15.4,
+        "box": [
+          471,
+          1055,
+          137,
+          123
+        ],
+        "zone": "centre",
+        "text": "DO",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 15.4,
+        "t1": 15.84,
+        "box": [
+          469,
+          1057,
+          141,
+          119
+        ],
+        "zone": "centre",
+        "text": "Is...",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 15.84,
+        "t1": 16.02,
+        "box": [
+          405,
+          1055,
+          270,
+          124
+        ],
+        "zone": "centre",
+        "text": "I MEAN,",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 16.02,
+        "t1": 17.28,
+        "box": [
+          307,
+          1063,
+          465,
+          108
+        ],
+        "zone": "centre",
+        "text": "The your highness?",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 17.48,
+        "t1": 18.86,
+        "box": [
+          322,
+          1029,
+          436,
+          163
+        ],
+        "zone": "centre",
+        "text": "You DARE INTERRUPT",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 18.86,
+        "t1": 19.96,
+        "box": [
+          379,
+          1012,
+          321,
+          180
+        ],
+        "zone": "centre",
+        "text": "MY GLORIOUS",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 19.96,
+        "t1": 20.68,
+        "box": [
+          359,
+          1055,
+          362,
+          123
+        ],
+        "zone": "centre",
+        "text": "MOMENT?",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 20.68,
+        "t1": 20.867,
+        "box": [
+          461,
+          1055,
+          158,
+          123
+        ],
+        "zone": "centre",
+        "text": "OH,",
+        "faces": [],
+        "style": "S03"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 21,
+      "text": "Thank YOU, / GLADIATOR. / RONAN, / Dear. / TELL ME WHERE THE / Supreme / INTELLIGENCE HAS / FLED. / OR YOUR FORCES / Shall suffer. / SAVE THEM, / Ronan. / ALL YOU NEED TO / DO / Is... / I MEAN, / The your highness? / You DARE INTERRUPT / MY GLORIOUS / MOMENT? / OH,",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1234,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        2.0
+      ],
+      [
+        2.653,
+        3.593
+      ],
+      [
+        4.887,
+        7.507
+      ],
+      [
+        8.82,
+        11.18
+      ],
+      [
+        11.52,
+        13.2
+      ],
+      [
+        13.62,
+        16.84
+      ],
+      [
+        17.42,
+        20.867
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 5,
+      "src_start": 9.2,
+      "dur": 2.54,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 5,
+      "src_start": 11.74,
+      "dur": 2.24,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 6,
+      "src_start": 13.98,
+      "dur": 3.96,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 7,
+      "src_start": 17.94,
+      "dur": 2.7,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 8,
+      "src_start": 22.52,
+      "dur": 2.12,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 9,
+      "src_start": 24.64,
+      "dur": 3.8,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 11,
+      "src_start": 28.44,
+      "dur": 3.58,
+      "gemini_score": 6.0,
+      "reason": "gemini score 6.0"
+    },
+    {
+      "id": 32,
+      "src_start": 77.523,
+      "dur": 1.4,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 39,
+      "src_start": 90.767,
+      "dur": 1.4,
+      "gemini_score": 5.0,
+      "reason": "gemini score 5.0"
+    },
+    {
+      "id": 19,
+      "src_start": 51.352,
+      "dur": 1.4,
+      "gemini_score": 2.0,
+      "reason": "gemini score 2.0"
+    },
+    {
+      "id": 17,
+      "src_start": 43.115,
+      "dur": 1.4,
+      "gemini_score": 8.0,
+      "reason": "gemini score 8.0"
+    },
+    {
+      "id": 28,
+      "src_start": 68.278,
+      "dur": 1.4,
+      "gemini_score": 7.0,
+      "reason": "gemini score 7.0"
+    }
+  ],
+  "qc_status": "pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-10 09:05 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 3 clip(s), 5.6s from other clips): too short",
+      "at": "2026-12-10 09:20 IST"
+    }
+  ]
+}
