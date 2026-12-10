@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10 10:11 IST",
+ "generated_at": "2026-12-10 11:29 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 239,
+ "release_scene_clips": 242,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -69,11 +69,12 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=cWu6Q72jfuM",
    "missing_assets": [
-    "apothecarydiaries2_scene1_h264.mp4",
     "apothecarydiaries2_scene2_h264.mp4",
     "apothecarydiaries2_scene3_h264.mp4"
    ],
-   "on_release": [],
+   "on_release": [
+    "apothecarydiaries2_scene1_h264.mp4"
+   ],
    "hook": "Why Jinshi only looks at her",
    "title": "Why Jinshi only looks at her | The Apothecary Diaries | #edit",
    "tags": [
@@ -1951,7 +1952,9 @@
    ],
    "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
    "missing_assets": [],
-   "on_release": [],
+   "on_release": [
+    "weatheringwithyou_scene4_h264.mp4"
+   ],
    "hook": "He chose her over the sky",
    "title": "He chose her over the sky | Weathering With You | #edit",
    "tags": [

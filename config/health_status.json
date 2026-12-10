@@ -1,15 +1,14 @@
 {
-  "at": "2026-12-10 10:11 IST",
-  "slots_checked": 9,
+  "at": "2026-12-10 11:29 IST",
+  "slots_checked": 8,
   "ready": [
     {
-      "slot": "2026-12-10T09:00:00+05:30",
-      "id": "20261210-0900-despicableme4",
+      "slot": "2026-12-10T11:30:00+05:30",
+      "id": "20261210-1130-windbreaker",
       "how": "done"
     }
   ],
   "short": [
-    "2026-12-10T11:30:00+05:30",
     "2026-12-10T13:30:00+05:30",
     "2026-12-10T16:00:00+05:30",
     "2026-12-10T18:30:00+05:30",
@@ -19,8 +18,6 @@
     "2026-12-11T09:00:00+05:30"
   ],
   "need_render": [
-    "20261210-1130-windbreaker",
-    "20261210-1330-dandadanevil",
     "20261210-1600-windbreaker",
     "20261210-1830-pulpvincent",
     "20261210-2030-shahrukhkhan",
@@ -132,6 +129,7 @@
     "stock-kungfupanda4-02",
     "stock-avatarfireandash-02",
     "stock-despicableme4-04",
+    "20261210-1130-kungfupanda4",
     "20261114-1600-furiosa",
     "20261127-1330-vinlandsaga2",
     "stock-dune-01",
@@ -212,11 +210,11 @@
     "stock-twisters-06"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 1,
-  "stock_pending": 3,
-  "stock_used": 66,
+  "stock_ready": 0,
+  "stock_pending": 4,
+  "stock_used": 67,
   "stock_target": 30,
-  "stock_need_refill": true,
+  "stock_need_refill": false,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
@@ -224,7 +222,7 @@
   "stock_assigned": [],
   "ok": false,
   "issues": [
-    "backup stock 1 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
+    "7 slot(s) in the next 24h without a finished video"
   ]
 }
