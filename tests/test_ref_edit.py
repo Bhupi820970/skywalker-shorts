@@ -30,7 +30,15 @@ def _edl(lens, act1=0):
 
 
 # ------------------------------------------------------------------ 2 + 3: motion
-def test_motion_plan_slow_zoom_and_tasteful_punches():
+def test_motion_off_by_default_steady_footage():
+    # BiBi Dec 11: no zoom creep, no montage push/punch/shake unless SKY_MOTION_FX=1
+    edl = _edl([2.5, 3.0, 2.0, 0.6, 0.6, 0.6, 2.4, 0.5], act1=3)
+    if not sky_fx.MOTION_FX:
+        assert sky_fx.motion_plan(edl, 7.5, beats_out=[7.5, 8.0]) == {"zooms": [], "pushes": [], "punches": []}
+
+
+def test_motion_plan_slow_zoom_and_tasteful_punches(monkeypatch):
+    monkeypatch.setattr(sky_fx, "MOTION_FX", True)
     edl = _edl([2.5, 3.0, 2.0, 0.6, 0.6, 0.6, 2.4, 0.5, 0.5, 0.5, 0.5, 3.0], act1=3)
     drop = 7.5
     plan = sky_fx.motion_plan(edl, drop, beats_out=[drop + 0.5 * k for k in range(30)])

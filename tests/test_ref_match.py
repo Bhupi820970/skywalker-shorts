@@ -33,7 +33,8 @@ def test_measured_constants():
     assert sky_fx.REF_FLASH_PEAK == 0.8
 
 
-def test_montage_push_curve():
+def test_montage_push_curve(monkeypatch):
+    monkeypatch.setattr(sky_fx, "MOTION_FX", True)  # old motion kept testable; off in production
     edl = [{"t0": 0, "t1": 6, "scene": 0, "act": 1}, {"t0": 6, "t1": 6.45, "scene": 1},
            {"t0": 6.45, "t1": 6.9, "scene": 2}, {"t0": 6.9, "t1": 9.0, "scene": 3}]
     plan = sky_fx.motion_plan(edl, 6.0, [6.0, 6.45, 6.9])
@@ -49,7 +50,8 @@ def test_montage_push_curve():
 
 
 @pytest.mark.skipif(not FF, reason="ffmpeg missing")
-def test_push_and_ref_flash_render(tmp_path):
+def test_push_and_ref_flash_render(tmp_path, monkeypatch):
+    monkeypatch.setattr(sky_fx, "MOTION_FX", True)  # old motion kept testable; off in production
     clip = tmp_path / "s.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=320x180:r=30:d=2",
                     "-pix_fmt", "yuv420p", str(clip)], check=True)

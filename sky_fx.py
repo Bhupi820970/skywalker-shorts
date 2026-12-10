@@ -13,6 +13,7 @@ render never fails because of these extras (it falls back to the old behaviour).
 """
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -320,11 +321,18 @@ KICK_FLASH = 0.25
 BLUR_S = 0.10                    # motion blur (3-frame tmix) on the push start and the zoom into the cut
 
 
+# BiBi Dec 11 (t220u): no clip shake, no zoom creep, no montage push/punch/shake. Footage stays steady and at
+# its own size. Set SKY_MOTION_FX=1 only to bring the old motion back on purpose.
+MOTION_FX = os.environ.get("SKY_MOTION_FX", "0") == "1"
+
+
 def motion_plan(edl: list[dict], drop_t=None, beats_out=None, punches: bool = True) -> dict:
     """{'zooms': [(t0, t1)], 'pushes': [(t0, t1)], 'punches': [t]} on the output timeline.
     zooms: slow creep on every clip >= 1 s before the drop (dialogue / build-up), every act-1 clip and every long
     clip after it. pushes: the ref montage zoom on every short shot after the drop. punches: the drop, cuts after
     it (beat-snapped) and strong beats inside longer shots, at least 0.45 s apart, at most PUNCH_MAX."""
+    if not MOTION_FX:
+        return {"zooms": [], "pushes": [], "punches": []}
     items = [it for it in (edl or []) if it.get("scene") != "end"]
     zooms, pushes, cuts = [], [], []
     d = None if drop_t is None else float(drop_t)
