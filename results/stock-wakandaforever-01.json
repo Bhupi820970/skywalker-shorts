@@ -1,0 +1,682 @@
+{
+  "id": "stock-wakandaforever-01",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to THE WILD ROBOT)",
+  "at": "2026-12-11 02:19 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48631766375",
+  "slot": null,
+  "title": "Things get worse from here | The Wild Robot #thewildrobot #movieedit",
+  "hook": "Things get worse from here",
+  "description": "Things get worse from here. From the official The Wild Robot trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thewildrobot #movieedit #shorts #edit",
+  "tags": [
+    "thewildrobot",
+    "movieedit",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch The Wild Robot",
+    "title": "Watch The Wild Robot | The Wild Robot | #edit",
+    "description": "Watch The Wild Robot. From official The Wild Robot clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thewildrobot #edit #shorts",
+    "tags": [
+      "thewildrobot",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "fallback",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "s": 13.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": "backup-wakandaforever",
+  "stock": true,
+  "stock_topic": "backup-wakandaforever",
+  "spare": true,
+  "words": "THE WILD ROBOT",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "wakandaforever",
+      "from_words": "BLACK PANTHER: WAKANDA FOREVER",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "mononoke",
+      "from_words": "MONONOKE",
+      "to": "pulpvincent",
+      "to_words": "PULP FICTION",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "pulpvincent",
+      "from_words": "PULP FICTION",
+      "to": "spiderverse",
+      "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: pulpvincent_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "spiderverse",
+      "from_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "to": "thecreator",
+      "to_words": "THE CREATOR",
+      "reason": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thecreator",
+      "from_words": "THE CREATOR",
+      "to": "yourname",
+      "to_words": "YOUR NAME",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "yourname",
+      "from_words": "YOUR NAME",
+      "to": "cyberpunkedgerunners",
+      "to_words": "EDGERUNNERS",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "cyberpunkedgerunners",
+      "from_words": "EDGERUNNERS",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "sonic3",
+      "to_words": "SONIC THE HEDGEHOG 3",
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "sonic3",
+      "from_words": "SONIC THE HEDGEHOG 3",
+      "to": "shrek",
+      "to_words": "SHREK",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "shrek",
+      "from_words": "SHREK",
+      "to": "thewildrobot",
+      "to_words": "THE WILD ROBOT",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    }
+  ],
+  "swapped_from": "shrek",
+  "swapped_to": "thewildrobot",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene5_h264.mp4",
+      "music": "bibi_just_another_day_in_nyc.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: pulpvincent_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4",
+      "music": "bibi_just_another_day_in_nyc.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
+      "music": "bibi_just_another_day_in_nyc.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-wakandaforever-01.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 10.06,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
+  "music": "bibi_just_another_day_in_nyc.mp3",
+  "music_credit": "Song: BeyGaga - Just Another Day in NYC\nOfficial link: https://www.youtube.com/watch?v=0AGgFeVAocI",
+  "description_final": "Things get worse from here. From the official The Wild Robot trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#thewildrobot #movieedit #shorts #edit\n\nMusic:\nSong: BeyGaga - Just Another Day in NYC\nOfficial link: https://www.youtube.com/watch?v=0AGgFeVAocI",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-wakandaforever-01-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 18.433333,
+      "audio": true
+    },
+    "lufs": -14.8,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 10.03,
+      "act1_frac": 0.544,
+      "act1_voice_dbfs": -18.0,
+      "bed_under_voice_dbfs": -36.2,
+      "voice_over_bed_db": 18.2,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -28.4,
+      "speech_segments": 2,
+      "bed_gain_db": -4.0
+    },
+    "subtitle_cues": 7,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 38,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 452,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 10.06,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.9,
+        "box": [
+          445,
+          1046,
+          190,
+          117
+        ],
+        "zone": "centre",
+        "text": "Okay,",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 0.9,
+        "t1": 2.62,
+        "box": [
+          389,
+          1003,
+          302,
+          170
+        ],
+        "zone": "centre",
+        "text": "THERE'S NOTHING I",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 2.62,
+        "t1": 3.24,
+        "box": [
+          297,
+          1050,
+          486,
+          109
+        ],
+        "zone": "centre",
+        "text": "CAN DO THAT YOU",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 3.24,
+        "t1": 5.313,
+        "box": [
+          422,
+          1013,
+          236,
+          160
+        ],
+        "zone": "centre",
+        "text": "Can't here WE GO",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 5.313,
+        "t1": 6.853,
+        "box": [
+          293,
+          1046,
+          493,
+          116
+        ],
+        "zone": "centre",
+        "text": "GLAD I LIVED LONG",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 6.853,
+        "t1": 8.447,
+        "box": [
+          319,
+          1051,
+          441,
+          106
+        ],
+        "zone": "centre",
+        "text": "Enough to see that.",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 8.447,
+        "t1": 10.033,
+        "box": [
+          259,
+          1030,
+          561,
+          143
+        ],
+        "zone": "centre",
+        "text": "DON'T WAIT FOR ME",
+        "faces": [],
+        "style": "S07"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 7,
+      "text": "Okay, / THERE'S NOTHING I / CAN DO THAT YOU / Can't here WE GO / GLAD I LIVED LONG / Enough to see that. / DON'T WAIT FOR ME",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1214,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        4.92
+      ],
+      [
+        5.133,
+        9.827
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 37,
+      "src_start": 87.04,
+      "dur": 5.14
+    },
+    {
+      "id": 43,
+      "src_start": 103.85,
+      "dur": 3.14
+    },
+    {
+      "id": 44,
+      "src_start": 110.33,
+      "dur": 1.78
+    },
+    {
+      "id": 16,
+      "src_start": 31.457,
+      "dur": 1.4
+    },
+    {
+      "id": 23,
+      "src_start": 57.608,
+      "dur": 1.4
+    },
+    {
+      "id": 21,
+      "src_start": 46.868,
+      "dur": 1.4
+    },
+    {
+      "id": 14,
+      "src_start": 26.827,
+      "dur": 1.4
+    },
+    {
+      "id": 10,
+      "src_start": 18.298,
+      "dur": 1.4
+    },
+    {
+      "id": 7,
+      "src_start": 14.252,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "local_pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 01:29 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=de); Skywalker needs English audio / English dub clips - source rejected",
+      "at": "2026-12-11 01:42 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene5_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 01:46 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 01:48 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 01:59 IST"
+    }
+  ]
+}
