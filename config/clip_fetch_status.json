@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T03:51:03Z",
-  "last_upload_at": "2026-12-11T03:51:03Z"
+  "last_run_at": "2026-12-11T04:00:45Z",
+  "last_upload_at": "2026-12-11T04:00:45Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -487,6 +487,7 @@
   "yt:us2H4xQD6cw",
   "yt:v9Nz7iDwDQM",
   "yt:vHV6R0F1vAk",
+  "yt:vIjQ2tgLRgU",
   "yt:vdgK-uLsaYo",
   "yt:vhVDbJl8nBo",
   "yt:vi-lXPF9GOY",
@@ -524,17 +525,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "thedarkknight_scene3_h264.mp4",
-   "id": "yt:RaiYjLXsS4I",
-   "title": "Joker's Magic Trick Scene | THE DARK KNIGHT (2008) Heath Ledger, Movie CLIP HD",
-   "channel": "JoBlo Movie Clips",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 2357,
-   "by": "box",
-   "at": "2026-11-28T10:29:23Z"
-  },
   {
    "asset": "thedarkknight_scene4_h264.mp4",
    "id": "yt:1MkB-KeqPnA",
@@ -4761,6 +4751,17 @@
    "kbps": 5749,
    "by": "box",
    "at": "2026-12-11T03:51:03Z"
+  },
+  {
+   "asset": "jurassicworldrebirth_scene1_h264.mp4",
+   "id": "yt:vIjQ2tgLRgU",
+   "title": "Jurassic World: Fallen Kingdom | T. Rex vs. Helicopter vs. Mosasaurus",
+   "channel": "Universal Pictures At Home",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1548,
+   "by": "box",
+   "at": "2026-12-11T04:00:45Z"
   }
  ],
  "github": {
@@ -4959,9 +4960,9 @@
    "empty": 0
   },
   "jurassicworldrebirth": {
-   "q": 4,
-   "last": "2026-12-09T15:06:48Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T04:00:44Z",
+   "empty": 0
   },
   "missionimpossible": {
    "q": 4,

@@ -44,7 +44,11 @@
       "market": "US/UK",
       "source_url": "https://www.youtube.com/watch?v=jan5CFWs9ic",
       "fallback_asset": "jurassicworldrebirth_trailer_h264.mp4",
-      "category": "movie"
+      "category": "movie",
+      "scene_assets": [
+        "jurassicworldrebirth_scene1_h264.mp4"
+      ],
+      "content_kind": "best scene"
     },
     {
       "slug": "missionimpossible",
