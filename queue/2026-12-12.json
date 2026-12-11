@@ -81,46 +81,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
-  "hook": "Watch Mission: Impossible - The Final Reckoning",
-  "title": "Watch Mission: Impossible - The Final Reckoning | Mission: Impossible - The Final Reckoning | #edit",
-  "description": "Watch Mission: Impossible - The Final Reckoning. From official Mission: Impossible - The Final Reckoning clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #missionimpossible8 #edit #shorts",
-  "tags": [
-   "missionimpossible8",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=AP81nzJLS-c",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
-  ],
-  "fallback_asset": "missionimpossible8_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "missionimpossible8_scene1_h264.mp4",
-   "missionimpossible8_scene2_h264.mp4",
-   "missionimpossible8_scene3_h264.mp4",
-   "missionimpossible8_scene4_h264.mp4",
-   "missionimpossible8_scene5_h264.mp4",
-   "missionimpossible8_scene6_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "hollywood",
-  "slug": "missionimpossible8",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -129,10 +89,49 @@
     "to": "missionimpossible8",
     "to_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
     "reason": "queue_repair: nightcrawler had 0 fresh clips"
+   },
+   {
+    "from": "missionimpossible8",
+    "from_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "to": "supermariogalaxymovie",
+    "to_words": "THE SUPER MARIO GALAXY MOVIE",
+    "reason": "queue_repair: missionimpossible8 had 0 fresh clips"
    }
   ],
-  "swapped_from": "nightcrawler",
-  "swapped_to": "missionimpossible8"
+  "swapped_from": "missionimpossible8",
+  "swapped_to": "supermariogalaxymovie",
+  "words": "THE SUPER MARIO GALAXY MOVIE",
+  "hook": "Mario takes the fight to the stars",
+  "title": "Mario takes the fight to the stars | The Super Mario Galaxy Movie | #edit",
+  "description": "Mario takes the fight to the stars. From official The Super Mario Galaxy Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #supermariogalaxymovie",
+  "tags": [
+   "supermariogalaxymovie",
+   "mario",
+   "edit",
+   "shorts",
+   "trending"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene3_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene3_h264.mp4"
+  ],
+  "fallback_asset": "supermariogalaxymovie_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "supermariogalaxymovie_scene1_h264.mp4",
+   "supermariogalaxymovie_scene2_h264.mp4",
+   "supermariogalaxymovie_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "supermariogalaxymovie",
+  "edit_format": "action"
  },
  {
   "id": "20261212-1130-johnwick",
