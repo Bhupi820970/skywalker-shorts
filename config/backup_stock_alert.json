@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-11 13:29 IST",
+  "at": "2026-12-11 13:30 IST",
   "alert": false,
   "ready": 5,
-  "pending": 3,
+  "pending": 4,
   "target": 30,
   "refill_at": 8,
   "alert_at": 2,
@@ -14,9 +14,10 @@
     "2026-12-11T22:30:00+05:30",
     "2026-12-12T06:30:00+05:30",
     "2026-12-12T09:00:00+05:30",
-    "2026-12-12T11:30:00+05:30"
+    "2026-12-12T11:30:00+05:30",
+    "2026-12-12T13:30:00+05:30"
   ],
   "issues": [
-    "7 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
