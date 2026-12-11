@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T00:05:30Z",
-  "last_upload_at": "2026-12-10T23:44:58Z"
+  "last_run_at": "2026-12-11T00:19:51Z",
+  "last_upload_at": "2026-12-11T00:19:51Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -292,6 +292,7 @@
   "yt:ZRPgxFmaxoU",
   "yt:ZTkdCBSZbno",
   "yt:ZVTDEZvFU6k",
+  "yt:ZWL5uCJSgWA",
   "yt:ZWemRKLuETo",
   "yt:ZZ4-h_XNf2w",
   "yt:Za4kyckczXI",
@@ -4744,6 +4745,17 @@
    "res": "1920x1080",
    "by": "box",
    "at": "2026-12-10T23:44:42Z"
+  },
+  {
+   "asset": "thewildrobot_scene5_h264.mp4",
+   "id": "yt:ZWL5uCJSgWA",
+   "title": "THE WILD ROBOT (2024) | Exclusive Clip: Naming Brightbill | IMDb",
+   "channel": "IMDb",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2353,
+   "by": "box",
+   "at": "2026-12-11T00:19:51Z"
   }
  ],
  "github": {
@@ -5135,9 +5147,10 @@
    "rest_until": "2026-12-24T19:47:03Z"
   },
   "kungfupanda4": {
-   "q": 8,
-   "last": "2026-12-10T19:50:49Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-11T00:16:22Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T00:16:22Z"
   },
   "friendlyspiderman": {
    "q": 8,
@@ -5175,9 +5188,9 @@
    "empty": 0
   },
   "thewildrobot": {
-   "q": 4,
-   "last": "2026-12-10T19:51:08Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T00:19:48Z",
+   "empty": 0
   },
   "chainsawman01": {
    "q": 4,
