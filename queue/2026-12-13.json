@@ -130,46 +130,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
-  "hook": "Why did every Spider-Man chase him here?",
-  "title": "Why did every Spider-Man chase him here? | Spider-Man: Across The Spider-Verse | #edit",
-  "description": "Why did every Spider-Man chase him here?. From official Spider-Man: Across The Spider-Verse clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #spiderverse #milesmorales #spiderman",
-  "tags": [
-   "spiderverse",
-   "milesmorales",
-   "spiderman",
-   "animation",
-   "sony",
-   "spiderverseedit"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=GPitD0-mkYA",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4"
-  ],
-  "fallback_asset": "spiderverse_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "spiderverse_scene1_h264.mp4",
-   "spiderverse_scene2_h264.mp4",
-   "spiderverse_scene3_h264.mp4",
-   "spiderverse_scene4_h264.mp4",
-   "spiderverse_scene5_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "hollywood",
-  "slug": "spiderverse",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -178,10 +138,60 @@
     "to": "spiderverse",
     "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
     "reason": "queue_repair: dune2 had 0 fresh clips"
+   },
+   {
+    "from": "spiderverse",
+    "from_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+    "to": "supermariomovie",
+    "to_words": "THE SUPER MARIO BROS. MOVIE",
+    "reason": "queue_repair: spiderverse had 0 fresh clips"
    }
   ],
-  "swapped_from": "dune2",
-  "swapped_to": "spiderverse"
+  "swapped_from": "spiderverse",
+  "swapped_to": "supermariomovie",
+  "words": "THE SUPER MARIO BROS. MOVIE",
+  "hook": "Watch The Super Mario Bros. Movie",
+  "title": "Watch The Super Mario Bros. Movie | The Super Mario Bros. Movie | #edit",
+  "description": "Watch The Super Mario Bros. Movie. From official The Super Mario Bros. Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #supermariomovie #edit #shorts",
+  "tags": [
+   "supermariomovie",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=e-3sYL7vJTQ",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
+  ],
+  "fallback_asset": "supermariomovie_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "supermariomovie_scene1_h264.mp4",
+   "supermariomovie_scene2_h264.mp4",
+   "supermariomovie_scene3_h264.mp4",
+   "supermariomovie_scene4_h264.mp4",
+   "supermariomovie_scene5_h264.mp4",
+   "supermariomovie_scene6_h264.mp4",
+   "supermariomovie_scene7_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "supermariomovie",
+  "edit_format": "action"
  },
  {
   "id": "20261213-1330-johnwick4",
