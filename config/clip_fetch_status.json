@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T00:24:23Z",
-  "last_upload_at": "2026-12-11T00:24:23Z"
+  "last_run_at": "2026-12-11T00:48:02Z",
+  "last_upload_at": "2026-12-11T00:48:02Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -330,6 +330,7 @@
   "yt:c7dTavaNXYQ",
   "yt:c8o3ATfaS6w",
   "yt:cGRHbwdRjNk",
+  "yt:cGpIpZhV6Xg",
   "yt:caEGuJA7SJ0",
   "yt:cbft6JWPkpA",
   "yt:cg1rtWXHSKU",
@@ -415,6 +416,7 @@
   "yt:mH4BQfwBxrk",
   "yt:mSXxPBQmPAw",
   "yt:ms8jkPQ5cvM",
+  "yt:mtGvNfvR3UY",
   "yt:nAN-7V6mmh4",
   "yt:nBks1vcJQvk",
   "yt:nbTK3KE6748",
@@ -520,17 +522,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "fightclub_scene1_h264.mp4",
-   "id": "yt:L6eLKzWXwi8",
-   "title": "FIGHT CLUB Clip - First Rule (1999) Brad Pitt",
-   "channel": "JoBlo Movie Clips",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 1501,
-   "by": "box",
-   "at": "2026-11-28T10:05:22Z"
-  },
   {
    "asset": "fightclub_scene2_h264.mp4",
    "id": "yt:GXEjzN8zD3U",
@@ -4757,6 +4748,28 @@
    "kbps": 1872,
    "by": "box",
    "at": "2026-12-11T00:24:23Z"
+  },
+  {
+   "asset": "gladiator01_scene1_h264.mp4",
+   "id": "yt:cGpIpZhV6Xg",
+   "title": "Gladiator | Joaquin Phoenix Learns Russell Crows True Identity: “My Name Is Maximus\"",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2436,
+   "by": "box",
+   "at": "2026-12-11T00:48:02Z"
+  },
+  {
+   "asset": "gladiator01_scene2_h264.mp4",
+   "id": "yt:mtGvNfvR3UY",
+   "title": "Gladiator | \"My Name Is Maximus Decimus Meridius\" (Russell Crowe)",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2954,
+   "by": "box",
+   "at": "2026-12-11T00:48:02Z"
   }
  ],
  "github": {
@@ -5166,9 +5179,10 @@
    "empty": 0
   },
   "despicableme2": {
-   "q": 8,
-   "last": "2026-12-10T20:05:51Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-11T00:25:07Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T00:25:07Z"
   },
   "joker": {
    "q": 4,
@@ -5196,24 +5210,24 @@
    "empty": 0
   },
   "chainsawman01": {
-   "q": 4,
-   "last": "2026-12-10T20:11:49Z",
-   "empty": 0
+   "q": 8,
+   "last": "2026-12-11T00:27:33Z",
+   "empty": 1
   },
   "jbleed0": {
-   "q": 4,
-   "last": "2026-12-10T21:45:09Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T00:30:03Z",
+   "empty": 2
   },
   "op01": {
-   "q": 4,
-   "last": "2026-12-10T21:47:07Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T00:32:23Z",
+   "empty": 2
   },
   "gladiator01": {
-   "q": 4,
-   "last": "2026-12-10T21:47:39Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T00:47:59Z",
+   "empty": 0
   },
   "sakamotodays": {
    "q": 4,
