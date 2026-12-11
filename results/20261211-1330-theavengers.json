@@ -1,0 +1,2328 @@
+{
+  "id": "20261211-1330-theavengers",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to MONONOKE) (assigned from stock-theavengers-02)",
+  "at": "2026-12-11 12:45 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48606809140",
+  "slot": "2026-12-11T13:30:00+05:30",
+  "title": "The Medicine Seller sees everything | Mononoke | #edit",
+  "hook": "The Medicine Seller sees everything",
+  "description": "The Medicine Seller sees everything. From official Mononoke clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #mononoke",
+  "tags": [
+    "mononoke",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "medicineseller"
+  ],
+  "queue_meta": {
+    "hook": "The Medicine Seller sees everything",
+    "title": "The Medicine Seller sees everything | Mononoke | #edit",
+    "description": "The Medicine Seller sees everything. From official Mononoke clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #mononoke",
+    "tags": [
+      "mononoke",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "medicineseller"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 146.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 8.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 10.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.6-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 91.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 53.0,
+      "ok": true
+    }
+  ],
+  "backup_item": "backup-theavengers",
+  "stock": true,
+  "stock_topic": "backup-theavengers",
+  "spare": true,
+  "words": "MONONOKE",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "theavengers",
+      "from_words": "THE AVENGERS",
+      "to": "pulpvincent",
+      "to_words": "PULP FICTION",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "pulpvincent",
+      "from_words": "PULP FICTION",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: pulpvincent_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "yourname",
+      "to_words": "YOUR NAME",
+      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "yourname",
+      "from_words": "YOUR NAME",
+      "to": "friendlyspiderman",
+      "to_words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "friendlyspiderman",
+      "from_words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
+      "to": "spiderverse",
+      "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "reason": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback"
+    },
+    {
+      "from": "spiderverse",
+      "from_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.3s from other clips): too short; two-act plan failed (act 2 montage only 6.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first "
+    }
+  ],
+  "swapped_from": "spiderverse",
+  "swapped_to": "mononoke",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene2_h264.mp4",
+      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: pulpvincent_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene4_h264.mp4",
+      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.3s from other clips): too short; two-act plan failed (act 2 montage only 6.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4",
+      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mononoke_scene2_h264.mp4",
+      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-theavengers-02.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 28.4,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mononoke_scene2_h264.mp4",
+  "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+  "music_credit": "Song: WUYS & KIT - MONTAGEM ZORA (Ultra Slowed)\nOfficial link: https://www.youtube.com/watch?v=FRDE83umrdg",
+  "description_final": "The Medicine Seller sees everything. From official Mononoke clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #mononoke\n\nMusic:\nSong: WUYS & KIT - MONTAGEM ZORA (Ultra Slowed)\nOfficial link: https://www.youtube.com/watch?v=FRDE83umrdg",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-theavengers-02-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 36.066667,
+      "audio": true
+    },
+    "lufs": -11.9,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 28.23,
+      "act1_frac": 0.782,
+      "act1_voice_dbfs": -16.6,
+      "bed_under_voice_dbfs": -28.7,
+      "voice_over_bed_db": 12.1,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -8.2,
+      "speech_segments": 7,
+      "bed_gain_db": -20.5
+    },
+    "subtitle_cues": 35,
+    "logo_scan": {
+      "ok": true,
+      "hits": {},
+      "frames": 73
+    },
+    "logo_verdict": true,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 28.4,
+    "energy": true,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.8,
+        "box": [
+          322,
+          990,
+          435,
+          109
+        ],
+        "zone": "centre",
+        "text": "THIS IS WHAT IT",
+        "faces": [
+          [
+            270,
+            1114,
+            56,
+            76
+          ],
+          [
+            705,
+            711,
+            85,
+            135
+          ],
+          [
+            450,
+            745,
+            107,
+            129
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 0.8,
+        "t1": 0.98,
+        "box": [
+          445,
+          986,
+          189,
+          117
+        ],
+        "zone": "centre",
+        "text": "DOES",
+        "faces": [
+          [
+            270,
+            1114,
+            56,
+            76
+          ],
+          [
+            705,
+            711,
+            85,
+            135
+          ],
+          [
+            450,
+            745,
+            107,
+            129
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 0.98,
+        "t1": 1.54,
+        "box": [
+          384,
+          963,
+          311,
+          163
+        ],
+        "zone": "centre",
+        "text": "When IT CATCHES",
+        "faces": [
+          [
+            270,
+            1114,
+            56,
+            76
+          ],
+          [
+            705,
+            711,
+            85,
+            135
+          ],
+          [
+            450,
+            745,
+            107,
+            129
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 1.54,
+        "t1": 2.62,
+        "box": [
+          338,
+          985,
+          404,
+          119
+        ],
+        "zone": "centre",
+        "text": "HOLD OF YOU.",
+        "faces": [
+          [
+            270,
+            1114,
+            56,
+            76
+          ],
+          [
+            705,
+            711,
+            85,
+            135
+          ],
+          [
+            450,
+            745,
+            107,
+            129
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 2.713,
+        "t1": 4.053,
+        "box": [
+          348,
+          1028,
+          383,
+          106
+        ],
+        "zone": "centre",
+        "text": "It's me alive and",
+        "faces": [
+          [
+            995,
+            1093,
+            60,
+            85
+          ],
+          [
+            411,
+            772,
+            78,
+            109
+          ],
+          [
+            271,
+            1120,
+            53,
+            78
+          ],
+          [
+            703,
+            699,
+            95,
+            116
+          ],
+          [
+            337,
+            1145,
+            32,
+            38
+          ],
+          [
+            926,
+            1114,
+            45,
+            53
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 4.053,
+        "t1": 5.093,
+        "box": [
+          427,
+          1001,
+          225,
+          160
+        ],
+        "zone": "centre",
+        "text": "Very soon NOW IT",
+        "faces": [
+          [
+            995,
+            1093,
+            60,
+            85
+          ],
+          [
+            411,
+            772,
+            78,
+            109
+          ],
+          [
+            271,
+            1120,
+            53,
+            78
+          ],
+          [
+            703,
+            699,
+            95,
+            116
+          ],
+          [
+            337,
+            1145,
+            32,
+            38
+          ],
+          [
+            926,
+            1114,
+            45,
+            53
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 5.093,
+        "t1": 6.147,
+        "box": [
+          381,
+          1021,
+          317,
+          121
+        ],
+        "zone": "centre",
+        "text": "WILL KILL ME.",
+        "faces": [
+          [
+            995,
+            1093,
+            60,
+            85
+          ],
+          [
+            411,
+            772,
+            78,
+            109
+          ],
+          [
+            271,
+            1120,
+            53,
+            78
+          ],
+          [
+            703,
+            699,
+            95,
+            116
+          ],
+          [
+            337,
+            1145,
+            32,
+            38
+          ],
+          [
+            926,
+            1114,
+            45,
+            53
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 6.147,
+        "t1": 7.467,
+        "box": [
+          275,
+          1100,
+          529,
+          109
+        ],
+        "zone": "centre",
+        "text": "FEAR AND ANGER ONLY",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 7.467,
+        "t1": 7.927,
+        "box": [
+          344,
+          1097,
+          391,
+          114
+        ],
+        "zone": "centre",
+        "text": "MAKE IT GROW",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 7.927,
+        "t1": 8.847,
+        "box": [
+          423,
+          1093,
+          233,
+          123
+        ],
+        "zone": "centre",
+        "text": "Faster.",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 8.847,
+        "t1": 9.407,
+        "box": [
+          292,
+          1081,
+          496,
+          147
+        ],
+        "zone": "centre",
+        "text": "I'M GETTING A",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 9.407,
+        "t1": 10.047,
+        "box": [
+          332,
+          1099,
+          415,
+          111
+        ],
+        "zone": "centre",
+        "text": "LITTLE BORED OF",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 10.047,
+        "t1": 10.687,
+        "box": [
+          342,
+          1097,
+          395,
+          114
+        ],
+        "zone": "centre",
+        "text": "THIS CURSE OF",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 10.687,
+        "t1": 11.067,
+        "box": [
+          432,
+          1093,
+          216,
+          123
+        ],
+        "zone": "centre",
+        "text": "Yours,",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 11.067,
+        "t1": 11.913,
+        "box": [
+          405,
+          1096,
+          269,
+          117
+        ],
+        "zone": "centre",
+        "text": "Ashitaka.",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 11.913,
+        "t1": 12.433,
+        "box": [
+          402,
+          1072,
+          276,
+          165
+        ],
+        "zone": "centre",
+        "text": "LET ME JUST CUT",
+        "faces": [],
+        "style": "S04"
+      },
+      {
+        "t0": 12.433,
+        "t1": 12.583,
+        "box": [
+          429,
+          1093,
+          221,
+          123
+        ],
+        "zone": "centre",
+        "text": "THAT",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 12.573,
+        "t1": 13.98,
+        "box": [
+          381,
+          1072,
+          317,
+          165
+        ],
+        "zone": "centre",
+        "text": "Damn THING OFF!",
+        "faces": [],
+        "style": "S09"
+      },
+      {
+        "t0": 13.98,
+        "t1": 15.0,
+        "box": [
+          242,
+          1095,
+          595,
+          119
+        ],
+        "zone": "centre",
+        "text": "SOMEONE COME HERE",
+        "faces": [
+          [
+            21,
+            1108,
+            48,
+            66
+          ],
+          [
+            95,
+            1139,
+            42,
+            55
+          ],
+          [
+            1016,
+            1088,
+            46,
+            57
+          ],
+          [
+            145,
+            1134,
+            47,
+            57
+          ],
+          [
+            537,
+            903,
+            87,
+            112
+          ],
+          [
+            937,
+            1108,
+            41,
+            60
+          ],
+          [
+            1042,
+            1132,
+            44,
+            70
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 15.0,
+        "t1": 15.72,
+        "box": [
+          330,
+          1101,
+          419,
+          106
+        ],
+        "zone": "centre",
+        "text": "And take her from",
+        "faces": [
+          [
+            21,
+            1108,
+            48,
+            66
+          ],
+          [
+            95,
+            1139,
+            42,
+            55
+          ],
+          [
+            1016,
+            1088,
+            46,
+            57
+          ],
+          [
+            145,
+            1134,
+            47,
+            57
+          ],
+          [
+            537,
+            903,
+            87,
+            112
+          ],
+          [
+            937,
+            1108,
+            41,
+            60
+          ],
+          [
+            1042,
+            1132,
+            44,
+            70
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 15.72,
+        "t1": 16.413,
+        "box": [
+          466,
+          1093,
+          147,
+          123
+        ],
+        "zone": "centre",
+        "text": "Me.",
+        "faces": [
+          [
+            21,
+            1108,
+            48,
+            66
+          ],
+          [
+            95,
+            1139,
+            42,
+            55
+          ],
+          [
+            1016,
+            1088,
+            46,
+            57
+          ],
+          [
+            145,
+            1134,
+            47,
+            57
+          ],
+          [
+            537,
+            903,
+            87,
+            112
+          ],
+          [
+            937,
+            1108,
+            41,
+            60
+          ],
+          [
+            1042,
+            1132,
+            44,
+            70
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 16.413,
+        "t1": 17.313,
+        "box": [
+          327,
+          1095,
+          425,
+          119
+        ],
+        "zone": "centre",
+        "text": "DON'T WORRY,",
+        "faces": [
+          [
+            91,
+            986,
+            56,
+            83
+          ],
+          [
+            -2,
+            1007,
+            52,
+            84
+          ],
+          [
+            830,
+            832,
+            77,
+            120
+          ],
+          [
+            414,
+            974,
+            76,
+            91
+          ],
+          [
+            650,
+            840,
+            52,
+            115
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 17.313,
+        "t1": 17.693,
+        "box": [
+          375,
+          1096,
+          329,
+          116
+        ],
+        "zone": "centre",
+        "text": "SHE'S JUST",
+        "faces": [
+          [
+            91,
+            986,
+            56,
+            83
+          ],
+          [
+            -2,
+            1007,
+            52,
+            84
+          ],
+          [
+            830,
+            832,
+            77,
+            120
+          ],
+          [
+            414,
+            974,
+            76,
+            91
+          ],
+          [
+            650,
+            840,
+            52,
+            115
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 17.693,
+        "t1": 18.48,
+        "box": [
+          300,
+          1076,
+          480,
+          157
+        ],
+        "zone": "centre",
+        "text": "STUNNED.",
+        "faces": [
+          [
+            91,
+            986,
+            56,
+            83
+          ],
+          [
+            -2,
+            1007,
+            52,
+            84
+          ],
+          [
+            830,
+            832,
+            77,
+            120
+          ],
+          [
+            414,
+            974,
+            76,
+            91
+          ],
+          [
+            650,
+            840,
+            52,
+            115
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 18.48,
+        "t1": 19.52,
+        "box": [
+          371,
+          755,
+          337,
+          165
+        ],
+        "zone": "centre",
+        "text": "She'll BE ALRIGHT.",
+        "faces": [
+          [
+            85,
+            987,
+            51,
+            83
+          ],
+          [
+            0,
+            1003,
+            40,
+            89
+          ],
+          [
+            587,
+            1021,
+            62,
+            86
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 19.58,
+        "t1": 20.46,
+        "box": [
+          405,
+          1100,
+          269,
+          108
+        ],
+        "zone": "centre",
+        "text": "As for me,",
+        "faces": [
+          [
+            78,
+            1006,
+            55,
+            89
+          ],
+          [
+            924,
+            992,
+            55,
+            83
+          ],
+          [
+            526,
+            817,
+            109,
+            139
+          ],
+          [
+            884,
+            966,
+            56,
+            79
+          ],
+          [
+            25,
+            1022,
+            42,
+            50
+          ],
+          [
+            1004,
+            1005,
+            46,
+            55
+          ],
+          [
+            263,
+            1027,
+            51,
+            64
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 20.46,
+        "t1": 21.22,
+        "box": [
+          295,
+          1099,
+          490,
+          110
+        ],
+        "zone": "centre",
+        "text": "I'M LEAVING AND I'M",
+        "faces": [
+          [
+            78,
+            1006,
+            55,
+            89
+          ],
+          [
+            924,
+            992,
+            55,
+            83
+          ],
+          [
+            526,
+            817,
+            109,
+            139
+          ],
+          [
+            884,
+            966,
+            56,
+            79
+          ],
+          [
+            25,
+            1022,
+            42,
+            50
+          ],
+          [
+            1004,
+            1005,
+            46,
+            55
+          ],
+          [
+            263,
+            1027,
+            51,
+            64
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 21.22,
+        "t1": 21.8,
+        "box": [
+          398,
+          1073,
+          283,
+          163
+        ],
+        "zone": "centre",
+        "text": "Taking THE WOLF",
+        "faces": [
+          [
+            78,
+            1006,
+            55,
+            89
+          ],
+          [
+            924,
+            992,
+            55,
+            83
+          ],
+          [
+            526,
+            817,
+            109,
+            139
+          ],
+          [
+            884,
+            966,
+            56,
+            79
+          ],
+          [
+            25,
+            1022,
+            42,
+            50
+          ],
+          [
+            1004,
+            1005,
+            46,
+            55
+          ],
+          [
+            263,
+            1027,
+            51,
+            64
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 21.8,
+        "t1": 22.58,
+        "box": [
+          449,
+          1096,
+          182,
+          117
+        ],
+        "zone": "centre",
+        "text": "GIRL.",
+        "faces": [
+          [
+            78,
+            1006,
+            55,
+            89
+          ],
+          [
+            924,
+            992,
+            55,
+            83
+          ],
+          [
+            526,
+            817,
+            109,
+            139
+          ],
+          [
+            884,
+            966,
+            56,
+            79
+          ],
+          [
+            25,
+            1022,
+            42,
+            50
+          ],
+          [
+            1004,
+            1005,
+            46,
+            55
+          ],
+          [
+            263,
+            1027,
+            51,
+            64
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 22.647,
+        "t1": 23.367,
+        "box": [
+          416,
+          1096,
+          248,
+          116
+        ],
+        "zone": "centre",
+        "text": "OH NO,",
+        "faces": [
+          [
+            793,
+            724,
+            52,
+            80
+          ],
+          [
+            947,
+            795,
+            47,
+            81
+          ],
+          [
+            258,
+            770,
+            47,
+            64
+          ],
+          [
+            697,
+            795,
+            58,
+            89
+          ],
+          [
+            513,
+            788,
+            62,
+            83
+          ],
+          [
+            563,
+            816,
+            53,
+            85
+          ],
+          [
+            88,
+            805,
+            49,
+            63
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 23.367,
+        "t1": 24.147,
+        "box": [
+          354,
+          1095,
+          371,
+          119
+        ],
+        "zone": "centre",
+        "text": "YOU'RE NOT!",
+        "faces": [
+          [
+            793,
+            724,
+            52,
+            80
+          ],
+          [
+            947,
+            795,
+            47,
+            81
+          ],
+          [
+            258,
+            770,
+            47,
+            64
+          ],
+          [
+            697,
+            795,
+            58,
+            89
+          ],
+          [
+            513,
+            788,
+            62,
+            83
+          ],
+          [
+            563,
+            816,
+            53,
+            85
+          ],
+          [
+            88,
+            805,
+            49,
+            63
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 24.147,
+        "t1": 24.967,
+        "box": [
+          322,
+          1099,
+          436,
+          111
+        ],
+        "zone": "centre",
+        "text": "Nobody treats my",
+        "faces": [
+          [
+            967,
+            782,
+            61,
+            88
+          ],
+          [
+            362,
+            783,
+            54,
+            66
+          ],
+          [
+            600,
+            789,
+            55,
+            65
+          ],
+          [
+            187,
+            812,
+            49,
+            58
+          ],
+          [
+            821,
+            762,
+            64,
+            87
+          ],
+          [
+            532,
+            852,
+            59,
+            73
+          ],
+          [
+            1033,
+            768,
+            52,
+            77
+          ],
+          [
+            279,
+            735,
+            35,
+            52
+          ],
+          [
+            737,
+            780,
+            39,
+            53
+          ],
+          [
+            805,
+            731,
+            58,
+            88
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 24.967,
+        "t1": 25.847,
+        "box": [
+          277,
+          1081,
+          525,
+          147
+        ],
+        "zone": "centre",
+        "text": "LADY ABOSHI LIKE",
+        "faces": [
+          [
+            967,
+            782,
+            61,
+            88
+          ],
+          [
+            362,
+            783,
+            54,
+            66
+          ],
+          [
+            600,
+            789,
+            55,
+            65
+          ],
+          [
+            187,
+            812,
+            49,
+            58
+          ],
+          [
+            821,
+            762,
+            64,
+            87
+          ],
+          [
+            532,
+            852,
+            59,
+            73
+          ],
+          [
+            1033,
+            768,
+            52,
+            77
+          ],
+          [
+            279,
+            735,
+            35,
+            52
+          ],
+          [
+            737,
+            780,
+            39,
+            53
+          ],
+          [
+            805,
+            731,
+            58,
+            88
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 25.847,
+        "t1": 26.58,
+        "box": [
+          433,
+          1093,
+          214,
+          123
+        ],
+        "zone": "centre",
+        "text": "THAT!",
+        "faces": [
+          [
+            967,
+            782,
+            61,
+            88
+          ],
+          [
+            362,
+            783,
+            54,
+            66
+          ],
+          [
+            600,
+            789,
+            55,
+            65
+          ],
+          [
+            187,
+            812,
+            49,
+            58
+          ],
+          [
+            821,
+            762,
+            64,
+            87
+          ],
+          [
+            532,
+            852,
+            59,
+            73
+          ],
+          [
+            1033,
+            768,
+            52,
+            77
+          ],
+          [
+            279,
+            735,
+            35,
+            52
+          ],
+          [
+            737,
+            780,
+            39,
+            53
+          ],
+          [
+            805,
+            731,
+            58,
+            88
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 26.58,
+        "t1": 28.233,
+        "box": [
+          305,
+          1096,
+          469,
+          116
+        ],
+        "zone": "centre",
+        "text": "MOVE AND I FIRE!",
+        "faces": [
+          [
+            377,
+            747,
+            68,
+            83
+          ],
+          [
+            967,
+            704,
+            96,
+            128
+          ],
+          [
+            135,
+            793,
+            100,
+            130
+          ],
+          [
+            -2,
+            794,
+            67,
+            104
+          ],
+          [
+            291,
+            720,
+            74,
+            94
+          ],
+          [
+            789,
+            765,
+            113,
+            144
+          ],
+          [
+            648,
+            711,
+            38,
+            46
+          ],
+          [
+            65,
+            741,
+            61,
+            90
+          ],
+          [
+            539,
+            825,
+            116,
+            139
+          ],
+          [
+            299,
+            820,
+            73,
+            84
+          ]
+        ],
+        "style": "S01"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 35,
+      "text": "THIS IS WHAT IT / DOES / When IT CATCHES / HOLD OF YOU. / It's me alive and / Very soon NOW IT / WILL KILL ME. / FEAR AND ANGER ONLY / MAKE IT GROW / Faster. / I'M GETTING A / LITTLE BORED OF / THIS CURSE OF / Yours, / Ashitaka. / LET ME JUST CUT / THAT / Damn THING OFF! / SOMEONE COME HERE / And take her from / Me. / DON'T WORRY, / SHE'S JUST / STUNNED. / She'll BE ALRIGHT. / As for me, / I'M LEAVING AND I'M / Taking THE WOLF / GIRL. / OH NO, / YOU'RE NOT! / Nobody treats my / LADY ABOSHI LIKE / THAT! / MOVE AND I FIRE!",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        2.18
+      ],
+      [
+        2.653,
+        13.593
+      ],
+      [
+        13.92,
+        16.04
+      ],
+      [
+        16.353,
+        19.08
+      ],
+      [
+        19.52,
+        22.14
+      ],
+      [
+        22.587,
+        26.207
+      ],
+      [
+        26.52,
+        28.02
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 15,
+      "src_start": 33.08,
+      "dur": 2.56
+    },
+    {
+      "id": 15,
+      "src_start": 35.64,
+      "dur": 3.44
+    },
+    {
+      "id": 16,
+      "src_start": 39.0,
+      "dur": 2.7
+    },
+    {
+      "id": 17,
+      "src_start": 41.7,
+      "dur": 3.08
+    },
+    {
+      "id": 17,
+      "src_start": 44.68,
+      "dur": 2.08
+    },
+    {
+      "id": 22,
+      "src_start": 55.35,
+      "dur": 2.46
+    },
+    {
+      "id": 24,
+      "src_start": 63.19,
+      "dur": 2.08
+    },
+    {
+      "id": 24,
+      "src_start": 65.01,
+      "dur": 1.1
+    },
+    {
+      "id": 25,
+      "src_start": 70.86,
+      "dur": 3.08
+    },
+    {
+      "id": 26,
+      "src_start": 73.94,
+      "dur": 1.52
+    },
+    {
+      "id": 26,
+      "src_start": 75.46,
+      "dur": 2.46
+    },
+    {
+      "id": 28,
+      "src_start": 80.36,
+      "dur": 1.84
+    },
+    {
+      "id": 19,
+      "src_start": 49.251,
+      "dur": 1.347
+    },
+    {
+      "id": 31,
+      "src_start": 85.903,
+      "dur": 1.324
+    },
+    {
+      "id": 4,
+      "src_start": 7.555,
+      "dur": 1.324
+    },
+    {
+      "id": 14,
+      "src_start": 28.69,
+      "dur": 1.347
+    }
+  ],
+  "qc_status": "local_pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-10 23:31 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-10 23:42 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.3s from other clips): too short",
+      "at": "2026-12-10 23:53 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; only 18.0s of unique clean shots (need ≥18s, aim 20-28s); not repeating shots and not publishing a short cut",
+      "at": "2026-12-10 23:58 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/friendlyspiderman_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "at": "2026-12-11 00:01 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.3s from other clips): too short; two-act plan failed (act 2 montage only ",
+      "at": "2026-12-11 00:13 IST"
+    }
+  ],
+  "stock_id": "stock-theavengers-02",
+  "assigned_from_stock": true
+}
