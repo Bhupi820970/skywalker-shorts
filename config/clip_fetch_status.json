@@ -1,6 +1,6 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T06:42:07Z",
+  "last_run_at": "2026-12-11T08:11:19Z",
   "last_upload_at": "2026-12-11T06:42:07Z"
  },
  "done_ids": [
@@ -530,39 +530,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "omshantiom_scene5_h264.mp4",
-   "id": "yt:grVXX6F8NgY",
-   "title": "Om Ke Saamne Aaya Shanti Ka Raaz | Om Shaanti Om | Shah Rukh Khan | Deepika Padukone | Arjun Rampal",
-   "channel": "Red Chillies Entertainment",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 1401,
-   "by": "box",
-   "at": "2026-11-28T10:37:31Z"
-  },
-  {
-   "asset": "omshantiom_scene6_h264.mp4",
-   "id": "yt:9HSxYztyXTY",
-   "title": "Dard - E - Disco | Video Song | Om Shanti Om | Sukhwinder Singh | Shahrukh Khan, Deepika Padukone",
-   "channel": "T-Series Bollywood Classics",
-   "kind": "scene",
-   "res": "3840x2160",
-   "kbps": 25763,
-   "by": "box",
-   "at": "2026-11-28T10:37:31Z"
-  },
-  {
-   "asset": "baahubali2_scene3_h264.mp4",
-   "id": "yt:fs2ZGve6ERI",
-   "title": "Prabhas’s MASS Entry ❤️‍🔥 Ft. Anushka Shetty & More | Baahubali: The Epic | Netflix India",
-   "channel": "Netflix India",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 2755,
-   "by": "box",
-   "at": "2026-11-28T10:39:27Z"
-  },
   {
    "asset": "baahubali2_scene4_h264.mp4",
    "id": "yt:hXBZgGaHTKA",
@@ -4807,9 +4774,10 @@
    "rest_until": "2026-12-23T19:13:26Z"
   },
   "thebatman": {
-   "q": 8,
-   "last": "2026-12-09T15:39:12Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-11T08:09:19Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T08:09:19Z"
   },
   "godofwar": {
    "q": 12,
@@ -5220,9 +5188,9 @@
    "empty": 1
   },
   "starwarsaaw": {
-   "q": 4,
-   "last": "2026-12-10T16:10:15Z",
-   "empty": 0
+   "q": 8,
+   "last": "2026-12-11T08:11:16Z",
+   "empty": 1
   },
   "thewildrobot": {
    "q": 16,
@@ -5230,9 +5198,10 @@
    "empty": 1
   },
   "chainsawman01": {
-   "q": 12,
-   "last": "2026-12-11T03:32:25Z",
-   "empty": 2
+   "q": 16,
+   "last": "2026-12-11T07:15:33Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T07:15:33Z"
   },
   "jbleed0": {
    "q": 12,
@@ -5247,9 +5216,9 @@
    "rest_until": "2026-12-25T03:37:09Z"
   },
   "gladiator01": {
-   "q": 12,
-   "last": "2026-12-11T03:39:13Z",
-   "empty": 1
+   "q": 16,
+   "last": "2026-12-11T08:07:20Z",
+   "empty": 2
   },
   "sakamotodays": {
    "q": 4,
@@ -5417,6 +5386,11 @@
    "q": 4,
    "last": "2026-12-11T06:42:03Z",
    "empty": 0
+  },
+  "peanutsmovie": {
+   "q": 4,
+   "last": "2026-12-11T06:44:31Z",
+   "empty": 1
   }
  }
 }
