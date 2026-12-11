@@ -6,49 +6,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "THE SUPER MARIO BROS. MOVIE",
-  "hook": "Watch The Super Mario Bros. Movie",
-  "title": "Watch The Super Mario Bros. Movie | The Super Mario Bros. Movie | #edit",
-  "description": "Watch The Super Mario Bros. Movie. From official The Super Mario Bros. Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #supermariomovie #edit #shorts",
-  "tags": [
-   "supermariomovie",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=e-3sYL7vJTQ",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
-  ],
-  "fallback_asset": "supermariomovie_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "supermariomovie_scene1_h264.mp4",
-   "supermariomovie_scene2_h264.mp4",
-   "supermariomovie_scene3_h264.mp4",
-   "supermariomovie_scene4_h264.mp4",
-   "supermariomovie_scene5_h264.mp4",
-   "supermariomovie_scene6_h264.mp4",
-   "supermariomovie_scene7_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "romance",
-  "slug": "supermariomovie",
-  "edit_format": "love",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -57,40 +14,114 @@
     "to": "supermariomovie",
     "to_words": "THE SUPER MARIO BROS. MOVIE",
     "reason": "queue_repair: weatheringwithyou had 0 fresh clips"
+   },
+   {
+    "from": "supermariomovie",
+    "from_words": "THE SUPER MARIO BROS. MOVIE",
+    "to": "missionimpossible8",
+    "to_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "reason": "queue_repair: supermariomovie had 0 fresh clips"
    }
   ],
-  "swapped_from": "weatheringwithyou",
-  "swapped_to": "supermariomovie"
+  "swapped_from": "supermariomovie",
+  "swapped_to": "missionimpossible8",
+  "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+  "hook": "Watch Mission: Impossible - The Final Reckoning",
+  "title": "Watch Mission: Impossible - The Final Reckoning | Mission: Impossible - The Final Reckoning | #edit",
+  "description": "Watch Mission: Impossible - The Final Reckoning. From official Mission: Impossible - The Final Reckoning clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #missionimpossible8 #edit #shorts",
+  "tags": [
+   "missionimpossible8",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=AP81nzJLS-c",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_asset": "missionimpossible8_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "missionimpossible8_scene1_h264.mp4",
+   "missionimpossible8_scene2_h264.mp4",
+   "missionimpossible8_scene3_h264.mp4",
+   "missionimpossible8_scene4_h264.mp4",
+   "missionimpossible8_scene5_h264.mp4",
+   "missionimpossible8_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "missionimpossible8",
+  "edit_format": "love"
  },
  {
   "id": "20261213-0900-demonslayer",
   "slot": "2026-12-13T09:00:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=wyiadjaRhAs",
   "template": "whitebar",
-  "hook": "Tanjiro refuses to lose anyone",
-  "words": "DEMON SLAYER",
-  "title": "Tanjiro refuses to lose anyone | Demon Slayer | #edit",
-  "description": "Tanjiro refuses to lose anyone. From the official Demon Slayer trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #demonslayer",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "CIVIL WAR",
+  "hook": "America split in front of their lens",
+  "title": "America split in front of their lens | Civil War | #edit",
+  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
   "tags": [
-   "demonslayer",
-   "anime",
+   "civilwar",
+   "a24",
+   "alexgarland",
    "edit",
    "shorts",
    "trending"
   ],
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/demonslayer_scene1_h264.mp4"
-  ],
+  "source_url": "https://www.youtube.com/watch?v=aDyQxtg0V2w",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/demonslayer_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "civilwar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "demonslayer_scene1_h264.mp4"
+  "scene_assets": [
+   "civilwar_scene1_h264.mp4",
+   "civilwar_scene2_h264.mp4",
+   "civilwar_scene3_h264.mp4",
+   "civilwar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "movie",
+  "slug": "civilwar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "demonslayer",
+    "from_words": "DEMON SLAYER",
+    "to": "civilwar",
+    "to_words": "CIVIL WAR",
+    "reason": "queue_repair: demonslayer had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "demonslayer",
+  "swapped_to": "civilwar"
  },
  {
   "id": "20261213-1130-dune2",
