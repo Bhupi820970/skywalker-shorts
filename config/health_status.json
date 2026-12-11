@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11 15:00 IST",
+  "at": "2026-12-11 15:01 IST",
   "slots_checked": 9,
   "ready": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "slot": "2026-12-11T16:00:00+05:30",
-      "id": "20261211-1600-gladiator01",
+      "id": "stock",
       "how": "backup_stock"
     }
   ],
@@ -242,9 +242,7 @@
   "stock_refill_at": 8,
   "stock_alert_at": 2,
   "stock_alert": false,
-  "stock_assigned": [
-    "20261211-1600-gladiator01"
-  ],
+  "stock_assigned": [],
   "ok": false,
   "issues": [
     "7 slot(s) in the next 24h without a finished video"
