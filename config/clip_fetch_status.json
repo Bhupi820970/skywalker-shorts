@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T08:16:45Z",
-  "last_upload_at": "2026-12-11T06:42:07Z"
+  "last_run_at": "2026-12-11T10:19:03Z",
+  "last_upload_at": "2026-12-11T10:19:03Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -165,6 +165,7 @@
   "yt:IkNsD9sSYzU",
   "yt:IyQzMB5QGQU",
   "yt:J2Bh68GTUOU",
+  "yt:JD-pY9Mg58o",
   "yt:JJOX735mOnA",
   "yt:JKvNlvV6ZW4",
   "yt:JLf3GLVPRaU",
@@ -4756,6 +4757,17 @@
    "kbps": 3429,
    "by": "box",
    "at": "2026-12-11T06:42:07Z"
+  },
+  {
+   "asset": "peanutsmovie_scene1_h264.mp4",
+   "id": "yt:JD-pY9Mg58o",
+   "title": "The Peanuts Movie | The Red Baron [HD] | 20th Century FOX",
+   "channel": "20th Century Studios",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1993,
+   "by": "box",
+   "at": "2026-12-11T10:19:03Z"
   }
  ],
  "github": {
@@ -5162,9 +5174,10 @@
    "rest_until": "2026-12-25T00:21:42Z"
   },
   "thecreator": {
-   "q": 20,
-   "last": "2026-12-11T06:26:25Z",
-   "empty": 2
+   "q": 24,
+   "last": "2026-12-11T10:14:53Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T10:14:53Z"
   },
   "despicableme2": {
    "q": 12,
@@ -5193,9 +5206,9 @@
    "empty": 1
   },
   "thewildrobot": {
-   "q": 16,
-   "last": "2026-12-11T06:24:01Z",
-   "empty": 1
+   "q": 20,
+   "last": "2026-12-11T10:14:15Z",
+   "empty": 2
   },
   "chainsawman01": {
    "q": 16,
@@ -5383,14 +5396,14 @@
    "empty": 1
   },
   "supermariogalaxymovie": {
-   "q": 4,
-   "last": "2026-12-11T06:42:03Z",
-   "empty": 0
+   "q": 8,
+   "last": "2026-12-11T10:15:31Z",
+   "empty": 1
   },
   "peanutsmovie": {
-   "q": 4,
-   "last": "2026-12-11T06:44:31Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T10:18:59Z",
+   "empty": 0
   }
  }
 }
