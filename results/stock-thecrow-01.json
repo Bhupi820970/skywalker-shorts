@@ -1,15 +1,16 @@
 {
   "id": "stock-thecrow-01",
-  "status": "retry_queued",
-  "detail": "all 24 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-  "at": "2026-12-10 20:50 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48558103643",
+  "status": "failed",
+  "detail": "source cap 12 reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+  "at": "2026-12-11 13:57 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48652838585",
   "slot": null,
-  "title": "Watch X-Men '97 | X-Men '97 | #edit",
-  "hook": "Watch X-Men '97",
-  "description": "Watch X-Men '97. From official X-Men '97 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #xmen97 #edit #shorts",
+  "title": "Why Vecna wanted Max | Stranger Things | #edit",
+  "hook": "Why Vecna wanted Max",
+  "description": "Why Vecna wanted Max. From official Stranger Things clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #strangerthings #anime #edit",
   "tags": [
-    "xmen97",
+    "strangerthings",
+    "anime",
     "edit",
     "shorts"
   ],
@@ -20,124 +21,22 @@
   "title_candidates": null,
   "gemini_calls": [
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key4",
-      "err": "HTTP 503"
     },
     {
       "purpose": "scenes",
@@ -165,39 +64,21 @@
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
       "purpose": "scenes",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 503"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.7-flash",
-      "key": "key5",
-      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
@@ -257,17 +138,168 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 14.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
@@ -291,468 +323,147 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
       "model": "gemini-3.8-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key5",
       "err": "HTTP 503"
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
+      "key": "key3",
+      "s": 5.7,
+      "ok": true
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
+      "key": "key3",
+      "s": 10.6,
+      "ok": true
     },
     {
-      "purpose": "scenes",
+      "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "key": "key3",
+      "s": 13.3,
+      "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "s": 14.0,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "s": 5.5,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
+      "s": 38.6,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
+      "s": 5.2,
+      "ok": true
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
+      "s": 52.0,
+      "ok": true
     }
   ],
   "backup_item": "backup-thecrow",
   "stock": true,
   "stock_topic": "backup-thecrow",
   "spare": true,
-  "words": "X-MEN '97",
+  "words": "STRANGER THINGS",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "thecrow",
       "from_words": "THE CROW",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "mononoke",
+      "from_words": "MONONOKE",
+      "to": "spiderverse",
+      "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "spiderverse",
+      "from_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
       "to": "pulpvincent",
       "to_words": "PULP FICTION",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
       "from": "pulpvincent",
       "from_words": "PULP FICTION",
-      "to": "strangerthings",
-      "to_words": "STRANGER THINGS",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: pulpvincent_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "strangerthings",
-      "from_words": "STRANGER THINGS",
-      "to": "sing2",
-      "to_words": "SING 2",
-      "reason": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | release-only: 3 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "sing2",
-      "from_words": "SING 2",
-      "to": "fightclub",
-      "to_words": "FIGHT CLUB",
-      "reason": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "fightclub",
-      "from_words": "FIGHT CLUB",
-      "to": "yourname",
-      "to_words": "YOUR NAME",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "yourname",
-      "from_words": "YOUR NAME",
       "to": "cyberpunkedgerunners",
       "to_words": "EDGERUNNERS",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: pulpvincent_scene2_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
       "from": "cyberpunkedgerunners",
       "from_words": "EDGERUNNERS",
-      "to": "friendlyspiderman",
-      "to_words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "friendlyspiderman",
-      "from_words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
       "to": "infinitywar",
       "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: friendlyspiderman_scene3_h264.mp4 | 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
       "from": "infinitywar",
       "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "titanic",
-      "to_words": "TITANIC",
+      "to": "thewildrobot",
+      "to_words": "THE WILD ROBOT",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: infinitywar_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thewildrobot",
+      "from_words": "THE WILD ROBOT",
+      "to": "xmen97",
+      "to_words": "X-MEN '97",
       "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     },
     {
-      "from": "titanic",
-      "from_words": "TITANIC",
+      "from": "xmen97",
+      "from_words": "X-MEN '97",
       "to": "scoob",
       "to_words": "SCOOB!",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     },
     {
       "from": "scoob",
       "from_words": "SCOOB!",
-      "to": "thedarkknight",
-      "to_words": "THE DARK KNIGHT",
+      "to": "yourname",
+      "to_words": "YOUR NAME",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: scoob_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "thedarkknight",
-      "from_words": "THE DARK KNIGHT",
-      "to": "shrek",
-      "to_words": "SHREK",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+      "from": "yourname",
+      "from_words": "YOUR NAME",
+      "to": "thecreator",
+      "to_words": "THE CREATOR",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     },
     {
-      "from": "shrek",
-      "from_words": "SHREK",
-      "to": "sonic3",
-      "to_words": "SONIC THE HEDGEHOG 3",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "sonic3",
-      "from_words": "SONIC THE HEDGEHOG 3",
-      "to": "despicableme2",
-      "to_words": "DESPICABLE ME 2",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "despicableme2",
-      "from_words": "DESPICABLE ME 2",
-      "to": "pussinbootslastwish",
-      "to_words": "PUSS IN BOOTS",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "pussinbootslastwish",
-      "from_words": "PUSS IN BOOTS",
-      "to": "dandadan",
-      "to_words": "DAN DA DAN",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "dandadan",
-      "from_words": "DAN DA DAN",
-      "to": "spiritedaway",
-      "to_words": "SPIRITED AWAY",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short"
-    },
-    {
-      "from": "spiritedaway",
-      "from_words": "SPIRITED AWAY",
-      "to": "vinlandsaga2",
-      "to_words": "VINLAND SAGA",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: spiritedaway_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "vinlandsaga2",
-      "from_words": "VINLAND SAGA",
-      "to": "drstone",
-      "to_words": "DR. STONE",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "drstone",
-      "from_words": "DR. STONE",
-      "to": "shrek2",
-      "to_words": "SHREK 2",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short"
-    },
-    {
-      "from": "shrek2",
-      "from_words": "SHREK 2",
-      "to": "trollsbandtogether",
-      "to_words": "TROLLS",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "trollsbandtogether",
-      "from_words": "TROLLS",
+      "from": "thecreator",
+      "from_words": "THE CREATOR",
       "to": "kungfupanda4",
       "to_words": "KUNG FU PANDA 4",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
@@ -760,14 +471,70 @@
     {
       "from": "kungfupanda4",
       "from_words": "KUNG FU PANDA 4",
-      "to": "xmen97",
-      "to_words": "X-MEN '97",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short"
+      "to": "sing2",
+      "to_words": "SING 2",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "sing2",
+      "from_words": "SING 2",
+      "to": "friendlyspiderman",
+      "to_words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "friendlyspiderman",
+      "from_words": "YOUR FRIENDLY NEIGHBORHOOD SPIDER-MAN",
+      "to": "despicableme2",
+      "to_words": "DESPICABLE ME 2",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: friendlyspiderman_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "despicableme2",
+      "from_words": "DESPICABLE ME 2",
+      "to": "shrek",
+      "to_words": "SHREK",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "shrek",
+      "from_words": "SHREK",
+      "to": "trollsbandtogether",
+      "to_words": "TROLLS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "trollsbandtogether",
+      "from_words": "TROLLS",
+      "to": "titanic",
+      "to_words": "TITANIC",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "titanic",
+      "from_words": "TITANIC",
+      "to": "thedarkknight",
+      "to_words": "THE DARK KNIGHT",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thedarkknight",
+      "from_words": "THE DARK KNIGHT",
+      "to": "shrek2",
+      "to_words": "SHREK 2",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "shrek2",
+      "from_words": "SHREK 2",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "kungfupanda4",
-  "swapped_to": "xmen97",
-  "auto_retries": 0,
+  "swapped_from": "shrek2",
+  "swapped_to": "strangerthings",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -775,7 +542,23 @@
       "ok": false,
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4",
-      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
@@ -789,7 +572,7 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 3 clip(s) that keep failing the logo/scene filter: strangerthings_scene5_h264.mp4, strangerthings_scene6_h264.mp4, strangerthings_scene7_h264.mp4 | release-only: 3 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -797,7 +580,7 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: infinitywar_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -805,7 +588,23 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene6_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene6_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: scoob_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -821,15 +620,7 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: friendlyspiderman_scene3_h264.mp4 | 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -838,8 +629,40 @@
       "attempt": 1,
       "ok": false,
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4",
-      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: friendlyspiderman_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene4_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
@@ -853,7 +676,7 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: scoob_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -869,7 +692,7 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -877,148 +700,73 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan_scene8_h264.mp4",
-      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: spiritedaway_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene3_h264.mp4",
-      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | release-only: 1 clip(s) not on the sources release yet (box fetches them) | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
-      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
-      "music": "bibi_montagem_zora_ultra_slowed_wuys_kit.mp3",
+      "error": "source cap 12 reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+      "music": "bibi_little_dark_age_slowed_mgmt.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "last_error": "source cap 12 reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-10 19:22 IST"
+      "at": "2026-12-11 12:32 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-10 19:37 IST"
+      "at": "2026-12-11 12:39 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-10 19:44 IST"
+      "at": "2026-12-11 12:43 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 12:56 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene6_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:00 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene6_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:05 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-10 19:51 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "at": "2026-12-10 20:04 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-10 20:09 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadan_scene8_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "at": "2026-12-10 20:17 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "at": "2026-12-10 20:22 IST"
+      "at": "2026-12-11 13:14 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "at": "2026-12-10 20:28 IST"
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:17 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; act 2 flashback needs another clip of this title (bundle has 2 clip(s), 6.7s from other clips): too short",
-      "at": "2026-12-10 20:45 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:23 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.7s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit re",
-      "at": "2026-12-10 20:50 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:26 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:42 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 13:57 IST"
     }
   ]
 }
