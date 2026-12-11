@@ -140,40 +140,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "THE WILD ROBOT",
-  "hook": "Watch The Wild Robot",
-  "title": "Watch The Wild Robot | The Wild Robot | #edit",
-  "description": "Watch The Wild Robot. From official The Wild Robot clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thewildrobot #edit #shorts",
-  "tags": [
-   "thewildrobot",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=7uM0qBn1nxs",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene4_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene4_h264.mp4"
-  ],
-  "fallback_asset": "thewildrobot_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "thewildrobot_scene1_h264.mp4",
-   "thewildrobot_scene2_h264.mp4",
-   "thewildrobot_scene3_h264.mp4",
-   "thewildrobot_scene4_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "cartoon",
-  "slug": "thewildrobot",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -182,10 +148,57 @@
     "to": "thewildrobot",
     "to_words": "THE WILD ROBOT",
     "reason": "queue_repair: johnwick had 0 fresh clips"
+   },
+   {
+    "from": "thewildrobot",
+    "from_words": "THE WILD ROBOT",
+    "to": "missionimpossible8",
+    "to_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "reason": "queue_repair: thewildrobot had 0 fresh clips"
    }
   ],
-  "swapped_from": "johnwick",
-  "swapped_to": "thewildrobot"
+  "swapped_from": "thewildrobot",
+  "swapped_to": "missionimpossible8",
+  "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+  "hook": "Watch Mission: Impossible - The Final Reckoning",
+  "title": "Watch Mission: Impossible - The Final Reckoning | Mission: Impossible - The Final Reckoning | #edit",
+  "description": "Watch Mission: Impossible - The Final Reckoning. From official Mission: Impossible - The Final Reckoning clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #missionimpossible8 #edit #shorts",
+  "tags": [
+   "missionimpossible8",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=AP81nzJLS-c",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_asset": "missionimpossible8_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "missionimpossible8_scene1_h264.mp4",
+   "missionimpossible8_scene2_h264.mp4",
+   "missionimpossible8_scene3_h264.mp4",
+   "missionimpossible8_scene4_h264.mp4",
+   "missionimpossible8_scene5_h264.mp4",
+   "missionimpossible8_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "missionimpossible8",
+  "edit_format": "action"
  },
  {
   "id": "20261212-1330-chainsawman",
