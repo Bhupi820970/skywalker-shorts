@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T04:00:45Z",
-  "last_upload_at": "2026-12-11T04:00:45Z"
+  "last_run_at": "2026-12-11T04:06:03Z",
+  "last_upload_at": "2026-12-11T04:06:03Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -66,6 +66,7 @@
   "yt:68_zOJMAJ6o",
   "yt:6LWoO3UIZSg",
   "yt:6Oip8Ju3ZRQ",
+  "yt:6q4vdtNnxMs",
   "yt:70NhEBzLKU8",
   "yt:7LzDcr20SHc",
   "yt:7M5mqAE1dv8",
@@ -525,17 +526,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "thedarkknight_scene4_h264.mp4",
-   "id": "yt:1MkB-KeqPnA",
-   "title": "The Dark Knight 2008 - 4K IMAX Prologue (1.43:1)",
-   "channel": "4K UHD Movie Clips",
-   "kind": "scene",
-   "res": "3080x2160",
-   "kbps": 7419,
-   "by": "box",
-   "at": "2026-11-28T10:29:23Z"
-  },
   {
    "asset": "omshantiom_scene3_h264.mp4",
    "id": "yt:iXkenb5JUa8",
@@ -4762,6 +4752,17 @@
    "kbps": 1548,
    "by": "box",
    "at": "2026-12-11T04:00:45Z"
+  },
+  {
+   "asset": "gladiator2_scene1_h264.mp4",
+   "id": "yt:6q4vdtNnxMs",
+   "title": "Gladiator II | Acacius (2024 Movie) - Paul Mescal, Pedro Pascal, Denzel Washington",
+   "channel": "Paramount Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2863,
+   "by": "box",
+   "at": "2026-12-11T04:06:03Z"
   }
  ],
  "github": {
@@ -4965,14 +4966,14 @@
    "empty": 0
   },
   "missionimpossible": {
-   "q": 4,
-   "last": "2026-12-09T15:07:27Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T04:02:53Z",
+   "empty": 2
   },
   "gladiator2": {
-   "q": 4,
-   "last": "2026-12-09T15:09:24Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T04:06:02Z",
+   "empty": 0
   },
   "venom3": {
    "q": 4,

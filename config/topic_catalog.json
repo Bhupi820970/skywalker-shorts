@@ -88,7 +88,11 @@
       "market": "US/UK",
       "source_url": "https://www.youtube.com/watch?v=JY7_-dzWK40",
       "fallback_asset": "gladiator2_trailer_h264.mp4",
-      "category": "movie"
+      "category": "movie",
+      "scene_assets": [
+        "gladiator2_scene1_h264.mp4"
+      ],
+      "content_kind": "best scene"
     },
     {
       "slug": "venom3",
