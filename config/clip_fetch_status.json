@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-11T00:19:51Z",
-  "last_upload_at": "2026-12-11T00:19:51Z"
+  "last_run_at": "2026-12-11T00:24:23Z",
+  "last_upload_at": "2026-12-11T00:24:23Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -121,6 +121,7 @@
   "yt:EovTf8Mydo4",
   "yt:Ev0FRl7IRkU",
   "yt:F3jePdO9_jc",
+  "yt:F7BH2Gr7dmc",
   "yt:FH44_pDxs-A",
   "yt:F_ftAIUnCjI",
   "yt:FfrhAqjQUFI",
@@ -519,17 +520,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "jjk0_scene1_h264.mp4",
-   "id": "yt:ealC2TsX6es",
-   "title": "Nanami vs. Spirits | Black Flash | Jujutsu Kaisen 0 | Prime Video India",
-   "channel": "Prime Video India",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 2687,
-   "by": "box",
-   "at": "2026-11-28T09:47:26Z"
-  },
   {
    "asset": "fightclub_scene1_h264.mp4",
    "id": "yt:L6eLKzWXwi8",
@@ -4756,6 +4746,17 @@
    "kbps": 2353,
    "by": "box",
    "at": "2026-12-11T00:19:51Z"
+  },
+  {
+   "asset": "thecreator_scene5_h264.mp4",
+   "id": "yt:F7BH2Gr7dmc",
+   "title": "The Creator | Official Clip 'Did You Locate The Weapon?' | 20th Century Studios",
+   "channel": "20th Century Studios",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1872,
+   "by": "box",
+   "at": "2026-12-11T00:24:23Z"
   }
  ],
  "github": {
@@ -4808,9 +4809,10 @@
    "rest_until": "2026-12-24T15:40:10Z"
   },
   "despicableme4": {
-   "q": 16,
-   "last": "2026-12-10T19:51:46Z",
-   "empty": 2
+   "q": 20,
+   "last": "2026-12-11T00:20:37Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T00:20:37Z"
   },
   "scoob": {
    "q": 12,
@@ -5153,14 +5155,15 @@
    "rest_until": "2026-12-25T00:16:22Z"
   },
   "friendlyspiderman": {
-   "q": 8,
-   "last": "2026-12-10T20:00:42Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-11T00:21:42Z",
+   "empty": 0,
+   "rest_until": "2026-12-25T00:21:42Z"
   },
   "thecreator": {
-   "q": 8,
-   "last": "2026-12-10T20:01:59Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-11T00:24:21Z",
+   "empty": 0
   },
   "despicableme2": {
    "q": 8,
@@ -5285,6 +5288,11 @@
   "undeadunluck": {
    "q": 4,
    "last": "2026-12-10T22:14:57Z",
+   "empty": 1
+  },
+  "xmen97": {
+   "q": 4,
+   "last": "2026-12-11T00:21:00Z",
    "empty": 1
   }
  }
