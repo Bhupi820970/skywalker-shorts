@@ -1741,6 +1741,13 @@
       "used_at": "2026-12-11 00:06 IST"
     },
     {
+      "id": "stock-friendlyspiderman-06",
+      "topic_id": "backup-friendlyspiderman",
+      "slug": "friendlyspiderman",
+      "result_id": "stock-friendlyspiderman-06",
+      "status": "pending"
+    },
+    {
       "id": "stock-frieren-01",
       "topic_id": "backup-frieren",
       "slug": "frieren",
@@ -2470,7 +2477,7 @@
       "id": "stock-marvelzombies-03",
       "topic_id": "backup-marvelzombies",
       "slug": "marvelzombies",
-      "status": "pending",
+      "status": "failed",
       "queued_at": "2026-12-11 00:07 IST",
       "result_id": "stock-marvelzombies-03"
     },
@@ -2978,7 +2985,7 @@
       "id": "stock-supermariomovie-02",
       "topic_id": "backup-supermariomovie",
       "slug": "supermariomovie",
-      "status": "pending",
+      "status": "failed",
       "queued_at": "2026-12-11 00:07 IST",
       "result_id": "stock-supermariomovie-02"
     },
@@ -3255,8 +3262,10 @@
       "id": "stock-wakandaforever-01",
       "topic_id": "backup-wakandaforever",
       "slug": "wakandaforever",
-      "status": "pending",
-      "queued_at": "2026-12-11 01:14 IST"
+      "status": "ready",
+      "queued_at": "2026-12-11 01:14 IST",
+      "result_id": "stock-wakandaforever-01",
+      "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-wakandaforever-01.mp4"
     },
     {
       "id": "stock-weatheringwithyou-01",
@@ -3608,7 +3617,8 @@
       "topic_id": "backup-xmen97",
       "slug": "xmen97",
       "status": "pending",
-      "queued_at": "2026-12-11 01:14 IST"
+      "queued_at": "2026-12-11 01:14 IST",
+      "result_id": "stock-xmen97-01"
     },
     {
       "id": "stock-zootopia-01",
@@ -160740,6 +160750,99 @@
         "20261119-1730-bluegiant"
       ],
       "retired_at": "2026-12-11 03:05 IST"
+    },
+    {
+      "slug": "firforce3",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261120-0900-firforce3",
+        "stock-firforce3-04"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "aotfinal",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 3,
+      "failed_ids": [
+        "stock-aotfinal-08",
+        "stock-aotfinal-09",
+        "20261120-1130-aotfinal"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "bluegiant",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "stock-bluegiant-03",
+        "20261119-1730-bluegiant"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "firforce3",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261120-0900-firforce3",
+        "stock-firforce3-04"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "aotfinal",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 3,
+      "failed_ids": [
+        "stock-aotfinal-08",
+        "stock-aotfinal-09",
+        "20261120-1130-aotfinal"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "bluegiant",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "stock-bluegiant-03",
+        "20261119-1730-bluegiant"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "firforce3",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "20261120-0900-firforce3",
+        "stock-firforce3-04"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "aotfinal",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 3,
+      "failed_ids": [
+        "stock-aotfinal-08",
+        "stock-aotfinal-09",
+        "20261120-1130-aotfinal"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
+    },
+    {
+      "slug": "bluegiant",
+      "reason": "download failed: yt-dlp:ERROR: [youtube] l3zQNgXdmj0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-",
+      "fail_count": 2,
+      "failed_ids": [
+        "stock-bluegiant-03",
+        "20261119-1730-bluegiant"
+      ],
+      "retired_at": "2026-12-11 06:06 IST"
     }
   ],
   "refilling": true
