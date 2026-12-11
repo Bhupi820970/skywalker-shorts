@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-11 03:05 IST",
+ "generated_at": "2026-12-11 08:22 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 251,
+ "release_scene_clips": 254,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -534,6 +534,46 @@
     "shorts",
     "trending",
     "goku"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "drstone",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-drstone",
+   "pillar": "anime",
+   "words": "DR. STONE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DR. STONE fight scene official clip",
+    "DR. STONE best scene official clip",
+    "DR. STONE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
+   "missing_assets": [
+    "drstone_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "drstone_scene3_h264.mp4"
+   ],
+   "hook": "Senku rebuilt the world with science",
+   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
+   "tags": [
+    "drstone",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "senku"
    ],
    "market": "US/UK"
   },
