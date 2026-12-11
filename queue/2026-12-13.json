@@ -126,96 +126,190 @@
  {
   "id": "20261213-1130-dune2",
   "slot": "2026-12-13T11:30:00+05:30",
-  "pillar": "movie",
-  "source_url": "https://www.youtube.com/watch?v=Way9Dexny3w",
   "template": "whitebar",
-  "hook": "Paul Atreides became something else",
-  "words": "DUNE PART TWO",
-  "title": "Paul Atreides became something else | the desert answers | #edit",
-  "description": "Paul Atreides became something else. The desert answers from the official Dune: Part Two trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dune",
-  "tags": [
-   "dune",
-   "duneparttwo",
-   "timotheechalamet",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene3_h264.mp4"
+  "words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+  "hook": "Why did every Spider-Man chase him here?",
+  "title": "Why did every Spider-Man chase him here? | Spider-Man: Across The Spider-Verse | #edit",
+  "description": "Why did every Spider-Man chase him here?. From official Spider-Man: Across The Spider-Verse clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #spiderverse #milesmorales #spiderman",
+  "tags": [
+   "spiderverse",
+   "milesmorales",
+   "spiderman",
+   "animation",
+   "sony",
+   "spiderverseedit"
   ],
+  "source_url": "https://www.youtube.com/watch?v=GPitD0-mkYA",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dune2_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spiderverse_scene5_h264.mp4"
+  ],
+  "fallback_asset": "spiderverse_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "dune2_scene1_h264.mp4"
+  "scene_assets": [
+   "spiderverse_scene1_h264.mp4",
+   "spiderverse_scene2_h264.mp4",
+   "spiderverse_scene3_h264.mp4",
+   "spiderverse_scene4_h264.mp4",
+   "spiderverse_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "spiderverse",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "dune2",
+    "from_words": "DUNE PART TWO",
+    "to": "spiderverse",
+    "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+    "reason": "queue_repair: dune2 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "dune2",
+  "swapped_to": "spiderverse"
  },
  {
   "id": "20261213-1330-johnwick4",
   "slot": "2026-12-13T13:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=jUIZdspS32E",
   "template": "whitebar",
-  "hook": "Why Bolt underestimates John Wick",
-  "words": "JOHN WICK 4",
-  "title": "Why Bolt underestimates John Wick | Tokyo Fight | #edit",
-  "description": "Why Bolt underestimates John Wick. From official John Wick 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #johnwick #johnwick4 #action",
-  "tags": [
-   "johnwick",
-   "johnwick4",
-   "action",
-   "fight",
-   "edit",
-   "kinetic"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/johnwick4_scene1_h264.mp4"
+  "words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+  "hook": "Why Thor's entrance changed the entire war",
+  "title": "Why Thor's entrance changed the entire war 💀 | Thor arrives in Wakanda | #edit",
+  "description": "Why Thor's entrance changed the entire war. From official Avengers Infinity War Thor Arrives In Wakanda clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #infinitywar #thor #avengers",
+  "tags": [
+   "infinitywar",
+   "thor",
+   "avengers",
+   "marvel",
+   "mcu",
+   "thoredit",
+   "movieedit"
   ],
+  "source_url": "https://www.youtube.com/watch?v=X1aFkAkFASk",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/johnwick4_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4"
+  ],
+  "fallback_asset": "infinitywar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "johnwick4_scene1_h264.mp4"
+  "scene_assets": [
+   "infinitywar_scene1_h264.mp4",
+   "infinitywar_scene2_h264.mp4",
+   "infinitywar_scene3_h264.mp4",
+   "infinitywar_scene4_h264.mp4",
+   "infinitywar_scene5_h264.mp4",
+   "infinitywar_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "infinitywar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "johnwick4",
+    "from_words": "JOHN WICK 4",
+    "to": "infinitywar",
+    "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+    "reason": "queue_repair: johnwick4 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "johnwick4",
+  "swapped_to": "infinitywar"
  },
  {
   "id": "20261213-1600-totoro",
   "slot": "2026-12-13T16:00:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=igVXQT4HrEo",
   "template": "whitebar",
-  "hook": "Watch My Neighbor Totoro",
-  "words": "MY NEIGHBOR TOTORO",
-  "title": "Watch My Neighbor Totoro | My Neighbor Totoro | #edit",
-  "description": "Watch My Neighbor Totoro. From official My Neighbor Totoro clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #totoro #edit #shorts",
-  "tags": [
-   "totoro",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/totoro_scene1_h264.mp4"
+  "words": "CYBERPUNK EDGERUNNERS",
+  "hook": "Why David could not stop the cyberpsychosis",
+  "title": "Why David could not stop the cyberpsychosis | David enters the final battle | #edit",
+  "description": "Why David could not stop the cyberpsychosis. From official Cyberpunk Edgerunners clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #cyberpunk #edgerunners #davidmartinez",
+  "tags": [
+   "cyberpunk",
+   "edgerunners",
+   "davidmartinez",
+   "animeedit",
+   "phonk",
+   "netflix",
+   "anime"
   ],
+  "source_url": "https://www.youtube.com/watch?v=YRL74JmhVgk",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/totoro_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4"
+  ],
+  "fallback_asset": "cyberpunk2077_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "totoro_scene1_h264.mp4"
+  "scene_assets": [
+   "cyberpunk2077_scene1_h264.mp4",
+   "cyberpunk2077_scene2_h264.mp4",
+   "cyberpunk2077_scene3_h264.mp4",
+   "cyberpunk2077_scene4_h264.mp4",
+   "cyberpunk2077_scene5_h264.mp4",
+   "cyberpunk2077_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "cyberpunk2077",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "totoro",
+    "from_words": "MY NEIGHBOR TOTORO",
+    "to": "cyberpunk2077",
+    "to_words": "CYBERPUNK EDGERUNNERS",
+    "reason": "queue_repair: totoro had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "totoro",
+  "swapped_to": "cyberpunk2077"
  },
  {
   "id": "20261213-1830-thematrixneo",
@@ -256,62 +350,137 @@
  {
   "id": "20261213-2030-ponyo",
   "slot": "2026-12-13T20:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=Syqy1MQyLL0",
   "template": "whitebar",
-  "hook": "Watch Ponyo",
-  "words": "PONYO",
-  "title": "Watch Ponyo | Ponyo | #edit",
-  "description": "Watch Ponyo. From official Ponyo clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ponyo #edit #shorts",
-  "tags": [
-   "ponyo",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ponyo_scene1_h264.mp4"
+  "words": "STRANGER THINGS",
+  "hook": "Why Vecna wanted Max",
+  "title": "Why Vecna wanted Max | Stranger Things | #edit",
+  "description": "Why Vecna wanted Max. From official Stranger Things clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #strangerthings #anime #edit",
+  "tags": [
+   "strangerthings",
+   "anime",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=ermJ-iPg9xA",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ponyo_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4"
+  ],
+  "fallback_asset": "strangerthings_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "ponyo_scene1_h264.mp4"
+  "scene_assets": [
+   "strangerthings_scene1_h264.mp4",
+   "strangerthings_scene2_h264.mp4",
+   "strangerthings_scene3_h264.mp4",
+   "strangerthings_scene4_h264.mp4",
+   "strangerthings_scene5_h264.mp4",
+   "strangerthings_scene6_h264.mp4",
+   "strangerthings_scene7_h264.mp4",
+   "strangerthings_scene8_h264.mp4",
+   "strangerthings_scene9_h264.mp4",
+   "strangerthings_scene10_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "strangerthings",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "ponyo",
+    "from_words": "PONYO",
+    "to": "strangerthings",
+    "to_words": "STRANGER THINGS",
+    "reason": "queue_repair: ponyo had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "ponyo",
+  "swapped_to": "strangerthings"
  },
  {
   "id": "20261213-2230-minecraftmovie",
   "slot": "2026-12-13T22:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=omIQCoWo30U",
   "template": "whitebar",
-  "hook": "They jumped off the edge of the world",
-  "words": "MINECRAFT",
-  "title": "They jumped off the edge of the world | A Minecraft Movie | #edit",
-  "description": "They jumped off the edge of the world. From official Minecraft clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #minecraftmovie #minecraft #jackblack",
-  "tags": [
-   "minecraftmovie",
-   "minecraft",
-   "jackblack",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene4_h264.mp4"
+  "words": "SHREK",
+  "hook": "Watch Shrek",
+  "title": "Watch Shrek | Shrek | #edit",
+  "description": "Watch Shrek. From official Shrek clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #shrek #edit #shorts",
+  "tags": [
+   "shrek",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=yxoCN7TkmEo",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/minecraftmovie_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene7_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene7_h264.mp4"
+  ],
+  "fallback_asset": "shrek_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "minecraftmovie_scene3_h264.mp4"
+  "scene_assets": [
+   "shrek_scene1_h264.mp4",
+   "shrek_scene2_h264.mp4",
+   "shrek_scene3_h264.mp4",
+   "shrek_scene4_h264.mp4",
+   "shrek_scene5_h264.mp4",
+   "shrek_scene6_h264.mp4",
+   "shrek_scene7_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "shrek",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "minecraftmovie",
+    "from_words": "MINECRAFT",
+    "to": "shrek",
+    "to_words": "SHREK",
+    "reason": "queue_repair: minecraftmovie had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "minecraftmovie",
+  "swapped_to": "shrek"
  }
 ]

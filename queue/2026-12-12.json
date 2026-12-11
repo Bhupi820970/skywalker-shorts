@@ -419,33 +419,74 @@
  {
   "id": "20261212-2230-mashle",
   "slot": "2026-12-12T22:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=_z6rvtx3tps",
   "template": "whitebar",
-  "hook": "Mash breaks magic with muscles",
-  "words": "MASHLE",
-  "title": "Mash breaks magic with muscles | Mashle | #edit",
-  "description": "Mash breaks magic with muscles. From official Mashle clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #mashle",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "UNDEAD UNLUCK",
+  "hook": "One touch changed his life",
+  "title": "One touch changed his life | Undead Unluck | #edit",
+  "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
   "tags": [
-   "mashle",
+   "undeadunluck",
    "anime",
    "animeedit",
    "edit",
    "shorts",
    "trending",
-   "mash"
+   "andy"
   ],
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mashle_scene1_h264.mp4"
-  ],
+  "source_url": "https://www.youtube.com/watch?v=KouVeivPcOI",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/mashle_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=KouVeivPcOI",
+   "https://www.youtube.com/watch?v=o2EARYV9-94",
+   "https://www.youtube.com/watch?v=ot9mHEQGA5M",
+   "https://www.youtube.com/watch?v=_1XiSfrS2F0"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=KouVeivPcOI",
+   "https://www.youtube.com/watch?v=o2EARYV9-94",
+   "https://www.youtube.com/watch?v=ot9mHEQGA5M",
+   "https://www.youtube.com/watch?v=_1XiSfrS2F0"
+  ],
+  "fallback_asset": "undeadunluck_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "mashle_scene1_h264.mp4"
+  "official_channels": [
+   "Anime! on TMS Official Channel",
+   "vizmedia"
+  ],
+  "scene_assets": [
+   "undeadunluck_scene1_h264.mp4",
+   "undeadunluck_scene2_h264.mp4",
+   "undeadunluck_scene3_h264.mp4",
+   "undeadunluck_scene4_h264.mp4",
+   "undeadunluck_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "undeadunluck",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "mashle",
+    "from_words": "MASHLE",
+    "to": "undeadunluck",
+    "to_words": "UNDEAD UNLUCK",
+    "reason": "queue_repair: mashle had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "mashle",
+  "swapped_to": "undeadunluck"
  }
 ]
