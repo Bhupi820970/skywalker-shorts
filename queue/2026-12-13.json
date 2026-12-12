@@ -59,31 +59,62 @@
  {
   "id": "20261213-0900-purplehearts",
   "slot": "2026-12-13T09:00:00+05:30",
-  "pillar": "romance",
-  "source_url": "https://www.youtube.com/watch?v=SHMM4abUWfk",
   "template": "whitebar",
-  "hook": "She did not plan this",
-  "words": "PURPLE HEARTS",
-  "title": "She did not plan this | Purple Hearts | #edit",
-  "description": "She did not plan this. From official Purple Hearts clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #purplehearts #edit #shorts",
-  "tags": [
-   "purplehearts",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "edit_format": "love",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/purplehearts_scene1_h264.mp4"
+  "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+  "hook": "Watch Mission: Impossible - The Final Reckoning",
+  "title": "Watch Mission: Impossible - The Final Reckoning | Mission: Impossible - The Final Reckoning | #edit",
+  "description": "Watch Mission: Impossible - The Final Reckoning. From official Mission: Impossible - The Final Reckoning clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #missionimpossible8 #edit #shorts",
+  "tags": [
+   "missionimpossible8",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=AP81nzJLS-c",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/purplehearts_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_asset": "missionimpossible8_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "purplehearts_scene1_h264.mp4"
+  "scene_assets": [
+   "missionimpossible8_scene1_h264.mp4",
+   "missionimpossible8_scene2_h264.mp4",
+   "missionimpossible8_scene3_h264.mp4",
+   "missionimpossible8_scene4_h264.mp4",
+   "missionimpossible8_scene5_h264.mp4",
+   "missionimpossible8_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "missionimpossible8",
+  "edit_format": "love",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "purplehearts",
+    "from_words": "PURPLE HEARTS",
+    "to": "missionimpossible8",
+    "to_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "reason": "queue_repair: purplehearts had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "purplehearts",
+  "swapped_to": "missionimpossible8"
  },
  {
   "id": "20261213-1130-fnaf2",
