@@ -1310,5 +1310,9 @@
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
       "at": "2026-12-11 07:04 IST"
     }
-  ]
+  ],
+  "stock_used": true,
+  "assigned_slot": "2026-12-12T20:30:00+05:30",
+  "assigned_result": "20261212-2030-marvelzombies",
+  "used_at": "2026-12-12 20:30 IST"
 }
