@@ -4754,13 +4754,13 @@
   }
  ],
  "github": {
-  "last_run_at": "2026-12-11T15:50:46Z"
+  "last_run_at": "2026-12-12T08:37:54Z"
  },
  "title_tries": {
   "strangerthings": {
-   "q": 12,
-   "last": "2026-12-10T14:12:14Z",
-   "empty": 0
+   "q": 16,
+   "last": "2026-12-12T08:31:40Z",
+   "empty": 1
   },
   "dandadan": {
    "q": 12,
@@ -4781,9 +4781,9 @@
    "rest_until": "2026-12-24T15:02:49Z"
   },
   "thelastofus": {
-   "q": 4,
-   "last": "2026-12-09T13:36:16Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-12T08:36:21Z",
+   "empty": 2
   },
   "spiritedaway": {
    "q": 12,
@@ -5017,9 +5017,9 @@
    "rest_until": "2026-12-24T14:58:51Z"
   },
   "twisters": {
-   "q": 4,
-   "last": "2026-12-09T15:33:39Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-12T08:30:04Z",
+   "empty": 2
   },
   "cyberpunk2077": {
    "q": 4,
@@ -5027,9 +5027,10 @@
    "empty": 1
   },
   "spiderverse": {
-   "q": 8,
-   "last": "2026-12-11T12:30:34Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-12T08:34:38Z",
+   "empty": 0,
+   "rest_until": "2026-12-26T08:34:38Z"
   },
   "eldenring": {
    "q": 12,
@@ -5275,9 +5276,9 @@
    "empty": 1
   },
   "cyberpunkedgerunners": {
-   "q": 4,
-   "last": "2026-12-10T22:08:54Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-12T08:37:53Z",
+   "empty": 2
   },
   "lookback": {
    "q": 4,
@@ -5437,6 +5438,11 @@
    "last": "2026-12-12T06:55:45Z",
    "empty": 0,
    "rest_until": "2026-12-26T06:55:45Z"
+  },
+  "infinitywar": {
+   "q": 4,
+   "last": "2026-12-12T08:33:09Z",
+   "empty": 1
   }
  }
 }
