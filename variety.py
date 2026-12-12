@@ -6,6 +6,7 @@
 Rules used by fill_queue, title_swap, backup_stock and scripts/rebalance_queue.py:
   * HARD: the same franchise never twice on one IST day.
   * soft: not within ~3 days (FRANCHISE_GAP_H), and the slot before / after is a different category.
+  * soft: category mix toward CATEGORY_SHARE (anime = movie, cartoon / tv / game small).
 """
 from __future__ import annotations
 
@@ -20,6 +21,10 @@ FRANCHISE_GAP_H = 72.0
 P_FRANCHISE_NEAR = 50.0   # same franchise within 3 days
 P_SAME_CATEGORY = 20.0    # neighbour slot has the same category
 FORBIDDEN = float("inf")
+
+# BiBi Dec 12 (t227u): anime and movies most, equal; cartoon / tv / game only a little.
+CATEGORY_SHARE = {"anime": 0.40, "movie": 0.40, "cartoon": 0.10, "tv": 0.05, "game": 0.05}
+P_SHARE = 100.0           # per unit of share above target if this slot takes the category
 
 # Longest matching root wins. Explicit aliases first.
 ALIASES = {
@@ -222,7 +227,17 @@ def penalty(fr: str, cat: str, dt: datetime, ctx: list[dict]) -> float:
     for nb in (prev, nxt):
         if nb and nb["category"] == cat and abs((nb["dt"] - dt).total_seconds()) < 6 * 3600:
             p += P_SAME_CATEGORY
+    p += share_penalty(cat, ctx)
     return p
+
+
+def share_penalty(cat: str, ctx: list[dict]) -> float:
+    """Push the +-4 day mix toward CATEGORY_SHARE: 0 while the category is at/below its target."""
+    if not cat or cat not in CATEGORY_SHARE:
+        return 0.0
+    n = len(ctx) + 1
+    have = sum(1 for c in ctx if c.get("category") == cat) + 1
+    return P_SHARE * max(0.0, have / n - CATEGORY_SHARE[cat])
 
 
 def topic_penalty(topic: dict, dt: datetime | None, ctx: list[dict], catalog: dict | None = None) -> float:

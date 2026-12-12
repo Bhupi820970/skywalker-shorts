@@ -49,9 +49,10 @@ def test_penalty_rules():
                (d.replace(hour=11, minute=30), "batman", "movie"),
                (d - timedelta(days=2), "arcane", "cartoon"))
     assert v.penalty("dandadan", "anime", d, ctx) == v.FORBIDDEN       # same day: never
-    assert v.penalty("arcane", "cartoon", d, ctx) == v.P_FRANCHISE_NEAR  # 2 days: soft
-    assert v.penalty("rrr", "movie", d, ctx) == v.P_SAME_CATEGORY        # neighbour is a movie
-    assert v.penalty("frieren", "anime", d, ctx) == 0
+    sh = lambda c: v.share_penalty(c, ctx)  # noqa: E731  (category-mix nudge, t227u)
+    assert v.penalty("arcane", "cartoon", d, ctx) == v.P_FRANCHISE_NEAR + sh("cartoon")  # 2 days: soft
+    assert v.penalty("rrr", "movie", d, ctx) == v.P_SAME_CATEGORY + sh("movie")          # neighbour is a movie
+    assert v.penalty("frieren", "anime", d, ctx) == sh("anime")
 
 
 def _queue_root(tmp_path: Path) -> Path:
