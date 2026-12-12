@@ -1,26 +1,32 @@
 {
-  "at": "2026-12-12 00:51 IST",
-  "slots_checked": 8,
-  "ready": [],
+  "at": "2026-12-12 08:25 IST",
+  "slots_checked": 9,
+  "ready": [
+    {
+      "slot": "2026-12-12T06:30:00+05:30",
+      "id": "stock",
+      "how": "backup_stock"
+    }
+  ],
   "short": [
-    "2026-12-12T06:30:00+05:30",
     "2026-12-12T09:00:00+05:30",
     "2026-12-12T11:30:00+05:30",
     "2026-12-12T13:30:00+05:30",
     "2026-12-12T16:00:00+05:30",
     "2026-12-12T18:30:00+05:30",
     "2026-12-12T20:30:00+05:30",
-    "2026-12-12T22:30:00+05:30"
+    "2026-12-12T22:30:00+05:30",
+    "2026-12-13T06:30:00+05:30"
   ],
   "need_render": [
-    "20261212-0630-jjk0",
     "20261212-0900-nightcrawler",
     "20261212-1130-johnwick",
     "20261212-1330-chainsawman",
     "20261212-1600-princessmononoke",
     "20261212-1830-madmaxfuryroad",
     "20261212-2030-thedarkknight",
-    "20261212-2230-mashle"
+    "20261212-2230-mashle",
+    "20261213-0630-weatheringwithyou"
   ],
   "backup_pool_size": 68,
   "backup_pool_preuploaded": 68,
@@ -151,6 +157,7 @@
     "20261114-1230-avatarfireandash",
     "stock-weatheringwithyou-15",
     "20261210-1130-kungfupanda4",
+    "20261212-0630-shrek",
     "stock-bluegiant-01",
     "stock-mashle-02",
     "20261117-1330-wickedforgood",
@@ -232,19 +239,16 @@
     "stock-jjk-07"
   ],
   "extra_ready_target": 2,
-  "stock_ready": 7,
-  "stock_pending": 0,
-  "stock_used": 75,
+  "stock_ready": 6,
+  "stock_pending": 4,
+  "stock_used": 76,
   "stock_target": 30,
-  "stock_need_refill": true,
+  "stock_need_refill": false,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
   "stock_alert": false,
-  "stock_assigned": [
-    "20261211-2030-thewildrobot",
-    "20261211-2230-supermariomovie"
-  ],
+  "stock_assigned": [],
   "ok": false,
   "issues": [
     "8 slot(s) in the next 24h without a finished video"

@@ -929,5 +929,9 @@
       "error": "pipeline/QA failed (exit 1): missing frame at 18.87s; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
       "at": "2026-12-11 09:32 IST"
     }
-  ]
+  ],
+  "stock_used": true,
+  "assigned_slot": "2026-12-12T09:00:00+05:30",
+  "assigned_result": "20261212-0900-friendlyspiderman",
+  "used_at": "2026-12-12 08:25 IST"
 }
