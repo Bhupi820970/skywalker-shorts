@@ -1,0 +1,1425 @@
+{
+  "id": "20261212-1830-civilwar",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (title auto-swap to UNDEAD UNLUCK) (assigned from stock-civilwar-14)",
+  "at": "2026-12-13 00:05 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48988889394",
+  "slot": "2026-12-12T18:30:00+05:30",
+  "title": "One touch changed his life | Undead Unluck | #edit",
+  "hook": "One touch changed his life",
+  "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
+  "tags": [
+    "undeadunluck",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "andy"
+  ],
+  "queue_meta": {
+    "hook": "One touch changed his life",
+    "title": "One touch changed his life | Undead Unluck | #edit",
+    "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
+    "tags": [
+      "undeadunluck",
+      "anime",
+      "animeedit",
+      "edit",
+      "shorts",
+      "trending",
+      "andy"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 56.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "s": 68.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 25.6,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "s": 20.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "s": 85.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "s": 93.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "s": 56.8,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 83.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "s": 144.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "s": 44.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "s": 4.5,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": "backup-civilwar",
+  "stock": true,
+  "stock_topic": "backup-civilwar",
+  "spare": true,
+  "words": "UNDEAD UNLUCK",
+  "edit_format": "action",
+  "title_swaps": [
+    {
+      "from": "civilwar",
+      "from_words": "CIVIL WAR",
+      "to": "supermariomovie",
+      "to_words": "THE SUPER MARIO BROS. MOVIE",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "supermariomovie",
+      "from_words": "THE SUPER MARIO BROS. MOVIE",
+      "to": "godofwar",
+      "to_words": "GOD OF WAR RAGNAROK",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "godofwar",
+      "from_words": "GOD OF WAR RAGNAROK",
+      "to": "supermariogalaxymovie",
+      "to_words": "THE SUPER MARIO GALAXY MOVIE",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "supermariogalaxymovie",
+      "from_words": "THE SUPER MARIO GALAXY MOVIE",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    }
+  ],
+  "swapped_from": "supermariogalaxymovie",
+  "swapped_to": "undeadunluck",
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene3_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+      "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-civilwar-14.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 22.9,
+  "energy": true,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+  "music": "bibi_what_a_wonderful_world_louis_armstrong.mp3",
+  "music_credit": "Song: Louis Armstrong - What a Wonderful World\nOfficial link: https://www.youtube.com/watch?v=rBrd_3VMC3c",
+  "description_final": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck\n\nMusic:\nSong: Louis Armstrong - What a Wonderful World\nOfficial link: https://www.youtube.com/watch?v=rBrd_3VMC3c",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-civilwar-14-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 31.191,
+      "audio": true
+    },
+    "lufs": -13.8,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 22.73,
+      "act1_frac": 0.73,
+      "act1_voice_dbfs": -17.3,
+      "bed_under_voice_dbfs": -29.9,
+      "voice_over_bed_db": 12.6,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -24.4,
+      "speech_segments": 4,
+      "bed_gain_db": -4.0
+    },
+    "subtitle_cues": 23,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 64,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 22.9,
+    "energy": true,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.0,
+        "box": [
+          300,
+          1096,
+          479,
+          116
+        ],
+        "zone": "centre",
+        "text": "KIND OF STUNT IS",
+        "faces": [
+          [
+            535,
+            773,
+            64,
+            79
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 1.0,
+        "t1": 1.76,
+        "box": [
+          444,
+          1094,
+          192,
+          120
+        ],
+        "zone": "centre",
+        "text": "This?",
+        "faces": [
+          [
+            535,
+            773,
+            64,
+            79
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 1.947,
+        "t1": 2.467,
+        "box": [
+          398,
+          1072,
+          283,
+          165
+        ],
+        "zone": "centre",
+        "text": "You're GOING TO",
+        "faces": [
+          [
+            536,
+            773,
+            64,
+            79
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 2.467,
+        "t1": 3.287,
+        "box": [
+          378,
+          1069,
+          323,
+          170
+        ],
+        "zone": "centre",
+        "text": "THROW THE ENTIRE",
+        "faces": [
+          [
+            536,
+            773,
+            64,
+            79
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 3.287,
+        "t1": 4.827,
+        "box": [
+          396,
+          1076,
+          287,
+          157
+        ],
+        "zone": "centre",
+        "text": "Match to SHOOT OFF",
+        "faces": [
+          [
+            536,
+            773,
+            64,
+            79
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 4.827,
+        "t1": 6.18,
+        "box": [
+          252,
+          1096,
+          576,
+          116
+        ],
+        "zone": "centre",
+        "text": "FINGERS INSTEAD?",
+        "faces": [
+          [
+            536,
+            773,
+            64,
+            79
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 6.18,
+        "t1": 7.16,
+        "box": [
+          360,
+          1095,
+          359,
+          119
+        ],
+        "zone": "centre",
+        "text": "NO MATTER,",
+        "faces": [
+          [
+            460,
+            813,
+            97,
+            117
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 7.16,
+        "t1": 7.5,
+        "box": [
+          374,
+          1096,
+          331,
+          116
+        ],
+        "zone": "centre",
+        "text": "They're just",
+        "faces": [
+          [
+            460,
+            813,
+            97,
+            117
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 7.5,
+        "t1": 8.48,
+        "box": [
+          305,
+          1071,
+          470,
+          167
+        ],
+        "zone": "centre",
+        "text": "FINGERS.",
+        "faces": [
+          [
+            460,
+            813,
+            97,
+            117
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 8.68,
+        "t1": 9.22,
+        "box": [
+          322,
+          1099,
+          436,
+          111
+        ],
+        "zone": "centre",
+        "text": "THEY DON'T EVEN",
+        "faces": [
+          [
+            460,
+            814,
+            97,
+            117
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 9.22,
+        "t1": 10.347,
+        "box": [
+          360,
+          1092,
+          360,
+          124
+        ],
+        "zone": "centre",
+        "text": "PIERCE ME.",
+        "faces": [
+          [
+            460,
+            814,
+            97,
+            117
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 10.347,
+        "t1": 11.713,
+        "box": [
+          322,
+          1101,
+          435,
+          106
+        ],
+        "zone": "centre",
+        "text": "A stroke of unluck?",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 11.713,
+        "t1": 12.713,
+        "box": [
+          367,
+          1074,
+          346,
+          160
+        ],
+        "zone": "centre",
+        "text": "Why is IT BEFALLING",
+        "faces": [
+          [
+            492,
+            887,
+            75,
+            91
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 12.713,
+        "t1": 13.38,
+        "box": [
+          460,
+          1096,
+          159,
+          117
+        ],
+        "zone": "centre",
+        "text": "ME?",
+        "faces": [
+          [
+            492,
+            887,
+            75,
+            91
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 13.38,
+        "t1": 14.28,
+        "box": [
+          421,
+          1076,
+          238,
+          157
+        ],
+        "zone": "centre",
+        "text": "I loaded MY SOUL",
+        "faces": [],
+        "style": "S08"
+      },
+      {
+        "t0": 14.28,
+        "t1": 15.48,
+        "box": [
+          284,
+          1099,
+          512,
+          111
+        ],
+        "zone": "centre",
+        "text": "INTO MY FINGERS!",
+        "faces": [],
+        "style": "S10"
+      },
+      {
+        "t0": 15.48,
+        "t1": 17.18,
+        "box": [
+          302,
+          1097,
+          475,
+          114
+        ],
+        "zone": "centre",
+        "text": "LOADED HIS SOUL.",
+        "faces": [],
+        "style": "S02"
+      },
+      {
+        "t0": 17.18,
+        "t1": 18.12,
+        "box": [
+          351,
+          1100,
+          377,
+          109
+        ],
+        "zone": "centre",
+        "text": "So the unluck is",
+        "faces": [],
+        "style": "S06"
+      },
+      {
+        "t0": 18.12,
+        "t1": 18.82,
+        "box": [
+          259,
+          1081,
+          562,
+          147
+        ],
+        "zone": "centre",
+        "text": "RESIDING IN HIS",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 18.82,
+        "t1": 19.68,
+        "box": [
+          383,
+          1093,
+          314,
+          123
+        ],
+        "zone": "centre",
+        "text": "FINGERS?",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 19.68,
+        "t1": 21.0,
+        "box": [
+          382,
+          1072,
+          315,
+          165
+        ],
+        "zone": "centre",
+        "text": "A STROKE OF UNLUCK",
+        "faces": [
+          [
+            557,
+            928,
+            50,
+            61
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 21.0,
+        "t1": 21.72,
+        "box": [
+          366,
+          1073,
+          348,
+          163
+        ],
+        "zone": "centre",
+        "text": "Should ONLY AFFECT",
+        "faces": [
+          [
+            557,
+            928,
+            50,
+            61
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 21.72,
+        "t1": 22.733,
+        "box": [
+          318,
+          1099,
+          444,
+          111
+        ],
+        "zone": "centre",
+        "text": "HIS MAIN BODY.",
+        "faces": [
+          [
+            557,
+            928,
+            50,
+            61
+          ]
+        ],
+        "style": "S10"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 23,
+      "text": "KIND OF STUNT IS / This? / You're GOING TO / THROW THE ENTIRE / Match to SHOOT OFF / FINGERS INSTEAD? / NO MATTER, / They're just / FINGERS. / THEY DON'T EVEN / PIERCE ME. / A stroke of unluck? / Why is IT BEFALLING / ME? / I loaded MY SOUL / INTO MY FINGERS! / LOADED HIS SOUL. / So the unluck is / RESIDING IN HIS / FINGERS? / A STROKE OF UNLUCK / Should ONLY AFFECT / HIS MAIN BODY.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        5.807
+      ],
+      [
+        6.12,
+        15.1
+      ],
+      [
+        15.42,
+        19.5
+      ],
+      [
+        19.62,
+        22.54
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 9,
+      "src_start": 23.44,
+      "dur": 1.78
+    },
+    {
+      "id": 9,
+      "src_start": 25.22,
+      "dur": 4.26
+    },
+    {
+      "id": 12,
+      "src_start": 32.26,
+      "dur": 2.5
+    },
+    {
+      "id": 12,
+      "src_start": 34.76,
+      "dur": 1.68
+    },
+    {
+      "id": 16,
+      "src_start": 41.78,
+      "dur": 1.38
+    },
+    {
+      "id": 17,
+      "src_start": 43.08,
+      "dur": 1.7
+    },
+    {
+      "id": 18,
+      "src_start": 44.72,
+      "dur": 2.12
+    },
+    {
+      "id": 21,
+      "src_start": 49.74,
+      "dur": 1.7
+    },
+    {
+      "id": 22,
+      "src_start": 51.42,
+      "dur": 2.52
+    },
+    {
+      "id": 24,
+      "src_start": 57.24,
+      "dur": 3.26
+    },
+    {
+      "id": 42,
+      "src_start": 98.899,
+      "dur": 1.4
+    },
+    {
+      "id": 29,
+      "src_start": 66.617,
+      "dur": 1.4
+    },
+    {
+      "id": 7,
+      "src_start": 17.506,
+      "dur": 1.4
+    },
+    {
+      "id": 45,
+      "src_start": 111.266,
+      "dur": 1.4
+    },
+    {
+      "id": 47,
+      "src_start": 115.895,
+      "dur": 1.4
+    },
+    {
+      "id": 39,
+      "src_start": 93.373,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "local_pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 20:48 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 21:05 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "at": "2026-12-12 21:20 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 21:26 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 21:32 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 21:34 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 21:40 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariogalaxymovie_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-12 21:47 IST"
+    }
+  ],
+  "stock_id": "stock-civilwar-14",
+  "assigned_from_stock": true
+}
