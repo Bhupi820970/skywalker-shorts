@@ -344,50 +344,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "CYBERPUNK EDGERUNNERS",
-  "hook": "Why David could not stop the cyberpsychosis",
-  "title": "Why David could not stop the cyberpsychosis | David enters the final battle | #edit",
-  "description": "Why David could not stop the cyberpsychosis. From official Cyberpunk Edgerunners clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #cyberpunk #edgerunners #davidmartinez",
-  "tags": [
-   "cyberpunk",
-   "edgerunners",
-   "davidmartinez",
-   "animeedit",
-   "phonk",
-   "netflix",
-   "anime"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=YRL74JmhVgk",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene5_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4"
-  ],
-  "fallback_asset": "cyberpunk2077_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "cyberpunk2077_scene1_h264.mp4",
-   "cyberpunk2077_scene2_h264.mp4",
-   "cyberpunk2077_scene3_h264.mp4",
-   "cyberpunk2077_scene4_h264.mp4",
-   "cyberpunk2077_scene5_h264.mp4",
-   "cyberpunk2077_scene6_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "anime",
-  "slug": "cyberpunk2077",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -396,46 +352,117 @@
     "to": "cyberpunk2077",
     "to_words": "CYBERPUNK EDGERUNNERS",
     "reason": "queue_repair: totoro had 0 fresh clips"
+   },
+   {
+    "from": "cyberpunk2077",
+    "from_words": "CYBERPUNK EDGERUNNERS",
+    "to": "supermariomovie",
+    "to_words": "THE SUPER MARIO BROS. MOVIE",
+    "reason": "queue_repair: cyberpunk2077 had 0 fresh clips"
    }
   ],
-  "swapped_from": "totoro",
-  "swapped_to": "cyberpunk2077"
+  "swapped_from": "cyberpunk2077",
+  "swapped_to": "supermariomovie",
+  "words": "THE SUPER MARIO BROS. MOVIE",
+  "hook": "Watch The Super Mario Bros. Movie",
+  "title": "Watch The Super Mario Bros. Movie | The Super Mario Bros. Movie | #edit",
+  "description": "Watch The Super Mario Bros. Movie. From official The Super Mario Bros. Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #supermariomovie #edit #shorts",
+  "tags": [
+   "supermariomovie",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=e-3sYL7vJTQ",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
+  ],
+  "fallback_asset": "supermariomovie_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "supermariomovie_scene1_h264.mp4",
+   "supermariomovie_scene2_h264.mp4",
+   "supermariomovie_scene3_h264.mp4",
+   "supermariomovie_scene4_h264.mp4",
+   "supermariomovie_scene5_h264.mp4",
+   "supermariomovie_scene6_h264.mp4",
+   "supermariomovie_scene7_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "supermariomovie",
+  "edit_format": "action"
  },
  {
   "id": "20261212-2030-thematrixneo",
   "slot": "2026-12-12T20:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=LYwX4jqf1Yg",
   "template": "whitebar",
-  "hook": "The exact second Neo believed him",
-  "words": "THE MATRIX",
-  "title": "The exact second Neo believed him | Neo stops bullets in hallway | #edit",
-  "description": "The exact second Neo believed him. From official The Matrix clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thematrix #neo #keanureeves",
-  "tags": [
-   "thematrix",
-   "neo",
-   "keanureeves",
-   "agentsmith",
-   "movieclips",
-   "actionmovie",
-   "matrixedit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene4_h264.mp4"
+  "words": "CIVIL WAR",
+  "hook": "America split in front of their lens",
+  "title": "America split in front of their lens | Civil War | #edit",
+  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
+  "tags": [
+   "civilwar",
+   "a24",
+   "alexgarland",
+   "edit",
+   "shorts",
+   "trending"
   ],
+  "source_url": "https://www.youtube.com/watch?v=aDyQxtg0V2w",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thematrixneo_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "civilwar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "thematrixneo_scene2_h264.mp4"
+  "scene_assets": [
+   "civilwar_scene1_h264.mp4",
+   "civilwar_scene2_h264.mp4",
+   "civilwar_scene3_h264.mp4",
+   "civilwar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "movie",
+  "slug": "civilwar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "thematrixneo",
+    "from_words": "THE MATRIX",
+    "to": "civilwar",
+    "to_words": "CIVIL WAR",
+    "reason": "queue_repair: thematrixneo had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "thematrixneo",
+  "swapped_to": "civilwar"
  },
  {
   "id": "20261212-2230-ponyo",
