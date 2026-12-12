@@ -2,38 +2,59 @@
  {
   "id": "20261215-0630-wakandaforever",
   "slot": "2026-12-15T06:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=ZWemRKLuETo",
   "template": "whitebar",
-  "hook": "Watch Black Panther: Wakanda Forever",
-  "words": "BLACK PANTHER: WAKANDA FOREVER",
-  "title": "Watch Black Panther: Wakanda Forever | Black Panther: Wakanda Forever | #edit",
-  "description": "Watch Black Panther: Wakanda Forever. From official Black Panther: Wakanda Forever clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #wakandaforever #edit #shorts",
-  "tags": [
-   "wakandaforever",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene5_h264.mp4"
+  "words": "CIVIL WAR",
+  "hook": "America split in front of their lens",
+  "title": "America split in front of their lens | Civil War | #edit",
+  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
+  "tags": [
+   "civilwar",
+   "a24",
+   "alexgarland",
+   "edit",
+   "shorts",
+   "trending"
   ],
+  "source_url": "https://www.youtube.com/watch?v=aDyQxtg0V2w",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/wakandaforever_scene5_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "civilwar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "wakandaforever_scene2_h264.mp4"
+  "scene_assets": [
+   "civilwar_scene1_h264.mp4",
+   "civilwar_scene2_h264.mp4",
+   "civilwar_scene3_h264.mp4",
+   "civilwar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "movie",
+  "slug": "civilwar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "wakandaforever",
+    "from_words": "BLACK PANTHER: WAKANDA FOREVER",
+    "to": "civilwar",
+    "to_words": "CIVIL WAR",
+    "reason": "queue_repair: wakandaforever had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "wakandaforever",
+  "swapped_to": "civilwar"
  },
  {
   "id": "20261215-0900-deathnote",
