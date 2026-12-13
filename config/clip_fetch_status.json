@@ -4728,7 +4728,7 @@
   }
  ],
  "github": {
-  "last_run_at": "2026-12-13T00:38:07Z"
+  "last_run_at": "2026-12-13T13:57:04Z"
  },
  "title_tries": {
   "strangerthings": {
@@ -4892,9 +4892,10 @@
    "rest_until": "2026-12-27T11:21:20Z"
   },
   "topgunmaverick": {
-   "q": 8,
-   "last": "2026-12-11T03:43:06Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-13T13:57:03Z",
+   "empty": 0,
+   "rest_until": "2026-12-27T13:57:03Z"
   },
   "bridgerton": {
    "q": 4,
@@ -5518,6 +5519,11 @@
    "last": "2026-12-13T12:45:11Z",
    "empty": 0,
    "rest_until": "2026-12-27T12:45:11Z"
+  },
+  "interstellar": {
+   "q": 4,
+   "last": "2026-12-13T13:55:36Z",
+   "empty": 1
   }
  }
 }
