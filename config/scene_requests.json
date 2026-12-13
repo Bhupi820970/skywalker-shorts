@@ -1,156 +1,48 @@
 {
- "generated_at": "2026-12-13 07:45 IST",
+ "generated_at": "2026-12-13 11:28 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 263,
+ "release_scene_clips": 266,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "dandadanevil",
+   "slug": "firforce3",
    "slot": "2026-12-14T09:00:00+05:30",
    "for": "slot",
    "item_id": "20261214-0900-dandadanevil",
    "pillar": "anime",
-   "words": "DAN DA DAN",
+   "words": "FIRE FORCE",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "DAN DA DAN fight scene official clip",
-    "DAN DA DAN best scene official clip",
-    "DAN DA DAN official clip"
+    "FIRE FORCE fight scene official clip",
+    "FIRE FORCE best scene official clip",
+    "FIRE FORCE official clip"
    ],
    "official_channels": [
-    "GKIDS Films",
-    "Netflix Anime"
+    "Crunchyroll"
    ],
-   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
-   "missing_assets": [],
-   "on_release": [
-    "dandadanevil_scene2_h264.mp4"
-   ],
-   "hook": "Evil Eye was a lonely kid",
-   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
-   "tags": [
-    "dandadanevil",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "okarun"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "johnwick",
-   "slot": "2026-12-14T16:00:00+05:30",
-   "for": "slot",
-   "item_id": "20261214-1600-johnwick",
-   "pillar": "hollywood",
-   "words": "JOHN WICK",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "JOHN WICK fight scene official clip",
-    "JOHN WICK best scene official clip",
-    "JOHN WICK official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=01nJH1Mek6I",
-   "missing_assets": [],
-   "on_release": [
-    "johnwick_scene2_h264.mp4"
-   ],
-   "hook": "Why everyone feared the Baba Yaga",
-   "title": "Why everyone feared the Baba Yaga | John Wick nightclub rampage | #edit",
-   "tags": [
-    "johnwick",
-    "keanureeves",
-    "action",
-    "hollywood",
-    "johnwickedit",
-    "movieclips"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "chainsawman01",
-   "slot": "2026-12-14T18:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261214-1830-chainsawman01",
-   "pillar": "anime",
-   "words": "CHAINSAW MAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "CHAINSAW MAN fight scene official clip",
-    "CHAINSAW MAN best scene official clip",
-    "CHAINSAW MAN official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=dFlDRhvM4L0",
-   "missing_assets": [],
-   "on_release": [
-    "chainsawman01_scene1_h264.mp4"
-   ],
-   "hook": "Why Power cannot stop fighting him",
-   "title": "Why Power cannot stop fighting him | Denji and Power | #edit",
-   "tags": [
-    "chainsawman",
-    "denji",
-    "power",
-    "anime",
-    "fight",
-    "edit"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "mhafinal",
-   "slot": "2026-12-14T22:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261214-2230-mhafinal",
-   "pillar": "anime",
-   "words": "MY HERO ACADEMIA",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "MY HERO ACADEMIA fight scene official clip",
-    "MY HERO ACADEMIA best scene official clip",
-    "MY HERO ACADEMIA official clip"
-   ],
-   "official_channels": [
-    "Ani-One India",
-    "Crunchyroll",
-    "Crunchyroll India"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=3BgfbZt2GXY",
+   "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
    "missing_assets": [
-    "mhafinal_scene1_h264.mp4"
+    "firforce3_scene3_h264.mp4"
    ],
-   "on_release": [],
-   "hook": "Bakugo finally understood Deku",
-   "title": "Bakugo finally understood Deku | My Hero Academia | #edit",
+   "on_release": [
+    "firforce3_scene1_h264.mp4",
+    "firforce3_scene2_h264.mp4"
+   ],
+   "hook": "Shinra moves faster than fire",
+   "title": "Shinra moves faster than fire | Fire Force | #edit",
    "tags": [
-    "mhafinal",
+    "firforce3",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "deku"
+    "shinra"
    ],
    "market": "US/UK"
   },
@@ -275,49 +167,6 @@
     "shorts",
     "trending",
     "jinx"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "bleachtybw",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-bleachtybw",
-   "pillar": "anime",
-   "words": "BLEACH",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "BLEACH fight scene official clip",
-    "BLEACH best scene official clip",
-    "BLEACH official clip"
-   ],
-   "official_channels": [
-    "vizmedia",
-    "『BLEACH』アニメ公式チャンネル",
-    "『BLEACH』アニメ公式チャンネル and 2 more",
-    "アニプレックス チャンネル"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
-   "missing_assets": [
-    "bleachtybw_scene1_h264.mp4"
-   ],
-   "on_release": [
-    "bleachtybw_scene3_h264.mp4"
-   ],
-   "hook": "Ichigo was born for this war",
-   "title": "Ichigo was born for this war | Bleach | #edit",
-   "tags": [
-    "bleachtybw",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -528,6 +377,48 @@
    "market": "US/UK"
   },
   {
+   "slug": "dandadanevil",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadanevil",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "missing_assets": [
+    "dandadanevil_scene1_h264.mp4",
+    "dandadanevil_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "dandadanevil_scene2_h264.mp4"
+   ],
+   "hook": "Evil Eye was a lonely kid",
+   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
+   "tags": [
+    "dandadanevil",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "okarun"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "dbsuperhero",
    "slot": "9999",
    "for": "backup_pool",
@@ -608,46 +499,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "drstone",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-drstone",
-   "pillar": "anime",
-   "words": "DR. STONE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DR. STONE fight scene official clip",
-    "DR. STONE best scene official clip",
-    "DR. STONE official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
-   "missing_assets": [
-    "drstone_scene2_h264.mp4"
-   ],
-   "on_release": [
-    "drstone_scene3_h264.mp4"
-   ],
-   "hook": "Senku rebuilt the world with science",
-   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
-   "tags": [
-    "drstone",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "senku"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "dune",
    "slot": "9999",
    "for": "backup_pool",
@@ -717,46 +568,6 @@
     "edit",
     "shorts",
     "trending"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "firforce3",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-firforce3",
-   "pillar": "anime",
-   "words": "FIRE FORCE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "FIRE FORCE fight scene official clip",
-    "FIRE FORCE best scene official clip",
-    "FIRE FORCE official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
-   "missing_assets": [
-    "firforce3_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "firforce3_scene2_h264.mp4"
-   ],
-   "hook": "Shinra moves faster than fire",
-   "title": "Shinra moves faster than fire | Fire Force | #edit",
-   "tags": [
-    "firforce3",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "shinra"
    ],
    "market": "US/UK"
   },
@@ -1354,6 +1165,48 @@
     "shorts",
     "trending",
     "mash"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "mhafinal",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-mhafinal",
+   "pillar": "anime",
+   "words": "MY HERO ACADEMIA",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "MY HERO ACADEMIA fight scene official clip",
+    "MY HERO ACADEMIA best scene official clip",
+    "MY HERO ACADEMIA official clip"
+   ],
+   "official_channels": [
+    "Ani-One India",
+    "Crunchyroll",
+    "Crunchyroll India"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=3BgfbZt2GXY",
+   "missing_assets": [
+    "mhafinal_scene1_h264.mp4",
+    "mhafinal_scene2_h264.mp4",
+    "mhafinal_scene3_h264.mp4"
+   ],
+   "on_release": [],
+   "hook": "Bakugo finally understood Deku",
+   "title": "Bakugo finally understood Deku | My Hero Academia | #edit",
+   "tags": [
+    "mhafinal",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "deku"
    ],
    "market": "US/UK"
   },
