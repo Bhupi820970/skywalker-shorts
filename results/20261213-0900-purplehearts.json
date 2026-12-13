@@ -1,17 +1,21 @@
 {
   "id": "20261213-0900-purplehearts",
-  "status": "retry_queued",
-  "detail": "all 15 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): auto_qc: tail freeze 1.4s in the last 3s (held frame)",
-  "at": "2026-12-13 04:20 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49017277528",
+  "status": "failed",
+  "detail": "source cap 12 reached; last: pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+  "at": "2026-12-13 09:20 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49055391225",
   "slot": "2026-12-13T09:00:00+05:30",
-  "title": "Watch Trolls | Trolls | #edit",
-  "hook": "Watch Trolls",
-  "description": "Watch Trolls. From official Trolls clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #trollsbandtogether #edit #shorts",
+  "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
+  "hook": "Senku rebuilt the world with science",
+  "description": "Senku rebuilt the world with science. From official Dr. Stone clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #drstone",
   "tags": [
-    "trollsbandtogether",
+    "drstone",
+    "anime",
+    "animeedit",
     "edit",
-    "shorts"
+    "shorts",
+    "trending",
+    "senku"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -81,63 +85,171 @@
     },
     {
       "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key4",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key5",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key6",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.5-flash",
       "key": "key7",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.8-flash",
       "key": "key1",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.8-flash",
       "key": "key2",
       "err": "HTTP 429"
     },
     {
-      "purpose": "logo_scenes",
+      "purpose": "scenes",
       "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "backup",
+      "key": "backup",
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
@@ -264,7 +376,7 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "TROLLS",
+  "words": "DR. STONE",
   "edit_format": "love",
   "title_swaps": [
     {
@@ -277,6 +389,13 @@
     {
       "from": "missionimpossible8",
       "from_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+      "to": "spyxfamilycodewhite",
+      "to_words": "SPY X FAMILY",
+      "reason": "queue_repair: missionimpossible8 had 0 fresh clips"
+    },
+    {
+      "from": "spyxfamilycodewhite",
+      "from_words": "SPY X FAMILY",
       "to": "undeadunluck",
       "to_words": "UNDEAD UNLUCK",
       "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
@@ -307,21 +426,21 @@
       "from_words": "KUNG FU PANDA 4",
       "to": "thewildrobot",
       "to_words": "THE WILD ROBOT",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+      "reason": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
       "from": "thewildrobot",
       "from_words": "THE WILD ROBOT",
       "to": "sing2",
       "to_words": "SING 2",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit"
     },
     {
       "from": "sing2",
       "from_words": "SING 2",
       "to": "pussinbootslastwish",
       "to_words": "PUSS IN BOOTS",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit"
     },
     {
       "from": "pussinbootslastwish",
@@ -356,7 +475,7 @@
       "from_words": "THE SUPER MARIO BROS. MOVIE",
       "to": "spiderverse",
       "to_words": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
-      "reason": "download failed: 2 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit"
     },
     {
       "from": "spiderverse",
@@ -371,19 +490,68 @@
       "to": "trollsbandtogether",
       "to_words": "TROLLS",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "trollsbandtogether",
+      "from_words": "TROLLS",
+      "to": "thedarkknight",
+      "to_words": "THE DARK KNIGHT",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thedarkknight",
+      "from_words": "THE DARK KNIGHT",
+      "to": "strangerthings",
+      "to_words": "STRANGER THINGS",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "strangerthings",
+      "from_words": "STRANGER THINGS",
+      "to": "despicableme2",
+      "to_words": "DESPICABLE ME 2",
+      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead fl"
+    },
+    {
+      "from": "despicableme2",
+      "from_words": "DESPICABLE ME 2",
+      "to": "xmen97",
+      "to_words": "X-MEN '97",
+      "reason": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead fl"
+    },
+    {
+      "from": "xmen97",
+      "from_words": "X-MEN '97",
+      "to": "spiritedaway",
+      "to_words": "SPIRITED AWAY",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit r"
+    },
+    {
+      "from": "spiritedaway",
+      "from_words": "SPIRITED AWAY",
+      "to": "mononoke",
+      "to_words": "MONONOKE",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: spiritedaway_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "mononoke",
+      "from_words": "MONONOKE",
+      "to": "drstone",
+      "to_words": "DR. STONE",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "sonic3",
-  "swapped_to": "trollsbandtogether",
-  "auto_retries": 0,
+  "swapped_from": "mononoke",
+  "swapped_to": "drstone",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
       "attempt": 1,
       "ok": false,
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4",
-      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+      "music": "bibi_can_t_help_falling_in_love_elvis_presley.mp3",
       "qc_status": null
     },
     {
@@ -413,25 +581,25 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
-      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "error": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
-      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene6_h264.mp4",
+      "music": "bibi_theme_from_a_summer_place_percy_faith.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
-      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "music": "bibi_dance_the_night_dua_lipa.mp3",
       "qc_status": null
     },
     {
@@ -469,9 +637,9 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: 2 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
       "qc_status": null
     },
     {
@@ -493,63 +661,129 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: tail freeze 1.4s in the last 3s (held frame)",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene8_h264.mp4",
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene4_h264.mp4",
+      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+      "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: spiritedaway_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "source cap 12 reached; last: pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene3_h264.mp4",
       "music": "bibi_sunsetz_cigarettes_after_sex.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: tail freeze 1.4s in the last 3s (held frame)",
+  "last_error": "source cap 12 reached; last: pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
   "source_attempts": [
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 02:54 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short",
+      "at": "2026-12-13 07:58 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:05 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:16 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:27 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:35 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:38 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:42 IST"
+      "at": "2026-12-13 08:04 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:50 IST"
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-13 08:16 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thewildrobot_scene6_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-13 08:22 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 03:57 IST"
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skippin",
+      "at": "2026-12-13 08:31 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene8_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): auto_qc: tail freeze 1.4s in the last 3s (held frame)",
-      "at": "2026-12-13 04:20 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skippin",
+      "at": "2026-12-13 08:41 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit",
+      "at": "2026-12-13 08:43 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skippin",
+      "at": "2026-12-13 08:55 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skippin",
+      "at": "2026-12-13 08:59 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skippin",
+      "at": "2026-12-13 09:12 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; dialogue not engaging enough (gemini engage 5.0 < 7.0); skipping this source instead of a dull edit; two-act plan failed (act 2 montage only 2.8s (",
+      "at": "2026-12-13 09:16 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/drstone_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 2.8s from other clips): too short; dialogue not engaging enough (gemini engage 4.0 < 7.0); skipping this source instead of a dull edit; dialogue not engaging enough (gemini engage 6.0 < 7.0); skippin",
+      "at": "2026-12-13 09:20 IST"
     }
   ]
 }
