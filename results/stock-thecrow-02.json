@@ -1,15 +1,15 @@
 {
   "id": "stock-thecrow-02",
-  "status": "retry_queued",
-  "detail": "all 18 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): auto_qc: tail freeze 1.3s in the last 3s (held frame)",
-  "at": "2026-12-11 12:56 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48722183201",
+  "status": "failed",
+  "detail": "no usable official source left; next backup takes the slot: download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+  "at": "2026-12-14 00:10 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49087062209",
   "slot": null,
-  "title": "Watch Trolls | Trolls | #edit",
-  "hook": "Watch Trolls",
-  "description": "Watch Trolls. From official Trolls clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #trollsbandtogether #edit #shorts",
+  "title": "Watch The Creator | The Creator | #edit",
+  "hook": "Watch The Creator",
+  "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
   "tags": [
-    "trollsbandtogether",
+    "thecreator",
     "edit",
     "shorts"
   ],
@@ -198,198 +198,75 @@
       "model": "gemini-3.8-flash",
       "key": "key3",
       "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
     }
   ],
   "backup_item": "backup-thecrow",
   "stock": true,
   "stock_topic": "backup-thecrow",
   "spare": true,
-  "words": "TROLLS",
+  "words": "THE CREATOR",
   "edit_format": "action",
   "title_swaps": [
     {
       "from": "thecrow",
       "from_words": "THE CROW",
-      "to": "mononoke",
-      "to_words": "MONONOKE",
+      "to": "topgunmaverick",
+      "to_words": "TOP GUN MAVERICK",
       "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     },
     {
-      "from": "mononoke",
-      "from_words": "MONONOKE",
-      "to": "despicableme2",
-      "to_words": "DESPICABLE ME 2",
+      "from": "topgunmaverick",
+      "from_words": "TOP GUN MAVERICK",
+      "to": "gta5",
+      "to_words": "GTA V",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "gta5",
+      "from_words": "GTA V",
+      "to": "marvelzombies",
+      "to_words": "MARVEL ZOMBIES",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "despicableme2",
-      "from_words": "DESPICABLE ME 2",
-      "to": "shrek",
-      "to_words": "SHREK",
+      "from": "marvelzombies",
+      "from_words": "MARVEL ZOMBIES",
+      "to": "aotfinal",
+      "to_words": "ATTACK ON TITAN",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected"
+    },
+    {
+      "from": "aotfinal",
+      "from_words": "ATTACK ON TITAN",
+      "to": "thematrixneo",
+      "to_words": "THE MATRIX",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "shrek",
-      "from_words": "SHREK",
-      "to": "cyberpunkedgerunners",
-      "to_words": "EDGERUNNERS",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "cyberpunkedgerunners",
-      "from_words": "EDGERUNNERS",
-      "to": "yourname",
-      "to_words": "YOUR NAME",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "yourname",
-      "from_words": "YOUR NAME",
-      "to": "strangerthings",
-      "to_words": "STRANGER THINGS",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
-    },
-    {
-      "from": "strangerthings",
-      "from_words": "STRANGER THINGS",
-      "to": "shrek2",
-      "to_words": "SHREK 2",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
-    },
-    {
-      "from": "shrek2",
-      "from_words": "SHREK 2",
-      "to": "fightclub",
-      "to_words": "FIGHT CLUB",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "fightclub",
-      "from_words": "FIGHT CLUB",
-      "to": "sing2",
-      "to_words": "SING 2",
+      "from": "thematrixneo",
+      "from_words": "THE MATRIX",
+      "to": "spyxfamilycodewhite",
+      "to_words": "SPY X FAMILY",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     },
     {
-      "from": "sing2",
-      "from_words": "SING 2",
-      "to": "scoob",
-      "to_words": "SCOOB!",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+      "from": "spyxfamilycodewhite",
+      "from_words": "SPY X FAMILY",
+      "to": "titanic",
+      "to_words": "TITANIC",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; two-act plan failed (act 2 montage only 2.4s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first e"
     },
     {
-      "from": "scoob",
-      "from_words": "SCOOB!",
+      "from": "titanic",
+      "from_words": "TITANIC",
       "to": "thecreator",
       "to_words": "THE CREATOR",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: scoob_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "thecreator",
-      "from_words": "THE CREATOR",
-      "to": "kungfupanda4",
-      "to_words": "KUNG FU PANDA 4",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "kungfupanda4",
-      "from_words": "KUNG FU PANDA 4",
-      "to": "thedarkknight",
-      "to_words": "THE DARK KNIGHT",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
-    },
-    {
-      "from": "thedarkknight",
-      "from_words": "THE DARK KNIGHT",
-      "to": "infinitywar",
-      "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "infinitywar",
-      "from_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
-      "to": "pussinbootslastwish",
-      "to_words": "PUSS IN BOOTS",
-      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
-    },
-    {
-      "from": "pussinbootslastwish",
-      "from_words": "PUSS IN BOOTS",
-      "to": "sonic3",
-      "to_words": "SONIC THE HEDGEHOG 3",
-      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
-    },
-    {
-      "from": "sonic3",
-      "from_words": "SONIC THE HEDGEHOG 3",
-      "to": "trollsbandtogether",
-      "to_words": "TROLLS",
       "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "sonic3",
-  "swapped_to": "trollsbandtogether",
-  "auto_retries": 0,
+  "swapped_from": "titanic",
+  "swapped_to": "thecreator",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -397,13 +274,13 @@
       "ok": false,
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4",
-      "music": "bibi_roar_katy_perry.mp3",
+      "music": "bibi_summertime_sadness_slowed_lana_del_rey.mp3",
       "qc_status": null
     },
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
       "qc_status": null
@@ -419,40 +296,8 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: cyberpunkedgerunners_scene7_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
-      "music": "bibi_how_long_charlie_puth.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
-      "music": "bibi_roar_katy_perry.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: shrek2_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4",
       "music": null,
       "qc_status": null
     },
@@ -475,41 +320,9 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: scoob_scene1_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
-      "music": "bibi_roar_katy_perry.mp3",
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: thedarkknight_scene3_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
-      "source": null,
-      "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4",
-      "music": "bibi_roar_katy_perry.mp3",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; two-act plan failed (act 2 montage only 2.4s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+      "music": "bibi_summertime_sadness_slowed_lana_del_rey.mp3",
       "qc_status": null
     },
     {
@@ -526,58 +339,41 @@
       "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
       "source": null,
       "music": null,
-      "qc_status": null
-    },
-    {
-      "attempt": 1,
-      "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: tail freeze 1.3s in the last 3s (held frame)",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene8_h264.mp4",
-      "music": "bibi_roar_katy_perry.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): auto_qc: tail freeze 1.3s in the last 3s (held frame)",
+  "last_error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+  "source_unrecoverable": true,
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 11:25 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 11:39 IST"
+      "at": "2026-12-13 23:21 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 11:48 IST"
+      "at": "2026-12-13 23:27 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 11:58 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 21.77s",
+      "at": "2026-12-13 23:49 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 12:16 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "at": "2026-12-14 00:01 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kungfupanda4_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 12:23 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): missing frame at 21.77s; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-14 00:05 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-11 12:31 IST"
-    },
-    {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene8_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): auto_qc: tail freeze 1.3s in the last 3s (held frame)",
-      "at": "2026-12-11 12:56 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; two-act plan failed (act 2 montage only 2",
+      "at": "2026-12-14 00:09 IST"
     }
   ]
 }
