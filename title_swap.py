@@ -986,7 +986,8 @@ def variety_ranker(item: dict, root: Path | None = None):
 
         def key(c: dict) -> tuple:
             p = variety.topic_penalty({**c, "slug": title_slug(c)}, dt, ctx, cat)
-            return (p == variety.FORBIDDEN, 0 if p == variety.FORBIDDEN else int(p // 10))
+            # fine-grained so the category share (t227u) actually moves the pick, not only 10-point buckets
+            return (p == variety.FORBIDDEN, 0 if p == variety.FORBIDDEN else round(p, 1))
         return key
     except Exception:
         return lambda c: (False, 0)

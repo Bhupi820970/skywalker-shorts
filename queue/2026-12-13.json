@@ -264,113 +264,8 @@
   "fallback_asset": "thecrow_scene1_h264.mp4"
  },
  {
-  "id": "20261213-1830-weatheringwithyou",
+  "id": "20261213-1830-vinlandsaga2",
   "slot": "2026-12-13T18:30:00+05:30",
-  "template": "whitebar",
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "words": "DESPICABLE ME 4",
-  "hook": "Watch Despicable Me 4",
-  "title": "Watch Despicable Me 4 | Despicable Me 4 | #edit",
-  "description": "Watch Despicable Me 4. From official Despicable Me 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #despicableme4 #edit #shorts",
-  "tags": [
-   "despicableme4",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=9YXWQS6lwuE",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene3_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene3_h264.mp4"
-  ],
-  "fallback_asset": "despicableme4_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "despicableme4_scene1_h264.mp4",
-   "despicableme4_scene2_h264.mp4",
-   "despicableme4_scene3_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "romance",
-  "slug": "despicableme4",
-  "edit_format": "love",
-  "edit_mode": "music_only",
-  "title_swaps": [
-   {
-    "from": "weatheringwithyou",
-    "from_words": "WEATHERING WITH YOU",
-    "to": "despicableme4",
-    "to_words": "DESPICABLE ME 4",
-    "reason": "queue_repair: weatheringwithyou had 0 fresh clips"
-   }
-  ],
-  "swapped_from": "weatheringwithyou",
-  "swapped_to": "despicableme4"
- },
- {
-  "id": "20261213-2030-madmaxfuryroad",
-  "slot": "2026-12-13T20:30:00+05:30",
-  "template": "whitebar",
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "words": "THE CREATOR",
-  "hook": "Watch The Creator",
-  "title": "Watch The Creator | The Creator | #edit",
-  "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
-  "tags": [
-   "thecreator",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=25qw7THuP_g",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4"
-  ],
-  "fallback_asset": "thecreator_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "thecreator_scene1_h264.mp4",
-   "thecreator_scene2_h264.mp4",
-   "thecreator_scene3_h264.mp4",
-   "thecreator_scene4_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "hollywood",
-  "slug": "thecreator",
-  "edit_format": "action",
-  "edit_mode": "music_only",
-  "title_swaps": [
-   {
-    "from": "madmaxfuryroad",
-    "from_words": "MAD MAX FURY ROAD",
-    "to": "thecreator",
-    "to_words": "THE CREATOR",
-    "reason": "queue_repair: madmaxfuryroad had 0 fresh clips"
-   }
-  ],
-  "swapped_from": "madmaxfuryroad",
-  "swapped_to": "thecreator"
- },
- {
-  "id": "20261213-2230-vinlandsaga2",
-  "slot": "2026-12-13T22:30:00+05:30",
   "template": "whitebar",
   "target_dur": 26,
   "status": "queued",
@@ -432,5 +327,103 @@
   ],
   "swapped_from": "vinlandsaga2",
   "swapped_to": "aotfinal"
+ },
+ {
+  "id": "20261213-2030-madmaxfuryroad",
+  "slot": "2026-12-13T20:30:00+05:30",
+  "template": "whitebar",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "THE CREATOR",
+  "hook": "Watch The Creator",
+  "title": "Watch The Creator | The Creator | #edit",
+  "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
+  "tags": [
+   "thecreator",
+   "edit",
+   "shorts"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=25qw7THuP_g",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4"
+  ],
+  "fallback_asset": "thecreator_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "thecreator_scene1_h264.mp4",
+   "thecreator_scene2_h264.mp4",
+   "thecreator_scene3_h264.mp4",
+   "thecreator_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thecreator",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "madmaxfuryroad",
+    "from_words": "MAD MAX FURY ROAD",
+    "to": "thecreator",
+    "to_words": "THE CREATOR",
+    "reason": "queue_repair: madmaxfuryroad had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "madmaxfuryroad",
+  "swapped_to": "thecreator"
+ },
+ {
+  "id": "20261213-2230-dandadanevil",
+  "slot": "2026-12-13T22:30:00+05:30",
+  "pillar": "anime",
+  "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
+  "template": "whitebar",
+  "hook": "Evil Eye was a lonely kid",
+  "words": "DAN DA DAN",
+  "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
+  "description": "Evil Eye was a lonely kid. From official Dan Da Dan Evil Eye clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #dandadanevil",
+  "tags": [
+   "dandadanevil",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "okarun"
+  ],
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "content_kind": "best scene",
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4"
+  ],
+  "fallback_release": "sources",
+  "fallback_asset": "dandadanevil_scene2_h264.mp4"
  }
 ]

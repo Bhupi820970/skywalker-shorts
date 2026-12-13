@@ -92,11 +92,12 @@ def pick_candidate(item: dict, root: Path, inv: dict[str, int], scheduled: set[s
     fmt = title_swap.item_format(item, root=root)
     same = [c for c in pool if title_swap.item_format(c, root=root) == fmt]
     cands = same or [c for c in pool if title_swap.item_format(c, root=root) != "gta6"] or pool
+    # BiBi t227u/t229u: the anime/movie mix wins over clip count -> inventory only breaks ties
+    cands.sort(key=lambda c: -inv.get(title_swap.title_slug(c), 0))
     try:
         cands.sort(key=title_swap.variety_ranker(item, root))
     except Exception:
         pass
-    cands.sort(key=lambda c: -inv.get(title_swap.title_slug(c), 0)) if not same else None
     return cands[0]
 
 
