@@ -1,0 +1,641 @@
+{
+  "id": "20261213-1130-supermariomovie",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (assigned from stock-supermariomovie-02)",
+  "at": "2026-12-13 11:05 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/48652838585",
+  "slot": "2026-12-13T11:30:00+05:30",
+  "title": "It was a metaphor! | The Super Mario Bros. Movie #supermariomovie #movieedit",
+  "hook": "\"It was a metaphor!\"",
+  "description": "It was a metaphor. From the official The Super Mario Bros. Movie trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#supermariomovie #movieedit #shorts #edit",
+  "tags": [
+    "supermariomovie",
+    "movieedit",
+    "edit",
+    "shorts"
+  ],
+  "queue_meta": {
+    "hook": "Watch The Super Mario Bros. Movie",
+    "title": "Watch The Super Mario Bros. Movie | The Super Mario Bros. Movie | #edit",
+    "description": "Watch The Super Mario Bros. Movie. From official The Super Mario Bros. Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #supermariomovie #edit #shorts",
+    "tags": [
+      "supermariomovie",
+      "edit",
+      "shorts"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "fallback",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "s": 28.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": "backup-supermariomovie",
+  "stock": true,
+  "stock_topic": "backup-supermariomovie",
+  "spare": true,
+  "words": "THE SUPER MARIO BROS. MOVIE",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 1,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+      "music": "bibi_criminal_britney_spears.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-supermariomovie-02.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 11.818,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+  "music": "bibi_criminal_britney_spears.mp3",
+  "music_credit": "Song: Britney Spears - Criminal\nOfficial link: https://www.youtube.com/watch?v=7WvJFe_cRjI",
+  "description_final": "It was a metaphor. From the official The Super Mario Bros. Movie trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#supermariomovie #movieedit #shorts #edit\n\nMusic:\nSong: Britney Spears - Criminal\nOfficial link: https://www.youtube.com/watch?v=7WvJFe_cRjI",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-supermariomovie-02-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 20.247,
+      "audio": true
+    },
+    "lufs": -12.2,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 11.77,
+      "act1_frac": 0.583,
+      "act1_voice_dbfs": -18.1,
+      "bed_under_voice_dbfs": -30.7,
+      "voice_over_bed_db": 12.6,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -14.6,
+      "speech_segments": 3,
+      "bed_gain_db": -10.7
+    },
+    "subtitle_cues": 13,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 42,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 734,
+    "bar_h": 0,
+    "plate_y": 734,
+    "video_y": 734,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 450,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 11.818,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.96,
+        "box": [
+          456,
+          807,
+          167,
+          123
+        ],
+        "zone": "centre",
+        "text": "NO,",
+        "faces": [
+          [
+            544,
+            974,
+            58,
+            81
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 0.96,
+        "t1": 1.98,
+        "box": [
+          397,
+          790,
+          286,
+          157
+        ],
+        "zone": "centre",
+        "text": "You can't CATCH THE",
+        "faces": [
+          [
+            544,
+            974,
+            58,
+            81
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 1.98,
+        "t1": 2.78,
+        "box": [
+          434,
+          810,
+          212,
+          117
+        ],
+        "zone": "centre",
+        "text": "WIND.",
+        "faces": [
+          [
+            544,
+            974,
+            58,
+            81
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 2.78,
+        "t1": 4.213,
+        "box": [
+          436,
+          1021,
+          208,
+          150
+        ],
+        "zone": "centre",
+        "text": "Just kind OF DID.",
+        "faces": [
+          [
+            407,
+            814,
+            162,
+            179
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 4.213,
+        "t1": 5.847,
+        "box": [
+          261,
+          1045,
+          557,
+          116
+        ],
+        "zone": "centre",
+        "text": "IT WAS A METAPHOR!",
+        "faces": [],
+        "style": "S01"
+      },
+      {
+        "t0": 5.847,
+        "t1": 6.407,
+        "box": [
+          383,
+          1046,
+          314,
+          113
+        ],
+        "zone": "centre",
+        "text": "You should",
+        "faces": [],
+        "style": "S05"
+      },
+      {
+        "t0": 6.407,
+        "t1": 7.347,
+        "box": [
+          256,
+          1024,
+          568,
+          147
+        ],
+        "zone": "centre",
+        "text": "PROBABLY SPIT HIM",
+        "faces": [],
+        "style": "S07"
+      },
+      {
+        "t0": 7.347,
+        "t1": 7.898,
+        "box": [
+          446,
+          1041,
+          188,
+          123
+        ],
+        "zone": "centre",
+        "text": "OUT.",
+        "faces": [],
+        "style": "S03"
+      },
+      {
+        "t0": 7.898,
+        "t1": 8.858,
+        "box": [
+          310,
+          1047,
+          460,
+          111
+        ],
+        "zone": "centre",
+        "text": "IF YOU CAN FINISH",
+        "faces": [
+          [
+            153,
+            985,
+            14,
+            17
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 8.858,
+        "t1": 9.518,
+        "box": [
+          450,
+          1041,
+          179,
+          123
+        ],
+        "zone": "centre",
+        "text": "This,",
+        "faces": [
+          [
+            153,
+            985,
+            14,
+            17
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 9.518,
+        "t1": 10.118,
+        "box": [
+          346,
+          1001,
+          388,
+          170
+        ],
+        "zone": "centre",
+        "text": "YOU'RE COMING WITH",
+        "faces": [
+          [
+            153,
+            985,
+            14,
+            17
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 10.118,
+        "t1": 10.813,
+        "box": [
+          469,
+          1044,
+          141,
+          117
+        ],
+        "zone": "centre",
+        "text": "Me.",
+        "faces": [
+          [
+            153,
+            985,
+            14,
+            17
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 10.813,
+        "t1": 11.767,
+        "box": [
+          267,
+          1047,
+          546,
+          111
+        ],
+        "zone": "centre",
+        "text": "WATCH AND LEARN.",
+        "faces": [],
+        "style": "S10"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 13,
+      "text": "NO, / You can't CATCH THE / WIND. / Just kind OF DID. / IT WAS A METAPHOR! / You should / PROBABLY SPIT HIM / OUT. / IF YOU CAN FINISH / This, / YOU'RE COMING WITH / Me. / WATCH AND LEARN.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1212,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        5.453
+      ],
+      [
+        5.787,
+        7.587
+      ],
+      [
+        7.8,
+        11.553
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 4,
+      "src_start": 4.04,
+      "dur": 2.6
+    },
+    {
+      "id": 9,
+      "src_start": 11.96,
+      "dur": 1.44
+    },
+    {
+      "id": 9,
+      "src_start": 13.2,
+      "dur": 1.64
+    },
+    {
+      "id": 16,
+      "src_start": 22.34,
+      "dur": 2.14
+    },
+    {
+      "id": 22,
+      "src_start": 30.132,
+      "dur": 2.858
+    },
+    {
+      "id": 23,
+      "src_start": 32.99,
+      "dur": 1.14
+    },
+    {
+      "id": 64,
+      "src_start": 136.645,
+      "dur": 1.4
+    },
+    {
+      "id": 49,
+      "src_start": 76.044,
+      "dur": 1.4
+    },
+    {
+      "id": 61,
+      "src_start": 128.95,
+      "dur": 1.4
+    },
+    {
+      "id": 76,
+      "src_start": 153.12,
+      "dur": 1.4
+    },
+    {
+      "id": 46,
+      "src_start": 69.682,
+      "dur": 1.4
+    },
+    {
+      "id": 69,
+      "src_start": 143.799,
+      "dur": 1.4
+    }
+  ],
+  "qc_status": "local_pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 04:46 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-11 04:55 IST"
+    }
+  ],
+  "stock_id": "stock-supermariomovie-02",
+  "assigned_from_stock": true
+}
