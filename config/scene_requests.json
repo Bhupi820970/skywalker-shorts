@@ -1,49 +1,10 @@
 {
- "generated_at": "2026-12-13 13:57 IST",
+ "generated_at": "2026-12-13 22:06 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 266,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "dandadanevil",
-   "slot": "2026-12-13T22:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261213-2230-dandadanevil",
-   "pillar": "anime",
-   "words": "DAN DA DAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DAN DA DAN fight scene official clip",
-    "DAN DA DAN best scene official clip",
-    "DAN DA DAN official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
-   "missing_assets": [],
-   "on_release": [
-    "dandadanevil_scene2_h264.mp4"
-   ],
-   "hook": "Evil Eye was a lonely kid",
-   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
-   "tags": [
-    "dandadanevil",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "okarun"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "chainsawman01",
    "slot": "2026-12-14T09:00:00+05:30",
@@ -147,6 +108,38 @@
     "edit",
     "shorts",
     "trending"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "ironman2",
+   "slot": "2026-12-15T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261215-2030-ironman2",
+   "pillar": "hollywood",
+   "words": "IRON MAN 2",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "IRON MAN 2 fight scene official clip",
+    "IRON MAN 2 best scene official clip",
+    "IRON MAN 2 official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=Fg-FXVnp5KY",
+   "missing_assets": [],
+   "on_release": [
+    "ironman2_scene1_h264.mp4"
+   ],
+   "hook": "Watch Iron Man 2",
+   "title": "Watch Iron Man 2 | Iron Man 2 | #edit",
+   "tags": [
+    "ironman2",
+    "edit",
+    "shorts"
    ],
    "market": "US/UK"
   },
@@ -477,6 +470,49 @@
     "shorts",
     "trending",
     "momo"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "dandadanevil",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-dandadanevil",
+   "pillar": "anime",
+   "words": "DAN DA DAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films",
+    "Netflix Anime"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "missing_assets": [
+    "dandadanevil_scene1_h264.mp4",
+    "dandadanevil_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "dandadanevil_scene2_h264.mp4",
+    "dandadanevil_scene8_h264.mp4"
+   ],
+   "hook": "Evil Eye was a lonely kid",
+   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
+   "tags": [
+    "dandadanevil",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "okarun"
    ],
    "market": "US/UK"
   },
@@ -1838,46 +1874,6 @@
     "anime",
     "edit",
     "shorts"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "suzume",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-suzume",
-   "pillar": "anime",
-   "words": "SUZUME",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "SUZUME fight scene official clip",
-    "SUZUME best scene official clip",
-    "SUZUME official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll India",
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=Pbu0f1JgzVw",
-   "missing_assets": [],
-   "on_release": [
-    "suzume_scene2_h264.mp4"
-   ],
-   "hook": "She keeps closing doors alone",
-   "title": "She keeps closing doors alone | Suzume | #edit",
-   "tags": [
-    "suzume",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "suzume"
    ],
    "market": "US/UK"
   },
