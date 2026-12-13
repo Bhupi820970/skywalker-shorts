@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-13T09:01:49Z",
-  "last_upload_at": "2026-12-13T06:55:57Z"
+  "last_run_at": "2026-12-13T09:51:00Z",
+  "last_upload_at": "2026-12-13T09:51:00Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -10,6 +10,7 @@
   "yt:-E7adh8RbuM",
   "yt:-RuSqMYcQK0",
   "yt:-VE7havwyoM",
+  "yt:-WzB5wqpkbg",
   "yt:01nJH1Mek6I",
   "yt:05EIB6kOu6Y",
   "yt:07aGRfe0biM",
@@ -4724,6 +4725,17 @@
    "res": "1920x1080",
    "by": "box",
    "at": "2026-12-13T06:55:54Z"
+  },
+  {
+   "asset": "suzume_scene4_h264.mp4",
+   "id": "yt:-WzB5wqpkbg",
+   "title": "Nobody | The Final Shootout in 4K HDR",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "3840x2160",
+   "kbps": 10275,
+   "by": "box",
+   "at": "2026-12-13T09:51:00Z"
   }
  ],
  "github": {
@@ -4954,9 +4966,10 @@
    "empty": 2
   },
   "blackclover": {
-   "q": 8,
-   "last": "2026-12-11T04:13:48Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-13T09:20:40Z",
+   "empty": 0,
+   "rest_until": "2026-12-27T09:20:40Z"
   },
   "sololeveling2": {
    "q": 12,
@@ -4965,9 +4978,10 @@
    "rest_until": "2026-12-24T15:15:38Z"
   },
   "demonslayerinfinitycastle": {
-   "q": 8,
-   "last": "2026-12-11T04:15:44Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-13T09:09:31Z",
+   "empty": 0,
+   "rest_until": "2026-12-27T09:09:31Z"
   },
   "demonslayerhashira": {
    "q": 8,
@@ -4975,14 +4989,16 @@
    "empty": 2
   },
   "jujutsukaisen": {
-   "q": 8,
-   "last": "2026-12-11T04:19:54Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-13T09:11:46Z",
+   "empty": 0,
+   "rest_until": "2026-12-27T09:11:46Z"
   },
   "chainsawmanreze": {
-   "q": 8,
-   "last": "2026-12-11T04:21:49Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-13T09:18:38Z",
+   "empty": 0,
+   "rest_until": "2026-12-27T09:18:38Z"
   },
   "frieren": {
    "q": 12,
@@ -5215,9 +5231,9 @@
    "empty": 1
   },
   "suzume": {
-   "q": 4,
-   "last": "2026-12-10T21:57:49Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-13T09:50:54Z",
+   "empty": 0
   },
   "weatheringwithyou": {
    "q": 12,
@@ -5262,9 +5278,9 @@
    "empty": 1
   },
   "tokyorevengers": {
-   "q": 4,
-   "last": "2026-12-10T22:13:01Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-13T09:34:20Z",
+   "empty": 2
   },
   "undeadunluck": {
    "q": 4,
@@ -5292,9 +5308,9 @@
    "empty": 1
   },
   "mobpsycho100per": {
-   "q": 4,
-   "last": "2026-12-11T00:59:12Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-13T09:32:19Z",
+   "empty": 2
   },
   "thedarkknight": {
    "q": 4,
@@ -5314,9 +5330,9 @@
    "rest_until": "2026-12-27T06:58:10Z"
   },
   "deathnote": {
-   "q": 4,
-   "last": "2026-12-11T01:05:47Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-13T09:38:53Z",
+   "empty": 2
   },
   "gladiatormaximus": {
    "q": 4,
@@ -5441,6 +5457,41 @@
    "q": 8,
    "last": "2026-12-13T07:06:34Z",
    "empty": 2
+  },
+  "myheroacademia": {
+   "q": 4,
+   "last": "2026-12-13T09:14:06Z",
+   "empty": 1
+  },
+  "attackontitan": {
+   "q": 4,
+   "last": "2026-12-13T09:16:26Z",
+   "empty": 1
+  },
+  "narutoshippuden": {
+   "q": 4,
+   "last": "2026-12-13T09:23:02Z",
+   "empty": 1
+  },
+  "hunterxhunter": {
+   "q": 4,
+   "last": "2026-12-13T09:25:24Z",
+   "empty": 1
+  },
+  "fullmetalalchemist": {
+   "q": 4,
+   "last": "2026-12-13T09:27:49Z",
+   "empty": 1
+  },
+  "cowboybebop": {
+   "q": 4,
+   "last": "2026-12-13T09:30:16Z",
+   "empty": 1
+  },
+  "kaguyasama": {
+   "q": 4,
+   "last": "2026-12-13T09:36:46Z",
+   "empty": 1
   }
  }
 }
