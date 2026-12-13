@@ -1,21 +1,17 @@
 {
   "id": "20261213-1130-fnaf2",
-  "status": "retry_queued",
-  "detail": "all 3 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.17s",
-  "at": "2026-12-13 09:56 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49055391225",
+  "status": "failed",
+  "detail": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+  "at": "2026-12-13 13:55 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49079157120",
   "slot": "2026-12-13T11:30:00+05:30",
-  "title": "Shinra moves faster than fire | Fire Force | #edit",
-  "hook": "Shinra moves faster than fire",
-  "description": "Shinra moves faster than fire. From official Fire Force clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #firforce3",
+  "title": "Watch Sing 2 | Sing 2 | #edit",
+  "hook": "Watch Sing 2",
+  "description": "Watch Sing 2. From official Sing 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #sing2 #edit #shorts",
   "tags": [
-    "firforce3",
-    "anime",
-    "animeedit",
+    "sing2",
     "edit",
-    "shorts",
-    "trending",
-    "shinra"
+    "shorts"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -85,26 +81,111 @@
     },
     {
       "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 6.2,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 5.2,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
-      "model": "backup",
-      "key": "backup",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 3.0,
       "ok": true
     },
     {
       "purpose": "scenes",
-      "model": "backup",
-      "key": "backup",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 10.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 6.4,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 7.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "s": 5.7,
       "ok": true
     },
     {
@@ -117,182 +198,43 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
+      "s": 7.9,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key2",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key1",
-      "err": "HTTP 429"
+      "s": 7.6,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "err": "HTTP 429"
+      "s": 18.7,
+      "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key4",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key5",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key6",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key7",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key1",
-      "err": "HTTP 429"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
       "key": "key2",
-      "err": "HTTP 429"
+      "s": 25.0,
+      "ok": true
     },
     {
-      "purpose": "logo_scenes",
-      "model": "gemini-3.8-flash",
-      "key": "key3",
-      "err": "HTTP 429"
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 32.7,
+      "ok": true
     }
   ],
   "backup_item": null,
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "FIRE FORCE",
+  "words": "SING 2",
   "edit_format": "action",
   "title_swaps": [
     {
@@ -305,21 +247,63 @@
     {
       "from": "missionimpossible8",
       "from_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
-      "to": "topgunmaverick",
-      "to_words": "TOP GUN MAVERICK",
+      "to": "topgun",
+      "to_words": "TOP GUN",
       "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
     },
     {
-      "from": "topgunmaverick",
-      "from_words": "TOP GUN MAVERICK",
-      "to": "firforce3",
-      "to_words": "FIRE FORCE",
+      "from": "topgun",
+      "from_words": "TOP GUN",
+      "to": "gta5",
+      "to_words": "GTA V",
       "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "gta5",
+      "from_words": "GTA V",
+      "to": "spyxfamilycodewhite",
+      "to_words": "SPY X FAMILY",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "spyxfamilycodewhite",
+      "from_words": "SPY X FAMILY",
+      "to": "marvelzombies",
+      "to_words": "MARVEL ZOMBIES",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: spyxfamilycodewhite_scene1_h264.mp4 | 2 clip(s) already used or held by another render"
+    },
+    {
+      "from": "marvelzombies",
+      "from_words": "MARVEL ZOMBIES",
+      "to": "titanic",
+      "to_words": "TITANIC",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected"
+    },
+    {
+      "from": "titanic",
+      "from_words": "TITANIC",
+      "to": "kungfupanda4",
+      "to_words": "KUNG FU PANDA 4",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "kungfupanda4",
+      "from_words": "KUNG FU PANDA 4",
+      "to": "thewildrobot",
+      "to_words": "THE WILD ROBOT",
+      "reason": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thewildrobot",
+      "from_words": "THE WILD ROBOT",
+      "to": "sing2",
+      "to_words": "SING 2",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "topgunmaverick",
-  "swapped_to": "firforce3",
-  "auto_retries": 0,
+  "swapped_from": "thewildrobot",
+  "swapped_to": "sing2",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -327,7 +311,7 @@
       "ok": false,
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4",
-      "music": "bibi_hot_n_cold_katy_perry.mp3",
+      "music": "bibi_papaoutai_slowed_reverb_instrumental_dopuu.mp3",
       "qc_status": null
     },
     {
@@ -341,53 +325,101 @@
     {
       "attempt": 1,
       "ok": false,
-      "error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.17s",
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene2_h264.mp4",
-      "music": "bibi_hot_n_cold_katy_perry.mp3",
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: spyxfamilycodewhite_scene1_h264.mp4 | 2 clip(s) already used or held by another render",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4",
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: 1 clip(s) already used or held by another render | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "music": "bibi_papaoutai_slowed_reverb_instrumental_dopuu.mp3",
       "qc_status": null
     }
   ],
-  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): missing frame at 24.17s",
+  "last_error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 08:34 IST"
+      "at": "2026-12-13 12:51 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 08:45 IST"
+      "at": "2026-12-13 13:02 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 08:55 IST"
+      "at": "2026-12-13 13:15 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 09:07 IST"
+      "at": "2026-12-13 13:26 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 09:15 IST"
+      "at": "2026-12-13 13:35 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 09:18 IST"
+      "at": "2026-12-13 13:38 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene1_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-13 09:37 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "at": "2026-12-13 13:48 IST"
     },
     {
-      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene2_h264.mp4",
-      "error": "pipeline/QA failed (exit 1): missing frame at 24.17s",
-      "at": "2026-12-13 09:56 IST"
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sing2_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
+      "at": "2026-12-13 13:55 IST"
     }
   ]
 }
