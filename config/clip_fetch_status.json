@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-13T19:28:55Z",
-  "last_upload_at": "2026-12-13T14:48:17Z"
+  "last_run_at": "2026-12-13T19:41:18Z",
+  "last_upload_at": "2026-12-13T19:41:18Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -58,6 +58,7 @@
   "yt:5EBEiQVgj5o",
   "yt:5FpO7ERNbxY",
   "yt:5RIUT-M-Qtw",
+  "yt:5ZYD-H4V2M0",
   "yt:5_C1WUoY8cc",
   "yt:5bIBjrjVl8M",
   "yt:5oRczmZ6dGU",
@@ -4719,6 +4720,17 @@
    "res": "1920x1080",
    "by": "box",
    "at": "2026-12-13T14:48:15Z"
+  },
+  {
+   "asset": "oppenheimerbomb_scene1_h264.mp4",
+   "id": "yt:5ZYD-H4V2M0",
+   "title": "Oppenheimer | Trinity Test",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1706,
+   "by": "box",
+   "at": "2026-12-13T19:41:18Z"
   }
  ],
  "github": {
@@ -5516,8 +5528,38 @@
   },
   "interstellar": {
    "q": 8,
-   "last": "2026-12-13T19:28:51Z",
+   "last": "2026-12-13T19:25:25Z",
    "empty": 2
+  },
+  "jjkgojo": {
+   "q": 4,
+   "last": "2026-12-13T19:28:33Z",
+   "empty": 1
+  },
+  "onepieceluffy": {
+   "q": 4,
+   "last": "2026-12-13T19:31:07Z",
+   "empty": 1
+  },
+  "demonslayertanjiro": {
+   "q": 4,
+   "last": "2026-12-13T19:33:31Z",
+   "empty": 1
+  },
+  "villainx": {
+   "q": 4,
+   "last": "2026-12-13T19:35:15Z",
+   "empty": 1
+  },
+  "dune2paul": {
+   "q": 4,
+   "last": "2026-12-13T19:37:02Z",
+   "empty": 1
+  },
+  "oppenheimerbomb": {
+   "q": 4,
+   "last": "2026-12-13T19:41:15Z",
+   "empty": 0
   }
  }
 }
