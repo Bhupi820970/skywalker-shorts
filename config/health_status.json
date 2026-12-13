@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-13 11:28 IST",
-  "slots_checked": 8,
+  "at": "2026-12-13 13:16 IST",
+  "slots_checked": 9,
   "ready": [
     {
       "slot": "2026-12-13T11:30:00+05:30",
@@ -15,15 +15,17 @@
     "2026-12-13T20:30:00+05:30",
     "2026-12-13T22:30:00+05:30",
     "2026-12-14T06:30:00+05:30",
-    "2026-12-14T09:00:00+05:30"
+    "2026-12-14T09:00:00+05:30",
+    "2026-12-14T11:30:00+05:30"
   ],
   "need_render": [
     "20261213-1600-thecrow",
-    "20261213-1830-weatheringwithyou",
+    "20261213-1830-vinlandsaga2",
     "20261213-2030-madmaxfuryroad",
-    "20261213-2230-vinlandsaga2",
+    "20261213-2230-dandadanevil",
     "20261214-0630-jurassicworldrebirth",
-    "20261214-0900-dandadanevil"
+    "20261214-0900-chainsawman01",
+    "20261214-1130-thebatman"
   ],
   "backup_pool_size": 68,
   "backup_pool_preuploaded": 68,
@@ -257,6 +259,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "7 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }

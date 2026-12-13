@@ -1,48 +1,152 @@
 {
- "generated_at": "2026-12-13 11:29 IST",
+ "generated_at": "2026-12-13 13:16 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 266,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "firforce3",
-   "slot": "2026-12-14T09:00:00+05:30",
+   "slug": "dandadanevil",
+   "slot": "2026-12-13T22:30:00+05:30",
    "for": "slot",
-   "item_id": "20261214-0900-dandadanevil",
+   "item_id": "20261213-2230-dandadanevil",
    "pillar": "anime",
-   "words": "FIRE FORCE",
+   "words": "DAN DA DAN",
    "scene_types": [
     "fight",
     "emotional",
     "aura"
    ],
    "search_queries": [
-    "FIRE FORCE fight scene official clip",
-    "FIRE FORCE best scene official clip",
-    "FIRE FORCE official clip"
+    "DAN DA DAN fight scene official clip",
+    "DAN DA DAN best scene official clip",
+    "DAN DA DAN official clip"
    ],
    "official_channels": [
-    "Crunchyroll"
+    "GKIDS Films",
+    "Netflix Anime"
    ],
-   "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
-   "missing_assets": [
-    "firforce3_scene3_h264.mp4"
-   ],
+   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "missing_assets": [],
    "on_release": [
-    "firforce3_scene1_h264.mp4",
-    "firforce3_scene2_h264.mp4"
+    "dandadanevil_scene2_h264.mp4"
    ],
-   "hook": "Shinra moves faster than fire",
-   "title": "Shinra moves faster than fire | Fire Force | #edit",
+   "hook": "Evil Eye was a lonely kid",
+   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
    "tags": [
-    "firforce3",
+    "dandadanevil",
     "anime",
     "animeedit",
     "edit",
     "shorts",
     "trending",
-    "shinra"
+    "okarun"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "chainsawman01",
+   "slot": "2026-12-14T09:00:00+05:30",
+   "for": "slot",
+   "item_id": "20261214-0900-chainsawman01",
+   "pillar": "anime",
+   "words": "CHAINSAW MAN",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "CHAINSAW MAN fight scene official clip",
+    "CHAINSAW MAN best scene official clip",
+    "CHAINSAW MAN official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=dFlDRhvM4L0",
+   "missing_assets": [],
+   "on_release": [
+    "chainsawman01_scene1_h264.mp4"
+   ],
+   "hook": "Why Power cannot stop fighting him",
+   "title": "Why Power cannot stop fighting him | Denji and Power | #edit",
+   "tags": [
+    "chainsawman",
+    "denji",
+    "power",
+    "anime",
+    "fight",
+    "edit"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "demonkingryu",
+   "slot": "2026-12-14T13:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261214-1330-demonkingryu",
+   "pillar": "anime",
+   "words": "DEMON KING RYU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DEMON KING RYU fight scene official clip",
+    "DEMON KING RYU best scene official clip",
+    "DEMON KING RYU official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=eGyyykgo6Qo",
+   "missing_assets": [],
+   "on_release": [
+    "demonkingryu_scene1_h264.mp4"
+   ],
+   "hook": "Why Goku cannot hold back his power",
+   "title": "Why Goku cannot hold back his power | Goku vs Vegeta | #edit",
+   "tags": [
+    "dragonballsuper",
+    "goku",
+    "vegeta",
+    "animeedit",
+    "phonk",
+    "sketcher",
+    "anime"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "alienromulus",
+   "slot": "2026-12-15T11:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261215-1130-alienromulus",
+   "pillar": "movie",
+   "words": "ROMULUS",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "ROMULUS fight scene official clip",
+    "ROMULUS best scene official clip",
+    "ROMULUS official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=x0XDEhP4MQs",
+   "missing_assets": [],
+   "on_release": [
+    "alienromulus_scene1_h264.mp4"
+   ],
+   "hook": "Something woke up on the station",
+   "title": "Something woke up on the station | Alien: Romulus | #edit",
+   "tags": [
+    "alienromulus",
+    "alien",
+    "horror",
+    "edit",
+    "shorts",
+    "trending"
    ],
    "market": "US/UK"
   },
@@ -377,48 +481,6 @@
    "market": "US/UK"
   },
   {
-   "slug": "dandadanevil",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-dandadanevil",
-   "pillar": "anime",
-   "words": "DAN DA DAN",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "DAN DA DAN fight scene official clip",
-    "DAN DA DAN best scene official clip",
-    "DAN DA DAN official clip"
-   ],
-   "official_channels": [
-    "GKIDS Films",
-    "Netflix Anime"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
-   "missing_assets": [
-    "dandadanevil_scene1_h264.mp4",
-    "dandadanevil_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "dandadanevil_scene2_h264.mp4"
-   ],
-   "hook": "Evil Eye was a lonely kid",
-   "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
-   "tags": [
-    "dandadanevil",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "okarun"
-   ],
-   "market": "US/UK"
-  },
-  {
    "slug": "dbsuperhero",
    "slot": "9999",
    "for": "backup_pool",
@@ -568,6 +630,47 @@
     "edit",
     "shorts",
     "trending"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "firforce3",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-firforce3",
+   "pillar": "anime",
+   "words": "FIRE FORCE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "FIRE FORCE fight scene official clip",
+    "FIRE FORCE best scene official clip",
+    "FIRE FORCE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
+   "missing_assets": [
+    "firforce3_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "firforce3_scene1_h264.mp4",
+    "firforce3_scene2_h264.mp4"
+   ],
+   "hook": "Shinra moves faster than fire",
+   "title": "Shinra moves faster than fire | Fire Force | #edit",
+   "tags": [
+    "firforce3",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "shinra"
    ],
    "market": "US/UK"
   },
