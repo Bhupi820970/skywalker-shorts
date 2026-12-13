@@ -62,69 +62,140 @@
  {
   "id": "20261214-0900-chainsawman01",
   "slot": "2026-12-14T09:00:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=dFlDRhvM4L0",
   "template": "whitebar",
-  "hook": "Why Power cannot stop fighting him",
-  "words": "CHAINSAW MAN",
-  "title": "Why Power cannot stop fighting him | Denji and Power | #edit",
-  "description": "Why Power cannot stop fighting him. From official Chainsaw Man clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #chainsawman #denji #power",
-  "tags": [
-   "chainsawman",
-   "denji",
-   "power",
-   "anime",
-   "fight",
-   "edit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/chainsawman01_scene1_h264.mp4"
+  "words": "SPY X FAMILY",
+  "hook": "Loid almost blew his cover",
+  "title": "Loid almost blew his cover | Spy x Family Code White | #edit",
+  "description": "Loid almost blew his cover. From official Spy x Family Code White clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #spyxfamilycodewhite",
+  "tags": [
+   "spyxfamilycodewhite",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "anya"
   ],
+  "source_url": "https://www.youtube.com/watch?v=TLpqTS1iKSM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/chainsawman01_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=TLpqTS1iKSM",
+   "https://www.youtube.com/watch?v=I8OiDqpoUDE",
+   "https://www.youtube.com/watch?v=Ipr0YNnwlXA",
+   "https://www.youtube.com/watch?v=m5TxWbtQ7qU",
+   "https://www.youtube.com/watch?v=6Gx7EG8sBdw",
+   "https://www.youtube.com/watch?v=KLegMm-q97g"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=TLpqTS1iKSM",
+   "https://www.youtube.com/watch?v=I8OiDqpoUDE",
+   "https://www.youtube.com/watch?v=Ipr0YNnwlXA",
+   "https://www.youtube.com/watch?v=m5TxWbtQ7qU",
+   "https://www.youtube.com/watch?v=6Gx7EG8sBdw",
+   "https://www.youtube.com/watch?v=KLegMm-q97g"
+  ],
+  "fallback_asset": "spyxfamilycodewhite_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "chainsawman01_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Netflix Anime",
+   "Sony Pictures Entertainment",
+   "Sony Pictures Releasing Australia"
+  ],
+  "scene_assets": [
+   "spyxfamilycodewhite_scene1_h264.mp4",
+   "spyxfamilycodewhite_scene2_h264.mp4",
+   "spyxfamilycodewhite_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "spyxfamilycodewhite",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "chainsawman01",
+    "from_words": "CHAINSAW MAN",
+    "to": "spyxfamilycodewhite",
+    "to_words": "SPY X FAMILY",
+    "reason": "queue_repair: chainsawman01 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "chainsawman01",
+  "swapped_to": "spyxfamilycodewhite"
  },
  {
   "id": "20261214-1130-thebatman",
   "slot": "2026-12-14T11:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=GGZdoD7gYnE",
   "template": "whitebar",
-  "hook": "Why Batman scares the criminals",
-  "words": "THE BATMAN",
-  "title": "Why Batman scares the criminals | Batman enters the club | #edit",
-  "description": "Why Batman scares the criminals. From official The Batman clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #batman #thebatman #dc",
-  "tags": [
-   "batman",
-   "thebatman",
-   "dc",
-   "movieedit",
-   "phonk",
-   "brucewayne",
-   "action"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
+  "words": "ATTACK ON TITAN",
+  "hook": "Mikasa never stopped protecting him",
+  "title": "Mikasa never stopped protecting him | Attack on Titan | #edit",
+  "description": "Mikasa never stopped protecting him. From official Attack on Titan clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #aotfinal",
+  "tags": [
+   "aotfinal",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "eren"
   ],
+  "source_url": "https://www.youtube.com/watch?v=g2fGSThhFl4",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
+  ],
+  "fallback_asset": "aotfinal_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "thebatman_scene2_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Crunchyroll Dubs",
+   "The Official Dubbers"
+  ],
+  "scene_assets": [
+   "aotfinal_scene1_h264.mp4",
+   "aotfinal_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "aotfinal",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "thebatman",
+    "from_words": "THE BATMAN",
+    "to": "aotfinal",
+    "to_words": "ATTACK ON TITAN",
+    "reason": "queue_repair: thebatman had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "thebatman",
+  "swapped_to": "aotfinal"
  },
  {
   "id": "20261214-1330-demonkingryu",
