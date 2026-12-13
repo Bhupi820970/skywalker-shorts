@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-13 02:42 IST",
-  "slots_checked": 8,
+  "at": "2026-12-13 07:45 IST",
+  "slots_checked": 9,
   "ready": [],
   "short": [
     "2026-12-13T06:30:00+05:30",
@@ -10,7 +10,8 @@
     "2026-12-13T16:00:00+05:30",
     "2026-12-13T18:30:00+05:30",
     "2026-12-13T20:30:00+05:30",
-    "2026-12-13T22:30:00+05:30"
+    "2026-12-13T22:30:00+05:30",
+    "2026-12-14T06:30:00+05:30"
   ],
   "need_render": [
     "20261213-0630-titanic",
@@ -20,7 +21,8 @@
     "20261213-1600-thecrow",
     "20261213-1830-weatheringwithyou",
     "20261213-2030-madmaxfuryroad",
-    "20261213-2230-vinlandsaga2"
+    "20261213-2230-vinlandsaga2",
+    "20261214-0630-jurassicworldrebirth"
   ],
   "backup_pool_size": 68,
   "backup_pool_preuploaded": 68,
@@ -241,10 +243,10 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 1,
-  "stock_pending": 4,
+  "stock_pending": 2,
   "stock_used": 82,
   "stock_target": 30,
-  "stock_need_refill": false,
+  "stock_need_refill": true,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
@@ -253,6 +255,6 @@
   "ok": false,
   "issues": [
     "backup stock 1 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "8 slot(s) in the next 24h without a finished video"
+    "9 slot(s) in the next 24h without a finished video"
   ]
 }
