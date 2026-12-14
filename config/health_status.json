@@ -1,9 +1,8 @@
 {
-  "at": "2026-12-14 13:47 IST",
+  "at": "2026-12-14 16:23 IST",
   "slots_checked": 9,
   "ready": [],
   "short": [
-    "2026-12-14T13:30:00+05:30",
     "2026-12-14T16:00:00+05:30",
     "2026-12-14T18:30:00+05:30",
     "2026-12-14T20:30:00+05:30",
@@ -11,17 +10,18 @@
     "2026-12-15T06:30:00+05:30",
     "2026-12-15T09:00:00+05:30",
     "2026-12-15T11:30:00+05:30",
-    "2026-12-15T13:30:00+05:30"
+    "2026-12-15T13:30:00+05:30",
+    "2026-12-15T16:00:00+05:30"
   ],
   "need_render": [
-    "20261214-1600-interstellarcooper",
     "20261214-1830-weatheringwithyou",
     "20261214-2030-thedarkknight",
     "20261214-2230-strangerthings",
     "20261215-0630-infinitywar",
     "20261215-0900-boyandheron",
     "20261215-1130-alienromulus",
-    "20261215-1330-vinlandsaga2"
+    "20261215-1330-vinlandsaga2",
+    "20261215-1600-starwarsaaw"
   ],
   "backup_pool_size": 68,
   "backup_pool_preuploaded": 68,
@@ -247,7 +247,7 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 0,
-  "stock_pending": 3,
+  "stock_pending": 2,
   "stock_used": 85,
   "stock_target": 30,
   "stock_need_refill": true,
