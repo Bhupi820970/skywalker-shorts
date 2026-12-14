@@ -1176,5 +1176,9 @@
       "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; dialogue not engaging enough (gemini engage 6.0 < 7.0); skipping this source instead of a dull edit; dialogue-first edit required: no usable conversation + lead flas",
       "at": "2026-12-13 14:34 IST"
     }
-  ]
+  ],
+  "stock_used": true,
+  "assigned_slot": "2026-12-14T11:30:00+05:30",
+  "assigned_result": "20261214-1130-marvelzombies",
+  "used_at": "2026-12-14 10:46 IST"
 }
