@@ -2380,6 +2380,37 @@
       ],
       "added_by": "footage_refill",
       "category": "game"
+    },
+    {
+      "id": "backup-spidermanacrossverse",
+      "pillar": "hollywood",
+      "source_url": "https://www.youtube.com/watch?v=mh-KncHB6F4",
+      "fallback_mp4": [
+        "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spidermanacrossverse_scene1_h264.mp4"
+      ],
+      "template": "whitebar",
+      "hook": "Miles and Gwen sync their web-slinging",
+      "words": "SPIDER-MAN ACROSS THE VERSSE",
+      "title": "Miles and Gwen sync their web-slinging | Spider-Man Across The Versse | #edit",
+      "description": "Miles and Gwen sync their web-slinging. From official Spider-Man Across The Versse clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #spiderverse #animation #miles",
+      "tags": [
+        "spiderverse",
+        "animation",
+        "miles",
+        "gwen",
+        "action",
+        "art"
+      ],
+      "target_dur": 26,
+      "market": "US/UK",
+      "fallback_release": "sources",
+      "fallback_asset": "spidermanacrossverse_scene1_h264.mp4",
+      "content_kind": "best scene",
+      "scene_assets": [
+        "spidermanacrossverse_scene1_h264.mp4"
+      ],
+      "added_by": "footage_refill",
+      "category": "cartoon"
     }
   ]
 }

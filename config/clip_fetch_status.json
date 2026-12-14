@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-14T14:17:01Z",
-  "last_upload_at": "2026-12-14T11:10:45Z"
+  "last_run_at": "2026-12-14T14:47:46Z",
+  "last_upload_at": "2026-12-14T14:47:46Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -428,6 +428,7 @@
   "yt:mFAMJzQVFYg",
   "yt:mH4BQfwBxrk",
   "yt:mSXxPBQmPAw",
+  "yt:mh-KncHB6F4",
   "yt:ms8jkPQ5cvM",
   "yt:mtGvNfvR3UY",
   "yt:nAN-7V6mmh4",
@@ -4717,6 +4718,17 @@
    "kbps": 1320,
    "by": "box",
    "at": "2026-12-14T11:10:45Z"
+  },
+  {
+   "asset": "spidermanacrossverse_scene1_h264.mp4",
+   "id": "yt:mh-KncHB6F4",
+   "title": "Spider-Man: Across the Spider-Verse | \"Calling\" by Metro Boomin x Nav x A Boogie with Swae Lee",
+   "channel": "Sony Pictures Animation",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1583,
+   "by": "box",
+   "at": "2026-12-14T14:47:46Z"
   }
  ],
  "github": {
@@ -5556,16 +5568,14 @@
    "rest_until": "2026-12-28T11:06:13Z"
   },
   "oneday": {
-   "q": 16,
-   "last": "2026-12-14T13:30:10Z",
-   "empty": 0,
-   "rest_until": "2026-12-28T13:30:10Z"
+   "q": 12,
+   "last": "2026-12-14T11:51:25Z",
+   "empty": 2
   },
   "spidermanacrossverse": {
    "q": 12,
-   "last": "2026-12-14T13:51:21Z",
-   "empty": 0,
-   "rest_until": "2026-12-28T13:51:21Z"
+   "last": "2026-12-14T14:47:42Z",
+   "empty": 0
   }
  }
 }
