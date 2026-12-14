@@ -1,20 +1,17 @@
 {
   "id": "20261214-2030-thedarkknight",
-  "status": "retry_queued",
-  "detail": "all 1 in-job attempt(s) failed; auto-retry 1/1 will be dispatched: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-  "at": "2026-12-14 14:51 IST",
-  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49231758356",
+  "status": "failed",
+  "detail": "time budget reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+  "at": "2026-12-14 18:44 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49270103005",
   "slot": "2026-12-14T20:30:00+05:30",
-  "title": "America split in front of their lens | Civil War | #edit",
-  "hook": "America split in front of their lens",
-  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
+  "title": "Watch X-Men '97 | X-Men '97 | #edit",
+  "hook": "Watch X-Men '97",
+  "description": "Watch X-Men '97. From official X-Men '97 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #xmen97 #edit #shorts",
   "tags": [
-    "civilwar",
-    "a24",
-    "alexgarland",
+    "xmen97",
     "edit",
-    "shorts",
-    "trending"
+    "shorts"
   ],
   "queue_meta": null,
   "gemini_meta": false,
@@ -26,55 +23,116 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "err": "JSONDecodeError"
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key2",
-      "s": 57.3,
-      "ok": true
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 68.8,
-      "ok": true
+      "key": "key3",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 15.0,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
-      "s": 9.6,
-      "ok": true
+      "key": "key4",
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key2",
+      "model": "gemini-3.8-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key4",
       "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
       "key": "key1",
-      "s": 10.2,
-      "ok": true
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key1",
-      "s": 11.5,
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key3",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "s": 36.8,
       "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
     },
     {
       "purpose": "logo_scenes",
@@ -86,27 +144,19 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 52.6,
-      "ok": true
-    },
-    {
-      "purpose": "scenes",
-      "model": "gemini-3.5-flash",
-      "key": "key3",
-      "s": 9.7,
+      "s": 45.3,
       "ok": true
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
       "key": "key3",
-      "s": 42.8,
-      "ok": true
+      "err": "TimeoutError"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3.5-flash",
-      "key": "key3",
+      "key": "key1",
       "err": "HTTP 503"
     },
     {
@@ -125,58 +175,307 @@
       "purpose": "logo_scenes",
       "model": "gemini-3.6-flash",
       "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key5",
       "err": "HTTP 503"
     },
     {
       "purpose": "logo_scenes",
       "model": "gemini-3-flash-preview",
-      "key": "key3",
-      "s": 14.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key3",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key1",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key3",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key1",
-      "err": "TimeoutError"
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key3",
-      "s": 5.3,
-      "ok": true
-    },
-    {
-      "purpose": "logo_scenes",
-      "model": "gemini-3-flash-preview",
-      "key": "key3",
-      "s": 5.5,
+      "key": "key5",
+      "s": 7.3,
       "ok": true
     },
     {
       "purpose": "scenes",
       "model": "gemini-3-flash-preview",
+      "key": "key5",
+      "s": 10.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key5",
+      "s": 27.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key5",
+      "s": 25.1,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 10.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "s": 13.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 10.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
       "key": "key3",
-      "s": 14.3,
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key4",
+      "s": 13.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 6.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 6.9,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 18.9,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 18.6,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 8.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 8.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 3.5,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 14.0,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 11.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 10.7,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 8.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 5.2,
+      "ok": true
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 20.4,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 8.2,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "s": 9.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "s": 6.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3-flash-preview",
+      "key": "key3",
+      "s": 12.9,
       "ok": true
     }
   ],
@@ -184,7 +483,7 @@
   "stock": null,
   "stock_topic": null,
   "spare": null,
-  "words": "CIVIL WAR",
+  "words": "X-MEN '97",
   "edit_format": "action",
   "title_swaps": [
     {
@@ -193,11 +492,60 @@
       "to": "civilwar",
       "to_words": "CIVIL WAR",
       "reason": "queue_repair: thedarkknight had 0 fresh clips"
+    },
+    {
+      "from": "civilwar",
+      "from_words": "CIVIL WAR",
+      "to": "thecrow",
+      "to_words": "THE CROW",
+      "reason": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "thecrow",
+      "from_words": "THE CROW",
+      "to": "topgunmaverick",
+      "to_words": "TOP GUN MAVERICK",
+      "reason": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage"
+    },
+    {
+      "from": "topgunmaverick",
+      "from_words": "TOP GUN MAVERICK",
+      "to": "aotfinal",
+      "to_words": "ATTACK ON TITAN",
+      "reason": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "aotfinal",
+      "from_words": "ATTACK ON TITAN",
+      "to": "thebatman",
+      "to_words": "THE BATMAN",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "thebatman",
+      "from_words": "THE BATMAN",
+      "to": "titanic",
+      "to_words": "TITANIC",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "titanic",
+      "from_words": "TITANIC",
+      "to": "undeadunluck",
+      "to_words": "UNDEAD UNLUCK",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
+    },
+    {
+      "from": "undeadunluck",
+      "from_words": "UNDEAD UNLUCK",
+      "to": "xmen97",
+      "to_words": "X-MEN '97",
+      "reason": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)"
     }
   ],
-  "swapped_from": "thedarkknight",
-  "swapped_to": "civilwar",
-  "auto_retries": 0,
+  "swapped_from": "undeadunluck",
+  "swapped_to": "xmen97",
+  "auto_retries": 1,
   "max_auto_retries": 1,
   "attempts": [
     {
@@ -207,29 +555,110 @@
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4",
       "music": "bibi_the_perfect_girl_slowed_mareux.mp3",
       "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4",
+      "music": "bibi_hot_n_cold_katy_perry.mp3",
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: quarantined 1 clip(s) that keep failing the logo/scene filter: topgunmaverick_scene5_h264.mp4 | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "download failed: no official scene clips for this topic | no unused official source left for this topic (scene clips already posted on the channel)",
+      "source": null,
+      "music": null,
+      "qc_status": null
+    },
+    {
+      "attempt": 1,
+      "ok": false,
+      "error": "time budget reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+      "music": "bibi_hot_n_cold_katy_perry.mp3",
+      "qc_status": null
     }
   ],
-  "last_error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+  "last_error": "time budget reached; last: pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit required, no song-only fallback",
   "source_attempts": [
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-14 14:04 IST"
+      "at": "2026-12-14 17:31 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-14 14:19 IST"
+      "at": "2026-12-14 17:41 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
       "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected",
-      "at": "2026-12-14 14:46 IST"
+      "at": "2026-12-14 18:01 IST"
     },
     {
       "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4",
       "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
-      "at": "2026-12-14 14:51 IST"
+      "at": "2026-12-14 18:07 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-14 18:15 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-14 18:24 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): non-English audio (whisper lang=es); Skywalker needs English audio / English dub clips - source rejected; dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-14 18:28 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-14 18:41 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/xmen97_scene2_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage; two-act plan failed (act 2 montage only 2.8s (< 7s): not enough clean non-dialogue footage; add action clips of this title); dialogue-first edit re",
+      "at": "2026-12-14 18:44 IST"
     }
   ]
 }
