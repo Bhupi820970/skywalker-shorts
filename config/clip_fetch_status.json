@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-14T20:20:53Z",
-  "last_upload_at": "2026-12-14T20:20:53Z"
+  "last_run_at": "2026-12-14T20:23:56Z",
+  "last_upload_at": "2026-12-14T20:23:56Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -456,6 +456,7 @@
   "yt:p97ohcv_X5A",
   "yt:p9DQINKZxWE",
   "yt:pEwoisyyvl0",
+  "yt:pXCpc2Bcirs",
   "yt:pYOeTo9Vyp0",
   "yt:pcuH1H5-loY",
   "yt:pe14KCakHJs",
@@ -540,17 +541,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "dandadan_scene7_h264.mp4",
-   "id": "yt:5_C1WUoY8cc",
-   "title": "Okarun vs Evil Eye | DAN DA DAN Season 2 | Clip | Netflix Anime",
-   "channel": "Netflix Anime",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 1781,
-   "by": "box",
-   "at": "2026-12-01T04:59:38Z"
-  },
   {
    "asset": "demonslayer_scene1_h264.mp4",
    "id": "yt:daaMNj4F9Ts",
@@ -4730,6 +4720,17 @@
    "kbps": 1903,
    "by": "box",
    "at": "2026-12-14T20:20:53Z"
+  },
+  {
+   "asset": "httyd_scene1_h264.mp4",
+   "id": "yt:pXCpc2Bcirs",
+   "title": "HOW TO TRAIN YOUR DRAGON: THE HIDDEN WORLD | Kit Harington and Toothless’ Lost Audition Tapes",
+   "channel": "Universal Pictures UK",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1328,
+   "by": "box",
+   "at": "2026-12-14T20:23:56Z"
   }
  ],
  "github": {
@@ -5613,6 +5614,11 @@
   "atla": {
    "q": 4,
    "last": "2026-12-14T20:20:51Z",
+   "empty": 0
+  },
+  "httyd": {
+   "q": 4,
+   "last": "2026-12-14T20:23:54Z",
    "empty": 0
   }
  }
