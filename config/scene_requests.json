@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-14 12:31 IST",
+ "generated_at": "2026-12-14 13:46 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 267,
+ "release_scene_clips": 268,
  "max_clips_per_title": 3,
  "requests": [
   {
@@ -115,6 +115,47 @@
     "ironman2",
     "edit",
     "shorts"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "firforce3",
+   "slot": "2026-12-16T13:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261216-1330-dandadanevil",
+   "pillar": "anime",
+   "words": "FIRE FORCE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "FIRE FORCE fight scene official clip",
+    "FIRE FORCE best scene official clip",
+    "FIRE FORCE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
+   "missing_assets": [
+    "firforce3_scene3_h264.mp4"
+   ],
+   "on_release": [
+    "firforce3_scene1_h264.mp4",
+    "firforce3_scene2_h264.mp4"
+   ],
+   "hook": "Shinra moves faster than fire",
+   "title": "Shinra moves faster than fire | Fire Force | #edit",
+   "tags": [
+    "firforce3",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "shinra"
    ],
    "market": "US/UK"
   },
@@ -641,47 +682,6 @@
     "edit",
     "shorts",
     "trending"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "firforce3",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-firforce3",
-   "pillar": "anime",
-   "words": "FIRE FORCE",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "FIRE FORCE fight scene official clip",
-    "FIRE FORCE best scene official clip",
-    "FIRE FORCE official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
-   "missing_assets": [
-    "firforce3_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "firforce3_scene1_h264.mp4",
-    "firforce3_scene2_h264.mp4"
-   ],
-   "hook": "Shinra moves faster than fire",
-   "title": "Shinra moves faster than fire | Fire Force | #edit",
-   "tags": [
-    "firforce3",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "shinra"
    ],
    "market": "US/UK"
   },
