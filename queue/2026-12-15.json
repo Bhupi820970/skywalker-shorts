@@ -119,33 +119,67 @@
  {
   "id": "20261215-1130-alienromulus",
   "slot": "2026-12-15T11:30:00+05:30",
-  "pillar": "movie",
-  "source_url": "https://www.youtube.com/watch?v=x0XDEhP4MQs",
   "template": "whitebar",
-  "hook": "Something woke up on the station",
-  "words": "ROMULUS",
-  "title": "Something woke up on the station | Alien: Romulus | #edit",
-  "description": "Something woke up on the station. From the official Alien: Romulus trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #alienromulus",
-  "tags": [
-   "alienromulus",
-   "alien",
-   "horror",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/alienromulus_scene1_h264.mp4"
+  "words": "ATTACK ON TITAN",
+  "hook": "Mikasa never stopped protecting him",
+  "title": "Mikasa never stopped protecting him | Attack on Titan | #edit",
+  "description": "Mikasa never stopped protecting him. From official Attack on Titan clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #aotfinal",
+  "tags": [
+   "aotfinal",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "eren"
   ],
+  "source_url": "https://www.youtube.com/watch?v=g2fGSThhFl4",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/alienromulus_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
+  ],
+  "fallback_asset": "aotfinal_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "alienromulus_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Crunchyroll Dubs",
+   "The Official Dubbers"
+  ],
+  "scene_assets": [
+   "aotfinal_scene1_h264.mp4",
+   "aotfinal_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "aotfinal",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "alienromulus",
+    "from_words": "ROMULUS",
+    "to": "aotfinal",
+    "to_words": "ATTACK ON TITAN",
+    "reason": "queue_repair: alienromulus had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "alienromulus",
+  "swapped_to": "aotfinal"
  },
  {
   "id": "20261215-1330-vinlandsaga2",
