@@ -200,34 +200,71 @@
  {
   "id": "20261214-1330-demonkingryu",
   "slot": "2026-12-14T13:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=eGyyykgo6Qo",
   "template": "whitebar",
-  "hook": "Why Goku cannot hold back his power",
-  "words": "DEMON KING RYU",
-  "title": "Why Goku cannot hold back his power | Goku vs Vegeta | #edit",
-  "description": "Why Goku cannot hold back his power. From official Demon King Ryu clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #dragonballsuper #goku #vegeta",
-  "tags": [
-   "dragonballsuper",
-   "goku",
-   "vegeta",
-   "animeedit",
-   "phonk",
-   "sketcher",
-   "anime"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/demonkingryu_scene1_h264.mp4"
+  "words": "YOUR NAME",
+  "hook": "He forgot her name again",
+  "title": "He forgot her name again | Your Name | #edit",
+  "description": "He forgot her name again. From official Your Name clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #yourname",
+  "tags": [
+   "yourname",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "taki"
   ],
+  "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/demonkingryu_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "https://www.youtube.com/watch?v=RuyHIkXdYf8"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "https://www.youtube.com/watch?v=RuyHIkXdYf8"
+  ],
+  "fallback_asset": "yourname_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "demonkingryu_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll India",
+   "GKIDS Films",
+   "TOHO animation",
+   "TOHO",
+   "CoMix Wave Films"
+  ],
+  "scene_assets": [
+   "yourname_scene1_h264.mp4",
+   "yourname_scene2_h264.mp4",
+   "yourname_scene3_h264.mp4",
+   "yourname_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "edit_format": "love",
+  "slug": "yourname",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "demonkingryu",
+    "from_words": "DEMON KING RYU",
+    "to": "yourname",
+    "to_words": "YOUR NAME",
+    "reason": "manual: demonkingryu has no edit-ready clips (talk+action); swapped to yourname so the slot is not empty (t230u)"
+   }
+  ],
+  "swapped_from": "demonkingryu",
+  "swapped_to": "yourname"
  },
  {
   "id": "20261214-1600-interstellarcooper",
@@ -298,38 +335,75 @@
  {
   "id": "20261214-1830-weatheringwithyou",
   "slot": "2026-12-14T18:30:00+05:30",
-  "pillar": "romance",
-  "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
   "template": "whitebar",
-  "hook": "He chose her over the sky",
-  "words": "WEATHERING WITH YOU",
-  "title": "He chose her over the sky | Weathering With You | #edit",
-  "description": "He chose her over the sky. From official Weathering With You clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #weatheringwithyou",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "UNDEAD UNLUCK",
+  "hook": "One touch changed his life",
+  "title": "One touch changed his life | Undead Unluck | #edit",
+  "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
   "tags": [
-   "weatheringwithyou",
+   "undeadunluck",
    "anime",
    "animeedit",
    "edit",
    "shorts",
    "trending",
-   "hina",
-   "hodaka"
+   "andy"
   ],
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "content_kind": "best scene",
-  "edit_format": "love",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/weatheringwithyou_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/weatheringwithyou_scene2_h264.mp4"
-  ],
+  "source_url": "https://www.youtube.com/watch?v=KouVeivPcOI",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/weatheringwithyou_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/weatheringwithyou_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=KouVeivPcOI",
+   "https://www.youtube.com/watch?v=o2EARYV9-94",
+   "https://www.youtube.com/watch?v=ot9mHEQGA5M",
+   "https://www.youtube.com/watch?v=_1XiSfrS2F0"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=KouVeivPcOI",
+   "https://www.youtube.com/watch?v=o2EARYV9-94",
+   "https://www.youtube.com/watch?v=ot9mHEQGA5M",
+   "https://www.youtube.com/watch?v=_1XiSfrS2F0"
+  ],
+  "fallback_asset": "undeadunluck_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "weatheringwithyou_scene1_h264.mp4"
+  "official_channels": [
+   "Anime! on TMS Official Channel",
+   "vizmedia"
+  ],
+  "scene_assets": [
+   "undeadunluck_scene1_h264.mp4",
+   "undeadunluck_scene2_h264.mp4",
+   "undeadunluck_scene3_h264.mp4",
+   "undeadunluck_scene4_h264.mp4",
+   "undeadunluck_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "undeadunluck",
+  "edit_format": "love",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "weatheringwithyou",
+    "from_words": "WEATHERING WITH YOU",
+    "to": "undeadunluck",
+    "to_words": "UNDEAD UNLUCK",
+    "reason": "manual: weatheringwithyou has no edit-ready clips (talk+action); swapped to undeadunluck so the slot is not empty (t230u)"
+   }
+  ],
+  "swapped_from": "weatheringwithyou",
+  "swapped_to": "undeadunluck"
  },
  {
   "id": "20261214-2030-thedarkknight",
