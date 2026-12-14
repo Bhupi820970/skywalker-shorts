@@ -1,43 +1,53 @@
 {
- "generated_at": "2026-12-14 06:18 IST",
+ "generated_at": "2026-12-14 12:31 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
- "release_scene_clips": 268,
+ "release_scene_clips": 267,
  "max_clips_per_title": 3,
  "requests": [
   {
-   "slug": "demonkingryu",
+   "slug": "yourname",
    "slot": "2026-12-14T13:30:00+05:30",
    "for": "slot",
    "item_id": "20261214-1330-demonkingryu",
-   "pillar": "anime",
-   "words": "DEMON KING RYU",
+   "pillar": "romance",
+   "words": "YOUR NAME",
    "scene_types": [
-    "fight",
+    "romantic",
     "emotional",
-    "aura"
+    "confession"
    ],
    "search_queries": [
-    "DEMON KING RYU fight scene official clip",
-    "DEMON KING RYU best scene official clip",
-    "DEMON KING RYU official clip"
+    "YOUR NAME romantic scene",
+    "YOUR NAME emotional scene",
+    "YOUR NAME official clip"
    ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=eGyyykgo6Qo",
-   "missing_assets": [],
+   "official_channels": [
+    "Crunchyroll India",
+    "GKIDS Films",
+    "TOHO animation",
+    "TOHO",
+    "CoMix Wave Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "missing_assets": [
+    "yourname_scene1_h264.mp4",
+    "yourname_scene3_h264.mp4"
+   ],
    "on_release": [
-    "demonkingryu_scene1_h264.mp4"
+    "yourname_scene2_h264.mp4",
+    "yourname_scene4_h264.mp4"
    ],
-   "hook": "Why Goku cannot hold back his power",
-   "title": "Why Goku cannot hold back his power | Goku vs Vegeta | #edit",
+   "hook": "He forgot her name again",
+   "title": "He forgot her name again | Your Name | #edit",
    "tags": [
-    "dragonballsuper",
-    "goku",
-    "vegeta",
+    "yourname",
+    "anime",
     "animeedit",
-    "phonk",
-    "sketcher",
-    "anime"
+    "edit",
+    "shorts",
+    "trending",
+    "taki"
    ],
    "market": "US/UK"
   },
@@ -2075,52 +2085,6 @@
     "shorts",
     "trending",
     "coco"
-   ],
-   "market": "US/UK"
-  },
-  {
-   "slug": "yourname",
-   "slot": "9999",
-   "for": "backup_pool",
-   "item_id": "backup-yourname",
-   "pillar": "anime",
-   "words": "YOUR NAME",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "YOUR NAME fight scene official clip",
-    "YOUR NAME best scene official clip",
-    "YOUR NAME official clip"
-   ],
-   "official_channels": [
-    "Crunchyroll India",
-    "GKIDS Films",
-    "TOHO animation",
-    "TOHO",
-    "CoMix Wave Films"
-   ],
-   "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
-   "missing_assets": [
-    "yourname_scene1_h264.mp4",
-    "yourname_scene3_h264.mp4"
-   ],
-   "on_release": [
-    "yourname_scene2_h264.mp4",
-    "yourname_scene4_h264.mp4"
-   ],
-   "hook": "He forgot her name again",
-   "title": "He forgot her name again | Your Name | #edit",
-   "tags": [
-    "yourname",
-    "anime",
-    "animeedit",
-    "edit",
-    "shorts",
-    "trending",
-    "taki"
    ],
    "market": "US/UK"
   },
