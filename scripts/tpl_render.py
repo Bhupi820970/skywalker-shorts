@@ -60,9 +60,10 @@ def word_steps(line):
     ws = line["text"].split(); return [ws[:k] + ["\x00"] + ws[k:] for k in range(1, len(ws) + 1)]
 
 def line_text(line, words_shown, H, base):
-    fs = int(base * line["size"] * H / 1350 * 2.1)
+    fs = int(base * line["size"] * 1.25 * 2.1)  # 1080-wide frame
     font = line.get("font") or None
     ws = line["text"].split()
+    fs = min(fs, int(1000 / (max(1, len(line["text"])) * 0.66)))   # whole line always fits inside the frame
     vis = " ".join(ws[:words_shown]); hid = " ".join(ws[words_shown:])
     head = (f"{{\\fn{font}}}" if font else "") + f"{{\\fs{fs}}}"
     body = esc(vis) + (f"{{\\alpha&HFF&}} {esc(hid)}" if hid else "")
@@ -81,7 +82,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Glow,{font},40,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,1,0,0,0,100,100,2,0,1,7,0,5,40,40,0,1
-Style: Txt,{font},40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,2,0,1,1.2,0,5,40,40,0,1
+Style: Txt,{font},40,&H00F2F2F2,&H00F2F2F2,&H00101010,&H80000000,1,0,0,0,100,100,2,0,1,2.2,1.5,5,40,40,0,1
 Style: Bar,Poppins,40,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,1,1,0,0,100,100,0,0,3,0,0,8,0,0,6,1
 Style: Big,{font},120,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,1,0,0,0,100,100,4,0,1,8,0,5,20,20,0,1
 
@@ -91,13 +92,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev = []
     def emit(t0, t1, lines, y, layer_glow=1, layer_txt=2):
         # each line positioned; glow layer (blurred coloured outline) + crisp text layer
-        n = len(lines); gap = 0.066 * H
+        n = len(lines); gap = 0.066 * 1350
         for i, (ln, shown) in enumerate(lines):
             yy = y * H + (i - (n - 1) / 2) * gap * max(1.0, ln["size"])
             txt = line_text(ln, shown, H, base)
             pos = f"{{\\an5\\pos({W/2:.0f},{yy:.0f})}}"
             g = ln.get("glow") or ln["color"]
-            ev.append(f"Dialogue: {layer_glow},{ts(t0)},{ts(t1)},Glow,,0,0,0,,{pos}{{\\blur9\\3c{ass_c(g)}\\1c{ass_c(g)}\\3a&H40&}}{txt}")
             ev.append(f"Dialogue: {layer_txt},{ts(t0)},{ts(t1)},Txt,,0,0,0,,{pos}{{\\1c{ass_c(ln['color'] if ln['color']!='#FFFFFF' else '#FFFFFF')}\\3c&H101010&}}{txt}")
     for c in tpl["captions"]:
         t0, t1, lines = c["t0"], c["t1"], c["lines"]
@@ -120,46 +120,74 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     bt = tpl.get("big_title")
     if bt:
         btxt = esc(bt['text']).replace(' THE ', ' THE\\N', 1)
-        fs = int(175 * H / 1350)
-        ev.append(f"Dialogue: 3,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.42:.0f})\\fs{fs}\\blur10\\1c{ass_c(bt['color'])}\\3c{ass_c(bt['color'])}\\fad(120,200)}}{btxt}")
-        ev.append(f"Dialogue: 4,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.42:.0f})\\fs{fs}\\bord2\\1c{ass_c(bt['color'])}\\3c&H000000&\\fad(120,200)}}{btxt}")
+        fs = int(175 * 0.8); by = tpl.get("_big_y", 0.42) * H
+        ev.append(f"Dialogue: 4,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{by:.0f})\\fs{fs}\\bord2\\1c{ass_c(bt['color'])}\\3c&H000000&\\fad(120,200)}}{btxt}")
     tb = tpl.get("title_bar")
     if tb:
-        fs = int(tb["h"] * H * 0.62)
-        ev.append(f"Dialogue: 5,{ts(0)},{ts(tpl['outro']['t0'])},Bar,,0,0,0,,{{\\an5\\pos({W/2:.0f},{tb['h']*H*0.5:.0f})\\fn{tb.get('font','Montserrat')}\\fs{fs}\\i0\\bord0\\1c&H000000&}}{esc(tb['text'])}")
-    o = tpl["outro"]; col = o.get("color", "#D8D8D8")
+        fs = int(tb["h"] * 1350 * 0.62)
+        ev.append(f"Dialogue: 5,{ts(0)},{ts(tpl['outro']['t0'])},Bar,,0,0,0,,{{\\an5\\pos({W/2:.0f},{tpl.get('_bar_top',0)+tb['h']*1350*0.5:.0f})\\fn{tb.get('font','Montserrat')}\\fs{fs}\\i0\\bord0\\1c&H000000&}}{esc(tb['text'])}")
+    o = tpl["outro"]
+    if not tpl.get("_landscape"): col = o.get("color", "#D8D8D8")
     fs = int((70 if o["style"] == "smoke_metal" else 60) * H / 1350)
-    ev.append(f"Dialogue: 6,{ts(o['t0'])},{ts(tpl['duration'])},Glow,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.48:.0f})\\fs{fs}\\blur12\\3c{ass_c(col)}\\1c{ass_c(col)}\\fad(250,300)}}{o['text']}")
-    ev.append(f"Dialogue: 7,{ts(o['t0'])},{ts(tpl['duration'])},Txt,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.48:.0f})\\fs{fs}\\1c&HFFFFFF&\\bord1\\fad(250,300)}}{o['text']}")
+    if not tpl.get("_landscape"): ev.append(f"Dialogue: 6,{ts(o['t0'])},{ts(tpl['duration'])},Glow,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.48:.0f})\\fs{fs}\\blur12\\3c{ass_c(col)}\\1c{ass_c(col)}\\fad(250,300)}}{o['text']}")
+    if not tpl.get("_landscape"): ev.append(f"Dialogue: 7,{ts(o['t0'])},{ts(tpl['duration'])},Txt,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.48:.0f})\\fs{fs}\\1c&HFFFFFF&\\bord1\\fad(250,300)}}{o['text']}")
     open(path, "w").write(hdr + "\n".join(ev) + "\n")
 
+LAND = os.environ.get("TPL_LANDSCAPE", "1") != "0"   # BiBi Dec 15: full landscape picture like Skywalker, nothing cut
+
+def lift_eq(m, d):
+    """Light touch only: lift a genuinely dark source a little, never darken."""
+    b = yavg(m["src"], m["t"], d)
+    if b is None or b >= 62: return ""
+    return f",eq=gamma={min(1.35, (62 / max(b, 8)) ** 0.5):.3f}"
+
 def main(tpl_p, map_p, audio, out, ref=None):
-    tpl = json.load(open(tpl_p)); smap = json.load(open(map_p)); W, H = tpl["size"]
+    tpl = json.load(open(tpl_p)); smap = json.load(open(map_p))
+    if LAND:
+        W, H = 1080, 1920; VW, VH = 1080, 608; top = (H - VH) // 2       # 16:9 band in the middle of a 9:16 frame
+        end = tpl["outro"]["t0"]                                          # no "SKYWALKER" outro card
+        bar_h = int(tpl["title_bar"]["h"] * 1350) if tpl.get("title_bar") else 0
+        cap_y = (top + VH + 150) / H                                       # captions in the black area under the picture
+        for c in tpl["captions"]: c["y"] = cap_y
+        tpl.update(size=[W, H], _landscape=True, _big_y=(top - bar_h - 120) / H, _bar_top=top - bar_h)
+        gvf = "eq=contrast=1.03:saturation=1.02,unsharp=5:5:0.3"         # light grade, no tint / vignette / darkening
+    else:
+        W, H = tpl["size"]; VW, VH = W, H; top = 0; end = tpl["duration"]; bar_h = 0
+        gvf = grade_vf(tpl.get("grade", {}))
     tmp = tempfile.mkdtemp(prefix="tpl"); parts = []
-    gvf = grade_vf(tpl.get("grade", {}))
     mfrom = tpl.get("montage_from", 1e9); flashes = set(round(x, 2) for x in tpl.get("flash_at", []))
     fx = tpl.get("montage_fx", {})
     for i, (s, m) in enumerate(zip(tpl["shots"], smap)):
         d = s["t1"] - s["t0"]; p = os.path.join(tmp, f"s{i:03d}.mp4")
-        if s["t0"] >= tpl["outro"]["t0"] - 0.01:     # outro background: dark smoke from last frame
+        if s["t0"] >= tpl["outro"]["t0"] - 0.01:
+            if LAND: continue
             sh(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=0x0b0d10:s={W}x{H}:d={d:.3f}:r=30",
                 "-vf", "noise=alls=18:allf=t,gblur=sigma=40,eq=brightness=0.04,vignette", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", p])
             parts.append(p); continue
         mont = s["t0"] >= mfrom - 0.01
-        vf = shot_vf(W, H, d, m.get("cx", 0.5), m.get("zoom", 1.0),
-                     0.0 if mont or m.get("ref") else tpl.get("push_in", 0.05),
-                     mont and fx.get("shake"), (mont and fx.get("flash") and i % 2 == 0) or round(s["t0"], 2) in flashes,
-                     mont and fx.get("whip"), m.get("flip", False), m.get("cy", 0.5))
+        if LAND:   # hard cuts only: no push-in, shake, white flash or whip blur
+            vf = (("hflip," if m.get("flip") else "") + f"scale={VW}:{VH}:force_original_aspect_ratio=decrease:flags=lanczos,"
+                  f"pad={VW}:{VH}:(ow-iw)/2:(oh-ih)/2:black,setsar=1")      # whole picture, never cropped
+        else:
+            vf = shot_vf(W, H, d, m.get("cx", 0.5), m.get("zoom", 1.0),
+                         0.0 if mont or m.get("ref") else tpl.get("push_in", 0.05),
+                         mont and fx.get("shake"), (mont and fx.get("flash") and i % 2 == 0) or round(s["t0"], 2) in flashes,
+                         mont and fx.get("whip"), m.get("flip", False), m.get("cy", 0.5))
         gv = gvf if not m.get("ref") else "unsharp=5:5:0.4"
-        if not m.get("ref"): gv += match_eq(ref, s, m, d, gv)
+        if LAND and not m.get("ref"): gv += lift_eq(m, d)
         sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{m['t']:.3f}", "-i", m["src"], "-t", f"{d:.3f}", "-an",
             "-vf", f"{vf},{gv},fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", p])
         parts.append(p)
     lst = os.path.join(tmp, "l.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     cat = os.path.join(tmp, "cat.mp4"); sh(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", cat])
     ass = os.path.join(tmp, "c.ass"); build_ass(tpl, ass)
-    sh(["ffmpeg", "-y", "-v", "error", "-i", cat, "-i", audio, "-filter_complex",
-        (f"[0:v]drawbox=x=0:y=0:w=iw:h={int(tpl['title_bar']['h']*H)}:color=white:t=fill:enable='lt(t,{tpl['outro']['t0']})',subtitles=" if tpl.get('title_bar') else "[0:v]subtitles=")+f"'{ass}':fontsdir='{FONT_DIR}'[v]", "-map", "[v]", "-map", "1:a:0", "-t", f"{tpl['duration']:.3f}",
+    v = "[0:v]" + (f"pad={W}:{H}:0:{top}:black," if LAND else "")
+    if tpl.get("title_bar"):
+        v += f"drawbox=x=0:y={top - bar_h if LAND else 0}:w=iw:h={bar_h if LAND else int(tpl['title_bar']['h']*H)}:color=white:t=fill:enable='lt(t,{tpl['outro']['t0']})',"
+    v += f"subtitles='{ass}':fontsdir='{FONT_DIR}'[v]"
+    af = f"afade=t=out:st={max(0, end - 1.2):.3f}:d=1.2"
+    sh(["ffmpeg", "-y", "-v", "error", "-i", cat, "-i", audio, "-filter_complex", v + f";[1:a]{af}[a]",
+        "-map", "[v]", "-map", "[a]", "-t", f"{end:.3f}",
         "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
     print("OK", out)
 
