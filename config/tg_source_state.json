@@ -6,14 +6,16 @@
  "line_bank": [],
  "tg": {
   "day": "2026-12-15",
-  "dms": 4,
+  "dms": 5,
   "joins": 0,
-  "vault_index": {},
-  "vault_eng_ids": [],
+  "vault_index": {
+   "the dark knight|2008|": 3
+  },
+  "vault_eng_ids": [
+   3
+  ],
   "vault_ver": 2,
-  "asked": {
-   "the dark knight|2008|": "2026-12-15"
-  }
+  "asked": {}
  },
- "rev": 3
+ "rev": 4
 }
