@@ -11,7 +11,7 @@ BOT = os.environ.get("FILTER_BOT", "")                  # fallback bot username 
 MIN_MOVIE, MIN_EP = 300 * 1024 ** 2, 50 * 1024 ** 2
 MAX_PREF, MAX = 2 * 1024 ** 3, 4 * 1024 ** 3
 QRE = re.compile(r"(1080p|2160p|4k|uhd)", re.I)
-BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|screener|scr|dvdrip|360p|480p|540p|560p|576p)\b", re.I)
+BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
 DM_MAX, JOIN_MAX = 60, 12
 
 def ep_tag(plan, ep):
@@ -89,7 +89,7 @@ def query_variants(plan, ep):
     for q in cand:
         k = norm(q)
         if k and k not in seen: seen.add(k); out.append(q.strip())
-    return out[:5]
+    return out[:2]   # max 2 DMs per title (anti-spam)
 
 def ep_matches(plan, n, ep, loose=False):
     s_num = int(plan.get("season") or 1); e_num = int(ep)
@@ -125,7 +125,7 @@ def rank(line, year=None):
     yr_hit = 1 if (year and str(year) in line) else 0
     pref_sz = 1 if (not sz or sz <= MAX_PREF) else 0
     eng_hit = 1 if re.search(r"\b(eng|english|dual)\b", line, re.I) else 0
-    return (has_q, yr_hit, res, eng_hit, codec, pref_sz, sz), sz
+    return (has_q, eng_hit, yr_hit, res, codec, pref_sz, sz), sz
 
 HINDI_ONLY = re.compile(r"\b(hindi|hin|tamil|tam|telugu|tel|malayalam|kannada|punjabi|bengali|bhojpuri|urdu)\b", re.I)
 ENG_TAG = re.compile(r"\b(eng|english|dual)\b", re.I)
@@ -231,10 +231,18 @@ async def from_bot(c, vault, plan, ep, state):
     # Strictly use Kakashi (PRIMARY_BOT) when configured; never fall back to old Hindi bot
     src_bots = PRIMARY_BOT if PRIMARY_BOT.strip() else BOT
     bots = [b.strip() for b in src_bots.split(",") if b.strip()]
+    # cooldown ledger: a title the bot could not give us is NOT asked again for 3 days (stops repeat requests)
+    akey = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
+    asked = state.setdefault("asked", {}); today = datetime.date.today()
+    last = asked.get(akey)
+    if last and (today - datetime.date.fromisoformat(last)).days < 3:
+        log("B:cool"); return None
     for bname in bots:
         res = await _from_one_bot(c, vault, plan, ep, state, bname)
-        if res: return res
+        if res: asked.pop(akey, None); return res
         if state.get("_hit_cap"): return None
+    asked[akey] = today.isoformat()
+    if len(asked) > 2000: state["asked"] = dict(sorted(asked.items(), key=lambda kv: kv[1])[-2000:])
     return None
 
 async def _from_one_bot(c, vault, plan, ep, state, bname):
@@ -254,7 +262,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         if cands: break
     if not cands: return None
     msg = None; best_hd = None
-    for _, line, action, reply_msg in cands:
+    for _, line, action, reply_msg in cands[:3]:   # max 3 file requests per title
         note(stage="fetch", pick=line)
         last2 = await c.get_messages(bot, limit=1); base2 = max(reply_msg.id, last2[0].id if last2 else 0)
         await asyncio.sleep(random.uniform(5, 12))
@@ -284,10 +292,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         vi = vinfo(got)
         if _is_1080_ok(vi):
             msg = got; break
-        if _is_hd_ok(vi) and best_hd is None:
-            best_hd = got
         log("B:lowres"); note(stage="fetch", rejected_lowres={"w": vi.get("w"), "h": vi.get("h")})
-    if msg is None: msg = best_hd
     if msg is None: return None
     await nap()
     try:
