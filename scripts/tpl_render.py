@@ -36,6 +36,26 @@ def shot_vf(W, H, d, cx, zoom, push, shake, flash, whip, flip=False, cy=0.5):
     if flash: vf.append("fade=t=in:st=0:d=0.14:color=white")
     return ",".join(vf)
 
+def yavg(path, t, d, vf=""):
+    """Mean luma (0-255) of 3 frames inside [t, t+d] (after optional filter)."""
+    import re
+    vals = []
+    for k in (0.2, 0.5, 0.8):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t + d * k:.3f}", "-i", path, "-frames:v", "1",
+                            "-vf", (vf + "," if vf else "") + "scale=320:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        m = re.search(r"YAVG=([\d.]+)", r.stdout)
+        if m: vals.append(float(m.group(1)))
+    return sum(vals) / len(vals) if vals else None
+
+def match_eq(ref, s, m, d, gv):
+    """Brightness/gamma so this shot looks as bright as the same shot in the reference (refs are already graded)."""
+    if not ref or not os.path.exists(ref): return ""
+    a = yavg(ref, s["t0"], d); b = yavg(m["src"], m["t"], d, gv)
+    if a is None or b is None or b < 1: return ""
+    g = max(0.6, min(2.2, (max(a, 4) / max(b, 4)) ** 0.85))          # gamma lifts shadows/mids without clipping highlights
+    return f",eq=gamma={g:.3f}"
+
 def word_steps(line):
     ws = line["text"].split(); return [ws[:k] + ["\x00"] + ws[k:] for k in range(1, len(ws) + 1)]
 
@@ -113,7 +133,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev.append(f"Dialogue: 7,{ts(o['t0'])},{ts(tpl['duration'])},Txt,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.48:.0f})\\fs{fs}\\1c&HFFFFFF&\\bord1\\fad(250,300)}}{o['text']}")
     open(path, "w").write(hdr + "\n".join(ev) + "\n")
 
-def main(tpl_p, map_p, audio, out):
+def main(tpl_p, map_p, audio, out, ref=None):
     tpl = json.load(open(tpl_p)); smap = json.load(open(map_p)); W, H = tpl["size"]
     tmp = tempfile.mkdtemp(prefix="tpl"); parts = []
     gvf = grade_vf(tpl.get("grade", {}))
@@ -131,6 +151,7 @@ def main(tpl_p, map_p, audio, out):
                      mont and fx.get("shake"), (mont and fx.get("flash") and i % 2 == 0) or round(s["t0"], 2) in flashes,
                      mont and fx.get("whip"), m.get("flip", False), m.get("cy", 0.5))
         gv = gvf if not m.get("ref") else "unsharp=5:5:0.4"
+        if not m.get("ref"): gv += match_eq(ref, s, m, d, gv)
         sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{m['t']:.3f}", "-i", m["src"], "-t", f"{d:.3f}", "-an",
             "-vf", f"{vf},{gv},fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", p])
         parts.append(p)

@@ -101,7 +101,7 @@ def main():
         mp = f"{W}/{name}.map.json"; json.dump(full, open(mp, "w"))
         aud = f"{W}/{name}.m4a"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", ref, "-vn", "-c:a", "aac", "-b:a", "256k", aud], check=True)
-        try: R.main(tp, mp, aud, f"{W}/out/demo-{name}.mp4")
+        try: R.main(tp, mp, aud, f"{W}/out/demo-{name}.mp4", ref)
         except Exception as e: rep[name]["render_error"] = str(e)[-300:]; log("R:err")
         for p in keep:
             if os.path.exists(p): os.remove(p)
