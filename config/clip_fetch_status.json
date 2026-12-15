@@ -1,6 +1,6 @@
 {
  "box": {
-  "last_run_at": "2026-12-15T16:55:29Z",
+  "last_run_at": "2026-12-15T17:24:23Z",
   "last_upload_at": "2026-12-15T16:55:29Z"
  },
  "done_ids": [
@@ -556,16 +556,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "dbsuperhero_scene1_h264.mp4",
-   "id": "yt:esY9sJYQwvM",
-   "title": "Dragon Ball Super: Beerus | Tráiler oficial | Netflix",
-   "channel": "Netflix Latinoamérica",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-02T09:03:21Z"
-  },
   {
    "asset": "jjk_scene5_h264.mp4",
    "id": "yt:ealC2TsX6es",
@@ -5612,9 +5602,10 @@
    "rest_until": "2026-12-29T03:57:06Z"
   },
   "howlsmovingcastle": {
-   "q": 16,
-   "last": "2026-12-15T14:54:19Z",
-   "empty": 2
+   "q": 20,
+   "last": "2026-12-15T17:08:28Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T17:08:28Z"
   },
   "whiplash": {
    "q": 12,
@@ -5623,9 +5614,9 @@
    "rest_until": "2026-12-29T14:57:59Z"
   },
   "logan": {
-   "q": 12,
-   "last": "2026-12-15T14:58:39Z",
-   "empty": 1
+   "q": 16,
+   "last": "2026-12-15T17:10:26Z",
+   "empty": 2
   },
   "inception": {
    "q": 12,
@@ -5640,19 +5631,21 @@
    "rest_until": "2026-12-29T15:03:40Z"
   },
   "atla": {
-   "q": 12,
-   "last": "2026-12-15T15:05:45Z",
-   "empty": 2
+   "q": 16,
+   "last": "2026-12-15T17:20:13Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T17:20:13Z"
   },
   "httyd": {
-   "q": 12,
-   "last": "2026-12-15T15:06:29Z",
-   "empty": 2
+   "q": 16,
+   "last": "2026-12-15T17:22:16Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T17:22:16Z"
   },
   "rdr2": {
-   "q": 12,
-   "last": "2026-12-15T16:13:53Z",
-   "empty": 0
+   "q": 16,
+   "last": "2026-12-15T17:24:21Z",
+   "empty": 1
   },
   "avengersdoomsday": {
    "q": 8,
@@ -5660,9 +5653,9 @@
    "empty": 0
   },
   "dunepartthree": {
-   "q": 4,
-   "last": "2026-12-15T14:34:27Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-15T16:57:39Z",
+   "empty": 2
   },
   "harrypotterhbo": {
    "q": 4,
@@ -5670,9 +5663,9 @@
    "empty": 0
   },
   "witchontheholynight": {
-   "q": 4,
-   "last": "2026-12-15T14:52:04Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-15T16:59:50Z",
+   "empty": 2
   }
  }
 }
