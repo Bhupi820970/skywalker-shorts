@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-15T07:23:05Z",
-  "last_upload_at": "2026-12-15T07:22:53Z"
+  "last_run_at": "2026-12-15T07:25:33Z",
+  "last_upload_at": "2026-12-15T07:25:33Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -4719,6 +4719,17 @@
    "res": "1920x1080",
    "by": "box",
    "at": "2026-12-15T07:22:38Z"
+  },
+  {
+   "asset": "logan_scene2_h264.mp4",
+   "id": "yt:C47Lxk6wQzM",
+   "title": "Logan | Full Scene | 20th Century FOX",
+   "channel": "20th Century Studios",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2499,
+   "by": "box",
+   "at": "2026-12-15T07:25:33Z"
   }
  ],
  "github": {
@@ -4923,9 +4934,9 @@
    "empty": 0
   },
   "jurassicworldrebirth": {
-   "q": 12,
-   "last": "2026-12-15T07:12:48Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-11T04:00:44Z",
+   "empty": 0
   },
   "missionimpossible": {
    "q": 8,
@@ -5570,49 +5581,50 @@
    "rest_until": "2026-12-28T19:54:04Z"
   },
   "mobpsycho100": {
-   "q": 8,
-   "last": "2026-12-15T00:46:08Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T03:57:06Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T03:57:06Z"
   },
   "howlsmovingcastle": {
-   "q": 8,
-   "last": "2026-12-15T02:08:33Z",
-   "empty": 0
+   "q": 12,
+   "last": "2026-12-15T07:06:04Z",
+   "empty": 1
   },
   "whiplash": {
    "q": 8,
-   "last": "2026-12-15T03:45:52Z",
+   "last": "2026-12-15T07:11:14Z",
    "empty": 2
   },
   "logan": {
    "q": 8,
-   "last": "2026-12-15T04:37:12Z",
+   "last": "2026-12-15T07:25:29Z",
    "empty": 0
   },
   "inception": {
-   "q": 8,
-   "last": "2026-12-15T04:39:20Z",
-   "empty": 2
-  },
-  "theboys": {
-   "q": 8,
-   "last": "2026-12-15T04:41:21Z",
-   "empty": 2
-  },
-  "atla": {
-   "q": 8,
-   "last": "2026-12-15T06:41:01Z",
+   "q": 4,
+   "last": "2026-12-14T20:06:29Z",
    "empty": 1
   },
+  "theboys": {
+   "q": 4,
+   "last": "2026-12-14T20:08:16Z",
+   "empty": 1
+  },
+  "atla": {
+   "q": 4,
+   "last": "2026-12-14T20:20:51Z",
+   "empty": 0
+  },
   "httyd": {
-   "q": 8,
-   "last": "2026-12-15T07:03:54Z",
+   "q": 4,
+   "last": "2026-12-14T20:23:54Z",
    "empty": 0
   },
   "rdr2": {
-   "q": 8,
-   "last": "2026-12-15T07:06:02Z",
-   "empty": 2
+   "q": 4,
+   "last": "2026-12-14T20:25:49Z",
+   "empty": 1
   }
  }
 }
