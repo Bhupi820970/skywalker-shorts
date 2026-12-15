@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-15T00:43:59Z",
-  "last_upload_at": "2026-12-14T20:23:56Z"
+  "last_run_at": "2026-12-15T02:08:35Z",
+  "last_upload_at": "2026-12-15T02:08:35Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -145,6 +145,7 @@
   "yt:Guxx_KTm_6M",
   "yt:GyQVFOTmSC0",
   "yt:HGCsAcFzaFw",
+  "yt:HH6tnTQUJD4",
   "yt:HKyswzGF4jo",
   "yt:HQjpvBYiC_8",
   "yt:HYfycqyIuEk",
@@ -529,6 +530,7 @@
   "yt:yYAgBRO-aT8",
   "yt:yjOEfazi9Mc",
   "yt:ymQ3wEIq84Y",
+  "yt:yqrwG6DuNTA",
   "yt:yxoCN7TkmEo",
   "yt:zBrkG3aeWCc",
   "yt:zFiE3U2kT4Y",
@@ -4720,6 +4722,28 @@
    "kbps": 1328,
    "by": "box",
    "at": "2026-12-14T20:23:56Z"
+  },
+  {
+   "asset": "howlsmovingcastle_scene1_h264.mp4",
+   "id": "yt:HH6tnTQUJD4",
+   "title": "Van Helsing | Final Battle with Dracula",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2973,
+   "by": "box",
+   "at": "2026-12-15T02:08:35Z"
+  },
+  {
+   "asset": "howlsmovingcastle_scene2_h264.mp4",
+   "id": "yt:yqrwG6DuNTA",
+   "title": "Van Helsing | Final Battle with Dracula in 4K HDR",
+   "channel": "Universal Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2965,
+   "by": "box",
+   "at": "2026-12-15T02:08:35Z"
   }
  ],
  "github": {
@@ -5571,14 +5595,14 @@
    "rest_until": "2026-12-28T19:54:04Z"
   },
   "mobpsycho100": {
-   "q": 4,
-   "last": "2026-12-14T19:55:37Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-15T00:46:08Z",
+   "empty": 2
   },
   "howlsmovingcastle": {
-   "q": 4,
-   "last": "2026-12-14T19:58:04Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-15T02:08:33Z",
+   "empty": 0
   },
   "whiplash": {
    "q": 4,
