@@ -1,45 +1,10 @@
 {
- "generated_at": "2026-12-14 20:00 IST",
+ "generated_at": "2026-12-15 09:00 IST",
  "note": "GitHub never downloads. The box fetches these official >=1080p scene clips (no trailers, no watermarked / logo-burn channels) and uploads them to the `sources` release.",
  "release_listed": true,
  "release_scene_clips": 269,
  "max_clips_per_title": 3,
  "requests": [
-  {
-   "slug": "alienromulus",
-   "slot": "2026-12-15T11:30:00+05:30",
-   "for": "slot",
-   "item_id": "20261215-1130-alienromulus",
-   "pillar": "movie",
-   "words": "ROMULUS",
-   "scene_types": [
-    "fight",
-    "emotional",
-    "aura"
-   ],
-   "search_queries": [
-    "ROMULUS fight scene official clip",
-    "ROMULUS best scene official clip",
-    "ROMULUS official clip"
-   ],
-   "official_channels": [],
-   "source_url": "https://www.youtube.com/watch?v=x0XDEhP4MQs",
-   "missing_assets": [],
-   "on_release": [
-    "alienromulus_scene1_h264.mp4"
-   ],
-   "hook": "Something woke up on the station",
-   "title": "Something woke up on the station | Alien: Romulus | #edit",
-   "tags": [
-    "alienromulus",
-    "alien",
-    "horror",
-    "edit",
-    "shorts",
-    "trending"
-   ],
-   "market": "US/UK"
-  },
   {
    "slug": "ironman2",
    "slot": "2026-12-15T20:30:00+05:30",
@@ -144,6 +109,41 @@
     "kira",
     "deathnoteedit",
     "psychological"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "jurassicworldrebirth",
+   "slot": "2026-12-16T20:30:00+05:30",
+   "for": "slot",
+   "item_id": "20261216-2030-jurassicworldrebirth",
+   "pillar": "movie",
+   "words": "JURASSIC WORLD",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "JURASSIC WORLD fight scene official clip",
+    "JURASSIC WORLD best scene official clip",
+    "JURASSIC WORLD official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=jan5CFWs9ic",
+   "missing_assets": [],
+   "on_release": [
+    "jurassicworldrebirth_scene1_h264.mp4"
+   ],
+   "hook": "The island is still hunting us",
+   "title": "The island is still hunting us | a new team enters the park | #edit",
+   "tags": [
+    "jurassicworld",
+    "jurassicworldrebirth",
+    "dinosaurs",
+    "edit",
+    "shorts",
+    "trending"
    ],
    "market": "US/UK"
   },
@@ -268,6 +268,49 @@
     "shorts",
     "trending",
     "jinx"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "bleachtybw",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-bleachtybw",
+   "pillar": "anime",
+   "words": "BLEACH",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "BLEACH fight scene official clip",
+    "BLEACH best scene official clip",
+    "BLEACH official clip"
+   ],
+   "official_channels": [
+    "vizmedia",
+    "『BLEACH』アニメ公式チャンネル",
+    "『BLEACH』アニメ公式チャンネル and 2 more",
+    "アニプレックス チャンネル"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=4Gti6YqvMzE",
+   "missing_assets": [
+    "bleachtybw_scene1_h264.mp4"
+   ],
+   "on_release": [
+    "bleachtybw_scene3_h264.mp4"
+   ],
+   "hook": "Ichigo was born for this war",
+   "title": "Ichigo was born for this war | Bleach | #edit",
+   "tags": [
+    "bleachtybw",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "ichigo"
    ],
    "market": "US/UK"
   },
@@ -597,6 +640,46 @@
     "shorts",
     "trending",
     "goku"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "drstone",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-drstone",
+   "pillar": "anime",
+   "words": "DR. STONE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "DR. STONE fight scene official clip",
+    "DR. STONE best scene official clip",
+    "DR. STONE official clip"
+   ],
+   "official_channels": [
+    "Crunchyroll"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=j8YijNavM7Y",
+   "missing_assets": [
+    "drstone_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "drstone_scene3_h264.mp4"
+   ],
+   "hook": "Senku rebuilt the world with science",
+   "title": "Senku rebuilt the world with science | Dr. Stone | #edit",
+   "tags": [
+    "drstone",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "senku"
    ],
    "market": "US/UK"
   },
@@ -1720,6 +1803,41 @@
    "market": "US/UK"
   },
   {
+   "slug": "spidermanacrossverse",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-spidermanacrossverse",
+   "pillar": "hollywood",
+   "words": "SPIDER-MAN ACROSS THE VERSSE",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "SPIDER-MAN ACROSS THE VERSSE fight scene official clip",
+    "SPIDER-MAN ACROSS THE VERSSE best scene official clip",
+    "SPIDER-MAN ACROSS THE VERSSE official clip"
+   ],
+   "official_channels": [],
+   "source_url": "https://www.youtube.com/watch?v=mh-KncHB6F4",
+   "missing_assets": [],
+   "on_release": [
+    "spidermanacrossverse_scene1_h264.mp4"
+   ],
+   "hook": "Miles and Gwen sync their web-slinging",
+   "title": "Miles and Gwen sync their web-slinging | Spider-Man Across The Versse | #edit",
+   "tags": [
+    "spiderverse",
+    "animation",
+    "miles",
+    "gwen",
+    "action",
+    "art"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "spiritedaway",
    "slot": "9999",
    "for": "backup_pool",
@@ -1951,6 +2069,48 @@
     "emotional",
     "anime",
     "kyotoanimation"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "weatheringwithyou",
+   "slot": "9999",
+   "for": "backup_pool",
+   "item_id": "backup-weatheringwithyou",
+   "pillar": "anime",
+   "words": "WEATHERING WITH YOU",
+   "scene_types": [
+    "fight",
+    "emotional",
+    "aura"
+   ],
+   "search_queries": [
+    "WEATHERING WITH YOU fight scene official clip",
+    "WEATHERING WITH YOU best scene official clip",
+    "WEATHERING WITH YOU official clip"
+   ],
+   "official_channels": [
+    "GKIDS Films"
+   ],
+   "source_url": "https://www.youtube.com/watch?v=HtkYBLLx0Mc",
+   "missing_assets": [
+    "weatheringwithyou_scene1_h264.mp4",
+    "weatheringwithyou_scene2_h264.mp4"
+   ],
+   "on_release": [
+    "weatheringwithyou_scene4_h264.mp4"
+   ],
+   "hook": "He chose her over the sky",
+   "title": "He chose her over the sky | Weathering With You | #edit",
+   "tags": [
+    "weatheringwithyou",
+    "anime",
+    "animeedit",
+    "edit",
+    "shorts",
+    "trending",
+    "hina",
+    "hodaka"
    ],
    "market": "US/UK"
   },
