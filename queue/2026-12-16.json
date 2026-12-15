@@ -66,43 +66,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "CIVIL WAR",
-  "hook": "America split in front of their lens",
-  "title": "America split in front of their lens | Civil War | #edit",
-  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
-  "tags": [
-   "civilwar",
-   "a24",
-   "alexgarland",
-   "edit",
-   "shorts",
-   "trending"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=aDyQxtg0V2w",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
-  ],
-  "fallback_asset": "civilwar_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "civilwar_scene1_h264.mp4",
-   "civilwar_scene2_h264.mp4",
-   "civilwar_scene3_h264.mp4",
-   "civilwar_scene4_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "movie",
-  "slug": "civilwar",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -111,10 +74,51 @@
     "to": "civilwar",
     "to_words": "CIVIL WAR",
     "reason": "queue_repair: blackcloverasta had 0 fresh clips"
+   },
+   {
+    "from": "civilwar",
+    "from_words": "CIVIL WAR",
+    "to": "harrypotterhbo",
+    "to_words": "HARRY POTTER",
+    "reason": "queue_repair: civilwar had 0 fresh clips"
    }
   ],
-  "swapped_from": "blackcloverasta",
-  "swapped_to": "civilwar"
+  "swapped_from": "civilwar",
+  "swapped_to": "harrypotterhbo",
+  "words": "HARRY POTTER",
+  "hook": "Watch Harry Potter",
+  "title": "Watch Harry Potter | Harry Potter | #edit",
+  "description": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo",
+  "tags": [
+   "harrypotterhbo",
+   "edit",
+   "shorts",
+   "trending"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene3_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene3_h264.mp4"
+  ],
+  "fallback_asset": "harrypotterhbo_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "harrypotterhbo_scene1_h264.mp4",
+   "harrypotterhbo_scene4_h264.mp4",
+   "harrypotterhbo_scene2_h264.mp4",
+   "harrypotterhbo_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "webseries",
+  "slug": "harrypotterhbo",
+  "edit_format": "action"
  },
  {
   "id": "20261216-1130-fightclub",
