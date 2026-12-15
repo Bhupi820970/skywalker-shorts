@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-15T14:48:17Z",
-  "last_upload_at": "2026-12-15T14:48:17Z"
+  "last_run_at": "2026-12-15T16:14:00Z",
+  "last_upload_at": "2026-12-15T16:14:00Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -555,46 +555,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "jailer_scene2_h264.mp4",
-   "id": "yt:j3xpJglh-Bo",
-   "title": "Rajinikanth is a mastermind 😎 | Jailer | Prime Video India",
-   "channel": "Prime Video India",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-02T08:56:30Z"
-  },
-  {
-   "asset": "jjk0_scene2_h264.mp4",
-   "id": "yt:ealC2TsX6es",
-   "title": "Nanami vs. Spirits | Black Flash | Jujutsu Kaisen 0 | Prime Video India",
-   "channel": "Prime Video India",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-02T08:57:13Z"
-  },
-  {
-   "asset": "dasara_scene1_h264.mp4",
-   "id": "yt:rPqleqxgCQA",
-   "title": "Nani Finishes Off In STYLE! | Dasara | Netflix India",
-   "channel": "Netflix India",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-02T08:57:57Z"
-  },
-  {
-   "asset": "baahubali2_scene3_h264.mp4",
-   "id": "yt:fs2ZGve6ERI",
-   "title": "Prabhas’s MASS Entry ❤️‍🔥 Ft. Anushka Shetty & More | Baahubali: The Epic | Netflix India",
-   "channel": "Netflix India",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-02T08:59:08Z"
-  },
   {
    "asset": "don2_scene4_h264.mp4",
    "id": "yt:07aGRfe0biM",
@@ -4781,6 +4741,28 @@
    "kbps": 1756,
    "by": "box",
    "at": "2026-12-15T14:48:17Z"
+  },
+  {
+   "asset": "rdr2_scene4_h264.mp4",
+   "id": "yt:Dw_oH5oiUSE",
+   "title": "Red Dead Redemption 2: Official Gameplay Video",
+   "channel": "Rockstar Games",
+   "kind": "scene",
+   "res": "3840x2160",
+   "kbps": 15918,
+   "by": "box",
+   "at": "2026-12-15T16:14:00Z"
+  },
+  {
+   "asset": "rdr2_scene5_h264.mp4",
+   "id": "yt:lb-tlY6ytk8",
+   "title": "Red Dead Redemption 2: Official Gameplay Video Part 2",
+   "channel": "Rockstar Games",
+   "kind": "scene",
+   "res": "3840x2160",
+   "kbps": 15603,
+   "by": "box",
+   "at": "2026-12-15T16:14:00Z"
   }
  ],
  "github": {
@@ -5638,44 +5620,47 @@
    "rest_until": "2026-12-29T03:57:06Z"
   },
   "howlsmovingcastle": {
-   "q": 12,
-   "last": "2026-12-15T07:06:04Z",
-   "empty": 1
+   "q": 16,
+   "last": "2026-12-15T14:54:19Z",
+   "empty": 2
   },
   "whiplash": {
-   "q": 8,
-   "last": "2026-12-15T07:11:14Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T14:57:59Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T14:57:59Z"
   },
   "logan": {
-   "q": 8,
-   "last": "2026-12-15T07:25:29Z",
-   "empty": 0
+   "q": 12,
+   "last": "2026-12-15T14:58:39Z",
+   "empty": 1
   },
   "inception": {
-   "q": 8,
-   "last": "2026-12-15T07:27:41Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T15:00:47Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T15:00:47Z"
   },
   "theboys": {
-   "q": 8,
-   "last": "2026-12-15T07:33:55Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T15:03:40Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T15:03:40Z"
   },
   "atla": {
-   "q": 8,
-   "last": "2026-12-15T07:34:33Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-15T15:05:45Z",
+   "empty": 2
   },
   "httyd": {
-   "q": 8,
-   "last": "2026-12-15T07:36:38Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-15T15:06:29Z",
+   "empty": 2
   },
   "rdr2": {
-   "q": 8,
-   "last": "2026-12-15T08:40:11Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T16:13:53Z",
+   "empty": 0
   },
   "avengersdoomsday": {
    "q": 4,
@@ -5691,6 +5676,11 @@
    "q": 4,
    "last": "2026-12-15T14:48:12Z",
    "empty": 0
+  },
+  "witchontheholynight": {
+   "q": 4,
+   "last": "2026-12-15T14:52:04Z",
+   "empty": 1
   }
  }
 }
