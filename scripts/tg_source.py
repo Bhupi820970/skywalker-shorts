@@ -255,21 +255,8 @@ def transcribe_fast(path, ai, dur):
 
 # ---------------- Gemini ----------------
 def gemini(prompt):
-    keys = [os.environ[k] for k in sorted(os.environ) if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and os.environ[k]]
-    random.shuffle(keys)
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}).encode()
-    for model_name in ("gemini-2.5-flash", "gemini-2.0-flash"):
-        for k in keys:
-            try:
-                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={k}",
-                                             data=body, headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=180) as r:
-                    d = json.loads(r.read())
-                return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
-            except Exception as e:
-                log("G:x"); note(gem_err=str(e)[:200]); time.sleep(3)
-    raise RuntimeError("gemini failed")
+    from tg_common import gemini_json
+    return gemini_json(prompt, 0.4)
 
 PROMPT = """You are picking dialogue for viral YouTube Shorts from the full English transcript of "{title}".
 Segments are listed as [id] start-end: text. Pick up to {n} EXCHANGES. Each exchange = 2 or 3 segment ids, in the

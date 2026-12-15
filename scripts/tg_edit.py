@@ -16,17 +16,10 @@ def sh(cmd):
 def dur(p): return float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
 
 def gemini(prompt):
-    keys = [os.environ[k] for k in sorted(os.environ) if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and os.environ[k]]
-    random.shuffle(keys)
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}}).encode()
-    for k in keys:
-        try:
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={k}",
-                                         data=body, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.loads(json.loads(r.read())["candidates"][0]["content"]["parts"][0]["text"])
-        except Exception: continue
-    return {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from tg_common import gemini_json
+    try: return gemini_json(prompt, 0.9, 120)
+    except Exception: return {}
 
 def savage_hook(item):
     talk = " / ".join(l["t"] for l in item["lines"])
