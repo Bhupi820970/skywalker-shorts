@@ -1,6 +1,6 @@
 {
  "box": {
-  "last_run_at": "2026-12-15T17:24:23Z",
+  "last_run_at": "2026-12-15T18:25:36Z",
   "last_upload_at": "2026-12-15T16:55:29Z"
  },
  "done_ids": [
@@ -5614,9 +5614,10 @@
    "rest_until": "2026-12-29T14:57:59Z"
   },
   "logan": {
-   "q": 16,
-   "last": "2026-12-15T17:10:26Z",
-   "empty": 2
+   "q": 20,
+   "last": "2026-12-15T18:23:27Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T18:23:27Z"
   },
   "inception": {
    "q": 12,
@@ -5643,19 +5644,20 @@
    "rest_until": "2026-12-29T17:22:16Z"
   },
   "rdr2": {
-   "q": 16,
-   "last": "2026-12-15T17:24:21Z",
-   "empty": 1
+   "q": 20,
+   "last": "2026-12-15T18:25:34Z",
+   "empty": 2
   },
   "avengersdoomsday": {
-   "q": 8,
-   "last": "2026-12-15T16:55:22Z",
-   "empty": 0
+   "q": 12,
+   "last": "2026-12-15T18:17:33Z",
+   "empty": 1
   },
   "dunepartthree": {
-   "q": 8,
-   "last": "2026-12-15T16:57:39Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T18:20:32Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T18:20:32Z"
   },
   "harrypotterhbo": {
    "q": 4,
@@ -5663,9 +5665,10 @@
    "empty": 0
   },
   "witchontheholynight": {
-   "q": 8,
-   "last": "2026-12-15T16:59:50Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-15T18:22:48Z",
+   "empty": 0,
+   "rest_until": "2026-12-29T18:22:48Z"
   }
  }
 }
