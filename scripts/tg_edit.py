@@ -59,7 +59,7 @@ Style: Cap,Anton,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    ev = [f"Dialogue: 1,{ass_time(0)},{ass_time(total)},Hook,,0,0,0,,{{\\fad(150,0)}}{esc(wrap(hook.upper(), 20))}"]
+    ev = [f"Dialogue: 1,{ass_time(0)},{ass_time(total)},Hook,,0,0,0,,{{\\fad(150,0)}}{wrap(esc(hook.upper()), 20)}"]
     chunks, cur = [], []
     for w in words:                      # groups of up to 3 words, split on sentence ends / pauses
         if cur and (len(cur) == 3 or w["s"] - cur[-1]["e"] > 0.45 or re.search(r"[.!?]$", cur[-1]["w"])):
