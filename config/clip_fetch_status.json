@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-15T02:09:43Z",
-  "last_upload_at": "2026-12-15T02:08:35Z"
+  "last_run_at": "2026-12-15T04:37:16Z",
+  "last_upload_at": "2026-12-15T04:37:16Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -105,6 +105,7 @@
   "yt:BU--ttm4nYs",
   "yt:Bj0GbEv3hHw",
   "yt:By2FHeLg_HU",
+  "yt:C47Lxk6wQzM",
   "yt:CFjI21M9wZs",
   "yt:CGBWwDzGz80",
   "yt:CSR7_V02S5Y",
@@ -4722,6 +4723,17 @@
    "kbps": 2965,
    "by": "box",
    "at": "2026-12-15T02:08:35Z"
+  },
+  {
+   "asset": "logan_scene1_h264.mp4",
+   "id": "yt:C47Lxk6wQzM",
+   "title": "Logan | Full Scene | 20th Century FOX",
+   "channel": "20th Century Studios",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2499,
+   "by": "box",
+   "at": "2026-12-15T04:37:16Z"
   }
  ],
  "github": {
@@ -4729,9 +4741,9 @@
  },
  "title_tries": {
   "strangerthings": {
-   "q": 20,
-   "last": "2026-12-15T02:48:59Z",
-   "empty": 2
+   "q": 16,
+   "last": "2026-12-12T08:31:40Z",
+   "empty": 1
   },
   "dandadan": {
    "q": 12,
@@ -4997,15 +5009,14 @@
    "rest_until": "2026-12-24T14:58:51Z"
   },
   "twisters": {
-   "q": 12,
-   "last": "2026-12-15T02:50:30Z",
-   "empty": 0,
-   "rest_until": "2026-12-29T02:50:30Z"
+   "q": 8,
+   "last": "2026-12-12T08:30:04Z",
+   "empty": 2
   },
   "cyberpunk2077": {
-   "q": 8,
-   "last": "2026-12-15T02:47:23Z",
-   "empty": 2
+   "q": 4,
+   "last": "2026-12-09T15:34:50Z",
+   "empty": 1
   },
   "spiderverse": {
    "q": 12,
@@ -5431,9 +5442,9 @@
    "rest_until": "2026-12-26T06:55:45Z"
   },
   "infinitywar": {
-   "q": 8,
-   "last": "2026-12-15T02:46:02Z",
-   "empty": 2
+   "q": 4,
+   "last": "2026-12-12T08:33:09Z",
+   "empty": 1
   },
   "jokerdcanime": {
    "q": 12,
@@ -5584,14 +5595,14 @@
    "empty": 0
   },
   "whiplash": {
-   "q": 4,
-   "last": "2026-12-14T20:03:05Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-15T03:45:52Z",
+   "empty": 2
   },
   "logan": {
-   "q": 4,
-   "last": "2026-12-14T20:04:43Z",
-   "empty": 1
+   "q": 8,
+   "last": "2026-12-15T04:37:12Z",
+   "empty": 0
   },
   "inception": {
    "q": 4,
