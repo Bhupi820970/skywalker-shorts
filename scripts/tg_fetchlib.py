@@ -65,6 +65,7 @@ def query_variants(plan, ep):
     cand = []
     if ep is not None:
         s_num = int(plan.get("season") or 1); e_num = int(ep)
+        cand.append(f"{base_ct} {tag} 1080p")      # bot searches filenames: ask for 1080p directly
         cand.append(f"{base_ct} {tag}")
         cand.append(f"{base_ct} S{s_num}E{e_num:02d}")
         for sq in (plan.get("search_queries") or []):
@@ -74,6 +75,8 @@ def query_variants(plan, ep):
         if core and norm(core) != norm(base_ct):
             cand.append(f"{core} {tag}")
     else:
+        cand.append(base_ct + yr + " 1080p")       # bot searches filenames: ask for 1080p directly
+        cand.append(base_ct + " 1080p")
         cand.append(base_ct + yr)
         cand.append(base_ct)
         if core and norm(core) != norm(base_ct):
@@ -89,7 +92,7 @@ def query_variants(plan, ep):
     for q in cand:
         k = norm(q)
         if k and k not in seen: seen.add(k); out.append(q.strip())
-    return out[:2]   # max 2 DMs per title (anti-spam)
+    return out[:3]   # max 3 DMs per title (anti-spam)
 
 def ep_matches(plan, n, ep, loose=False):
     s_num = int(plan.get("season") or 1); e_num = int(ep)
@@ -217,7 +220,7 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
     links = _result_links(reply)
     for line, action in links:
         qt = (re.search(r"2160p|4k|uhd|1080p|720p|480p", line, re.I) or [""])[0].lower()
-        if BAD.search(line): rej.append(("bad", qt)); continue
+        if BAD.search(line): rej.append(("bad", qt, BAD.search(line).group(0).lower())); continue
         if _is_hindi_only(line): rej.append(("hin", qt)); continue
         if not matches(plan, line, ep, loose): rej.append(("nomatch", qt)); continue
         k, sz = rank(line, plan.get("year"))
