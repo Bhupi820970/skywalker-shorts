@@ -93,6 +93,22 @@ async def ledger_restore(state):
             break
     await c.disconnect()
 
+def tkey(k): return "tr_" + hashlib.sha1(k.encode()).hexdigest()[:16]
+
+async def transcript_get(k):
+    c = await tg(); ch = await own_channel(c, DATA_NAME, "Skywalker used scenes/lines ledger"); got = None
+    async for m in c.iter_messages(ch, limit=400):
+        if m.document and (m.file.name or "").startswith(tkey(k)):
+            p = os.path.join(WORK, "tr.json.gz"); await m.download_media(file=p)
+            import gzip; got = json.loads(gzip.open(p).read()); break
+    await c.disconnect(); return got
+
+async def transcript_put(k, obj):
+    import gzip
+    p = os.path.join(WORK, tkey(k) + ".json.gz"); gzip.open(p, "wb").write(json.dumps(obj).encode())
+    c = await tg(); ch = await own_channel(c, DATA_NAME, "Skywalker used scenes/lines ledger")
+    await flood(lambda: c.send_file(ch, p, caption="t", force_document=True)); await c.disconnect()
+
 async def ledger_backup():
     c = await tg(); ch = await own_channel(c, DATA_NAME, "Skywalker used scenes/lines ledger")
     await flood(lambda: c.send_file(ch, STATE, caption="ledger " + time.strftime("%Y-%m-%d %H:%M"), force_document=True))
@@ -145,22 +161,92 @@ def model():
         _model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
     return _model
 
+# ---------------- Groq Whisper (fast, cloud) with local fallback ----------------
+def _groq_keys():
+    return [os.environ[k] for k in ("GROQ_API_KEY", "GROQ_API_KEY_2") if os.environ.get(k)]
+
+_GROQ_DEAD = set()
+def groq_transcribe(path, lang=None):
+    """One audio file (<25MB) -> verbose_json with word + segment timestamps. Rotates keys on 429. None on failure."""
+    import uuid
+    data = open(path, "rb").read(); bnd = uuid.uuid4().hex
+    fields = [("model", "whisper-large-v3-turbo"), ("response_format", "verbose_json"), ("temperature", "0"),
+              ("timestamp_granularities[]", "word"), ("timestamp_granularities[]", "segment")]
+    if lang: fields.append(("language", lang))
+    body = b"".join(f"--{bnd}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode() for k, v in fields)
+    body += f"--{bnd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"a.flac\"\r\nContent-Type: audio/flac\r\n\r\n".encode() + data + f"\r\n--{bnd}--\r\n".encode()
+    for tries in range(3):
+        for k in _groq_keys():
+            if k in _GROQ_DEAD: continue
+            try:
+                req = urllib.request.Request("https://api.groq.com/openai/v1/audio/transcriptions", data=body,
+                                             headers={"Authorization": f"Bearer {k}", "Content-Type": f"multipart/form-data; boundary={bnd}",
+                                                      "User-Agent": "sky/1.0"})
+                with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())
+            except Exception as e:
+                log("Q:x"); note(groq_err=str(e)[:160])
+                if getattr(e, "code", 0) in (401, 403): _GROQ_DEAD.add(k)
+        if all(k in _GROQ_DEAD for k in _groq_keys()): return None
+        time.sleep(20)
+    return None
+
+def to_flac(path, ai, out, start=0, dur=None):
+    cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(start), "-i", path]
+    if dur: cmd += ["-t", str(dur)]
+    sh(cmd + ["-map", f"0:a:{ai}", "-ac", "1", "-ar", "16000", "-c:a", "flac", out])
+
 def is_english(path, ai, dur):
+    probe_f = os.path.join(WORK, f"lang{ai}.flac")
+    to_flac(path, ai, probe_f, start=max(60, dur * 0.3), dur=60)
+    r = groq_transcribe(probe_f)
+    if r and r.get("language"):
+        lang = str(r["language"]).lower(); note(lang=lang, src="groq")
+        return lang.startswith("en")
     probe_wav = os.path.join(WORK, f"lang{ai}.wav")
     extract_wav(path, ai, probe_wav, start=max(60, dur * 0.3), dur=60)
     _, inf = model().transcribe(probe_wav, beam_size=1, without_timestamps=True)
     note(lang=inf.language, p=round(inf.language_probability, 2))
     return inf.language == "en" and inf.language_probability >= 0.7
 
-def transcribe(wav):
+def _groq_to_segs(r, off):
+    import math
+    words = [{"w": " " + w["word"].strip(), "s": round(w["start"] + off, 3), "e": round(w["end"] + off, 3)} for w in (r.get("words") or [])]
+    out = []
+    for sg in r.get("segments") or []:
+        a, b = sg["start"] + off, sg["end"] + off
+        p = round(min(1.0, math.exp(float(sg.get("avg_logprob") or -1))), 3)
+        if float(sg.get("no_speech_prob") or 0) > 0.6: continue
+        ws = [dict(w, p=p) for w in words if w["s"] >= a - 0.05 and w["s"] < b - 0.01]
+        if ws: out.append({"s": ws[0]["s"], "e": ws[-1]["e"], "t": sg["text"].strip(), "words": ws, "conf": p})
+    return out
+
+def _local_segs(wav, off):
     segs, _ = model().transcribe(wav, language="en", beam_size=5, word_timestamps=True, vad_filter=True,
                                  vad_parameters={"min_silence_duration_ms": 400}, condition_on_previous_text=False)
     out = []
     for s in segs:
-        ws = [{"w": w.word, "s": round(w.start, 3), "e": round(w.end, 3), "p": round(w.probability, 3)} for w in (s.words or [])]
-        if ws: out.append({"i": len(out), "s": ws[0]["s"], "e": ws[-1]["e"], "t": s.text.strip(), "words": ws,
+        ws = [{"w": w.word, "s": round(w.start + off, 3), "e": round(w.end + off, 3), "p": round(w.probability, 3)} for w in (s.words or [])]
+        if ws: out.append({"s": ws[0]["s"], "e": ws[-1]["e"], "t": s.text.strip(), "words": ws,
                            "conf": round(sum(w["p"] for w in ws) / len(ws), 3)})
     return out
+
+CHUNK = 600
+def transcribe_fast(path, ai, dur):
+    """10-min chunks -> Groq (seconds each); any chunk Groq can't do falls back to local Whisper."""
+    out, n_g, n_l = [], 0, 0
+    for i in range(int(dur // CHUNK) + 1):
+        off = i * CHUNK
+        if off >= dur: break
+        fl = os.path.join(WORK, f"c{i}.flac"); to_flac(path, ai, fl, start=off, dur=CHUNK)
+        r = groq_transcribe(fl, lang="en") if _groq_keys() else None
+        if r is not None: out += _groq_to_segs(r, off); n_g += 1
+        else:
+            wv = os.path.join(WORK, f"c{i}.wav"); extract_wav(path, ai, wv, start=off, dur=CHUNK)
+            out += _local_segs(wv, off); n_l += 1; os.remove(wv)
+        os.remove(fl)
+    out.sort(key=lambda x: x["s"])
+    for j, sg in enumerate(out): sg["i"] = j
+    log(f"T:g{n_g}l{n_l}"); return out
 
 # ---------------- Gemini ----------------
 def gemini(prompt):
@@ -224,7 +310,7 @@ def loud_enough(path, ai, a, b):
 
 def cut(path, ai, a, b, out):
     sh(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-i", path, "-t", f"{b - a:.3f}", "-map", "0:v:0", "-map", f"0:a:{ai}",
-        "-vf", "scale=-2:1080:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-vf", "scale=-2:1080:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-af", "afade=t=in:d=0.04,areverse,afade=t=in:d=0.06,areverse",
         "-movflags", "+faststart", out])
 
@@ -251,12 +337,20 @@ def main():
     info = probe(path); dur = float(info["format"].get("duration") or 0)
     v = next((s for s in info["streams"] if s.get("codec_type") == "video"), {})
     if (v.get("height") or 0) < 1000 and (v.get("width") or 0) < 1800: return fail("E:lowres")
-    order, auds = english_track(info)
-    ai = next((i for i in (order or []) if is_english(path, i, dur)), None)
-    if ai is None: return fail("E:noenglish")
-    log(f"A:{ai}/{len(auds)}")
-    wav = os.path.join(WORK, "full.wav"); extract_wav(path, ai, wav)
-    segs = transcribe(wav); log(f"T:{len(segs)}")
+    cached = None
+    try: cached = asyncio.run(transcript_get(k))
+    except Exception as e: note(tr_get=str(e)[:160])
+    if cached and cached.get("dur") and abs(cached["dur"] - dur) < 5:
+        ai, segs = cached["ai"], cached["segs"]; log(f"T:cache{len(segs)}")
+    else:
+        order, auds = english_track(info)
+        ai = next((i for i in (order or []) if is_english(path, i, dur)), None)
+        if ai is None: return fail("E:noenglish")
+        log(f"A:{ai}/{len(auds)}")
+        segs = transcribe_fast(path, ai, dur); log(f"T:{len(segs)}")
+        if len(segs) >= 30:
+            try: asyncio.run(transcript_put(k, {"ai": ai, "dur": dur, "segs": segs}))
+            except Exception as e: note(tr_put=str(e)[:160])
     if len(segs) < 30: return fail("E:fewlines")
     bank = set(state["line_bank"])
     prev = state["done"].get(k) or {}
