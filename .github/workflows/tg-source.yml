@@ -41,6 +41,22 @@ jobs:
         run: |
           echo "::add-mask::$PRIMARY_FILTER_BOT"; echo "::add-mask::$FILTER_BOT"
           python -u scripts/tg_source.py
+      - name: Demo edit (best exchange)
+        if: success()
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          man=$(ls tgwork/out/tg-*.json | head -1); [ -n "$man" ] || exit 0
+          clip=tgwork/out/$(python -c "import json,sys;print(json.load(open('$man'))[0]['file'])")
+          song=$(python -c "import json,random;s=[x['file'] for x in json.load(open('config/bibi_songs.json'))['songs'] if x.get('skywalker_cat')=='cinematic'];print(random.choice(s))")
+          gh release download music -p "$song" -D tgwork --clobber
+          mkdir -p tgwork/demo && python -u scripts/tg_edit.py "$man" 0 "$clip" "tgwork/$song" "tgwork/demo/demo-$(basename $man .json).mp4"
+          gh release view tg-demo >/dev/null 2>&1 || gh release create tg-demo --title tg-demo --notes "Skywalker Telegram demo edits" --prerelease
+          gh release upload tg-demo tgwork/demo/* --clobber
       - name: Upload clips to release tg-dialogue
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
