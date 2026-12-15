@@ -9,7 +9,7 @@ from telethon.helpers import add_surrogate, del_surrogate
 PRIMARY_BOT = os.environ.get("PRIMARY_FILTER_BOT", "")  # primary bot username (secret)
 BOT = os.environ.get("FILTER_BOT", "")                  # fallback bot username (secret)
 MIN_MOVIE, MIN_EP = 300 * 1024 ** 2, 50 * 1024 ** 2
-MAX_PREF, MAX = 2 * 1024 ** 3, 4 * 1024 ** 3
+MAX_PREF, MAX = 3 * 1024 ** 3, 8 * 1024 ** 3
 QRE = re.compile(r"(1080p|2160p|4k|uhd)", re.I)
 BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
 DM_MAX, JOIN_MAX = 60, 12
@@ -213,17 +213,21 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
         return None
     min_sz = MIN_EP if ep is not None else MIN_MOVIE
     cands, fallback = [], []
-    for line, action in _result_links(reply):
-        if BAD.search(line) or _is_hindi_only(line): continue
-        if not matches(plan, line, ep, loose): continue
+    rej = []   # coded reasons only (no titles) so a 0-result reply can be diagnosed
+    links = _result_links(reply)
+    for line, action in links:
+        qt = (re.search(r"2160p|4k|uhd|1080p|720p|480p", line, re.I) or [""])[0].lower()
+        if BAD.search(line): rej.append(("bad", qt)); continue
+        if _is_hindi_only(line): rej.append(("hin", qt)); continue
+        if not matches(plan, line, ep, loose): rej.append(("nomatch", qt)); continue
         k, sz = rank(line, plan.get("year"))
-        if sz and not (min_sz <= sz <= MAX): continue
+        if sz and not (min_sz <= sz <= MAX): rej.append(("size", qt, round(sz / 1024 ** 3, 1))); continue
         if QRE.search(line): cands.append((k, line, action, reply))
         else: fallback.append((k, line, action, reply))   # bot truncates filenames at ~55 chars so '1080p' can be cut off
     cands.sort(key=lambda x: x[0], reverse=True)
     fallback.sort(key=lambda x: x[0], reverse=True)
     pool = cands + fallback
-    note(stage="fetch", bot_lines=len(cands), fallback_lines=len(fallback), loose=loose)
+    note(stage="fetch", bot_lines=len(cands), fallback_lines=len(fallback), loose=loose, links=len(links), rej=rej[:25])
     if not pool: log("B:c0"); return None
     return pool[:6]
 
@@ -235,7 +239,7 @@ async def from_bot(c, vault, plan, ep, state):
     akey = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
     asked = state.setdefault("asked", {}); today = datetime.date.today()
     last = asked.get(akey)
-    if last and (today - datetime.date.fromisoformat(last)).days < 3:
+    if last and (today - datetime.date.fromisoformat(last)).days < 3 and not os.environ.get("ONLY_TITLE"):   # manual runs skip cooldown
         log("B:cool"); return None
     for bname in bots:
         res = await _from_one_bot(c, vault, plan, ep, state, bname)

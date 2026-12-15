@@ -75,9 +75,14 @@ async def own_vault(c):
     log("V:created"); return r.chats[0]
 
 async def own_channel(c, name, about):
+    """If duplicate channels with this name exist, always use the one holding the most messages (never an empty copy)."""
     from telethon import functions
+    found = []
     async for d in c.iter_dialogs():
-        if d.is_channel and d.name == name: return d.entity
+        if d.is_channel and d.name == name: found.append(((d.message.id if d.message else 0), d.entity))
+    if found:
+        if len(found) > 1: log("V:dup")
+        return max(found, key=lambda x: x[0])[1]
     r = await flood(lambda: c(functions.channels.CreateChannelRequest(title=name, about=about, broadcast=True)))
     log("V:created"); return r.chats[0]
 
