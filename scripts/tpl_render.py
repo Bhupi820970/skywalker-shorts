@@ -99,9 +99,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             emit(a, b, shown, c["y"])
     bt = tpl.get("big_title")
     if bt:
+        btxt = esc(bt['text']).replace(' THE ', ' THE\\N', 1)
         fs = int(175 * H / 1350)
-        ev.append(f"Dialogue: 3,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.42:.0f})\\fs{fs}\\blur10\\1c{ass_c(bt['color'])}\\3c{ass_c(bt['color'])}\\fad(120,200)}}{esc(bt['text']).replace(' THE ', ' THE\\N', 1)}")
-        ev.append(f"Dialogue: 4,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.42:.0f})\\fs{fs}\\bord2\\1c{ass_c(bt['color'])}\\3c&H000000&\\fad(120,200)}}{esc(bt['text']).replace(' THE ', ' THE\\N', 1)}")
+        ev.append(f"Dialogue: 3,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.42:.0f})\\fs{fs}\\blur10\\1c{ass_c(bt['color'])}\\3c{ass_c(bt['color'])}\\fad(120,200)}}{btxt}")
+        ev.append(f"Dialogue: 4,{ts(bt['t0'])},{ts(bt['t1'])},Big,,0,0,0,,{{\\an5\\pos({W/2:.0f},{H*0.42:.0f})\\fs{fs}\\bord2\\1c{ass_c(bt['color'])}\\3c&H000000&\\fad(120,200)}}{btxt}")
     tb = tpl.get("title_bar")
     if tb:
         fs = int(tb["h"] * H * 0.62)

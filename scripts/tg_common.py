@@ -20,11 +20,13 @@ async def flood(fn, tries=3):
 # Old models (2.0/2.5 flash) return 404 for these keys now; try current models in order, every key, two passes.
 GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-3.5-flash,gemini-flash-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m]
 
-def gemini_json(prompt, temperature=0.4, timeout=100):
+def gemini_json(prompt, temperature=0.4, timeout=100, images=None):
     import json as _j, random as _r, re as _re, time as _t, urllib.request as _u
     keys = [os.environ[k] for k in sorted(os.environ) if _re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and os.environ[k]]
     _r.shuffle(keys)
-    body = _j.dumps({"contents": [{"parts": [{"text": prompt}]}],
+    import base64 as _b
+    parts = [{"inline_data": {"mime_type": "image/jpeg", "data": _b.b64encode(open(im, "rb").read()).decode()}} for im in (images or [])]
+    body = _j.dumps({"contents": [{"parts": parts + [{"text": prompt}]}],
                      "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"}}).encode()
     for attempt in range(2):
         for model_name in GEMINI_MODELS:

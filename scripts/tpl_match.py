@@ -51,13 +51,15 @@ def refine(ref, src, s, st, crop, flip, aspect, m, fps=24.0):
         if sc > best[0]: best = (sc, a + o / fps)
     return best[1]
 
-def match(ref, tpl, src, log=print, fps=4.0, thr=0.62):
+def match(ref, tpl, src, log=print, fps=4.0, thr=0.62, only=None):
     RW, RH = tpl["size"]; aspect = RW / RH; m = mask_for(RH)
     shots = [s for s in tpl["shots"] if s["t0"] < tpl["outro"]["t0"] - 0.01]
+    want = set(range(len(shots))) if only is None else set(only)
     # reference fingerprints: 3 samples per shot
     rf = []; meta = []
     for i, s in enumerate(shots):
         d = s["t1"] - s["t0"]
+        if i not in want: continue
         for k, f in enumerate((0.3, 0.5, 0.7)):
             t = s["t0"] + d * f
             img = next(frames(ref, 1, 240, int(240 / aspect), ss=t, t=0.5), None)
@@ -80,6 +82,7 @@ def match(ref, tpl, src, log=print, fps=4.0, thr=0.62):
         if fi % 4000 == 0: log(f"M:{fi}")
     res = []
     for i, s in enumerate(shots):
+        if i not in want: res.append(None); continue
         d = s["t1"] - s["t0"]
         cand = [(best[(i, k)], k) for k in range(3) if (i, k) in best]
         # need agreement: two samples within the same moment, or one very strong
@@ -95,5 +98,5 @@ def match(ref, tpl, src, log=print, fps=4.0, thr=0.62):
             st = refine(ref, src, s, st, cs[ci], flip, aspect, m)
             res.append({"src": src, "t": max(0.0, st), "cx": cx, "zoom": round(1 / s_, 3), "flip": bool(flip), "score": round(sc, 3)})
         else:
-            res.append({"src": ref, "t": s["t0"], "ref": True, "zoom": 1.1, "cy": 0.35})
+            res.append(None)
     return res
