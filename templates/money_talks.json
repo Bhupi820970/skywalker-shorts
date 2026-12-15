@@ -1,0 +1,671 @@
+{
+ "name": "money_talks",
+ "ref": "crime",
+ "size": [
+  1080,
+  1200
+ ],
+ "duration": 59.5,
+ "about": "Two-person flirty power talk (street -> bar), colour-per-word neon captions, quote header bar, punchline 'a lot of time on your hands' -> sigma montage -> MADE BY outro",
+ "song": {
+  "title": "FUNK POWER (Super Slowed)",
+  "artist": "yatashi & LLOYDS PH",
+  "speed": "super_slowed"
+ },
+ "font": "Montserrat",
+ "cap_size": 30,
+ "title_bar": {
+  "text": "\"Money Really Talks\"",
+  "font": "Montserrat",
+  "h": 0.072
+ },
+ "grade": {
+  "contrast": 1.22,
+  "saturation": 1.05,
+  "brightness": -0.02,
+  "vignette": true,
+  "tint": "teal_orange"
+ },
+ "push_in": 0.07,
+ "montage_from": 54.85,
+ "montage_fx": {
+  "flash": true,
+  "shake": true
+ },
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 1.77
+  },
+  {
+   "t0": 1.77,
+   "t1": 3.15
+  },
+  {
+   "t0": 3.15,
+   "t1": 5.02
+  },
+  {
+   "t0": 5.02,
+   "t1": 6.4
+  },
+  {
+   "t0": 6.4,
+   "t1": 8.02
+  },
+  {
+   "t0": 8.02,
+   "t1": 9.02
+  },
+  {
+   "t0": 9.02,
+   "t1": 11.32
+  },
+  {
+   "t0": 11.32,
+   "t1": 14.23
+  },
+  {
+   "t0": 14.23,
+   "t1": 15.9
+  },
+  {
+   "t0": 15.9,
+   "t1": 18.98
+  },
+  {
+   "t0": 18.98,
+   "t1": 22.02
+  },
+  {
+   "t0": 22.02,
+   "t1": 24.43
+  },
+  {
+   "t0": 24.43,
+   "t1": 26.68
+  },
+  {
+   "t0": 26.68,
+   "t1": 29.27
+  },
+  {
+   "t0": 29.27,
+   "t1": 32.0
+  },
+  {
+   "t0": 32.0,
+   "t1": 35.5
+  },
+  {
+   "t0": 35.5,
+   "t1": 38.85
+  },
+  {
+   "t0": 38.85,
+   "t1": 40.1
+  },
+  {
+   "t0": 40.1,
+   "t1": 42.77
+  },
+  {
+   "t0": 42.77,
+   "t1": 44.07
+  },
+  {
+   "t0": 44.07,
+   "t1": 45.3
+  },
+  {
+   "t0": 45.3,
+   "t1": 47.0
+  },
+  {
+   "t0": 47.0,
+   "t1": 49.02
+  },
+  {
+   "t0": 49.02,
+   "t1": 50.18
+  },
+  {
+   "t0": 50.18,
+   "t1": 51.52
+  },
+  {
+   "t0": 51.52,
+   "t1": 53.3
+  },
+  {
+   "t0": 53.3,
+   "t1": 54.85
+  },
+  {
+   "t0": 54.85,
+   "t1": 55.43
+  },
+  {
+   "t0": 55.43,
+   "t1": 56.02
+  },
+  {
+   "t0": 56.02,
+   "t1": 56.6
+  },
+  {
+   "t0": 56.6,
+   "t1": 57.18
+  },
+  {
+   "t0": 57.18,
+   "t1": 57.77
+  },
+  {
+   "t0": 57.77,
+   "t1": 58.35
+  },
+  {
+   "t0": 58.35,
+   "t1": 59.5
+  }
+ ],
+ "outro": {
+  "t0": 58.35,
+  "style": "neon_madeby",
+  "text": "MADE BY\\NSKYWALKER",
+  "color": "#5FC8FF"
+ },
+ "flash_at": [
+  32.0
+ ],
+ "captions": [
+  {
+   "t0": 0.4,
+   "t1": 2.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "WHAT MOTIVATES YOU..?",
+     "size": 1.0,
+     "color": "#FF8A1F",
+     "glow": "#FF8A1F",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 2.0,
+   "t1": 4.6,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "UH MONEY",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF2A2A",
+     "font": null
+    },
+    {
+     "text": "I GUESS",
+     "size": 1.0,
+     "color": "#FF2A2A",
+     "glow": "#FF2A2A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 5.0,
+   "t1": 6.4,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "WHAT?",
+     "size": 1.5,
+     "color": "#FF2A2A",
+     "glow": "#FF2A2A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 6.4,
+   "t1": 8.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "Okay..",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FFFFFF",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 8.4,
+   "t1": 9.5,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "You into cars?",
+     "size": 0.9,
+     "color": "#FFFFFF",
+     "glow": "#FFFFFF",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 9.5,
+   "t1": 13.4,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "I LIKE THE ONES",
+     "size": 1.0,
+     "color": "#57FF6A",
+     "glow": "#57FF6A",
+     "font": null
+    },
+    {
+     "text": "WITH A BIT OF CHARACTER",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#57FF6A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 13.6,
+   "t1": 16.8,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "WOULD THAT BE OLD",
+     "size": 1.0,
+     "color": "#5FC8FF",
+     "glow": "#5FC8FF",
+     "font": null
+    },
+    {
+     "text": "ONES OR NEW ONES?",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#5FC8FF",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 16.8,
+   "t1": 18.9,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "TODAY",
+     "size": 1.2,
+     "color": "#FFE14A",
+     "glow": "#FFE14A",
+     "font": null
+    },
+    {
+     "text": "AN OLD ONE",
+     "size": 1.0,
+     "color": "#57FF6A",
+     "glow": "#57FF6A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 18.9,
+   "t1": 19.5,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "TODAY?",
+     "size": 1.0,
+     "color": "#FFE14A",
+     "glow": "#FFE14A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 19.5,
+   "t1": 22.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "I NEED TO BE IN",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FFFFFF",
+     "font": null
+    },
+    {
+     "text": "YOUR LINE OF WORK",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF4FD8",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 22.0,
+   "t1": 24.4,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "THAT IS A",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FFFFFF",
+     "font": null
+    },
+    {
+     "text": "BEAUTIFUL CAR THOUGH",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF8A1F",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 24.6,
+   "t1": 27.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "I UNDERESTIMATED",
+     "size": 1.1,
+     "color": "#FF4FD8",
+     "glow": "#FF4FD8",
+     "font": null
+    },
+    {
+     "text": "YOU..",
+     "size": 1.1,
+     "color": "#FF4FD8",
+     "glow": "#FF4FD8",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 27.0,
+   "t1": 28.5,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "MIKE",
+     "size": 1.8,
+     "color": "#FF2A2A",
+     "glow": "#FF2A2A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 28.5,
+   "t1": 29.3,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "Sharon..",
+     "size": 1.0,
+     "color": "#FFE14A",
+     "glow": "#FFE14A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 29.3,
+   "t1": 32.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "NICE TO MEET YOU MIKE",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#5FC8FF",
+     "font": null
+    },
+    {
+     "text": "NICE TO MEET YOU TOO",
+     "size": 1.0,
+     "color": "#5FC8FF",
+     "glow": "#5FC8FF",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 32.6,
+   "t1": 35.6,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "SO YOU GET REAL GOOD",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF4FD8",
+     "font": null
+    },
+    {
+     "text": "AT READING PEOPLE",
+     "size": 1.0,
+     "color": "#FF4FD8",
+     "glow": "#FF4FD8",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 36.0,
+   "t1": 38.6,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "WHAT IF YOU",
+     "size": 1.0,
+     "color": "#FF8A1F",
+     "glow": "#FF8A1F",
+     "font": null
+    },
+    {
+     "text": "READ ABOUT ME?",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF8A1F",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 39.3,
+   "t1": 40.4,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "OKAY..",
+     "size": 1.3,
+     "color": "#FFE14A",
+     "glow": "#FFE14A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 40.5,
+   "t1": 42.8,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "YOU LOOK LIKE A PERSON",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FFFFFF",
+     "font": null
+    },
+    {
+     "text": "WHO HAS SECRETS",
+     "size": 1.0,
+     "color": "#FF2A2A",
+     "glow": "#FF2A2A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 43.0,
+   "t1": 45.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "YOUR HAIR",
+     "size": 1.0,
+     "color": "#FF8A1F",
+     "glow": "#FF8A1F",
+     "font": null
+    },
+    {
+     "text": "YOUR NAILS",
+     "size": 1.0,
+     "color": "#FFE14A",
+     "glow": "#FFE14A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 45.0,
+   "t1": 47.2,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "12 THOUSAND DOLLAR",
+     "size": 1.0,
+     "color": "#57FF6A",
+     "glow": "#57FF6A",
+     "font": null
+    },
+    {
+     "text": "WATCH THERE",
+     "size": 1.2,
+     "color": "#FFFFFF",
+     "glow": "#57FF6A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 47.2,
+   "t1": 49.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "EVERYTHING IS",
+     "size": 1.1,
+     "color": "#FF2A2A",
+     "glow": "#FF2A2A",
+     "font": null
+    },
+    {
+     "text": "JUST UHH..",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF2A2A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 49.8,
+   "t1": 50.8,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "A little too perfect..",
+     "size": 0.95,
+     "color": "#FF4FD8",
+     "glow": "#FF4FD8",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 50.9,
+   "t1": 53.0,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "WHICH TELLS ME YOU",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FFFFFF",
+     "font": null
+    },
+    {
+     "text": "HAVE A LOT OF MONEY",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#57FF6A",
+     "font": null
+    }
+   ]
+  },
+  {
+   "t0": 53.0,
+   "t1": 54.85,
+   "y": 0.62,
+   "reveal": "word",
+   "lines": [
+    {
+     "text": "AND A LOT OF TIME",
+     "size": 1.0,
+     "color": "#FFFFFF",
+     "glow": "#FF2A2A",
+     "font": null
+    },
+    {
+     "text": "ON YOUR HANDS MIKE",
+     "size": 1.0,
+     "color": "#FF2A2A",
+     "glow": "#FF2A2A",
+     "font": null
+    }
+   ]
+  }
+ ]
+}
