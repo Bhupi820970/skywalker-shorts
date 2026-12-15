@@ -189,7 +189,7 @@ Rules:
 - Each chosen segment must be a COMPLETE sentence or thought (no cut-off words), 1.5-12 s long, clearly spoken.
 - Whole exchange 6-28 s. Must make sense to someone who never saw the film. No narration, no songs, no background chatter.
 - Never reuse a segment id across exchanges. Skip anything in this banned list of already-used lines: {banned}
-Return JSON: {{"exchanges":[{{"ids":[..],"hook":"<=6 word on-screen hook in English","why":"short","score":1-10}}]}}
+Return JSON: {{"exchanges":[{{"ids":[..],"hook":"SAVAGE on-screen hook: one full punchy English sentence, 8-14 words, makes people stop scrolling","why":"short","score":1-10}}]}}
 Transcript:
 {lines}"""
 
@@ -285,7 +285,9 @@ def main():
         used_ids |= set(ids); bank |= {lkey(segs[i]["t"]) for i in ids}; used_rng += [(a, b) for a, b in bs]
         made.append({"file": os.path.basename(final), "title": t["title"], "type": t.get("type"), "season": t.get("season"),
                      "episode": ep, "hook": (x.get("hook") or "")[:60], "score": x.get("score"),
-                     "lines": [{"t": segs[i]["t"], "start": a, "end": b} for i, (a, b) in zip(ids, bs)],
+                     "lines": [{"t": segs[i]["t"], "start": a, "end": b,
+                                "words": [{"w": w["w"].strip(), "s": round(w["s"] - a, 3), "e": round(w["e"] - a, 3)} for w in segs[i]["words"]]}
+                               for i, (a, b) in zip(ids, bs)],
                      "seconds": round(total, 2), "audio_track": ai, "status": "ready", "made": time.strftime("%Y-%m-%dT%H:%M:%S")})
     log(f"X:{len(made)}")
     if not made:
