@@ -2,39 +2,68 @@
  {
   "id": "20261218-0630-thedarkknight",
   "slot": "2026-12-18T06:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=AXbeD92Ty50",
   "template": "whitebar",
-  "hook": "Why Joker wanted Batman to break",
-  "words": "THE DARK KNIGHT",
-  "title": "Why Joker wanted Batman to break 💀 | Joker interrogation scene | #edit",
-  "description": "Why Joker wanted Batman to break. From official The Dark Knight clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thedarkknight #joker #heathledger",
-  "tags": [
-   "thedarkknight",
-   "joker",
-   "heathledger",
-   "batman",
-   "movieedit",
-   "hollywood"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene4_h264.mp4"
+  "words": "HARRY POTTER",
+  "hook": "Watch Harry Potter",
+  "title": "Watch Harry Potter | Harry Potter | #edit",
+  "description": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo",
+  "tags": [
+   "harrypotterhbo",
+   "edit",
+   "shorts",
+   "trending"
   ],
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thedarkknight_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene8_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene8_h264.mp4"
+  ],
+  "fallback_asset": "harrypotterhbo_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "thedarkknight_scene1_h264.mp4"
+  "scene_assets": [
+   "harrypotterhbo_scene1_h264.mp4",
+   "harrypotterhbo_scene4_h264.mp4",
+   "harrypotterhbo_scene2_h264.mp4",
+   "harrypotterhbo_scene3_h264.mp4",
+   "harrypotterhbo_scene5_h264.mp4",
+   "harrypotterhbo_scene6_h264.mp4",
+   "harrypotterhbo_scene7_h264.mp4",
+   "harrypotterhbo_scene8_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "webseries",
+  "slug": "harrypotterhbo",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "thedarkknight",
+    "from_words": "THE DARK KNIGHT",
+    "to": "harrypotterhbo",
+    "to_words": "HARRY POTTER",
+    "reason": "queue_repair: thedarkknight had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "thedarkknight",
+  "swapped_to": "harrypotterhbo"
  },
  {
   "id": "20261218-0900-mhafinal",
@@ -102,33 +131,62 @@
  {
   "id": "20261218-1130-johnwick",
   "slot": "2026-12-18T11:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=01nJH1Mek6I",
   "template": "whitebar",
-  "hook": "Why everyone feared the Baba Yaga",
-  "words": "JOHN WICK",
-  "title": "Why everyone feared the Baba Yaga | John Wick nightclub rampage | #edit",
-  "description": "Why everyone feared the Baba Yaga. From official John Wick clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #johnwick #keanureeves #action",
-  "tags": [
-   "johnwick",
-   "keanureeves",
-   "action",
-   "hollywood",
-   "johnwickedit",
-   "movieclips"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/johnwick_scene2_h264.mp4"
+  "words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+  "hook": "Watch Mission: Impossible - The Final Reckoning",
+  "title": "Watch Mission: Impossible - The Final Reckoning | Mission: Impossible - The Final Reckoning | #edit",
+  "description": "Watch Mission: Impossible - The Final Reckoning. From official Mission: Impossible - The Final Reckoning clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #missionimpossible8 #edit #shorts",
+  "tags": [
+   "missionimpossible8",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=AP81nzJLS-c",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/johnwick_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/missionimpossible8_scene6_h264.mp4"
+  ],
+  "fallback_asset": "missionimpossible8_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "johnwick_scene2_h264.mp4"
+  "scene_assets": [
+   "missionimpossible8_scene1_h264.mp4",
+   "missionimpossible8_scene2_h264.mp4",
+   "missionimpossible8_scene3_h264.mp4",
+   "missionimpossible8_scene4_h264.mp4",
+   "missionimpossible8_scene5_h264.mp4",
+   "missionimpossible8_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "missionimpossible8",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "johnwick",
+    "from_words": "JOHN WICK",
+    "to": "missionimpossible8",
+    "to_words": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "reason": "queue_repair: johnwick had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "johnwick",
+  "swapped_to": "missionimpossible8"
  },
  {
   "id": "20261218-1330-chainsawman",
@@ -187,36 +245,59 @@
  {
   "id": "20261218-1600-interstellarcooper",
   "slot": "2026-12-18T16:00:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=c7dTavaNXYQ",
   "template": "whitebar",
-  "hook": "Why Cooper never gave up hope",
-  "words": "INTERSTELLAR",
-  "title": "Why Cooper never gave up hope 💀 | Docking sequence | #edit",
-  "description": "Why Cooper never gave up hope. From official Interstellar clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #interstellar #cooper #nolan",
-  "tags": [
-   "interstellar",
-   "cooper",
-   "nolan",
-   "scifi",
-   "movieedit",
-   "space",
-   "cinema"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene2_h264.mp4"
+  "words": "CIVIL WAR",
+  "hook": "America split in front of their lens",
+  "title": "America split in front of their lens | Civil War | #edit",
+  "description": "America split in front of their lens. From the official Civil War trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #civilwar",
+  "tags": [
+   "civilwar",
+   "a24",
+   "alexgarland",
+   "edit",
+   "shorts",
+   "trending"
   ],
+  "source_url": "https://www.youtube.com/watch?v=aDyQxtg0V2w",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/interstellarcooper_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/civilwar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "civilwar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "interstellarcooper_scene1_h264.mp4"
+  "scene_assets": [
+   "civilwar_scene1_h264.mp4",
+   "civilwar_scene2_h264.mp4",
+   "civilwar_scene3_h264.mp4",
+   "civilwar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "movie",
+  "slug": "civilwar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "interstellarcooper",
+    "from_words": "INTERSTELLAR",
+    "to": "civilwar",
+    "to_words": "CIVIL WAR",
+    "reason": "queue_repair: interstellarcooper had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "interstellarcooper",
+  "swapped_to": "civilwar"
  },
  {
   "id": "20261218-1830-scoob",

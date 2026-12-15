@@ -191,56 +191,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "FIRE FORCE",
-  "hook": "Shinra moves faster than fire",
-  "title": "Shinra moves faster than fire | Fire Force | #edit",
-  "description": "Shinra moves faster than fire. From official Fire Force clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #firforce3",
-  "tags": [
-   "firforce3",
-   "anime",
-   "animeedit",
-   "edit",
-   "shorts",
-   "trending",
-   "shinra"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene3_h264.mp4",
-   "https://www.youtube.com/watch?v=ThozbbykMdY",
-   "https://www.youtube.com/watch?v=FSoNO2TbAAo",
-   "https://www.youtube.com/watch?v=CkXsyEEhYdo",
-   "https://www.youtube.com/watch?v=w-vkoK1asrc",
-   "https://www.youtube.com/watch?v=JOlRi9YFA5c",
-   "https://www.youtube.com/watch?v=voLZJvdwUEE"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene3_h264.mp4",
-   "https://www.youtube.com/watch?v=ThozbbykMdY",
-   "https://www.youtube.com/watch?v=FSoNO2TbAAo",
-   "https://www.youtube.com/watch?v=CkXsyEEhYdo",
-   "https://www.youtube.com/watch?v=w-vkoK1asrc",
-   "https://www.youtube.com/watch?v=JOlRi9YFA5c",
-   "https://www.youtube.com/watch?v=voLZJvdwUEE"
-  ],
-  "fallback_asset": "firforce3_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "official_channels": [
-   "Crunchyroll"
-  ],
-  "scene_assets": [
-   "firforce3_scene1_h264.mp4",
-   "firforce3_scene2_h264.mp4",
-   "firforce3_scene3_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "anime",
-  "slug": "firforce3",
-  "edit_format": "action",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -249,10 +199,62 @@
     "to": "firforce3",
     "to_words": "FIRE FORCE",
     "reason": "queue_repair: dandadanevil had 0 fresh clips"
+   },
+   {
+    "from": "firforce3",
+    "from_words": "FIRE FORCE",
+    "to": "aotfinal",
+    "to_words": "ATTACK ON TITAN",
+    "reason": "queue_repair: firforce3 had 0 fresh clips"
    }
   ],
-  "swapped_from": "dandadanevil",
-  "swapped_to": "firforce3"
+  "swapped_from": "firforce3",
+  "swapped_to": "aotfinal",
+  "words": "ATTACK ON TITAN",
+  "hook": "Mikasa never stopped protecting him",
+  "title": "Mikasa never stopped protecting him | Attack on Titan | #edit",
+  "description": "Mikasa never stopped protecting him. From official Attack on Titan clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #aotfinal",
+  "tags": [
+   "aotfinal",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "eren"
+  ],
+  "source_url": "https://www.youtube.com/watch?v=g2fGSThhFl4",
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
+  ],
+  "fallback_asset": "aotfinal_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "official_channels": [
+   "Crunchyroll",
+   "Crunchyroll Dubs",
+   "The Official Dubbers"
+  ],
+  "scene_assets": [
+   "aotfinal_scene1_h264.mp4",
+   "aotfinal_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "aotfinal",
+  "edit_format": "action"
  },
  {
   "id": "20261216-1600-pulpvincent",
