@@ -25,6 +25,7 @@ REVISIT_DAYS = int(os.environ.get("REVISIT_DAYS", "7"))  # wait before taking ne
 F.DM_MAX = DM_PER_DAY
 WORK = os.path.join(ROOT, "tgwork"); os.makedirs(WORK, exist_ok=True)
 MAX_EXCHANGES = int(os.environ.get("MAX_EXCHANGES", "6"))
+MIN_CONF = float(os.environ.get("MIN_CONF", "0.35"))
 
 def jload(p, d):
     try: return json.load(open(p))
@@ -287,12 +288,17 @@ def bounds(segs, i):
     b = min(ws[-1]["e"] + 0.30, (ws[-1]["e"] + next_start) / 2)
     return round(a, 3), round(b, 3)
 
-def line_ok(seg):
+def line_why(seg):
+    """'' if usable, else a short coded reason (logged so rejects are never a mystery)."""
     t = seg["t"]
-    if seg["conf"] < 0.55 or len(t.split()) < 3: return False
-    if not re.search(r"[.!?…\"']\s*$", t): return False           # must end like a full sentence
-    if re.search(r"[♪♫]", t): return False
-    d = seg["e"] - seg["s"]; return 1.2 <= d <= 13
+    if seg["conf"] < MIN_CONF: return "c"            # Groq conf = exp(avg_logprob): 0.35 ~ clear speech
+    if len(t.split()) < 3: return "w"
+    if not re.search(r"[.!?…\"')\]]\s*$", t): return "p"   # must end like a full sentence
+    if re.search(r"[♪♫]", t): return "m"
+    d = seg["e"] - seg["s"]
+    return "" if 1.2 <= d <= 13 else "d"
+
+def line_ok(seg): return not line_why(seg)
 
 def loud_enough(path, ai, a, b):
     out = subprocess.run(["ffmpeg", "-v", "info", "-ss", str(a), "-t", str(b - a), "-i", path, "-map", f"0:a:{ai}",
@@ -355,11 +361,13 @@ def main():
         if len(made) >= MAX_EXCHANGES: break
         ids = [int(i) for i in (x.get("ids") or []) if str(i).lstrip("-").isdigit() and 0 <= int(i) < len(segs)]
         if not (1 <= len(ids) <= 3) or used_ids & set(ids): continue
-        if any(not line_ok(segs[i]) or lkey(segs[i]["t"]) in bank for i in ids): log("L:rej"); continue
+        why = next((line_why(segs[i]) or ("b" if lkey(segs[i]["t"]) in bank else "") for i in ids if line_why(segs[i]) or lkey(segs[i]["t"]) in bank), "")
+        if why: log(f"L:r{why}"); note(rej=why, conf=[segs[i]["conf"] for i in ids], dur=[round(segs[i]["e"] - segs[i]["s"], 1) for i in ids]); continue
         bs = [bounds(segs, i) for i in ids]
         if any(a < ue + 20 and b > us - 20 for a, b in bs for us, ue in used_rng): log("L:scene"); continue
         total = sum(b - a for a, b in bs)
-        if not (5 <= total <= 30) or any(not loud_enough(path, ai, a, b) for a, b in bs): log("L:rej"); continue
+        if not (5 <= total <= 30): log("L:rt"); note(rej="t", total=round(total, 1)); continue
+        if any(not loud_enough(path, ai, a, b) for a, b in bs): log("L:rv"); continue
         n = len(made) + 1; parts = []
         try:
             for j, (a, b) in enumerate(bs):
