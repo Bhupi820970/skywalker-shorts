@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15 13:37 IST",
+  "at": "2026-12-15 14:53 IST",
   "slots_checked": 9,
   "ready": [],
   "short": [
@@ -15,7 +15,6 @@
   ],
   "need_render": [
     "20261215-1330-vinlandsaga2",
-    "20261215-1600-starwarsaaw",
     "20261215-1830-kikisdelivery",
     "20261215-2030-ironman2",
     "20261215-2230-kikisdelivery",
@@ -249,10 +248,10 @@
   ],
   "extra_ready_target": 2,
   "stock_ready": 0,
-  "stock_pending": 4,
+  "stock_pending": 2,
   "stock_used": 85,
   "stock_target": 30,
-  "stock_need_refill": false,
+  "stock_need_refill": true,
   "stock_refilling": true,
   "stock_refill_at": 8,
   "stock_alert_at": 2,
