@@ -66,37 +66,6 @@
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "words": "DESPICABLE ME 4",
-  "hook": "Watch Despicable Me 4",
-  "title": "Watch Despicable Me 4 | Despicable Me 4 | #edit",
-  "description": "Watch Despicable Me 4. From official Despicable Me 4 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #despicableme4 #edit #shorts",
-  "tags": [
-   "despicableme4",
-   "edit",
-   "shorts"
-  ],
-  "source_url": "https://www.youtube.com/watch?v=9YXWQS6lwuE",
-  "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene3_h264.mp4"
-  ],
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme4_scene3_h264.mp4"
-  ],
-  "fallback_asset": "despicableme4_scene1_h264.mp4",
-  "fallback_release": "sources",
-  "scene_assets": [
-   "despicableme4_scene1_h264.mp4",
-   "despicableme4_scene2_h264.mp4",
-   "despicableme4_scene3_h264.mp4"
-  ],
-  "content_kind": "best scene",
-  "pillar": "romance",
-  "slug": "despicableme4",
-  "edit_format": "love",
   "edit_mode": "music_only",
   "title_swaps": [
    {
@@ -105,10 +74,63 @@
     "to": "despicableme4",
     "to_words": "DESPICABLE ME 4",
     "reason": "queue_repair: weatheringwithyou had 0 fresh clips"
+   },
+   {
+    "from": "despicableme4",
+    "from_words": "DESPICABLE ME 4",
+    "to": "harrypotterhbo",
+    "to_words": "HARRY POTTER",
+    "reason": "queue_repair: despicableme4 had 0 fresh clips"
    }
   ],
-  "swapped_from": "weatheringwithyou",
-  "swapped_to": "despicableme4"
+  "swapped_from": "despicableme4",
+  "swapped_to": "harrypotterhbo",
+  "words": "HARRY POTTER",
+  "hook": "Watch Harry Potter",
+  "title": "Watch Harry Potter | Harry Potter | #edit",
+  "description": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo",
+  "tags": [
+   "harrypotterhbo",
+   "edit",
+   "shorts",
+   "trending"
+  ],
+  "sources": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene8_h264.mp4"
+  ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene8_h264.mp4"
+  ],
+  "fallback_asset": "harrypotterhbo_scene1_h264.mp4",
+  "fallback_release": "sources",
+  "scene_assets": [
+   "harrypotterhbo_scene1_h264.mp4",
+   "harrypotterhbo_scene4_h264.mp4",
+   "harrypotterhbo_scene2_h264.mp4",
+   "harrypotterhbo_scene3_h264.mp4",
+   "harrypotterhbo_scene5_h264.mp4",
+   "harrypotterhbo_scene6_h264.mp4",
+   "harrypotterhbo_scene7_h264.mp4",
+   "harrypotterhbo_scene8_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "harrypotterhbo",
+  "edit_format": "love"
  },
  {
   "id": "20261217-1130-fnaf2",
