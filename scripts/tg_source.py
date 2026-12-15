@@ -49,7 +49,7 @@ def pick_title(state):
         eps = t.get("episodes") if t.get("type") != "movie" else [None]
         for ep in (eps or [None]):
             k = key_of(t, ep); d = state["done"].get(k)
-            if state["fail"].get(k, 0) >= 2: continue
+            if state["fail"].get(k, 0) >= 3 and not want: continue     # manual run always retries
             if not d: fresh.append((t, ep, k)); continue
             if d.get("visits", 1) < MAX_VISITS and now - d.get("ts", 0) > REVISIT_DAYS * 86400 and not d.get("exhausted"):
                 again.append((t, ep, k))
