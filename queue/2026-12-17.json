@@ -113,35 +113,65 @@
  {
   "id": "20261217-1130-fnaf2",
   "slot": "2026-12-17T11:30:00+05:30",
-  "pillar": "movie",
-  "source_url": "https://www.youtube.com/watch?v=dSDpoobO6yM",
   "template": "whitebar",
-  "hook": "The animatronics came back",
-  "words": "FIVE NIGHTS",
-  "title": "The animatronics came back | Freddy's opens its doors again | #edit",
-  "description": "The animatronics came back. Freddy's opens its doors again from the official Five Nights at Freddy's 2 trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fnaf2",
-  "tags": [
-   "fnaf2",
-   "fivenightsatfreddys",
-   "horror",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fnaf2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fnaf2_scene2_h264.mp4"
+  "words": "THE SUPER MARIO BROS. MOVIE",
+  "hook": "Watch The Super Mario Bros. Movie",
+  "title": "Watch The Super Mario Bros. Movie | The Super Mario Bros. Movie | #edit",
+  "description": "Watch The Super Mario Bros. Movie. From official The Super Mario Bros. Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #supermariomovie #edit #shorts",
+  "tags": [
+   "supermariomovie",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=e-3sYL7vJTQ",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fnaf2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fnaf2_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/supermariomovie_scene7_h264.mp4"
+  ],
+  "fallback_asset": "supermariomovie_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "fnaf2_scene1_h264.mp4"
+  "scene_assets": [
+   "supermariomovie_scene1_h264.mp4",
+   "supermariomovie_scene2_h264.mp4",
+   "supermariomovie_scene3_h264.mp4",
+   "supermariomovie_scene4_h264.mp4",
+   "supermariomovie_scene5_h264.mp4",
+   "supermariomovie_scene6_h264.mp4",
+   "supermariomovie_scene7_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "supermariomovie",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "fnaf2",
+    "from_words": "FIVE NIGHTS",
+    "to": "supermariomovie",
+    "to_words": "THE SUPER MARIO BROS. MOVIE",
+    "reason": "queue_repair: fnaf2 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "fnaf2",
+  "swapped_to": "supermariomovie"
  },
  {
   "id": "20261217-1330-johnwick",

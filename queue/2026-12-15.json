@@ -257,60 +257,127 @@
  {
   "id": "20261215-1830-kikisdelivery",
   "slot": "2026-12-15T18:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=-CD9unyq7T8",
   "template": "whitebar",
-  "hook": "Watch Kiki'S Delivery Service",
-  "words": "KIKI'S DELIVERY SERVICE",
-  "title": "Watch Kiki'S Delivery Service | Kiki'S Delivery Service | #edit",
-  "description": "Watch Kiki'S Delivery Service. From official Kiki'S Delivery Service clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #kikisdelivery #edit #shorts",
-  "tags": [
-   "kikisdelivery",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene2_h264.mp4"
+  "words": "THE BATMAN",
+  "hook": "Why Batman scares the criminals",
+  "title": "Why Batman scares the criminals | Batman enters the club | #edit",
+  "description": "Why Batman scares the criminals. From official The Batman clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #batman #thebatman #dc",
+  "tags": [
+   "batman",
+   "thebatman",
+   "dc",
+   "movieedit",
+   "phonk",
+   "brucewayne",
+   "action"
   ],
+  "source_url": "https://www.youtube.com/watch?v=GGZdoD7gYnE",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/kikisdelivery_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
+  ],
+  "fallback_asset": "thebatman_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "kikisdelivery_scene1_h264.mp4"
+  "scene_assets": [
+   "thebatman_scene1_h264.mp4",
+   "thebatman_scene2_h264.mp4",
+   "thebatman_scene3_h264.mp4",
+   "thebatman_scene4_h264.mp4",
+   "thebatman_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thebatman",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "kikisdelivery",
+    "from_words": "KIKI'S DELIVERY SERVICE",
+    "to": "thebatman",
+    "to_words": "THE BATMAN",
+    "reason": "queue_repair: kikisdelivery had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "kikisdelivery",
+  "swapped_to": "thebatman"
  },
  {
   "id": "20261215-2030-ironman2",
   "slot": "2026-12-15T20:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=Fg-FXVnp5KY",
   "template": "whitebar",
-  "hook": "Watch Iron Man 2",
-  "words": "IRON MAN 2",
-  "title": "Watch Iron Man 2 | Iron Man 2 | #edit",
-  "description": "Watch Iron Man 2. From official Iron Man 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #ironman2 #edit #shorts",
-  "tags": [
-   "ironman2",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ironman2_scene1_h264.mp4"
+  "words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+  "hook": "Why Thor's entrance changed the entire war",
+  "title": "Why Thor's entrance changed the entire war 💀 | Thor arrives in Wakanda | #edit",
+  "description": "Why Thor's entrance changed the entire war. From official Avengers Infinity War Thor Arrives In Wakanda clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #infinitywar #thor #avengers",
+  "tags": [
+   "infinitywar",
+   "thor",
+   "avengers",
+   "marvel",
+   "mcu",
+   "thoredit",
+   "movieedit"
   ],
+  "source_url": "https://www.youtube.com/watch?v=X1aFkAkFASk",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/ironman2_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/infinitywar_scene6_h264.mp4"
+  ],
+  "fallback_asset": "infinitywar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "ironman2_scene1_h264.mp4"
+  "scene_assets": [
+   "infinitywar_scene1_h264.mp4",
+   "infinitywar_scene2_h264.mp4",
+   "infinitywar_scene3_h264.mp4",
+   "infinitywar_scene4_h264.mp4",
+   "infinitywar_scene5_h264.mp4",
+   "infinitywar_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "infinitywar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "ironman2",
+    "from_words": "IRON MAN 2",
+    "to": "infinitywar",
+    "to_words": "AVENGERS INFINITY WAR THOR ARRIVES IN WAKANDA",
+    "reason": "queue_repair: ironman2 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "ironman2",
+  "swapped_to": "infinitywar"
  },
  {
   "id": "20261215-2230-kikisdelivery",

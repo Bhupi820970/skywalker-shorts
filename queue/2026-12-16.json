@@ -225,132 +225,276 @@
  {
   "id": "20261216-1600-pulpvincent",
   "slot": "2026-12-16T16:00:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=idV4GQRflHM",
   "template": "whitebar",
-  "hook": "Why Vincent Vega defines the 90s",
-  "words": "PULP FICTION",
-  "title": "Why Vincent Vega defines the 90s 💀 | Dance scene | #edit",
-  "description": "Why Vincent Vega defines the 90s. From official Pulp Fiction clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #pulpfiction #tarantino #vincentvega",
-  "tags": [
-   "pulpfiction",
-   "tarantino",
-   "vincentvega",
-   "90s",
-   "classic",
-   "movieedit",
-   "aura"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene3_h264.mp4"
+  "words": "CYBERPUNK EDGERUNNERS",
+  "hook": "Why David could not stop the cyberpsychosis",
+  "title": "Why David could not stop the cyberpsychosis | David enters the final battle | #edit",
+  "description": "Why David could not stop the cyberpsychosis. From official Cyberpunk Edgerunners clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #cyberpunk #edgerunners #davidmartinez",
+  "tags": [
+   "cyberpunk",
+   "edgerunners",
+   "davidmartinez",
+   "animeedit",
+   "phonk",
+   "netflix",
+   "anime"
   ],
+  "source_url": "https://www.youtube.com/watch?v=YRL74JmhVgk",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/pulpvincent_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunk2077_scene6_h264.mp4"
+  ],
+  "fallback_asset": "cyberpunk2077_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "pulpvincent_scene1_h264.mp4"
+  "scene_assets": [
+   "cyberpunk2077_scene1_h264.mp4",
+   "cyberpunk2077_scene2_h264.mp4",
+   "cyberpunk2077_scene3_h264.mp4",
+   "cyberpunk2077_scene4_h264.mp4",
+   "cyberpunk2077_scene5_h264.mp4",
+   "cyberpunk2077_scene6_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "cyberpunk2077",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "pulpvincent",
+    "from_words": "PULP FICTION",
+    "to": "cyberpunk2077",
+    "to_words": "CYBERPUNK EDGERUNNERS",
+    "reason": "queue_repair: pulpvincent had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "pulpvincent",
+  "swapped_to": "cyberpunk2077"
  },
  {
   "id": "20261216-1830-deathnote",
   "slot": "2026-12-16T18:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=Z1mcQ6CzXo8",
   "template": "whitebar",
-  "hook": "Why Light thought he outsmarted everyone",
-  "words": "DEATH NOTE",
-  "title": "Why Light thought he outsmarted everyone | Light potato chip scene | #edit",
-  "description": "Why Light thought he outsmarted everyone. From official Death Note clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #deathnote #lightyagami #llawliet",
-  "tags": [
-   "deathnote",
-   "lightyagami",
-   "llawliet",
-   "animeedit",
-   "kira",
-   "deathnoteedit",
-   "psychological"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4"
+  "words": "STRANGER THINGS",
+  "hook": "Why Vecna wanted Max",
+  "title": "Why Vecna wanted Max | Stranger Things | #edit",
+  "description": "Why Vecna wanted Max. From official Stranger Things clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #strangerthings #anime #edit",
+  "tags": [
+   "strangerthings",
+   "anime",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=ermJ-iPg9xA",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/deathnote_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4"
+  ],
+  "fallback_asset": "strangerthings_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "deathnote_scene1_h264.mp4"
+  "scene_assets": [
+   "strangerthings_scene1_h264.mp4",
+   "strangerthings_scene2_h264.mp4",
+   "strangerthings_scene3_h264.mp4",
+   "strangerthings_scene4_h264.mp4",
+   "strangerthings_scene5_h264.mp4",
+   "strangerthings_scene6_h264.mp4",
+   "strangerthings_scene7_h264.mp4",
+   "strangerthings_scene8_h264.mp4",
+   "strangerthings_scene9_h264.mp4",
+   "strangerthings_scene10_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "strangerthings",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "deathnote",
+    "from_words": "DEATH NOTE",
+    "to": "strangerthings",
+    "to_words": "STRANGER THINGS",
+    "reason": "queue_repair: deathnote had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "deathnote",
+  "swapped_to": "strangerthings"
  },
  {
   "id": "20261216-2030-jurassicworldrebirth",
   "slot": "2026-12-16T20:30:00+05:30",
-  "pillar": "movie",
-  "source_url": "https://www.youtube.com/watch?v=jan5CFWs9ic",
   "template": "whitebar",
-  "hook": "The island is still hunting us",
-  "words": "JURASSIC WORLD",
-  "title": "The island is still hunting us | a new team enters the park | #edit",
-  "description": "The island is still hunting us. A new team enters the park from the official Jurassic World Rebirth trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #jurassicworld",
-  "tags": [
-   "jurassicworld",
-   "jurassicworldrebirth",
-   "dinosaurs",
-   "edit",
-   "shorts",
-   "trending"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jurassicworldrebirth_scene1_h264.mp4"
+  "words": "TROLLS",
+  "hook": "Watch Trolls",
+  "title": "Watch Trolls | Trolls | #edit",
+  "description": "Watch Trolls. From official Trolls clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #trollsbandtogether #edit #shorts",
+  "tags": [
+   "trollsbandtogether",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=iMV0Rsr7UeM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/jurassicworldrebirth_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene10_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene11_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene10_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/trollsbandtogether_scene11_h264.mp4"
+  ],
+  "fallback_asset": "trollsbandtogether_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "jurassicworldrebirth_scene1_h264.mp4"
+  "scene_assets": [
+   "trollsbandtogether_scene1_h264.mp4",
+   "trollsbandtogether_scene2_h264.mp4",
+   "trollsbandtogether_scene3_h264.mp4",
+   "trollsbandtogether_scene4_h264.mp4",
+   "trollsbandtogether_scene5_h264.mp4",
+   "trollsbandtogether_scene6_h264.mp4",
+   "trollsbandtogether_scene7_h264.mp4",
+   "trollsbandtogether_scene8_h264.mp4",
+   "trollsbandtogether_scene9_h264.mp4",
+   "trollsbandtogether_scene10_h264.mp4",
+   "trollsbandtogether_scene11_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "trollsbandtogether",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "jurassicworldrebirth",
+    "from_words": "JURASSIC WORLD",
+    "to": "trollsbandtogether",
+    "to_words": "TROLLS",
+    "reason": "queue_repair: jurassicworldrebirth had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "jurassicworldrebirth",
+  "swapped_to": "trollsbandtogether"
  },
  {
   "id": "20261216-2230-theavengers",
   "slot": "2026-12-16T22:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=KYATf2A5GCQ",
   "template": "whitebar",
-  "hook": "Watch The Avengers",
-  "words": "THE AVENGERS",
-  "title": "Watch The Avengers | The Avengers | #edit",
-  "description": "Watch The Avengers. From official The Avengers clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #theavengers #edit #shorts",
-  "tags": [
-   "theavengers",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene2_h264.mp4"
+  "words": "SHREK",
+  "hook": "Watch Shrek",
+  "title": "Watch Shrek | Shrek | #edit",
+  "description": "Watch Shrek. From official Shrek clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #shrek #edit #shorts",
+  "tags": [
+   "shrek",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=yxoCN7TkmEo",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/theavengers_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene7_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/shrek_scene7_h264.mp4"
+  ],
+  "fallback_asset": "shrek_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "theavengers_scene1_h264.mp4"
+  "scene_assets": [
+   "shrek_scene1_h264.mp4",
+   "shrek_scene2_h264.mp4",
+   "shrek_scene3_h264.mp4",
+   "shrek_scene4_h264.mp4",
+   "shrek_scene5_h264.mp4",
+   "shrek_scene6_h264.mp4",
+   "shrek_scene7_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "cartoon",
+  "slug": "shrek",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "theavengers",
+    "from_words": "THE AVENGERS",
+    "to": "shrek",
+    "to_words": "SHREK",
+    "reason": "queue_repair: theavengers had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "theavengers",
+  "swapped_to": "shrek"
  }
 ]
