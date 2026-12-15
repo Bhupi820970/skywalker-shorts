@@ -17,7 +17,12 @@ import tg_fetchlib as F
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TITLES = os.path.join(ROOT, "config", "tg_titles.json")
 STATE = os.path.join(ROOT, "config", "tg_source_state.json")
-VAULT_NAME = "Skywalker_Vault"
+VAULT_NAME = "Skywalker_Vault"        # full movies/episodes (Skywalker only)
+DATA_NAME = "Skywalker_Data"          # used scenes/lines ledger backup (Skywalker only)
+DM_PER_DAY = int(os.environ.get("DM_PER_DAY", "100"))   # filter-bot requests per day (anti-ban cap)
+MAX_VISITS = int(os.environ.get("MAX_VISITS", "6"))      # how many separate edit batches one title may give
+REVISIT_DAYS = int(os.environ.get("REVISIT_DAYS", "7"))  # wait before taking new scenes from the same title
+F.DM_MAX = DM_PER_DAY
 WORK = os.path.join(ROOT, "tgwork"); os.makedirs(WORK, exist_ok=True)
 MAX_EXCHANGES = int(os.environ.get("MAX_EXCHANGES", "6"))
 
@@ -34,16 +39,22 @@ def key_of(t, ep):
     return norm(t["title"]) + (f"|s{int(t.get('season') or 1)}e{int(ep)}" if ep is not None else f"|{t.get('year','')}")
 
 def pick_title(state):
+    """Fresh titles first; a used title comes back after REVISIT_DAYS for NEW scenes only (up to MAX_VISITS)."""
     want = os.environ.get("ONLY_TITLE", "").strip().lower()
     cat = jload(TITLES, {"titles": []})["titles"]
     random.shuffle(cat); cat.sort(key=lambda t: -int(t.get("priority", 0)))
+    now = time.time(); fresh, again = [], []
     for t in cat:
         if want and want not in t["title"].lower(): continue
         eps = t.get("episodes") if t.get("type") != "movie" else [None]
         for ep in (eps or [None]):
-            k = key_of(t, ep)
-            if k in state["done"] or state["fail"].get(k, 0) >= 2: continue
-            return t, ep, k
+            k = key_of(t, ep); d = state["done"].get(k)
+            if state["fail"].get(k, 0) >= 2: continue
+            if not d: fresh.append((t, ep, k)); continue
+            if d.get("visits", 1) < MAX_VISITS and now - d.get("ts", 0) > REVISIT_DAYS * 86400 and not d.get("exhausted"):
+                again.append((t, ep, k))
+    for pool in (fresh, again):
+        if pool: return pool[0]
     return None, None, None
 
 # ---------------- Telegram ----------------
@@ -63,10 +74,34 @@ async def own_vault(c):
     r = await flood(lambda: c(functions.channels.CreateChannelRequest(title=VAULT_NAME, about="Skywalker private source vault", broadcast=True)))
     log("V:created"); return r.chats[0]
 
+async def own_channel(c, name, about):
+    from telethon import functions
+    async for d in c.iter_dialogs():
+        if d.is_channel and d.name == name: return d.entity
+    r = await flood(lambda: c(functions.channels.CreateChannelRequest(title=name, about=about, broadcast=True)))
+    log("V:created"); return r.chats[0]
+
+async def ledger_restore(state):
+    """If the repo copy is missing/older, pull the newest ledger file from the Skywalker_Data channel."""
+    c = await tg(); ch = await own_channel(c, DATA_NAME, "Skywalker used scenes/lines ledger")
+    async for m in c.iter_messages(ch, limit=20):
+        if m.document and (m.file.name or "").startswith("tg_source_state"):
+            p = os.path.join(WORK, "ledger.json"); await m.download_media(file=p)
+            remote = jload(p, {})
+            if remote.get("rev", 0) > state.get("rev", 0):
+                state.clear(); state.update(remote); log("L:restored")
+            break
+    await c.disconnect()
+
+async def ledger_backup():
+    c = await tg(); ch = await own_channel(c, DATA_NAME, "Skywalker used scenes/lines ledger")
+    await flood(lambda: c.send_file(ch, STATE, caption="ledger " + time.strftime("%Y-%m-%d %H:%M"), force_document=True))
+    log("L:backup"); await c.disconnect()
+
 async def fetch_file(t, ep, state):
     plan = {"title": t["title"], "year": t.get("year"), "season": t.get("season") or 1,
             "content_type": "movie" if t.get("type") == "movie" else "series", "search_queries": t.get("search_queries") or []}
-    c = await tg(); vault = await own_vault(c)
+    c = await tg(); vault = await own_channel(c, VAULT_NAME, "Skywalker private source vault")
     st = state.setdefault("tg", {}); today = time.strftime("%Y-%m-%d")
     if st.get("day") != today: st.update(day=today, dms=0, joins=0)
     st.setdefault("vault_index", {}); st.setdefault("vault_eng_ids", [])
@@ -202,6 +237,8 @@ def lkey(t): return hashlib.sha1(norm(t).encode()).hexdigest()[:12]
 # ---------------- main ----------------
 def main():
     state = jload(STATE, {})
+    try: asyncio.run(ledger_restore(state))
+    except Exception as e: note(ledger_restore=str(e)[:200]); log("L:rx")
     state.setdefault("done", {}); state.setdefault("fail", {}); state.setdefault("line_bank", [])
     t, ep, k = pick_title(state)
     if not t: log("E:notitles"); return 0
@@ -222,7 +259,10 @@ def main():
     segs = transcribe(wav); log(f"T:{len(segs)}")
     if len(segs) < 30: return fail("E:fewlines")
     bank = set(state["line_bank"])
-    exs = pick_exchanges(t["title"], segs, bank)
+    prev = state["done"].get(k) or {}
+    used_rng = [tuple(r) for r in prev.get("ranges", [])]          # scenes already used from THIS title
+    taken = {s2["i"] for s2 in segs for us, ue in used_rng if s2["s"] < ue + 20 and s2["e"] > us - 20}
+    exs = pick_exchanges(t["title"], [s2 for s2 in segs if s2["i"] not in taken], bank)
     os.makedirs(os.path.join(WORK, "out"), exist_ok=True)
     made, used_ids = [], set()
     for x in exs:
@@ -231,6 +271,7 @@ def main():
         if not (1 <= len(ids) <= 3) or used_ids & set(ids): continue
         if any(not line_ok(segs[i]) or lkey(segs[i]["t"]) in bank for i in ids): log("L:rej"); continue
         bs = [bounds(segs, i) for i in ids]
+        if any(a < ue + 20 and b > us - 20 for a, b in bs for us, ue in used_rng): log("L:scene"); continue
         total = sum(b - a for a, b in bs)
         if not (5 <= total <= 30) or any(not loud_enough(path, ai, a, b) for a, b in bs): log("L:rej"); continue
         n = len(made) + 1; parts = []
@@ -241,23 +282,35 @@ def main():
         except Exception as e:
             note(cut_err=str(e)[:200]); log("C:x"); continue
         for p in parts: os.remove(p)
-        used_ids |= set(ids); bank |= {lkey(segs[i]["t"]) for i in ids}
+        used_ids |= set(ids); bank |= {lkey(segs[i]["t"]) for i in ids}; used_rng += [(a, b) for a, b in bs]
         made.append({"file": os.path.basename(final), "title": t["title"], "type": t.get("type"), "season": t.get("season"),
                      "episode": ep, "hook": (x.get("hook") or "")[:60], "score": x.get("score"),
                      "lines": [{"t": segs[i]["t"], "start": a, "end": b} for i, (a, b) in zip(ids, bs)],
                      "seconds": round(total, 2), "audio_track": ai, "status": "ready", "made": time.strftime("%Y-%m-%dT%H:%M:%S")})
     log(f"X:{len(made)}")
-    if not made: return fail("E:noexchange")
+    if not made:
+        if prev:
+            prev["exhausted"] = True; state["done"][k] = prev; json.dump(state, open(STATE, "w"), indent=1)
+        return fail("E:noexchange")
     man = os.path.join(WORK, "out", f"tg-{slug}.json"); json.dump(made, open(man, "w"), indent=1)
-    state["done"][k] = {"made": len(made), "at": time.strftime("%Y-%m-%d")}
+    state["done"][k] = {"made": prev.get("made", 0) + len(made), "visits": prev.get("visits", 0) + 1, "ts": time.time(),
+                        "at": time.strftime("%Y-%m-%d"), "ranges": [list(r) for r in used_rng]}
     state["line_bank"] = sorted(bank)[-5000:]
     json.dump(state, open(STATE, "w"), indent=1)
     return 0
+
+def save_and_backup():
+    st = jload(STATE, None)
+    if st is None: return
+    st["rev"] = st.get("rev", 0) + 1; json.dump(st, open(STATE, "w"), indent=1)
+    try: asyncio.run(ledger_backup())
+    except Exception as e: note(ledger_backup=str(e)[:200]); log("L:bx")
 
 if __name__ == "__main__":
     try: rc = main()
     except Exception as e:
         note(error=f"{type(e).__name__}: {str(e)[:300]}"); log("E:crash"); rc = 1
+    save_and_backup()
     from tg_common import NOTES
     json.dump(NOTES, open(os.path.join(WORK, "notes.json"), "w"), indent=1, default=str)
     sys.exit(rc)
