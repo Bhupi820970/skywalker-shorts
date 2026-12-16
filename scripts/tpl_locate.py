@@ -138,3 +138,45 @@ def locate(ref, tpl, src, log=print, only=None):
             if sc[q] >= inl * 0.8: st = a + q / 24.0 - samp[k]["off"]
         res[i] = {"src": src, "t": max(0.0, st), "cx": 0.5, "zoom": 1.0, "flip": bool(fl), "score": round(float(inl), 1)}
     return res
+
+def pin(ref, tpl, i, clip, guess, log=print):
+    """A plan-file second can be a little off. `clip` is the source cut from (ts - win) to (ts + d + win);
+    find the exact frame where reference shot i starts inside it. Returns offset in seconds inside clip (or guess)."""
+    RW, RH = tpl["size"]; s = tpl["shots"][i]; d = s["t1"] - s["t0"]
+    samp = []
+    for f in ((0.5,) if d < 0.5 else (0.25, 0.5, 0.75)):
+        a, g = _ref_img(ref, s["t0"] + d * f, RW, RH)
+        if a is not None: samp.append((d * f, _feats(g), _feats(np.ascontiguousarray(g[:, ::-1]))))
+    if not samp: return guess, 0, False
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", clip, "-vf", f"fps=8,scale={GW}:{GH}:flags=area,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True).stdout
+    fr = [np.frombuffer(raw[q:q + GW * GH], np.uint8).reshape(GH, GW) for q in range(0, len(raw) - GW * GH + 1, GW * GH)]
+    if not fr: return guess, 0, False
+    F = [None] * len(fr)
+    def ft(j):
+        if F[j] is None: F[j] = _feats(fr[j])
+        return F[j]
+    best = (-1, guess, 0)
+    for j in range(len(fr)):            # candidate start = frame j minus first sample offset
+        st = j / 8.0 - samp[0][0]
+        if st < -0.2: continue
+        tot = [0, 0]
+        for off, fa, fb in samp:
+            k = int(round((st + off) * 8))
+            if 0 <= k < len(fr):
+                g = ft(k); tot[0] += _inliers(fa, g); tot[1] += _inliers(fb, g)
+        fl = int(tot[1] > tot[0]); sc = tot[fl] / len(samp)
+        if sc > best[0]: best = (sc, st, fl)
+    sc, st, fl = best
+    ok = sc >= 12
+    if ok:   # exact frame at 24 fps
+        off, fa, fb = samp[len(samp) // 2]; key = fb if fl else fa
+        a = max(0.0, st + off - 0.3)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-i", clip, "-t", "0.6", "-vf",
+                              f"fps=24,scale={GW}:{GH}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        f2 = [np.frombuffer(raw[q:q + GW * GH], np.uint8).reshape(GH, GW) for q in range(0, len(raw) - GW * GH + 1, GW * GH)]
+        if f2:
+            v = [_inliers(key, _feats(f)) for f in f2]; q = int(np.argmax(v))
+            if v[q] >= sc * 0.8: st = a + q / 24.0 - off
+    log(f"PIN:{i} sc={sc:.0f} off={st - guess:+.2f} {'ok' if ok else 'keep'}")
+    return (max(0.0, st) if ok else guess), sc, bool(fl) if ok else False

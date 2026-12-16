@@ -32,111 +32,192 @@
  "shots": [
   {
    "t0": 0,
-   "t1": 1.77
+   "t1": 1.77,
+   "ts": 2866.1,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 1.77,
-   "t1": 3.15
+   "t1": 3.15,
+   "ts": 2869.43,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 3.15,
-   "t1": 5.02
+   "t1": 5.02,
+   "ts": 2870.81,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 5.02,
-   "t1": 6.4
+   "t1": 6.4,
+   "ts": 2873.06,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 6.4,
-   "t1": 8.02
+   "t1": 8.02,
+   "ts": 2873.78,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 8.02,
-   "t1": 9.02
+   "t1": 9.02,
+   "ts": 3393.52,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 9.02,
-   "t1": 11.32
+   "t1": 11.32,
+   "ts": 3394.55,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 11.32,
-   "t1": 14.23
+   "t1": 14.23,
+   "ts": 3396.49,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 14.23,
-   "t1": 15.9
+   "t1": 15.9,
+   "ts": 3399.4,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 15.9,
-   "t1": 18.98
+   "t1": 18.98,
+   "ts": 3400.42,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 18.98,
-   "t1": 22.02
+   "t1": 22.02,
+   "ts": 3403.2,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 22.02,
-   "t1": 24.43
+   "t1": 24.43,
+   "ts": 3432.97,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 24.43,
-   "t1": 26.68
+   "t1": 26.68,
+   "ts": 3435.13,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 26.68,
-   "t1": 29.27
+   "t1": 29.27,
+   "ts": 3437.94,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 29.27,
-   "t1": 32.0
+   "t1": 32.0,
+   "ts": 3441.06,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 32.0,
-   "t1": 35.5
+   "t1": 35.5,
+   "ts": 4130.9,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 35.5,
-   "t1": 38.85
+   "t1": 38.85,
+   "ts": 4134.38,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 38.85,
-   "t1": 40.1
+   "t1": 40.1,
+   "ts": 4151.57,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 40.1,
-   "t1": 42.77
+   "t1": 42.77,
+   "ts": 4152.4,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 42.77,
-   "t1": 44.07
+   "t1": 44.07,
+   "ts": 4165.22,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 44.07,
-   "t1": 45.3
+   "t1": 45.3,
+   "ts": 4166.57,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 45.3,
-   "t1": 47.0
+   "t1": 47.0,
+   "ts": 4167.8,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 47.0,
-   "t1": 49.02
+   "t1": 49.02,
+   "ts": 4170.17,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 49.02,
-   "t1": 50.18
+   "t1": 50.18,
+   "ts": 4171.72,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 50.18,
-   "t1": 51.52
+   "t1": 51.52,
+   "ts": 4173.73,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 51.52,
-   "t1": 53.3
+   "t1": 53.3,
+   "ts": 4174.52,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 53.3,
-   "t1": 54.85
+   "t1": 54.85,
+   "ts": 4176.3,
+   "win": 15,
+   "src": "main"
   },
   {
    "t0": 54.85,
@@ -1466,5 +1547,6 @@
   "note": "BiBi Dec 16: landscape full picture, HDR-bright grade (never dark), hard cuts only, no flash/shake/whip/push, small white captions inside the picture bottom timed to the real spoken words, no glow, no colour words, no repeated clip, no filler",
   "grade": "hdr_bright",
   "caption": "speech_white_small_inside_bottom"
- }
+ },
+ "plan_note": "Dec 16: ts = second in Crime 101 (2026) WEB file from English subtitle timing of each line; win = safety window pulled before/after, code pins exact frame. Montage shots (27+) have no dialogue: found once, then written here."
 }

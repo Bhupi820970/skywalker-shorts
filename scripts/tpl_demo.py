@@ -53,15 +53,22 @@ def main():
         for k, si in plan_srcs.items():
             idx = [i for i, s in enumerate(shots) if s.get("src", "main") == k]
             if not idx or any(shots[i].get("ts") is None for i in idx): continue
-            jobs = [(float(shots[i]["ts"]), shots[i]["t1"] - shots[i]["t0"] + 0.15, f"{W}/{name}_{k}_{i:03d}.mp4") for i in idx]
+            # plan seconds can be a little off: pull a safety window (win sec before and after) and pin the exact frame inside it
+            wins = {i: float(shots[i].get("win", 0) or 0) for i in idx}
+            jobs = [(max(0.0, float(shots[i]["ts"]) - wins[i]), shots[i]["t1"] - shots[i]["t0"] + 0.15 + 2 * wins[i], f"{W}/{name}_{k}_{i:03d}.mp4") for i in idx]
             try:
                 made = set(asyncio.run(_stream_cut(si, jobs, state)))
             except Exception as e:
                 log(f"S:err {type(e).__name__}"); note(stream_err=str(e)[:200]); made = set()
             for i, (_, _, out) in zip(idx, jobs):
                 if out in made:
-                    s = shots[i]; smap[i] = {"src": out, "t": 0.0, "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "flip": bool(s.get("flip", False)),
-                                             "score": 9.0, "plan": True, "key": k, "ts0": float(s["ts"])}
+                    s = shots[i]; a0 = jobs[idx.index(i)][0]; off, fl = float(s["ts"]) - a0, bool(s.get("flip", False))
+                    if wins[i] > 0:
+                        try:
+                            off, _, f2 = L.pin(ref, tpl, i, out, off, log=log); fl = fl or f2
+                        except Exception as e: log(f"PIN:err {type(e).__name__}")
+                    smap[i] = {"src": out, "t": round(off, 3), "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "flip": fl,
+                               "score": 9.0, "plan": True, "key": k, "ts0": round(a0 + off, 3)}
             json.dump(state, open(S.STATE, "w"), indent=1)
             log(f"S:{k} {sum(1 for i in idx if smap[i])}/{len(idx)}")
         for k, si in plan_srcs.items():
