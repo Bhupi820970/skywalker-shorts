@@ -187,7 +187,7 @@ def bars(src):
 
 def cut(src, start, dur, out, vol=1.0, extra=""):
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-i", src, "-t", f"{dur:.3f}",
-         "-map", "0:v:0", "-map", "0:a:0?", "-vf", f"{bars(src)}scale=1920:-2:flags=lanczos,setsar=1{extra},fps=60,format=yuv420p",
+         "-map", "0:v:0", "-map", eng_audio_map(src) + "?", "-vf", f"{bars(src)}scale=1920:-2:flags=lanczos,setsar=1{extra},fps=60,format=yuv420p",
          "-af", f"volume={vol},aresample=48000,aformat=channel_layouts=stereo",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-c:a", "aac", "-b:a", "256k", out])
 
