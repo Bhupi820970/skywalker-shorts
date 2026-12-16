@@ -23,6 +23,17 @@ def fetch(info, state):
         q = f"{W}/s_{skey(info)}{os.path.splitext(p)[1]}"; os.replace(p, q); p = q
     log(f"F:{skey(info)} {'ok' if p else 'none'}"); return p
 
+async def _stream_cut(si, jobs, state):
+    import tgstream
+    r = await S.fetch_file(si, si.get("episode") if si.get("type") != "movie" else None, state, want_msg=True)
+    if not r: return []
+    c, m = r
+    try:
+        ext = os.path.splitext(getattr(m.file, "name", None) or "x.mkv")[1] or ".mkv"
+        return await tgstream.cut_many(c, m, jobs, ext)
+    finally:
+        await c.disconnect()
+
 def main():
     srcs = json.load(open(REF + "/sources.json"))
     state = S.jload(S.STATE, {})
@@ -37,14 +48,32 @@ def main():
         smap = [None] * len(shots); keep = []
         plan_srcs = {"main": info}; plan_srcs.update(tpl.get("sources") or {})
         paths = {}
+        # FAST PATH: a source whose every shot already has an exact second is never downloaded whole;
+        # only those seconds are pulled from Telegram (tgstream). Telegram caps non-Premium speed, so this is minutes not hours.
         for k, si in plan_srcs.items():
+            idx = [i for i, s in enumerate(shots) if s.get("src", "main") == k]
+            if not idx or any(shots[i].get("ts") is None for i in idx): continue
+            jobs = [(float(shots[i]["ts"]), shots[i]["t1"] - shots[i]["t0"] + 0.15, f"{W}/{name}_{k}_{i:03d}.mp4") for i in idx]
+            try:
+                made = set(asyncio.run(_stream_cut(si, jobs, state)))
+            except Exception as e:
+                log(f"S:err {type(e).__name__}"); note(stream_err=str(e)[:200]); made = set()
+            for i, (_, _, out) in zip(idx, jobs):
+                if out in made:
+                    s = shots[i]; smap[i] = {"src": out, "t": 0.0, "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)),
+                                             "score": 9.0, "plan": True, "key": k, "ts0": float(s["ts"])}
+            json.dump(state, open(S.STATE, "w"), indent=1)
+            log(f"S:{k} {sum(1 for i in idx if smap[i])}/{len(idx)}")
+        for k, si in plan_srcs.items():
+            if all(smap[i] for i, s in enumerate(shots) if s.get("src", "main") == k) and \
+               (k != "main" or all(smap)): continue          # everything from this source already cut: no full download
             p = fetch(si, state)
             if p: paths[k] = p; keep.append(p)
             else: log(f"F:missing {k}"); note(missing_source=k)
-        if "main" not in paths: rep[name] = {"error": "main source not found"}; continue
-        main_src = paths["main"]; extra = len(paths) - 1
+        if not paths and not all(smap): rep[name] = {"error": "sources not found"}; continue
+        main_src = paths.get("main"); extra = len(paths)
         for i, s in enumerate(shots):
-            if s.get("ts") is not None and paths.get(s.get("src", "main")):
+            if not smap[i] and s.get("ts") is not None and paths.get(s.get("src", "main")):
                 smap[i] = {"src": paths[s.get("src", "main")], "t": float(s["ts"]),
                            "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "score": 9.0, "plan": True}
         log(f"P:plan {sum(1 for x in smap if x)}/{len(shots)}")
@@ -90,8 +119,8 @@ def main():
         log(f"M:{name} {rep[name]['exact']}/{len(shots)}")
         mp = f"{W}/{name}.map.json"; json.dump(full, open(mp, "w"))
         inv = {v: k for k, v in paths.items()}   # plan file record: which source + exact second for every shot
-        json.dump({"sources": plan_srcs, "shots": [dict(t0=shots[i]["t0"], t1=shots[i]["t1"], src=inv.get(x.get("src"), "main"),
-                   ts=round(x["t"], 2), cx=x.get("cx", 0.5), zoom=x.get("zoom", 1.0), how=("plan" if x.get("plan") else "ext" if x.get("ext") else "match"))
+        json.dump({"sources": plan_srcs, "shots": [dict(t0=shots[i]["t0"], t1=shots[i]["t1"], src=x.get("key") or inv.get(x.get("src"), "main"),
+                   ts=round(x.get("ts0", x["t"]), 2), cx=x.get("cx", 0.5), zoom=x.get("zoom", 1.0), how=("plan" if x.get("plan") else "ext" if x.get("ext") else "match"))
                    for i, x in enumerate(smap)]}, open(f"{W}/out/plan-{name}.json", "w"), indent=1)
         aud = f"{W}/{name}.m4a"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", ref, "-vn", "-c:a", "aac", "-b:a", "256k", aud], check=True)

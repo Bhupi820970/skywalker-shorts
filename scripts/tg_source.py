@@ -120,7 +120,7 @@ async def ledger_backup():
     await flood(lambda: c.send_file(ch, STATE, caption="ledger " + time.strftime("%Y-%m-%d %H:%M"), force_document=True))
     log("L:backup"); await c.disconnect()
 
-async def fetch_file(t, ep, state):
+async def fetch_file(t, ep, state, want_msg=False):
     plan = {"title": t["title"], "year": t.get("year"), "season": t.get("season") or 1,
             "content_type": "movie" if t.get("type") == "movie" else "series", "search_queries": t.get("search_queries") or []}
     c = await tg(); vault = await own_channel(c, VAULT_NAME, "Skywalker private source vault")
@@ -137,6 +137,7 @@ async def fetch_file(t, ep, state):
     st.pop("_hit_cap", None)
     if not mid: await c.disconnect(); return None
     m = await c.get_messages(vault, ids=mid)
+    if want_msg: return c, m          # caller streams only the needed seconds (tgstream) and disconnects
     path = os.path.join(WORK, "src" + os.path.splitext(F.vinfo(m)["name"] or "x.mkv")[1][:5])
     log("D:start"); t0 = time.time()
     import fastdl; await fastdl.fast_download(c, m, path); log(f"D:ok{int(time.time() - t0)}s")
