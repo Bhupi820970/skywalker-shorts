@@ -60,7 +60,7 @@ def vocals(src, start, dur):
         from demucs.apply import apply_model
         from scipy.signal import resample_poly
         if _DM is None:
-            _DM = get_model("htdemucs"); _DM.eval(); torch.set_num_threads(os.cpu_count() or 2)
+            _DM = get_model("htdemucs"); _DM.eval(); torch.set_num_threads(max(1, (os.cpu_count() or 2) - 1))
         a = pcm(src, start, dur, 44100, 2)
         if len(a) < 44100 // 2: return pcm(src, start, dur)
         with torch.no_grad():
