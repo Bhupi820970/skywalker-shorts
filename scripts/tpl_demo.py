@@ -7,7 +7,7 @@ Env: TPL_KEY (decrypt step), ONLY (template name or empty = all), MAX_EXTRA (ext
 import os, sys, json, glob, asyncio, subprocess, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tg_common import log, note
-import tg_source as S, tpl_match as M, tpl_render as R, tpl_locate as L
+import tg_source as S, tpl_match as M, tpl_render as R, tpl_locate as L, tpl_sync as Y
 W = os.path.abspath("tplwork"); os.makedirs(W + "/out", exist_ok=True)
 REF = W + "/ref"; MAX_EXTRA = int(os.environ.get("MAX_EXTRA", "8"))
 
@@ -49,6 +49,12 @@ def main():
         smap = [None] * len(shots); keep = []
         plan_srcs = {"main": info}; plan_srcs.update(tpl.get("sources") or {})
         paths = {}
+        if tpl.get("srt") and os.environ.get("SYNC", "1") != "0":   # exact dialogue seconds from the movie's own audio
+            try:
+                si = plan_srcs["main"]
+                Y.sync(si, tpl, shots, lambda: S.fetch_file(si, si.get("episode") if si.get("type") != "movie" else None, state, want_msg=True), W, log=log)
+                json.dump(state, open(S.STATE, "w"), indent=1)
+            except Exception as e: log(f"Y:err {type(e).__name__} {str(e)[:150]}"); note(sync_err=str(e)[:200])
         # FAST PATH: a source whose every shot already has an exact second is never downloaded whole;
         # only those seconds are pulled from Telegram (tgstream). Telegram caps non-Premium speed, so this is minutes not hours.
         for k, si in plan_srcs.items():
