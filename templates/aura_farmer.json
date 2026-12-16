@@ -26,13 +26,9 @@
   "vignette": true,
   "tint": "teal_orange"
  },
- "push_in": 0.06,
+ "push_in": 0,
  "montage_from": 18.9,
- "montage_fx": {
-  "flash": true,
-  "shake": true,
-  "whip": true
- },
+ "montage_fx": {},
  "shots": [
   {
    "t0": 0,
@@ -127,10 +123,7 @@
    "t1": 36.6
   }
  ],
- "flash_at": [
-  29.2,
-  33.0
- ],
+ "flash_at": [],
  "outro": {
   "t0": 35.18,
   "style": "neon_madeby",
@@ -308,5 +301,219 @@
     }
    ]
   }
- ]
+ ],
+ "speech_captions": [
+  {
+   "text": "ODYSSEUS",
+   "t0": 0.56,
+   "t1": 0.95,
+   "words": [
+    [
+     "ODYSSEUS",
+     0.56,
+     0.95
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "WE WON THE WAR",
+   "t0": 1.0,
+   "t1": 1.89,
+   "words": [
+    [
+     "WE",
+     1.0,
+     1.38
+    ],
+    [
+     "WON",
+     1.38,
+     1.6
+    ],
+    [
+     "THE",
+     1.6,
+     1.72
+    ],
+    [
+     "WAR",
+     1.72,
+     1.89
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "You Headed FOR HOME",
+   "t0": 1.94,
+   "t1": 2.77,
+   "words": [
+    [
+     "You",
+     1.94,
+     2.16
+    ],
+    [
+     "Headed",
+     2.16,
+     2.38
+    ],
+    [
+     "FOR",
+     2.38,
+     2.6
+    ],
+    [
+     "HOME",
+     2.6,
+     2.77
+    ]
+   ],
+   "match": 0.84
+  },
+  {
+   "text": "Odysseus",
+   "t0": 2.82,
+   "t1": 4.75,
+   "words": [
+    [
+     "Odysseus",
+     2.82,
+     4.75
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "Most Brilliant of ALL MY GENERALS",
+   "t0": 4.8,
+   "t1": 7.07,
+   "words": [
+    [
+     "Most",
+     4.8,
+     5.92
+    ],
+    [
+     "Brilliant",
+     5.92,
+     6.22
+    ],
+    [
+     "of",
+     6.22,
+     6.42
+    ],
+    [
+     "ALL",
+     6.42,
+     6.56
+    ],
+    [
+     "MY",
+     6.56,
+     6.78
+    ],
+    [
+     "GENERALS",
+     6.78,
+     7.07
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "TALK TO AGAMEMNON",
+   "t0": 7.12,
+   "t1": 9.29,
+   "words": [
+    [
+     "TALK",
+     7.12,
+     8.64
+    ],
+    [
+     "TO",
+     8.64,
+     8.88
+    ],
+    [
+     "AGAMEMNON",
+     8.88,
+     9.29
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "ABOUT HOMECOMINGS...",
+   "t0": 9.34,
+   "t1": 10.91,
+   "words": [
+    [
+     "ABOUT",
+     9.34,
+     9.82
+    ],
+    [
+     "HOMECOMINGS...",
+     9.82,
+     10.56
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "Wait.. Agamemnon is here?",
+   "t0": 11.16,
+   "t1": 12.79,
+   "words": [
+    [
+     "Wait..",
+     11.16,
+     11.48
+    ],
+    [
+     "Agamemnon",
+     11.48,
+     11.8
+    ],
+    [
+     "is",
+     11.8,
+     12.12
+    ],
+    [
+     "here?",
+     12.12,
+     12.44
+    ]
+   ],
+   "match": 0.81
+  },
+  {
+   "text": "MY LORD",
+   "t0": 15.08,
+   "t1": 16.3,
+   "words": [
+    [
+     "MY",
+     15.08,
+     15.45
+    ],
+    [
+     "LORD",
+     15.45,
+     15.82
+    ]
+   ],
+   "match": "manual"
+  }
+ ],
+ "style": {
+  "note": "BiBi Dec 16: landscape full picture, HDR-bright grade (never dark), hard cuts only, no flash/shake/whip/push, small white captions inside the picture bottom timed to the real spoken words, no glow, no colour words, no repeated clip, no filler",
+  "grade": "hdr_bright",
+  "caption": "speech_white_small_inside_bottom"
+ }
 }

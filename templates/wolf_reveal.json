@@ -22,12 +22,9 @@
   "vignette": true,
   "tint": "warm"
  },
- "push_in": 0.06,
+ "push_in": 0,
  "montage_from": 28.87,
- "montage_fx": {
-  "flash": true,
-  "shake": true
- },
+ "montage_fx": {},
  "shots": [
   {
    "t0": 0,
@@ -162,14 +159,6 @@
   "t0": 42.9,
   "style": "smoke_metal",
   "text": "SKYWALKER"
- },
- "big_title": {
-  "t0": 4.9,
-  "t1": 6.4,
-  "text": "AT THE RED WEDDING",
-  "color": "#FF2A2A",
-  "behind_subject": true,
-  "font": "Cinzel"
  },
  "captions": [
   {
@@ -357,5 +346,292 @@
     }
    ]
   }
- ]
+ ],
+ "speech_captions": [
+  {
+   "text": "You're My Family",
+   "t0": 0.0,
+   "t1": 1.19,
+   "words": [
+    [
+     "You're",
+     0.0,
+     0.54
+    ],
+    [
+     "My",
+     0.54,
+     0.74
+    ],
+    [
+     "Family",
+     0.74,
+     1.19
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "THE MEN WHO HELPED ME SLAUGHTER THE STARKS",
+   "t0": 1.24,
+   "t1": 4.83,
+   "words": [
+    [
+     "THE",
+     1.24,
+     1.8
+    ],
+    [
+     "MEN",
+     1.8,
+     2.14
+    ],
+    [
+     "WHO",
+     2.14,
+     2.66
+    ],
+    [
+     "HELPED",
+     2.66,
+     3.0
+    ],
+    [
+     "ME",
+     3.0,
+     3.18
+    ],
+    [
+     "SLAUGHTER",
+     3.18,
+     3.6
+    ],
+    [
+     "THE",
+     3.6,
+     3.96
+    ],
+    [
+     "STARKS",
+     3.96,
+     4.48
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "BUT YOU DIDN'T SLAUGHTER EVERY ONE OF THE STARKS",
+   "t0": 6.52,
+   "t1": 12.27,
+   "words": [
+    [
+     "BUT",
+     6.52,
+     7.48
+    ],
+    [
+     "YOU",
+     7.48,
+     8.44
+    ],
+    [
+     "DIDN'T",
+     8.44,
+     8.92
+    ],
+    [
+     "SLAUGHTER",
+     8.92,
+     9.4
+    ],
+    [
+     "EVERY",
+     9.4,
+     10.14
+    ],
+    [
+     "ONE",
+     10.14,
+     10.86
+    ],
+    [
+     "OF",
+     10.86,
+     11.08
+    ],
+    [
+     "THE",
+     11.08,
+     11.32
+    ],
+    [
+     "STARKS",
+     11.32,
+     11.92
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "NO, NO.",
+   "t0": 13.48,
+   "t1": 14.13,
+   "words": [
+    [
+     "NO,",
+     13.48,
+     13.63
+    ],
+    [
+     "NO.",
+     13.63,
+     13.78
+    ]
+   ],
+   "match": 0.57
+  },
+  {
+   "text": "THAT WAS YOUR MISTAKE",
+   "t0": 14.54,
+   "t1": 16.49,
+   "words": [
+    [
+     "THAT",
+     14.54,
+     15.06
+    ],
+    [
+     "WAS",
+     15.06,
+     15.3
+    ],
+    [
+     "YOUR",
+     15.3,
+     15.58
+    ],
+    [
+     "MISTAKE",
+     15.58,
+     16.14
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "Leave One Wolf Alive And The Sheep Are Never Safe",
+   "t0": 17.3,
+   "t1": 21.87,
+   "words": [
+    [
+     "Leave",
+     17.3,
+     17.78
+    ],
+    [
+     "One",
+     17.78,
+     18.18
+    ],
+    [
+     "Wolf",
+     18.18,
+     18.54
+    ],
+    [
+     "Alive",
+     18.54,
+     19.04
+    ],
+    [
+     "And",
+     19.04,
+     19.98
+    ],
+    [
+     "The",
+     19.98,
+     20.16
+    ],
+    [
+     "Sheep",
+     20.16,
+     20.5
+    ],
+    [
+     "Are",
+     20.5,
+     20.72
+    ],
+    [
+     "Never",
+     20.72,
+     20.96
+    ],
+    [
+     "Safe",
+     20.96,
+     21.52
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "Tell them",
+   "t0": 24.66,
+   "t1": 25.67,
+   "words": [
+    [
+     "Tell",
+     24.66,
+     25.48
+    ],
+    [
+     "them",
+     25.48,
+     25.67
+    ]
+   ],
+   "match": 1.0
+  },
+  {
+   "text": "WINTER CAME For House Frey",
+   "t0": 25.72,
+   "t1": 28.61,
+   "words": [
+    [
+     "WINTER",
+     25.72,
+     26.74
+    ],
+    [
+     "CAME",
+     26.74,
+     27.1
+    ],
+    [
+     "For",
+     27.1,
+     27.8
+    ],
+    [
+     "House",
+     27.8,
+     28.0
+    ],
+    [
+     "Frey",
+     28.0,
+     28.26
+    ]
+   ],
+   "match": 0.96
+  }
+ ],
+ "style": {
+  "note": "BiBi Dec 16: landscape full picture, HDR-bright grade (never dark), hard cuts only, no flash/shake/whip/push, small white captions inside the picture bottom timed to the real spoken words, no glow, no colour words, no repeated clip, no filler",
+  "grade": "hdr_bright",
+  "caption": "speech_white_small_inside_bottom"
+ },
+ "flash_at": []
 }

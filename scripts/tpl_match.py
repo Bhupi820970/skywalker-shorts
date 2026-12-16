@@ -51,7 +51,21 @@ def refine(ref, src, s, st, crop, flip, aspect, m, fps=24.0):
         if sc > best[0]: best = (sc, a + o / fps)
     return best[1]
 
-def match(ref, tpl, src, log=print, fps=4.0, thr=0.62, only=None):
+def colour_check(ref, src, s, st, crop, flip):
+    """Colour histogram agreement between the reference shot and the matched source moment (0..1)."""
+    s_, cx, x0, y0, cw, ch = crop; d = s["t1"] - s["t0"]; vals = []
+    for f in (0.3, 0.7):
+        a = next(frames(ref, 1, 240, 240, ss=s["t0"] + d * f, t=0.5), None)
+        b = next(frames(src, 1, FW, FH, ss=max(0.0, st + d * f), t=0.5), None)
+        if a is None or b is None: continue
+        b = b[y0:y0 + ch, x0:x0 + cw]
+        if flip: b = b[:, ::-1]
+        h = [cv2.calcHist([cv2.cvtColor(np.ascontiguousarray(x), cv2.COLOR_BGR2HSV)], [0, 1], None, [16, 8], [0, 180, 0, 256]) for x in (a, b)]
+        for x in h: cv2.normalize(x, x)
+        vals.append(cv2.compareHist(h[0], h[1], cv2.HISTCMP_CORREL))
+    return float(np.mean(vals)) if vals else 0.0
+
+def match(ref, tpl, src, log=print, fps=4.0, thr=0.68, only=None):
     RW, RH = tpl["size"]; aspect = RW / RH; m = mask_for(RH)
     shots = [s for s in tpl["shots"] if s["t0"] < tpl["outro"]["t0"] - 0.01]
     want = set(range(len(shots))) if only is None else set(only)
@@ -90,12 +104,15 @@ def match(ref, tpl, src, log=print, fps=4.0, thr=0.62, only=None):
         for (b, k) in sorted(cand, reverse=True):
             st = b[1] - d * (0.3, 0.5, 0.7)[k]
             agree = sum(1 for (b2, k2) in cand if abs((b2[1] - d * (0.3, 0.5, 0.7)[k2]) - st) < 1.0)
-            if (agree >= 2 and b[0] > thr) or b[0] > thr + 0.15:
+            if (agree >= 2 and b[0] > thr) or b[0] > thr + 0.22:
                 ok = (b, st); break
         if ok:
             (sc, _, ci, flip), st = ok
             s_, cx, *_ = cs[ci]
             st = refine(ref, src, s, st, cs[ci], flip, aspect, m)
+            cv_ = colour_check(ref, src, s, st, cs[ci], flip)
+            if cv_ < 0.45:                  # dark-scene look-alike, wrong shot: reject (BiBi Dec 16)
+                log(f"M:rej {i} {cv_:.2f}"); res.append(None); continue
             res.append({"src": src, "t": max(0.0, st), "cx": cx, "zoom": round(1 / s_, 3), "flip": bool(flip), "score": round(sc, 3)})
         else:
             res.append(None)

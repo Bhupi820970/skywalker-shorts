@@ -87,6 +87,25 @@ def main():
                 else: os.remove(p)
                 df = subprocess.run(["df", "--output=avail", "-B1G", W], capture_output=True, text=True).stdout.split()[-1]
                 if int(df) < 12: log("D:low"); break
+        # never the same source moment twice: keep the stronger match, the other is re-filled below
+        for i in range(len(smap)):
+            for j in range(i):
+                a, b = smap[i], smap[j]
+                if a and b and a["src"] == b["src"] and abs(a["t"] - b["t"]) < 1.2 and not (i == j + 1 and abs((b["t"] + shots[j]["t1"] - shots[j]["t0"]) - a["t"]) < 0.4):
+                    if a.get("score", 0) > b.get("score", 0): smap[j] = None
+                    else: smap[i] = None; break
+        # no random filler: continue the neighbouring matched shot (same character, same scene)
+        def taken(src, t, d, me):
+            return any(x and k != me and x["src"] == src and t < x["t"] + (shots[k]["t1"] - shots[k]["t0"]) and x["t"] < t + d for k, x in enumerate(smap))
+        for _ in range(3):
+            for i in [i for i, x in enumerate(smap) if not x]:
+                d = shots[i]["t1"] - shots[i]["t0"]
+                for k, off in ((i - 1, None), (i + 1, None)):
+                    if 0 <= k < len(smap) and smap[k] and not smap[k].get("filler"):
+                        nb = smap[k]; dk = shots[k]["t1"] - shots[k]["t0"]
+                        t = nb["t"] + dk if k < i else nb["t"] - d
+                        if t >= 0 and not taken(nb["src"], t, d, i):
+                            smap[i] = dict(nb, t=round(t, 2), filler=True, ext=True); break
         miss = [i for i, x in enumerate(smap) if not x]
         if miss:
             dur = float(S.probe(main_src)["format"]["duration"])
@@ -95,7 +114,8 @@ def main():
                 smap[i] = {"src": main_src, "t": t, "cx": 0.5, "zoom": 1.0, "filler": True}
         full = smap + [{} for s in tpl["shots"] if s["t0"] >= tpl["outro"]["t0"] - 0.01]
         rep[name] = {"shots": len(shots), "exact": sum(1 for x in smap if x and not x.get("filler")),
-                     "filler_at": [shots[i]["t0"] for i, x in enumerate(smap) if x and x.get("filler")],
+                     "filler_at": [shots[i]["t0"] for i, x in enumerate(smap) if x and x.get("filler") and not x.get("ext")],
+                     "extended": sum(1 for x in smap if x and x.get("ext")),
                      "extra_fetched": extra}
         log(f"M:{name} {rep[name]['exact']}/{len(shots)}")
         mp = f"{W}/{name}.map.json"; json.dump(full, open(mp, "w"))

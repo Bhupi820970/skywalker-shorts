@@ -99,7 +99,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             pos = f"{{\\an5\\pos({W/2:.0f},{yy:.0f})}}"
             g = ln.get("glow") or ln["color"]
             ev.append(f"Dialogue: {layer_txt},{ts(t0)},{ts(t1)},Txt,,0,0,0,,{pos}{{\\1c{ass_c(ln['color'] if ln['color']!='#FFFFFF' else '#FFFFFF')}\\3c&H101010&}}{txt}")
-    for c in tpl["captions"]:
+    sc = tpl.get("speech_captions") if tpl.get("_landscape") else None
+    if sc:   # BiBi Dec 16: small white words inside the picture bottom, each word appears when it is spoken
+        cx, cy = W / 2, tpl["_cap_bottom"]; fs = 46
+        for c in sc:
+            ws = []
+            for w, a, b in c["words"]:
+                if b - a > 1.0: a = b - 0.7          # a word stretched over a pause: start it when it is actually said
+                ws.append((esc(w.upper()), a, b))
+            t1 = c["t1"]
+            for k, (w, a, b) in enumerate(ws):
+                e = ws[k + 1][1] if k + 1 < len(ws) else t1
+                if e <= a: continue
+                vis = " ".join(x[0] for x in ws[:k + 1]); hid = " ".join(x[0] for x in ws[k + 1:])
+                body = vis + (f"{{\\alpha&HFF&}} {hid}" if hid else "")
+                ev.append(f"Dialogue: 2,{ts(a)},{ts(e)},Txt,,0,0,0,,{{\\an2\\pos({cx:.0f},{cy:.0f})\\fs{fs}\\bord3\\shad1\\1c&HFFFFFF&\\3c&H000000&\\q0}}{body}")
+    for c in ([] if sc else tpl["captions"]):
         t0, t1, lines = c["t0"], c["t1"], c["lines"]
         if c.get("reveal", "word") == "none":
             emit(t0, t1, [(l, 99) for l in lines], c["y"]); continue
@@ -117,7 +132,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for li, l in enumerate(lines):
                 cnt = sum(1 for (x, _) in allw[:k] if x == li); shown.append((l, cnt))
             emit(a, b, shown, c["y"])
-    bt = tpl.get("big_title")
+    bt = None if tpl.get("_landscape") else tpl.get("big_title")
     if bt:
         btxt = esc(bt['text']).replace(' THE ', ' THE\\N', 1)
         fs = int(175 * 0.8); by = tpl.get("_big_y", 0.42) * H
@@ -138,8 +153,8 @@ LAND = os.environ.get("TPL_LANDSCAPE", "1") != "0"   # BiBi Dec 15: full landsca
 def lift_eq(m, d):
     """Light touch only: lift a genuinely dark source a little, never darken."""
     b = yavg(m["src"], m["t"], d)
-    if b is None or b >= 62: return ""
-    return f",eq=gamma={min(1.35, (62 / max(b, 8)) ** 0.5):.3f}"
+    if b is None or b >= 92: return ""
+    return f",eq=gamma={min(1.6, (92 / max(b, 8)) ** 0.55):.3f}"
 
 def main(tpl_p, map_p, audio, out, ref=None):
     tpl = json.load(open(tpl_p)); smap = json.load(open(map_p))
@@ -149,8 +164,10 @@ def main(tpl_p, map_p, audio, out, ref=None):
         bar_h = int(tpl["title_bar"]["h"] * 1350) if tpl.get("title_bar") else 0
         cap_y = (top + VH + 150) / H                                       # captions in the black area under the picture
         for c in tpl["captions"]: c["y"] = cap_y
-        tpl.update(size=[W, H], _landscape=True, _big_y=(top - bar_h - 120) / H, _bar_top=top - bar_h)
-        gvf = "eq=contrast=1.03:saturation=1.02,unsharp=5:5:0.3"         # light grade, no tint / vignette / darkening
+        tpl.update(size=[W, H], _landscape=True, _big_y=(top - bar_h - 120) / H, _bar_top=top - bar_h, _cap_bottom=top + VH - 34)
+        # BiBi Dec 16: bright HDR-style look, rich colour, open shadows - never dark
+        gvf = ("eq=contrast=1.07:saturation=1.22:gamma=1.06,"
+               "curves=master='0/0 0.12/0.15 0.5/0.56 0.85/0.9 1/1',unsharp=5:5:0.5")
     else:
         W, H = tpl["size"]; VW, VH = W, H; top = 0; end = tpl["duration"]; bar_h = 0
         gvf = grade_vf(tpl.get("grade", {}))
