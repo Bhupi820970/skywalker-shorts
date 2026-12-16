@@ -16,6 +16,10 @@ on:
         description: "1 = retry plans previously marked failed on fetch/cap"
         required: false
         default: "0"
+      max_items:
+        description: "stop after this many plans (0 = all)"
+        required: false
+        default: "0"
 permissions:
   contents: read
 jobs:
@@ -87,6 +91,7 @@ jobs:
           WANT_ARTIFACT: ${{ inputs.want_artifact }}
           GH_TOKEN: ${{ github.token }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
+          MAX_ITEMS: ${{ inputs.max_items }}
         run: python -u planedit/scripts/plan_queue.py run
       - name: Save state + wipe
         if: always()

@@ -197,6 +197,8 @@ def run():
         st = load_enc("data/state.enc", {}); st = migrate(st, files); save_enc("data/state.enc", st)
         tried = set(); t_start = time.time(); fail_notes = []
         while not halted:
+            if n and int(os.environ.get("MAX_ITEMS") or 0) and n >= int(os.environ.get("MAX_ITEMS")):
+                log("Q:max"); break
             if n and (time.time() - t_start) > JOB_BUDGET:
                 log("Q:budget"); break
             st = load_enc("data/state.enc", {})
