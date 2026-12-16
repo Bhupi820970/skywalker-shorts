@@ -189,6 +189,37 @@ def fallback_hook(item: dict, dialogue: list[str], avoid: list[str]) -> str:
     return "Nobody was ready for this"
 
 
+
+def _catalog_hook_for(item: dict) -> str:
+    """Scene hook from topic_catalog for this item's topic, if it is specific and passes the hook bar."""
+    slug = ""
+    for key in ("topic_id", "slug"):
+        if item.get(key):
+            slug = str(item[key]).replace("backup-", "")
+            break
+    if not slug:
+        fa = str(item.get("fallback_asset") or "")
+        slug = fa.split("_scene")[0] if "_scene" in fa else ""
+    if not slug:
+        iid = str(item.get("id") or "")
+        parts = iid.split("-")
+        slug = parts[-1] if parts else ""
+    try:
+        cat = json.loads((Path(__file__).resolve().parent / "config" / "topic_catalog.json").read_text())
+    except Exception:
+        return ""
+    for row in cat.get("items") or []:
+        if row.get("slug") == slug:
+            h = " ".join(str(row.get("hook") or "").split())
+            if h and not h.lower().startswith("watch ") and not hook_errors(h, []):
+                return h
+    return ""
+
+
+def _seeded_fallback(item: dict, avoid: list[str]) -> str:
+    """Seeded pool line only (no quoted dialogue fragment)."""
+    return fallback_hook(item, [], avoid)
+
 def queue_hook_meta(item: dict, dialogue: list[str], avoid: list[str]) -> dict:
     """Keep a queue hook that already passes the bar when Gemini is unavailable.
 
@@ -196,11 +227,31 @@ def queue_hook_meta(item: dict, dialogue: list[str], avoid: list[str]) -> dict:
     A banned or Hinglish queue hook still falls through to the seeded fallback.
     """
     queued = " ".join((item.get("hook") or "").split())
+    # 16 Dec review: "Watch <film>" is a placeholder, not a hook. It fails the
+    # savage bar on dialogue edits and gets replaced by a quoted spoken line,
+    # and those fragments mostly stayed under ~150 views. Use the topic's own
+    # catalog hook when it is specific; never quote a random line for these.
+    placeholder = queued.lower().startswith("watch ")
+    if placeholder:
+        queued = _catalog_hook_for(item) or ""
+        if not queued:
+            hook = _seeded_fallback(item, avoid)
+            film = film_name(item)
+            tags = [t for t in (item.get("tags") or []) if t not in ("edit", "shorts", "trending")][:2] + ["movieedit"]
+            title = f"{hook} | {film}" if film else hook
+            return {
+                "hook": hook,
+                "title": build_title(title, tags),
+                "hashtags": tags,
+                "description": build_description(hook, item, tags),
+                "source": "fallback",
+            }
     if queued and not hook_errors(queued, avoid):
         title = " ".join((item.get("title") or "").split())
         desc = (item.get("description") or "").strip()
         title_bad = (
-            not title
+            placeholder
+            or not title
             or bool(hook_text.template_errors(title, label="title"))
             or bool(hook_text.hook_language_errors(title, label="title"))
             or bool(banned_hits(title))
