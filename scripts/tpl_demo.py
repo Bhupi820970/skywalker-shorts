@@ -128,6 +128,12 @@ def main():
         except Exception as e: rep[name]["render_error"] = str(e)[-300:]; log("R:err")
         for p in keep:
             if os.path.exists(p): os.remove(p)
+        # upload this template's plan + demo right away (a later timeout must not lose them)
+        try:
+            subprocess.run("gh release view tpl-demo >/dev/null 2>&1 || gh release create tpl-demo --title tpl-demo --notes 'template demos' --prerelease", shell=True, timeout=120)
+            up = [f for f in (f"{W}/out/plan-{name}.json", f"{W}/out/demo-{name}.mp4") if os.path.exists(f)]
+            if up: subprocess.run(["gh", "release", "upload", "tpl-demo", *up, "--clobber"], timeout=900); log(f"U:{name}")
+        except Exception: log("U:x")
     json.dump(rep, open(W + "/out/report.json", "w"), indent=1)
     S.save_and_backup()
     from tg_common import NOTES

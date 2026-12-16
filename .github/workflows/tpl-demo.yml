@@ -9,7 +9,7 @@ concurrency: { group: skywalker-telegram, cancel-in-progress: false }
 jobs:
   demo:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,6 +34,7 @@ jobs:
           PRIMARY_FILTER_BOT: ${{ secrets.PRIMARY_FILTER_BOT }}
           FILTER_BOT: ${{ secrets.FILTER_BOT }}
           ONLY: ${{ inputs.only }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           echo "::add-mask::$PRIMARY_FILTER_BOT"; echo "::add-mask::$FILTER_BOT"
           python -u scripts/tpl_demo.py
