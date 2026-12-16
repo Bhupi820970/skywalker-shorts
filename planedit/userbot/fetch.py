@@ -282,7 +282,7 @@ async def from_bot(c, vault, plan, ep, state):
     akey = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
     asked = state.setdefault("asked", {}); today = datetime.date.today()
     last = asked.get(akey)
-    if last and (today - datetime.date.fromisoformat(last)).days < 3 and not os.environ.get("ONLY_TITLE"):   # manual runs skip cooldown
+    if last and (today - datetime.date.fromisoformat(last)).days < 3 and not os.environ.get("ONLY_TITLE") and not os.environ.get("PLAN_RUN"):   # manual + plan runs skip cooldown (a plan run never stops on it)
         log("B:cool"); return None
     for bname in bots:
         res = await _from_one_bot(c, vault, plan, ep, state, bname)

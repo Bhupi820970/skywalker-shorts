@@ -202,10 +202,12 @@ def run():
             if n and (time.time() - t_start) > JOB_BUDGET:
                 log("Q:budget"); break
             st = load_enc("data/state.enc", {})
-            todo = [f for f in unprocessed(st, files, retry_failed=retry_failed) if (f["id"], f["mt"]) not in tried]
+            todo = [f for f in unprocessed(st, files, retry_failed=retry_failed) if (f["id"], f["mt"]) not in tried
+                    and (not os.environ.get("ONLY_NAME") or os.environ["ONLY_NAME"].lower() in f["name"].lower())]
             if not todo:                               # plans dropped while we were busy -> pick them up too
                 d, files = list_drive()
-                todo = [f for f in unprocessed(st, files, retry_failed=retry_failed) if (f["id"], f["mt"]) not in tried]
+                todo = [f for f in unprocessed(st, files, retry_failed=retry_failed) if (f["id"], f["mt"]) not in tried
+                    and (not os.environ.get("ONLY_NAME") or os.environ["ONLY_NAME"].lower() in f["name"].lower())]
                 if not todo: break
             f = todo[0]; tried.add((f["id"], f["mt"])); n += 1
             att = attempts_for(st, f, retry_failed=retry_failed) + 1
