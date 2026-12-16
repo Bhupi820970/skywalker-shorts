@@ -39,16 +39,19 @@ async def _multi(c, msg, path, conns, max_bytes=None):
         while True:
             try: k = q.get_nowait()
             except asyncio.QueueEmpty: return
-            for a in range(6):
+            a = 0
+            while a < 6:
                 try:
                     r = await asyncio.wait_for(s.send(GetFileRequest(loc, offset=k * CH, limit=CH)), 60)
                     os.pwrite(fd, r.bytes[:max(0, size - k * CH)], k * CH); done[0] += 1
                     if done[0] % 200 == 0: print(f"D:{done[0]}/{n_ch} {done[0] / max(1, time.time() - t0):.1f}MB/s", flush=True)
                     break
                 except Exception as e:
+                    if type(e).__name__.startswith("Flood") and getattr(e, "seconds", None) is not None:
+                        await asyncio.sleep(e.seconds + 1); continue     # Telegram non-Premium speed limit: wait, never fail
                     if a == 0: print(f"D:retry {type(e).__name__}: {str(e)[:80]}", flush=True)
                     if a == 5: raise
-                    await asyncio.sleep(2 + a * 3)
+                    await asyncio.sleep(2 + a * 3); a += 1
     try:
         await asyncio.gather(*(work(s) for s in senders))
     finally:
@@ -59,7 +62,7 @@ async def _multi(c, msg, path, conns, max_bytes=None):
     if os.path.getsize(path) != size: raise RuntimeError("size")
     return len(senders)
 
-async def fast_download(c, msg, path, parts=16):
+async def fast_download(c, msg, path, parts=4):
     size = getattr(getattr(msg, "file", None), "size", 0) or 0
     t0 = time.time()
     if size < 32 * CH:
