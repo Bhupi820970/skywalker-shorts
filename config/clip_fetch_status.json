@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-16T00:44:50Z",
-  "last_upload_at": "2026-12-15T16:55:29Z"
+  "last_run_at": "2026-12-16T00:49:54Z",
+  "last_upload_at": "2026-12-16T00:49:54Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -181,6 +181,7 @@
   "yt:JKvNlvV6ZW4",
   "yt:JLf3GLVPRaU",
   "yt:JRKyEfBcXFQ",
+  "yt:JyjYzjHR7po",
   "yt:JzqD2kZPo50",
   "yt:K-pDN77Vkgg",
   "yt:K6trnRDVVIU",
@@ -4745,6 +4746,17 @@
    "kbps": 22483,
    "by": "box",
    "at": "2026-12-15T16:55:29Z"
+  },
+  {
+   "asset": "wonderwoman_scene1_h264.mp4",
+   "id": "yt:JyjYzjHR7po",
+   "title": "WONDER WOMAN 1984 - CCXP :60",
+   "channel": "Warner Bros. Pictures International",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 3273,
+   "by": "box",
+   "at": "2026-12-16T00:49:54Z"
   }
  ],
  "github": {
@@ -5020,10 +5032,9 @@
    "rest_until": "2026-12-24T14:58:51Z"
   },
   "twisters": {
-   "q": 12,
-   "last": "2026-12-16T00:48:09Z",
-   "empty": 0,
-   "rest_until": "2026-12-30T00:48:09Z"
+   "q": 8,
+   "last": "2026-12-12T08:30:04Z",
+   "empty": 2
   },
   "cyberpunk2077": {
    "q": 4,
@@ -5672,6 +5683,21 @@
    "last": "2026-12-15T18:22:48Z",
    "empty": 0,
    "rest_until": "2026-12-29T18:22:48Z"
+  },
+  "chainsawmanpart2": {
+   "q": 4,
+   "last": "2026-12-16T00:47:26Z",
+   "empty": 1
+  },
+  "jacked": {
+   "q": 4,
+   "last": "2026-12-16T00:48:17Z",
+   "empty": 1
+  },
+  "wonderwoman": {
+   "q": 4,
+   "last": "2026-12-16T00:49:51Z",
+   "empty": 0
   }
  }
 }
