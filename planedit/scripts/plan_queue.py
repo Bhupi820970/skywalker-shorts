@@ -45,6 +45,8 @@ def unprocessed(state, files, retry_failed=False):
     for f in files:
         e = plans.get(f["id"])
         if e is None: out.append(f); continue
+        if os.environ.get("ONLY_NAME") and os.environ["ONLY_NAME"].lower() in f.get("name", "").lower():
+            out.append(f); continue                          # explicitly named plan -> (re)make it even if done before
         same = e.get("mt") is None or e.get("mt") == f["mt"]
         if not same: out.append(f); continue                 # edited / re-uploaded -> new version
         if retry_failed and e.get("status") == "invalid": out.append(f); continue   # cheap local re-check (was often a network hiccup)
@@ -226,7 +228,7 @@ def run():
             except Exception as e:
                 mark(f["id"], status="invalid", reason="schema"); note(stage="queue", file=f["name"], invalid=str(e)[:300])
                 summary["invalid"] += 1; fail_notes.append(f"{f['name']} (bad JSON)"); log(f"Q:{n}:invalid"); push_state(); continue
-            if is_duplicate(plan, load_enc("data/history.enc", {})):
+            if not os.environ.get("ONLY_NAME") and is_duplicate(plan, load_enc("data/history.enc", {})):
                 mark(f["id"], status="dup", reason="history"); summary["dup"] += 1; log(f"Q:{n}:dup"); push_state(); continue
             plan.setdefault("date", datetime.date.today().isoformat())
             note(stage="queue", n=n, title=plan["title"])
