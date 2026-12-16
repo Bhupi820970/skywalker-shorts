@@ -326,6 +326,33 @@ def snap_onsets(caps, v, sr=16000, win=0.12):
         out.append((na, nb, w)); prev_end = na
     return out
 
+def resync(src, st, d, caps):
+    """lip-sync fix: second whisper pass on the clip; every caption word that matches a heard word takes the
+    heard word's real start; unmatched words shift by the local offset of their matched neighbours."""
+    try:
+        if not caps: return caps
+        pre = min(1.5, st)
+        ws = [(a - pre, b - pre, w) for a, b, w in words_of(vocals(src, st - pre, d + 3.0), "base.en") if -0.3 <= a - pre <= d]
+        if not ws: return caps
+        sm = difflib.SequenceMatcher(None, [norm(w) for _, _, w in caps], [w[2] for w in ws], autojunk=False)
+        off = [None] * len(caps)
+        for blk in sm.get_matching_blocks():
+            for q in range(blk.size): off[blk.a + q] = ws[blk.b + q][0] - caps[blk.a + q][0]
+        known = [i for i, o in enumerate(off) if o is not None]
+        if not known: return caps
+        out, prev = [], -1.0
+        for i, (a, b, w) in enumerate(caps):
+            o = off[i]
+            if o is None:
+                l = max([j for j in known if j < i], default=None); r = min([j for j in known if j > i], default=None)
+                o = off[l] if r is None else off[r] if l is None else (off[l] + off[r]) / 2
+            na = max(0.0, a + o, prev + 0.06); nb = max(na + 0.12, b + o)
+            out.append((na, min(nb, d), w)); prev = na
+        QA.setdefault("resync", []).append({"n": len(caps), "matched": len(known), "med_ms": round(statistics.median([abs(off[j]) for j in known]) * 1000)})
+        return out
+    except Exception as e:
+        note(stage="resync", err=f"{type(e).__name__}: {str(e)[:120]}"); return caps
+
 def sync_check(src, st, d, caps):
     """independent second whisper pass (base.en, padded window) -> median |caption start - spoken start| in ms"""
     try:
@@ -495,17 +522,16 @@ def _recolor(path, cap):
     open(path, "w").write(txt)
 
 def _center_place(tw, th, lay, faces, locked=None):
-    """captions centred horizontally inside the plate (picture area), vertical slot chosen to avoid faces"""
+    """captions centred, in the LOWER part of the picture (BiBi rule): lowest slot first, never over a face"""
     import dialogue_caps as D
     px, py, pw, ph = (int(lay[k]) for k in ("plate_x", "plate_y", "plate_w", "plate_h"))
     tw = min(tw, pw - 20)
-    keep = [D._person_box(f) for f in faces]
-    cands = ([locked["cy"]] if locked and locked.get("cy") is not None else []) + [py + ph * q for q in (0.5, 0.2, 0.8, 0.0, 1.0)]
+    cands = ([locked["cy"]] if locked and locked.get("cy") is not None else []) + [py + ph * q for q in (0.92, 0.75, 0.55, 0.35)]
     best = None
     for cy in cands:
         box = (int(px + (pw - tw) / 2), int(min(max(cy - th / 2, py), py + ph - th)), int(tw), int(th))
         hb = D._hit_box(box)
-        ov = sum(D._overlap(hb, k) for k in keep) + 2 * sum(D._overlap(hb, tuple(f)) for f in faces)
+        ov = sum(D._overlap(hb, tuple(f)) for f in faces)
         if best is None or ov < best[0]: best = (ov, box)
         if ov == 0: break
     return best[1], "center"
@@ -615,6 +641,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     segs, words, shots_tl, faces_tl, dlg_windows, flashes = [], [], [], [], [], []
     dlg = np.zeros((int(total * SR) + SR, 2), np.float32)
     tpos = 0.0
+    mon_t0 = None   # where the montage starts: song stays low (dialogue level) from 0s until here
     def put_audio(src, st, dur, at):
         a = pcm(src, st, dur, SR, 2, "loudnorm=I=-14:TP=-1.5:LRA=11,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150")
         a = np.array(a, np.float32)
@@ -666,6 +693,7 @@ def build(srcs, song, plan, cat_entry, out_path):
             if tsrc != "subtitle_cues":
                 try: caps = snap_onsets(caps, vocals(srcs[k], m["st"], d))
                 except Exception as e: note(stage="snap", err=type(e).__name__)
+            caps = resync(srcs[k], m["st"], d, caps)
             d_real = real_dur(p, d); caps = [(a, min(b, d_real), w) for a, b, w in caps if a < d_real - 0.05]
             qb[s["order"]]["caption_timing"] = tsrc
             med, nm = sync_check(srcs[k], m["st"], d, caps)
@@ -695,6 +723,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                     return best_t
                 except Exception:
                     return max(0.0, t_hint)
+            if mon_t0 is None: mon_t0 = tpos
             for j in range(len(grid) - 1):
                 d = grid[j + 1] - grid[j]
                 if d < 0.2: continue
@@ -777,6 +806,8 @@ def build(srcs, song, plan, cat_entry, out_path):
     for a, b, kk in dlg_windows:
         r = np.clip(np.minimum((t - (a - rp)) / rp, ((b + rp) - t) / rp), 0, 1) * kk
         wgt = np.maximum(wgt, r)
+    if mon_t0 and mon_t0 > 0.5:   # BiBi: song continuous from the start, LOW under the whole story part, full only on the montage
+        wgt = np.maximum(wgt, np.clip((mon_t0 + 0.25 - t) / 0.5, 0, 1).astype(np.float32))
     gdb = mon_db + (dlg_db - mon_db) * wgt
     env = (10 ** (gdb / 20)).astype(np.float32)
     env *= np.clip(t / 0.4, 0, 1) * np.clip((total - t) / 1.2, 0, 1)
@@ -810,7 +841,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     # ---- captions (Skywalker look) in the lower part of the box / just below it, never over faces
     ass = os.path.join(WORK, "caps.ass"); sky = False
     if L["full"]: pt, pb = int(CH * 0.54), int(CH * 0.70)      # ~55-65 % height, inside the picture
-    else: pt, pb = by + int(bh * 0.64), by + bh                  # lower third of the video area
+    else: pt, pb = by + int(bh * 0.55), by + bh                  # lower part of the video area (lowest free slot is used)
     lay = {"plate_x": 0, "plate_y": pt // 2, "plate_w": bw // 2, "plate_h": (pb - pt) // 2}
     def faces_at(tt):
         best = min(faces_tl, key=lambda z: abs(z[0] - tt), default=(0, []))
