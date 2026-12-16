@@ -369,7 +369,7 @@ def build(srcs, song, plan, cat_entry, out_path):
         if d < 0.2: continue
         k, t = moments[j % len(moments)]
         t = t + (j // len(moments)) * 2.5
-        ex = {"desaturated": ",hue=s=0.25,eq=contrast=1.12,vignette=PI/5", "reverse": ",reverse"}.get(fb.get("style"), "")
+        ex = ""   # no desaturated/reverse flashback look
         p = os.path.join(WORK, f"m{j}.mp4"); cut(srcs[k], t, d, p, 0.12, grade + ex); segs.append(p)
         tpos += d
     total = tpos
@@ -391,8 +391,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     else:
         vf += "[z]nullsink;[c1]null"
     vf += ",setsar=1"
-    if "beat_flash" in effects and fx:
-        vf += f",drawbox=c=white@0.30:t=fill:enable='{flash}'"
+    # no white beat flash (BiBi: no flashback/flash look)
     vf += f",fps={FPS},format=yuv420p[v]"
     canvas = os.path.join(WORK, "canvas.mp4")
     run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-filter_complex", vf, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", canvas])

@@ -255,6 +255,21 @@ def match_block(src, L, start_txt, end_txt, ap, pad, cap):
                 "matched": "", "heard": " ".join(w[2] for w in ws_fb)[:300], **extra}
     return {"verified": False, "npairs": len(pairs), **extra}
 
+def speech_spans(caps, dur, gap=0.5, pad=0.15):
+    """merged spoken-word spans (for ducking music only while someone talks)"""
+    out = []
+    for a, b, _ in sorted(caps):
+        a, b = max(0.0, a - pad), min(dur, b + pad)
+        if out and a - out[-1][1] < gap: out[-1][1] = max(out[-1][1], b)
+        else: out.append([a, b])
+    return [(a, b) for a, b in out] or [(0.0, dur)]
+
+def speech_only(caps, ws, tol=0.3):
+    """drop caption words that fall where nobody is actually speaking (no heard word nearby)"""
+    if not ws: return caps
+    heard = [(a, b) for a, b, _ in ws]
+    return [c for c in caps if any(c[0] < b + tol and c[1] > a - tol for a, b in heard)]
+
 def align(caption, ws, dur):
     """subtitle words get whisper times (forced-alignment style), gaps interpolated."""
     a = [norm(w) for w in caption]; b = [w[2] for w in ws]
@@ -470,7 +485,7 @@ def _center_place(tw, th, lay, faces, locked=None):
 def build(srcs, song, plan, cat_entry, out_path):
     QA.update({"blocks": [], "sync": [], "faces": {}, "layout": {}, "audio": {}})
     audio = plan.get("audio") or {}
-    dlg_db = float(audio.get("dialogue_db", -16)); mon_db = float(audio.get("montage_db", -3))
+    dlg_db = max(-12.0, float(audio.get("dialogue_db", -12))); mon_db = float(audio.get("montage_db", -3))
     effects = set(plan.get("effects") or [])
     mode = "zoom_crop" if plan.get("frame_mode") == "zoom_crop" else "letterbox"
     L = layout_for(mode)
@@ -579,6 +594,15 @@ def build(srcs, song, plan, cat_entry, out_path):
             x, sc, ox, oy = sh_["map"]
             for t, ff in sh_["samples"]:
                 faces_tl.append((t0 + t, [((bx + ox + (f[0] - x) * sc) / 2, (by + oy + f[1] * sc) / 2, f[2] * sc / 2, f[3] * sc / 2) for f in ff]))
+    used_iv = [(clips[i][0], clips[i][2]["st"] - 1.0, clips[i][2]["en"] + 1.0) for _, _, _, _, i in plan_items if i is not None]
+    _lens = {}
+    def _src_len(src):
+        if src not in _lens:
+            try: _lens[src] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", src], text=True, timeout=20).strip())
+            except Exception: _lens[src] = 3600.0
+        return _lens[src]
+    def _free(k, t, d):
+        return all(not (kk == k and t < b and t + d > a) for kk, a, b in used_iv)
     moments = []
     for mm in (fb.get("moments") or []):
         if mm.get("dialogue"): continue
@@ -598,13 +622,16 @@ def build(srcs, song, plan, cat_entry, out_path):
             tsrc = "vocals"
             if m.get("unverified") and m.get("cues") and (not caps or n_interp / max(1, len(m["caption"])) > 0.4):
                 caps = [(a, b, w) for a, b, w in m["cues"] if a < d - 0.05]; tsrc = "subtitle_cues"
+            if m.get("unverified"):
+                heard_ws = ws_clip or words_of(vocals(srcs[k], m["st"], d))
+                if heard_ws: caps = [(a, b, getattr(w, "raw", str(w))) for a, b, w in heard_ws if a < d - 0.05]; tsrc = "heard_vocals"
+            caps = speech_only(caps, ws_clip or words_of(vocals(srcs[k], m["st"], d)))
             qb[s["order"]]["caption_timing"] = tsrc
             med, nm = sync_check(srcs[k], m["st"], d, caps)
             QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc})
             words += [{"t0": tpos + a, "t1": tpos + b, "word": w.upper()} for a, b, w in caps]
             put_audio(srcs[k], m["st"], d, tpos)
-            dlg_windows.append((tpos, tpos + d, 1.0))
-            if s.get("transition_out") == "white_flash": flashes.append(tpos + d - 0.06)
+            for a_, b_ in speech_spans(caps, d): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
             tpos += d
         else:
             def _best_action_ts(src_p, t_hint, d_clip):
@@ -632,6 +659,15 @@ def build(srcs, song, plan, cat_entry, out_path):
                 if d < 0.2: continue
                 k, t = moments[j % len(moments)]; t += (j // len(moments)) * 2.5
                 t = _best_action_ts(srcs[k], t, d)
+                tries = 0
+                while not _free(k, t, d) and tries < 40:
+                    t += 3.1 + (tries % 3); tries += 1
+                if not _free(k, t, d):      # moments used up -> fresh action footage elsewhere in the same source
+                    dur_k = _src_len(srcs[k]); q = 0
+                    while q < 60 and not _free(k, t, d):
+                        t = _best_action_ts(srcs[k], (60.0 + q * 37.3) % max(90.0, dur_k - 60.0), d); q += 1
+                    log("MN:fresh")
+                used_iv.append((k, t, t + d))
                 p = os.path.join(WORK, f"m{j}.mp4")
                 info = box_segment(srcs[k], t, d, infos[k][1], infos[k][2], mode, "auto_face", L, grade, sharp, p, f"m{j}", ramp=False)
                 segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
@@ -653,8 +689,7 @@ def build(srcs, song, plan, cat_entry, out_path):
             caps, ni = align(m["caption"], m["ws"], d)
             if m.get("unverified") and m.get("cues") and (not caps or ni / max(1, len(m["caption"])) > 0.4):
                 caps = [(a, b, w) for a, b, w in m["cues"] if a < d - 0.05]
-            words += [{"t0": at + a, "t1": at + b, "word": w.upper()} for a, b, w in caps]
-            dlg_windows.append((at, at + d, 0.6)); q.update({"heard": m["heard"], "at": round(at, 2)})
+            dlg_windows.append((at, at + d, 0.6))     # VO over montage: audio only, no captions (lips don't match); q.update({"heard": m["heard"], "at": round(at, 2)})
             log("VO:ok" if m["verified"] else "VO:u")
         else:
             log("VO:x")
@@ -711,7 +746,7 @@ def build(srcs, song, plan, cat_entry, out_path):
         if len(act):
             d_db = 20 * np.log10(float(np.sqrt((act ** 2).mean())) + 1e-9)
             m_db = 20 * np.log10(float(np.sqrt(((mus[dm0] * env[dm0, None]) ** 2).mean())) + 1e-9)
-            extra = min(0.0, (d_db - 12) - m_db)
+            extra = min(0.0, (d_db - 9) - m_db)
             env *= (10 ** (extra * wgt / 20)).astype(np.float32)
             QA["audio_fix_db"] = round(extra, 1)
     mus *= env[:, None]
@@ -767,10 +802,9 @@ def build(srcs, song, plan, cat_entry, out_path):
     # ---- box effects (content only): punch zoom + shake + flash on montage beats; bg/hook stay still
     fx = [b for b in tl_beats if mon_start + 0.05 <= b <= total][:60]
     zen = "+".join(f"between(t,{b:.3f},{b + 0.16:.3f})" for b in fx) or "0"
-    fl = "+".join(f"between(t,{b:.3f},{b + 0.07:.3f})" for b in (fx if "beat_flash" in effects else []) + flashes) or "0"
     zw, zh = int(bw * 1.07) // 2 * 2, int(bh * 1.07) // 2 * 2
     boxfx = "[0:v]split=2[bx0][v2];"   # clean cuts only (no bounce/shake/glitch)
-    boxfx += f"[bx0]drawbox=c=white@0.35:t=fill:enable='{fl}'[box];"
+    boxfx += "[bx0]null[box];"          # no white flash / flashback look (BiBi)
     bg = (f"[v2]scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:3,eq=brightness=-0.14:saturation=0.80:contrast=0.95,scale={CW}:{CH},setsar=1[bg];"
           if (plan.get("background") or "blur") != "black_strict" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
     fc = (boxfx + bg + f"[bg][box]overlay={bx}:{by}[c2];" + (hook_f if hook_f else "[c2]null[c3];") +
