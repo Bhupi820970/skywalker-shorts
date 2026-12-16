@@ -15,6 +15,12 @@ def frames(path, fps, w, h, ss=0, t=None):
         yield np.frombuffer(b, np.uint8).reshape(h, w)
     p.wait()
 
+def frames_bgr(path, w, h, ss=0):
+    """One colour frame (BGR) at ss, for the colour check."""
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-i", path, "-frames:v", "1",
+                        "-vf", f"scale={w}:{h}:flags=area,format=bgr24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    return np.frombuffer(b, np.uint8).reshape(h, w, 3) if len(b) == w * h * 3 else None
+
 def mask_for(h):
     m = np.ones((G, G), np.float32)
     m[: int(G * 0.09)] = 0                 # title bar
@@ -55,8 +61,8 @@ def colour_check(ref, src, s, st, crop, flip):
     """Colour histogram agreement between the reference shot and the matched source moment (0..1)."""
     s_, cx, x0, y0, cw, ch = crop; d = s["t1"] - s["t0"]; vals = []
     for f in (0.3, 0.7):
-        a = next(frames(ref, 1, 240, 240, ss=s["t0"] + d * f, t=0.5), None)
-        b = next(frames(src, 1, FW, FH, ss=max(0.0, st + d * f), t=0.5), None)
+        a = frames_bgr(ref, 240, 240, ss=s["t0"] + d * f)
+        b = frames_bgr(src, FW, FH, ss=max(0.0, st + d * f))
         if a is None or b is None: continue
         b = b[y0:y0 + ch, x0:x0 + cw]
         if flip: b = b[:, ::-1]
