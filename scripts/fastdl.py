@@ -19,30 +19,34 @@ async def _sender(c, dc_id):
         await s.send(InvokeWithLayerRequest(LAYER, c._init_request))
     return s
 
-async def _multi(c, msg, path, conns):
+async def _multi(c, msg, path, conns, max_bytes=None):
     from telethon import utils
     from telethon.tl.functions.upload import GetFileRequest
-    size = msg.file.size
+    size = msg.file.size if not max_bytes else min(msg.file.size, max_bytes)
     dc_id, loc = utils.get_input_location(msg.media)
     n_ch = (size + CH - 1) // CH
     senders = []
     for _ in range(conns):
-        try: senders.append(await _sender(c, dc_id))
-        except Exception as e: print(f"D:snd {type(e).__name__}", flush=True); break
+        try: senders.append(await asyncio.wait_for(_sender(c, dc_id), 30))
+        except Exception as e: print(f"D:snd {type(e).__name__}: {str(e)[:100]}", flush=True); break
+    print(f"D:conns {len(senders)} dc{dc_id} same={dc_id == c.session.dc_id}", flush=True)
     if not senders: raise RuntimeError("no senders")
     with open(path, "wb") as f: f.truncate(size)
     q = asyncio.Queue()
     for k in range(n_ch): q.put_nowait(k)
-    fd = os.open(path, os.O_WRONLY)
+    fd = os.open(path, os.O_WRONLY); done = [0]; t0 = time.time()
     async def work(s):
         while True:
             try: k = q.get_nowait()
             except asyncio.QueueEmpty: return
             for a in range(6):
                 try:
-                    r = await s.send(GetFileRequest(loc, offset=k * CH, limit=CH, precise=False, cdn_supported=False))
-                    os.pwrite(fd, r.bytes, k * CH); break
+                    r = await asyncio.wait_for(s.send(GetFileRequest(loc, offset=k * CH, limit=CH)), 60)
+                    os.pwrite(fd, r.bytes[:max(0, size - k * CH)], k * CH); done[0] += 1
+                    if done[0] % 200 == 0: print(f"D:{done[0]}/{n_ch} {done[0] / max(1, time.time() - t0):.1f}MB/s", flush=True)
+                    break
                 except Exception as e:
+                    if a == 0: print(f"D:retry {type(e).__name__}: {str(e)[:80]}", flush=True)
                     if a == 5: raise
                     await asyncio.sleep(2 + a * 3)
     try:
