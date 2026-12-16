@@ -297,6 +297,35 @@ def align(caption, ws, dur):
     out = [(max(0, x[0]), min(dur, max(x[1], x[0] + 0.1)), w) for x, w in zip(t, caption) if -0.05 <= x[0] < dur - 0.05]
     return out, n_interp
 
+def real_dur(p, nominal):
+    """actual encoded length of a rendered segment (frame rounding adds up across clips -> audio/caption drift)"""
+    try:
+        v = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                           "default=nk=1:nw=1", p], text=True, timeout=20).strip())
+        return v if 0.5 * nominal < v < 1.5 * nominal + 0.1 else nominal
+    except Exception:
+        return nominal
+
+def snap_onsets(caps, v, sr=16000, win=0.12):
+    """lip-sync: move each caption word start to the real voice onset (vocals energy rise) within +-120 ms of whisper's guess"""
+    if v is None or len(v) < sr // 4 or not caps: return caps
+    hop = sr // 100
+    n = len(v) // hop
+    env = np.sqrt(np.mean(v[:n * hop].reshape(n, hop) ** 2, axis=1))
+    env = np.convolve(env, np.ones(3) / 3, mode="same")
+    rise = np.diff(env, prepend=env[0]); thr = max(1e-4, float(np.percentile(env, 60)) * 0.5)
+    out, prev_end = [], 0.0
+    for a, b, w in caps:
+        i0, i1 = max(0, int((a - win) * 100)), min(n - 1, int((a + win) * 100))
+        na = a
+        if i1 > i0:
+            seg = rise[i0:i1 + 1]; j = int(np.argmax(seg))
+            if seg[j] > 0 and env[i0 + j] > thr: na = (i0 + j) / 100.0
+        na = max(na, prev_end - 0.02)
+        nb = max(na + 0.1, b + (na - a) * 0.5)
+        out.append((na, nb, w)); prev_end = na
+    return out
+
 def sync_check(src, st, d, caps):
     """independent second whisper pass (base.en, padded window) -> median |caption start - spoken start| in ms"""
     try:
@@ -634,13 +663,17 @@ def build(srcs, song, plan, cat_entry, out_path):
                 heard_ws = ws_clip or words_of(vocals(srcs[k], m["st"], d))
                 if heard_ws: caps = [(a, b, getattr(w, "raw", str(w))) for a, b, w in heard_ws if a < d - 0.05]; tsrc = "heard_vocals"
             caps = speech_only(caps, ws_clip or words_of(vocals(srcs[k], m["st"], d)))
+            if tsrc != "subtitle_cues":
+                try: caps = snap_onsets(caps, vocals(srcs[k], m["st"], d))
+                except Exception as e: note(stage="snap", err=type(e).__name__)
+            d_real = real_dur(p, d); caps = [(a, min(b, d_real), w) for a, b, w in caps if a < d_real - 0.05]
             qb[s["order"]]["caption_timing"] = tsrc
             med, nm = sync_check(srcs[k], m["st"], d, caps)
             QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc})
             words += [{"t0": tpos + a, "t1": tpos + b, "word": w.upper()} for a, b, w in caps]
             put_audio(srcs[k], m["st"], d, tpos)
-            for a_, b_ in speech_spans(caps, d): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
-            tpos += d
+            for a_, b_ in speech_spans(caps, d_real): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
+            tpos += d_real
         else:
             def _best_action_ts(src_p, t_hint, d_clip):
                 try:
@@ -680,7 +713,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                 info = box_segment(srcs[k], t, d, infos[k][1], infos[k][2], mode, "auto_face", L, grade, sharp, p, f"m{j}", ramp=False)
                 segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
                 QA["faces"].setdefault("montage", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
-                tpos += d
+                tpos += real_dur(p, d)
     total = tpos
     # ---- voiceover cues over the montage
     cue_q = []
