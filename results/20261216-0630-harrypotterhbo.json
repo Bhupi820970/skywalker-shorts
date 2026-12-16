@@ -1,0 +1,1584 @@
+{
+  "id": "20261216-0630-harrypotterhbo",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (assigned from stock-harrypotterhbo-01)",
+  "at": "2026-12-16 09:19 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49536191682",
+  "slot": "2026-12-16T06:30:00+05:30",
+  "title": "Watch Harry Potter | Harry Potter | #edit",
+  "hook": "Watch Harry Potter",
+  "description": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo",
+  "tags": [
+    "harrypotterhbo",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "Watch Harry Potter",
+    "title": "Watch Harry Potter | Harry Potter | #edit",
+    "description": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo",
+    "tags": [
+      "harrypotterhbo",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "queue",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "s": 112.3,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "s": 68.8,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.6-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "s": 75.5,
+      "ok": true
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "scenes",
+      "model": "gemini-3.7-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key7",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "TimeoutError"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.7-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "qc",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key7",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.7-flash",
+      "key": "key6",
+      "err": "HTTP 503"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_final",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": "backup-harrypotterhbo",
+  "stock": true,
+  "stock_topic": "backup-harrypotterhbo",
+  "spare": true,
+  "words": "HARRY POTTER",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+      "music": "bibi_papaoutai_slowed_reverb_instrumental_dopuu.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-harrypotterhbo-01.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 31.14,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene2_h264.mp4",
+  "music": "bibi_papaoutai_slowed_reverb_instrumental_dopuu.mp3",
+  "music_credit": "Song: dopuu - Papaoutai (Slowed Reverb Instrumental)\nOfficial link: https://www.youtube.com/watch?v=7aVAiKeEShQ",
+  "description_final": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo\n\nMusic:\nSong: dopuu - Papaoutai (Slowed Reverb Instrumental)\nOfficial link: https://www.youtube.com/watch?v=7aVAiKeEShQ",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-harrypotterhbo-01-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 39.166667,
+      "audio": true
+    },
+    "lufs": -14.3,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 30.9,
+      "act1_frac": 0.789,
+      "act1_voice_dbfs": -20.5,
+      "bed_under_voice_dbfs": -32.4,
+      "voice_over_bed_db": 11.9,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -15.9,
+      "speech_segments": 3,
+      "bed_gain_db": -12.2
+    },
+    "subtitle_cues": 24,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 80,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 31.14,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 0.68,
+        "box": [
+          665,
+          930,
+          294,
+          138
+        ],
+        "zone": "right",
+        "text": "She's BEEN TALKING",
+        "faces": [
+          [
+            215,
+            787,
+            322,
+            425
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 0.68,
+        "t1": 1.98,
+        "box": [
+          662,
+          952,
+          375,
+          95
+        ],
+        "zone": "right",
+        "text": "About your summer.",
+        "faces": [
+          [
+            215,
+            787,
+            322,
+            425
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 2.18,
+        "t1": 2.76,
+        "box": [
+          250,
+          691,
+          579,
+          124
+        ],
+        "zone": "centre",
+        "text": "THEY'RE ANNOYING",
+        "faces": [
+          [
+            216,
+            890,
+            263,
+            333
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 2.76,
+        "t1": 3.56,
+        "box": [
+          389,
+          691,
+          301,
+          123
+        ],
+        "zone": "centre",
+        "text": "REALLY.",
+        "faces": [
+          [
+            216,
+            890,
+            263,
+            333
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 4.347,
+        "t1": 5.747,
+        "box": [
+          379,
+          1068,
+          321,
+          172
+        ],
+        "zone": "centre",
+        "text": "Morning WEASLEYS.",
+        "faces": [
+          [
+            515,
+            802,
+            109,
+            139
+          ],
+          [
+            863,
+            973,
+            165,
+            290
+          ],
+          [
+            143,
+            1007,
+            91,
+            206
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 5.747,
+        "t1": 6.787,
+        "box": [
+          406,
+          1069,
+          268,
+          170
+        ],
+        "zone": "centre",
+        "text": "WHAT A NIGHT.",
+        "faces": [
+          [
+            657,
+            960,
+            56,
+            70
+          ],
+          [
+            557,
+            947,
+            46,
+            57
+          ],
+          [
+            852,
+            941,
+            76,
+            101
+          ],
+          [
+            173,
+            832,
+            36,
+            53
+          ],
+          [
+            303,
+            978,
+            58,
+            84
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 6.847,
+        "t1": 7.927,
+        "box": [
+          390,
+          1096,
+          300,
+          116
+        ],
+        "zone": "centre",
+        "text": "Nine raids.",
+        "faces": [
+          [
+            599,
+            941,
+            46,
+            60
+          ],
+          [
+            682,
+            949,
+            47,
+            74
+          ],
+          [
+            312,
+            975,
+            58,
+            82
+          ],
+          [
+            884,
+            934,
+            57,
+            97
+          ],
+          [
+            265,
+            830,
+            50,
+            62
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 7.947,
+        "t1": 8.567,
+        "box": [
+          43,
+          905,
+          353,
+          96
+        ],
+        "zone": "left",
+        "text": "DAD WORKS IN THE",
+        "faces": [
+          [
+            492,
+            732,
+            330,
+            442
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 8.567,
+        "t1": 9.58,
+        "box": [
+          43,
+          750,
+          374,
+          96
+        ],
+        "zone": "left",
+        "text": "MINISTRY OF MAGIC.",
+        "faces": [
+          [
+            492,
+            732,
+            330,
+            442
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 11.04,
+        "t1": 11.32,
+        "box": [
+          771,
+          996,
+          179,
+          103
+        ],
+        "zone": "right",
+        "text": "Office.",
+        "faces": [
+          [
+            311,
+            840,
+            329,
+            415
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 11.32,
+        "t1": 12.913,
+        "box": [
+          708,
+          833,
+          329,
+          138
+        ],
+        "zone": "right",
+        "text": "Dad LOVES MUGGLES.",
+        "faces": [
+          [
+            311,
+            840,
+            329,
+            415
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 12.913,
+        "t1": 13.473,
+        "box": [
+          284,
+          1096,
+          512,
+          116
+        ],
+        "zone": "centre",
+        "text": "THINKS THEY'RE",
+        "faces": [
+          [
+            470,
+            918,
+            108,
+            146
+          ],
+          [
+            20,
+            891,
+            142,
+            195
+          ],
+          [
+            883,
+            716,
+            92,
+            119
+          ],
+          [
+            955,
+            703,
+            103,
+            133
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 13.473,
+        "t1": 14.373,
+        "box": [
+          341,
+          1096,
+          397,
+          117
+        ],
+        "zone": "centre",
+        "text": "FASCINATING.",
+        "faces": [
+          [
+            470,
+            918,
+            108,
+            146
+          ],
+          [
+            20,
+            891,
+            142,
+            195
+          ],
+          [
+            883,
+            716,
+            92,
+            119
+          ],
+          [
+            955,
+            703,
+            103,
+            133
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 15.047,
+        "t1": 16.28,
+        "box": [
+          446,
+          1068,
+          187,
+          172
+        ],
+        "zone": "centre",
+        "text": "Well NOW.",
+        "faces": [
+          [
+            570,
+            799,
+            107,
+            125
+          ],
+          [
+            195,
+            968,
+            112,
+            123
+          ],
+          [
+            788,
+            844,
+            174,
+            215
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 16.28,
+        "t1": 17.48,
+        "box": [
+          293,
+          1099,
+          494,
+          111
+        ],
+        "zone": "centre",
+        "text": "AND WHO ARE YOU?",
+        "faces": [
+          [
+            791,
+            807,
+            116,
+            179
+          ],
+          [
+            191,
+            898,
+            104,
+            137
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 17.913,
+        "t1": 19.347,
+        "box": [
+          43,
+          845,
+          237,
+          96
+        ],
+        "zone": "left",
+        "text": "Oh sorry sir.",
+        "faces": [
+          [
+            424,
+            651,
+            381,
+            485
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 20.78,
+        "t1": 21.78,
+        "box": [
+          744,
+          895,
+          265,
+          100
+        ],
+        "zone": "right",
+        "text": "GOOD LORD.",
+        "faces": [
+          [
+            340,
+            726,
+            289,
+            439
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 24.18,
+        "t1": 26.14,
+        "box": [
+          76,
+          913,
+          216,
+          137
+        ],
+        "zone": "left",
+        "text": "WELL RON'S TOLD US",
+        "faces": [
+          [
+            427,
+            753,
+            337,
+            457
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 26.14,
+        "t1": 26.68,
+        "box": [
+          179,
+          931,
+          113,
+          101
+        ],
+        "zone": "left",
+        "text": "All.",
+        "faces": [
+          [
+            427,
+            753,
+            337,
+            457
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 26.68,
+        "t1": 27.28,
+        "box": [
+          377,
+          1101,
+          325,
+          106
+        ],
+        "zone": "centre",
+        "text": "I've got a real",
+        "faces": [
+          [
+            382,
+            770,
+            78,
+            96
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 27.28,
+        "t1": 27.92,
+        "box": [
+          322,
+          1095,
+          435,
+          119
+        ],
+        "zone": "centre",
+        "text": "TREAT FOR YOU",
+        "faces": [
+          [
+            382,
+            770,
+            78,
+            96
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 27.92,
+        "t1": 28.547,
+        "box": [
+          435,
+          1095,
+          210,
+          119
+        ],
+        "zone": "centre",
+        "text": "Today.",
+        "faces": [
+          [
+            382,
+            770,
+            78,
+            96
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 28.547,
+        "t1": 29.907,
+        "box": [
+          323,
+          1099,
+          433,
+          111
+        ],
+        "zone": "centre",
+        "text": "A GREAT LESSON.",
+        "faces": [
+          [
+            432,
+            731,
+            103,
+            125
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 29.98,
+        "t1": 30.9,
+        "box": [
+          275,
+          1081,
+          529,
+          147
+        ],
+        "zone": "centre",
+        "text": "SO FOLLOW ME.",
+        "faces": [
+          [
+            392,
+            683,
+            119,
+            144
+          ]
+        ],
+        "style": "S07"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 24,
+      "text": "She's BEEN TALKING / About your summer. / THEY'RE ANNOYING / REALLY. / Morning WEASLEYS. / WHAT A NIGHT. / Nine raids. / DAD WORKS IN THE / MINISTRY OF MAGIC. / Office. / Dad LOVES MUGGLES. / THINKS THEY'RE / FASCINATING. / Well NOW. / AND WHO ARE YOU? / Oh sorry sir. / GOOD LORD. / WELL RON'S TOLD US / All. / I've got a real / TREAT FOR YOU / Today. / A GREAT LESSON. / SO FOLLOW ME.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.0,
+        3.12
+      ],
+      [
+        4.287,
+        17.04
+      ],
+      [
+        17.853,
+        30.68
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 34,
+      "src_start": 115.12,
+      "dur": 2.02
+    },
+    {
+      "id": 34,
+      "src_start": 117.14,
+      "dur": 2.18
+    },
+    {
+      "id": 35,
+      "src_start": 119.32,
+      "dur": 1.42
+    },
+    {
+      "id": 37,
+      "src_start": 122.68,
+      "dur": 1.1
+    },
+    {
+      "id": 37,
+      "src_start": 123.68,
+      "dur": 1.1
+    },
+    {
+      "id": 39,
+      "src_start": 126.98,
+      "dur": 1.64
+    },
+    {
+      "id": 39,
+      "src_start": 128.62,
+      "dur": 3.34
+    },
+    {
+      "id": 40,
+      "src_start": 131.96,
+      "dur": 2.16
+    },
+    {
+      "id": 40,
+      "src_start": 134.12,
+      "dur": 1.24
+    },
+    {
+      "id": 40,
+      "src_start": 138.39,
+      "dur": 1.66
+    },
+    {
+      "id": 41,
+      "src_start": 140.05,
+      "dur": 1.44
+    },
+    {
+      "id": 41,
+      "src_start": 142.93,
+      "dur": 1.46
+    },
+    {
+      "id": 42,
+      "src_start": 144.39,
+      "dur": 1.64
+    },
+    {
+      "id": 42,
+      "src_start": 146.03,
+      "dur": 1.78
+    },
+    {
+      "id": 43,
+      "src_start": 147.81,
+      "dur": 2.52
+    },
+    {
+      "id": 45,
+      "src_start": 150.19,
+      "dur": 1.9
+    }
+  ],
+  "qc_status": "local_pass",
+  "source_attempts": [
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): dialogue-first edit required: no usable conversation + lead flashback in this source; not making the old song-only montage",
+      "at": "2026-12-15 18:03 IST"
+    },
+    {
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene4_h264.mp4",
+      "error": "pipeline/QA failed (exit 1): act 2 flashback needs another clip of this title (bundle has 2 clip(s), 5.5s from other clips): too short",
+      "at": "2026-12-15 18:22 IST"
+    }
+  ],
+  "stock_id": "stock-harrypotterhbo-01",
+  "assigned_from_stock": true
+}
