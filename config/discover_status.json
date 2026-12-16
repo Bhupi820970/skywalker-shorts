@@ -39,13 +39,13 @@
       "hook": "She already knew"
     },
     {
-      "slug": "bridgerton",
-      "url": "https://www.youtube.com/watch?v=eKhh9VerYms",
-      "channel": "Netflix",
-      "title": "Bridgerton Season 3 | Official Clip | Netflix",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "BRIDGERTON",
-      "hook": "She already knew"
+      "slug": "lalaland",
+      "url": "https://www.youtube.com/watch?v=NMmJQdRZRpg",
+      "channel": "Lionsgate Movies",
+      "title": "La La Land (2016 Movie) Official Clip – “Callback”",
+      "skip": "youtube_bot_check",
+      "words": "LA LA LAND",
+      "hook": "They almost said it"
     },
     {
       "slug": "lalaland",
@@ -58,45 +58,27 @@
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=D35O7FE7IbM",
+      "url": "https://www.youtube.com/watch?v=8Jz7GGm-I8E",
       "channel": "Prime Video",
-      "title": "Conrad Finds Out Jeremiah Cheated on Belly | The Summer I Turned Pretty | Prime Video",
+      "title": "Conrad Offers to Help Belly Wedding Shop | The Summer I Turned Pretty | Prime Video",
       "skip": "known logo-burn official channel; looking for another official clip",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=-fQR7Yks2Mk",
+      "url": "https://www.youtube.com/watch?v=gqPptZPnpbc",
       "channel": "Prime Video",
-      "title": "Belly’s Future Is Unclear | The Summer I Turned Pretty | Prime Video",
+      "title": "Belly’s Birthday | The Summer I Turned Pretty | Prime Video",
       "skip": "known logo-burn official channel; looking for another official clip",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
     },
     {
       "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=QBgXiZAu_cY",
+      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
       "channel": "Prime Video",
-      "title": "Thanksgiving with Belly and The Fisher Boys | The Summer I Turned Pretty | Prime Video",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss"
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=KzjW7Uxz9Ew",
-      "channel": "Prime Video",
-      "title": "Conrad Tells Belly He Still Loves Her | The Summer I Turned Pretty | Prime Video",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss"
-    },
-    {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=hPopY2sZb3M",
-      "channel": "Prime Video",
-      "title": "Conrad and Belly Win the Volleyball Tournament | The Summer I Turned Pretty | Prime Video",
+      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
       "skip": "known logo-burn official channel; looking for another official clip",
       "words": "THE SUMMER I TURNED PRETTY",
       "hook": "This was the almost-kiss"
@@ -120,49 +102,13 @@
       "hook": "This was the almost-kiss"
     },
     {
-      "slug": "thesummeritp",
-      "url": "https://www.youtube.com/watch?v=QBtrjOkZ50c",
-      "channel": "Prime Video",
-      "title": "Conrad Works Through His Anxiety | The Summer I Turned Pretty | Prime Video",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "THE SUMMER I TURNED PRETTY",
-      "hook": "This was the almost-kiss"
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=3NXhUW4IAHg",
-      "channel": "Netflix",
-      "title": "One Day at a Time | Elena's Story | Netflix",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "ONE DAY",
-      "hook": "They kept missing it"
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=P0SDm32mXyo",
-      "channel": "Netflix",
-      "title": "One Day at a Time | 360° Experience | Netflix",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "ONE DAY",
-      "hook": "They kept missing it"
-    },
-    {
-      "slug": "oneday",
-      "url": "https://www.youtube.com/watch?v=c0GXhS6kr1w",
-      "channel": "Netflix",
-      "title": "One Day At A Time - Season Two | Date Announcement [HD] | Netflix",
-      "skip": "known logo-burn official channel; looking for another official clip",
-      "words": "ONE DAY",
-      "hook": "They kept missing it"
-    },
-    {
-      "slug": "gta6luciagameplay",
+      "slug": "gta6nightdrive",
       "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
       "channel": "Rockstar Games",
       "title": "Grand Theft Auto VI: Out Now",
       "skip": "youtube_bot_check",
-      "words": "GTA 6 LUCIA GAMEPLAY",
-      "hook": "Lucia takes over the streets of Vice City"
+      "words": "Grand Theft Auto VI: Night Drive in Vice City",
+      "hook": "Midnight streets never looked this wild"
     }
   ],
   "needs_box_sample": [
@@ -188,6 +134,16 @@
     },
     {
       "slug": "lalaland",
+      "url": "https://www.youtube.com/watch?v=NMmJQdRZRpg",
+      "channel": "Lionsgate Movies",
+      "title": "La La Land (2016 Movie) Official Clip – “Callback”",
+      "skip": "youtube_bot_check",
+      "words": "LA LA LAND",
+      "hook": "They almost said it",
+      "official": true
+    },
+    {
+      "slug": "lalaland",
       "url": "https://www.youtube.com/watch?v=cZAw8qxn0ZE",
       "channel": "Lionsgate Movies",
       "title": "La La Land (2016 Movie) Official Clip – “City Of Stars”",
@@ -197,13 +153,13 @@
       "official": true
     },
     {
-      "slug": "gta6luciagameplay",
+      "slug": "gta6nightdrive",
       "url": "https://www.youtube.com/watch?v=_yl5ELcmugI",
       "channel": "Rockstar Games",
       "title": "Grand Theft Auto VI: Out Now",
       "skip": "youtube_bot_check",
-      "words": "GTA 6 LUCIA GAMEPLAY",
-      "hook": "Lucia takes over the streets of Vice City",
+      "words": "Grand Theft Auto VI: Night Drive in Vice City",
+      "hook": "Midnight streets never looked this wild",
       "official": true
     }
   ],
@@ -214,5 +170,5 @@
     "x_below_1080": 0,
     "x_unknown": 0
   },
-  "last_run_at": "2026-12-15 03:05 IST"
+  "last_run_at": "2026-12-16 06:16 IST"
 }
