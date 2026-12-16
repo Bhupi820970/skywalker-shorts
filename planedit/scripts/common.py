@@ -77,11 +77,17 @@ async def tg_client():
 ALIAS = {"Raw_Media_Vault": "Skywalker_Vault", "Final_4K_Outputs": "Skywalker Final 4K"}   # Skywalker's own channels only
 
 async def channels(c, names=("Raw_Media_Vault", "Final_4K_Outputs")):
-    real = {ALIAS.get(n, n): n for n in names}
+    real = {ALIAS.get(n, n).lower(): n for n in names}
     out = {}
     async for d in c.iter_dialogs():
-        if d.is_channel and d.name in real and real[d.name] not in out:
-            out[real[d.name]] = d.entity
+        nm = (d.name or "").strip().lower()
+        if d.is_channel and nm in real and real[nm] not in out:
+            out[real[nm]] = d.entity
+    for n in names:                                   # a missing own channel is created (never merged/moved/deleted)
+        if n not in out:
+            from telethon import functions
+            r = await c(functions.channels.CreateChannelRequest(title=ALIAS.get(n, n), about="Skywalker private", broadcast=True))
+            out[n] = r.chats[0]; log(f"CH:new:{n}")
     return out
 
 async def _old_channels(c, names=()):

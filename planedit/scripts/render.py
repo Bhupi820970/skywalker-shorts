@@ -527,5 +527,6 @@ if __name__ == "__main__":
     try:
         rc = asyncio.run(tg_part(os.environ["RENDER_BLOB"]))
     except Exception as e:
-        note(stage="render", error=f"{type(e).__name__}: {str(e)[:400]}"); log("E:render"); rc = 1
+        note(stage="render", error=f"{type(e).__name__}: {str(e)[:400]}"); log(f"E:render:{type(e).__name__}"); rc = 1
+        import traceback; tb = traceback.extract_tb(e.__traceback__); log("E:at:" + ",".join(f"{os.path.basename(f.filename)}:{f.lineno}" for f in tb[-4:]))
     write_report("report_render.enc"); sys.exit(rc)
