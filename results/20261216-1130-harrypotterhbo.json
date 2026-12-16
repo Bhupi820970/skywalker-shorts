@@ -1369,11 +1369,13 @@
   "publish_via": "youtube",
   "yt_video_id": "WHY7SKAAdwU",
   "yt_uploaded_at": "2026-12-16 11:07 IST",
-  "yt_privacy": "private",
+  "yt_privacy": "public",
   "yt_publish_at": "2026-12-16T11:30:00+05:30",
-  "yt_status": "scheduled",
+  "yt_status": "public",
   "youtube_url": "https://youtube.com/shorts/WHY7SKAAdwU",
   "buffer_post_id": "yt:WHY7SKAAdwU",
-  "buffer_status": "scheduled",
-  "buffer_due_at": "2026-12-16T06:00:00.000Z"
+  "buffer_status": "sent",
+  "buffer_due_at": "2026-12-16T06:00:00.000Z",
+  "yt_checked_public": true,
+  "buffer_posted_at": "2026-12-16T06:00:00.000Z"
 }
