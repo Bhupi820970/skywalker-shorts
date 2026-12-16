@@ -1,0 +1,107 @@
+name: plan-edit
+on:
+  schedule:
+    - cron: "15 * * * *"                 # hourly: new Skywalker plan files in Drive
+  workflow_dispatch:
+    inputs:
+      plan_blob:
+        description: "encrypted plan (optional, from box tool)"
+        required: false
+        default: ""
+      want_artifact:
+        description: "1 = encrypted final video artifact for the box"
+        required: false
+        default: "0"
+      retry_failed:
+        description: "1 = retry plans previously marked failed on fetch/cap"
+        required: false
+        default: "0"
+permissions:
+  contents: read
+jobs:
+  # Stage 1: no Telegram, no secrets except Drive/data key. Exits in seconds when nothing is new or the queue is busy.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      work: ${{ steps.chk.outputs.work }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pynacl jsonschema google-api-python-client google-auth
+      - name: Check
+        id: chk
+        env:
+          DATA_KEY: ${{ secrets.PLAN_DATA_KEY }}
+          PLAN_BLOB: ${{ inputs.plan_blob }}
+          EVENT_NAME: ${{ github.event_name }}
+          RETRY_FAILED: ${{ inputs.retry_failed }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u planedit/scripts/plan_queue.py check
+
+  # Stage 2: ONE worker for every unprocessed plan, strictly one after another (fetch -> render each).
+  # Shares the single 'telegram' group with all other Telegram/render workflows (never parallel).
+  process:
+    needs: check
+    if: needs.check.outputs.work == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    concurrency: { group: skywalker-telegram, cancel-in-progress: false }
+    permissions:
+      contents: write
+    steps:
+      - name: Free disk
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h / | tail -1 | awk '{print "DISK:"$4}'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && ffmpeg -hide_banner -filters 2>/dev/null | grep -q " ass " && echo "FF:ok"
+      - uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: |
+            ~/.cache/torch/hub/checkpoints
+            ~/.cache/huggingface
+          key: models-htdemucs-whisper-v1
+      - run: |
+          pip install -q --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1" "torchaudio==2.5.1"
+          pip install -q "numpy<2" "demucs==4.0.1" "scipy==1.17.1" telethon pynacl jsonschema google-api-python-client google-auth rapidfuzz librosa soundfile pysubs2 "faster-whisper==1.2.1" pillow "opencv-python-headless==4.11.0.86"
+      - name: Process queue
+        env:
+          DATA_KEY: ${{ secrets.PLAN_DATA_KEY }}
+          PLAN_BLOB: ${{ inputs.plan_blob }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          PRIMARY_FILTER_BOT: ${{ secrets.PRIMARY_FILTER_BOT }}
+          FILTER_BOT: ${{ secrets.FILTER_BOT }}
+          WANT_ARTIFACT: ${{ inputs.want_artifact }}
+          GH_TOKEN: ${{ github.token }}
+          RETRY_FAILED: ${{ inputs.retry_failed }}
+        run: python -u planedit/scripts/plan_queue.py run
+      - name: Save state + wipe
+        if: always()
+        run: |
+          cd planedit; rm -rf work final.mp4 plan.json render_blob.txt dl_tmp.bin
+          git config user.name "tgef-bot"; git config user.email "tgef-bot@users.noreply.github.com"
+          git add data/*.enc || true
+          git diff --cached --quiet || (git commit -qm "state" && (git pull -q --rebase origin main || git rebase --abort) && git push -q origin HEAD:main)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: report-plan-edit
+          path: |
+            planedit/report_*.enc
+            planedit/final_*.enc
+            planedit/contact_*.enc
+          retention-days: 2
+          if-no-files-found: ignore
