@@ -89,6 +89,10 @@ def main():
                      "extra_fetched": extra}
         log(f"M:{name} {rep[name]['exact']}/{len(shots)}")
         mp = f"{W}/{name}.map.json"; json.dump(full, open(mp, "w"))
+        inv = {v: k for k, v in paths.items()}   # plan file record: which source + exact second for every shot
+        json.dump({"sources": plan_srcs, "shots": [dict(t0=shots[i]["t0"], t1=shots[i]["t1"], src=inv.get(x.get("src"), "main"),
+                   ts=round(x["t"], 2), cx=x.get("cx", 0.5), zoom=x.get("zoom", 1.0), how=("plan" if x.get("plan") else "ext" if x.get("ext") else "match"))
+                   for i, x in enumerate(smap)]}, open(f"{W}/out/plan-{name}.json", "w"), indent=1)
         aud = f"{W}/{name}.m4a"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", ref, "-vn", "-c:a", "aac", "-b:a", "256k", aud], check=True)
         try: R.main(tp, mp, aud, f"{W}/out/demo-{name}.mp4", ref)
