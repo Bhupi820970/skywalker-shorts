@@ -1,10 +1,12 @@
 """Template demo: every shot comes from original sources fetched through Telegram (vault first, then userbot).
-Shots not in the main source -> Gemini names the episode/movie from a frame -> fetch it -> match.
+PLAN MODE (no API anywhere): each template shot may carry "src" (key into template["sources"], default "main")
+and "ts" (exact second in that source). Such shots are cut exactly there. Shots without "ts" are matched
+against every source the template lists. No Gemini, no random filler.
 Reference video is used ONLY for fingerprints + audio, never for footage.
 Env: TPL_KEY (decrypt step), ONLY (template name or empty = all), MAX_EXTRA (extra fetches per template)."""
 import os, sys, json, glob, asyncio, subprocess, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tg_common import log, note, gemini_json
+from tg_common import log, note
 import tg_source as S, tpl_match as M, tpl_render as R
 W = os.path.abspath("tplwork"); os.makedirs(W + "/out", exist_ok=True)
 REF = W + "/ref"; MAX_EXTRA = int(os.environ.get("MAX_EXTRA", "8"))
@@ -21,36 +23,6 @@ def fetch(info, state):
         q = f"{W}/s_{skey(info)}{os.path.splitext(p)[1]}"; os.replace(p, q); p = q
     log(f"F:{skey(info)} {'ok' if p else 'none'}"); return p
 
-def guess(ref, shots, idx, main):
-    """Ask Gemini which episode/movie each unmatched shot is from."""
-    asks = {}
-    for i in idx:
-        s = shots[i]; im = f"{W}/q{i}.jpg"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{(s['t0']+s['t1'])/2:.2f}", "-i", ref, "-frames:v", "1", "-q:v", "3", im], check=True)
-        prompt = (f"This frame is from a fan edit built mostly from {main['title']}"
-                  + (f" season {main.get('season')} episode {main.get('episode')}" if main.get("type") != "movie" else f" ({main.get('year')})")
-                  + ". Identify exactly which source it comes from (it may be a different episode/season or a different film). "
-                  "Return JSON: {\"guesses\":[{\"title\":\"official English title\",\"year\":first-release-year-int,\"type\":\"movie|series\","
-                  "\"season\":int-or-null,\"episode\":int-or-null,\"conf\":0-1}]} with your best 2 guesses, most likely first.")
-        try: g = gemini_json(prompt, 0.2, images=[im]).get("guesses", [])[:2]
-        except Exception: g = []
-        for r, x in enumerate(g):
-            if not x.get("title"): continue
-            if x.get("type") == "series" and not (x.get("season") and x.get("episode")): continue
-            info = {"title": x["title"], "year": x.get("year"), "type": x.get("type") or "movie",
-                    "season": x.get("season"), "episode": x.get("episode")}
-            k = skey(info); a = asks.setdefault(k, {"info": info, "score": 0.0, "shots": set()})
-            a["score"] += float(x.get("conf") or 0.5) * (1.0 if r == 0 else 0.5); a["shots"].add(i)
-    return sorted(asks.values(), key=lambda a: -a["score"])
-
-def filler(src, n_need, used, dur):
-    """Last resort: unused moments of the main source (never reference footage)."""
-    out, t = [], dur * 0.12; step = max(6.0, dur * 0.76 / max(1, n_need * 2))
-    while len(out) < n_need and t < dur * 0.9:
-        if all(abs(t - u) > 8 for u in used): out.append(t); used.append(t)
-        t += step
-    return out
-
 def main():
     srcs = json.load(open(REF + "/sources.json"))
     state = S.jload(S.STATE, {})
@@ -63,30 +35,25 @@ def main():
         ref = f"{REF}/{tpl['ref']}.mp4"; info = srcs[tpl["ref"]]; log(f"T:{name}")
         shots = [s for s in tpl["shots"] if s["t0"] < tpl["outro"]["t0"] - 0.01]
         smap = [None] * len(shots); keep = []
-        main_src = fetch(info, state)
-        if not main_src: rep[name] = {"error": "main source not found"}; continue
-        keep.append(main_src)
-        for i, x in enumerate(M.match(ref, tpl, main_src, log=log)):
-            if x: smap[i] = x
-        tried = {skey(info)}; extra = 0
-        miss = [i for i, x in enumerate(smap) if not x]; log(f"M:main {len(shots)-len(miss)}/{len(shots)}")
-        if miss:
-            for a in guess(ref, shots, miss, info):
-                miss = [i for i, x in enumerate(smap) if not x]
-                if not miss or extra >= MAX_EXTRA: break
-                k = skey(a["info"])
-                if k in tried or not (a["shots"] & set(miss)): continue
-                tried.add(k); extra += 1
-                p = fetch(a["info"], state)
-                if not p: continue
-                got = 0
-                for i, x in enumerate(M.match(ref, tpl, p, log=log, only=miss)):
-                    if x: smap[i] = x; got += 1
-                log(f"M:extra {k} +{got}")
-                if got: keep.append(p)
-                else: os.remove(p)
-                df = subprocess.run(["df", "--output=avail", "-B1G", W], capture_output=True, text=True).stdout.split()[-1]
-                if int(df) < 12: log("D:low"); break
+        plan_srcs = {"main": info}; plan_srcs.update(tpl.get("sources") or {})
+        paths = {}
+        for k, si in plan_srcs.items():
+            p = fetch(si, state)
+            if p: paths[k] = p; keep.append(p)
+            else: log(f"F:missing {k}"); note(missing_source=k)
+        if "main" not in paths: rep[name] = {"error": "main source not found"}; continue
+        main_src = paths["main"]; extra = len(paths) - 1
+        for i, s in enumerate(shots):
+            if s.get("ts") is not None and paths.get(s.get("src", "main")):
+                smap[i] = {"src": paths[s.get("src", "main")], "t": float(s["ts"]),
+                           "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "score": 9.0, "plan": True}
+        log(f"P:plan {sum(1 for x in smap if x)}/{len(shots)}")
+        for k, p in paths.items():
+            miss = [i for i, x in enumerate(smap) if not x]
+            if not miss: break
+            for i, x in enumerate(M.match(ref, tpl, p, log=log, only=miss)):
+                if x and not smap[i]: smap[i] = x
+            log(f"M:{k} {len(shots)-len([i for i, x in enumerate(smap) if not x])}/{len(shots)}")
         # never the same source moment twice: keep the stronger match, the other is re-filled below
         for i in range(len(smap)):
             for j in range(i):
@@ -107,13 +74,16 @@ def main():
                         if t >= 0 and not taken(nb["src"], t, d, i):
                             smap[i] = dict(nb, t=round(t, 2), filler=True, ext=True); break
         miss = [i for i, x in enumerate(smap) if not x]
-        if miss:
-            dur = float(S.probe(main_src)["format"]["duration"])
-            used = [x["t"] for x in smap if x and x["src"] == main_src]
-            for i, t in zip(miss, filler(main_src, len(miss), used, dur)):
-                smap[i] = {"src": main_src, "t": t, "cx": 0.5, "zoom": 1.0, "filler": True}
+        if miss: log(f"X:unplanned {[shots[i]['t0'] for i in miss]}"); note(unplanned=[shots[i]["t0"] for i in miss])
+        for i in miss:   # never stop: continue the previous shot's moment (same scene), never a random cut
+            j = i - 1
+            while j >= 0 and not smap[j]: j -= 1
+            if j < 0:
+                j = next(k for k, x in enumerate(smap) if x); smap[i] = dict(smap[j], t=max(0.0, smap[j]["t"] - (shots[i]["t1"] - shots[i]["t0"])), ext=True)
+            else:
+                smap[i] = dict(smap[j], t=smap[j]["t"] + (shots[j]["t1"] - shots[j]["t0"]), ext=True)
         full = smap + [{} for s in tpl["shots"] if s["t0"] >= tpl["outro"]["t0"] - 0.01]
-        rep[name] = {"shots": len(shots), "exact": sum(1 for x in smap if x and not x.get("filler")),
+        rep[name] = {"shots": len(shots), "exact": sum(1 for x in smap if x and not x.get("filler")), "unplanned_at": [shots[i]["t0"] for i in miss],
                      "filler_at": [shots[i]["t0"] for i, x in enumerate(smap) if x and x.get("filler") and not x.get("ext")],
                      "extended": sum(1 for x in smap if x and x.get("ext")),
                      "extra_fetched": extra}
