@@ -28,15 +28,11 @@ async def _cut_audio(c, msg, jobs, ext):
     size = msg.file.size; srv, port = await T._serve(c, msg, size); url = f"http://127.0.0.1:{port}/src{ext}"
     made = []
     try:
-        pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index:stream_tags=language",
-                             "-of", "json", url], capture_output=True, text=True, timeout=300)
-        sts = json.loads(pr.stdout or "{}").get("streams", [])
-        k = next((i for i, s in enumerate(sts) if (s.get("tags") or {}).get("language", "").lower() in ("eng", "en")), 0)
-        print(f"Y:audio tracks {len(sts)} use a:{k}", flush=True)
         for (t, d, out) in jobs:
             cmd = ["ffmpeg", "-y", "-v", "error", "-seekable", "1", "-ss", f"{max(0.0, t):.3f}", "-i", url, "-t", f"{d:.3f}",
-                   "-map", f"0:a:{k}", "-vn", "-ac", "1", "-ar", "16000", out]
+                   "-map", "0:a:m:language:eng", "-vn", "-ac", "1", "-ar", "16000", out]
             for a in range(3):
+                if a == 1: cmd[cmd.index("-map") + 1] = "0:a:0"      # no English tag: first audio track
                 p = await asyncio.create_subprocess_exec(*cmd); rc = await p.wait()
                 if rc == 0 and os.path.exists(out) and os.path.getsize(out) > 1000: made.append(out); break
                 await asyncio.sleep(3)
