@@ -127,7 +127,7 @@ async def fetch_file(t, ep, state, want_msg=False):
     st = state.setdefault("tg", {}); today = time.strftime("%Y-%m-%d")
     if st.get("day") != today: st.update(day=today, dms=0, joins=0)
     st.setdefault("vault_index", {}); st.setdefault("vault_eng_ids", [])
-    st["vault_ver"] = 2; st.pop("_hit_cap", None)
+    st.setdefault("vault_ver", 2); st.pop("_hit_cap", None)
     mid, k = await F.from_vault(c, vault, plan, ep, st)
     if mid: log("V:hit")
     else:

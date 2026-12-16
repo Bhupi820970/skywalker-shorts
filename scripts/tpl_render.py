@@ -109,7 +109,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 ws.append((esc(w.upper()), a, b))
             t1 = c["t1"]
             for k, (w, a, b) in enumerate(ws):
-                e = ws[k + 1][1] if k + 1 < len(ws) else t1
+                # BiBi Dec 16: words only while the character speaks; gone in pauses
+                e = min(ws[k + 1][1], b + 0.3) if k + 1 < len(ws) else min(t1, b + 0.35)
                 if e <= a: continue
                 vis = " ".join(x[0] for x in ws[:k + 1]); hid = " ".join(x[0] for x in ws[k + 1:])
                 body = vis + (f"{{\\alpha&HFF&}} {hid}" if hid else "")

@@ -81,6 +81,7 @@ def srt_delta(sw, cues):
 def sync(si, tpl, shots, fetch_msg, workdir, log=print):
     """Rewrites shots[i]['ts'] for dialogue shots in place. Returns {i: how} report."""
     rw = ref_words(tpl); mf = tpl.get("montage_from", 1e9); rep = {}
+    old = {i: float(s["ts"]) for i, s in enumerate(shots) if s.get("ts") is not None}
     dia = [i for i, s in enumerate(shots) if s.get("src", "main") == "main" and s.get("ts") is not None and s["t0"] < mf - 0.01]
     if not rw or not dia: return rep
     groups, cur = [], [dia[0]]
@@ -141,5 +142,12 @@ def sync(si, tpl, shots, fetch_msg, workdir, log=print):
             left = [g for g, ids in enumerate(groups) if not all(i in rep for i in ids)]
             j2 = windows(d); made2 = set(asyncio.run(pull([j2[g] for g in left])))
             solve(j2, made2)
+    # montage shots picked from the subtitle file's own moments (from_srt) move by the same file-vs-subtitle shift
+    sh = [float(shots[i]["ts"]) - old[i] for i, v in rep.items() if v == "words"]
+    if sh:
+        d = st.median(sh); n = 0
+        for i, s in enumerate(shots):
+            if s.get("from_srt") and s.get("ts") is not None and i not in rep: s["ts"] = round(old[i] + d, 3); n += 1
+        log(f"Y:shift {d:+.2f}s applied to {n} montage shots")
     log(f"Y:done {sum(1 for v in rep.values() if v == 'words')} by words, {sum(1 for v in rep.values() if v == 'scene')} by scene, {len(dia) - len(rep)} unchanged")
     return rep

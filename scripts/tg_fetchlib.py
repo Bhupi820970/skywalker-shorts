@@ -11,7 +11,7 @@ BOT = os.environ.get("FILTER_BOT", "")                  # fallback bot username 
 MIN_MOVIE, MIN_EP = 300 * 1024 ** 2, 50 * 1024 ** 2
 MAX_PREF, MAX = 3 * 1024 ** 3, 8 * 1024 ** 3
 QRE = re.compile(r"(1080p|2160p|4k|uhd)", re.I)
-BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
+BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|trailers|teaser|promo|preview|recap|featurette|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
 DM_MAX, JOIN_MAX = 60, 12
 
 def ep_tag(plan, ep):
@@ -23,7 +23,8 @@ def vinfo(m):
     name = next((a.file_name for a in d.attributes if isinstance(a, types.DocumentAttributeFilename)), "") or ""
     if not ((d.mime_type or "").startswith("video") or name.lower().endswith((".mkv", ".mp4", ".avi", ".mov", ".webm"))): return None
     va = next((a for a in d.attributes if isinstance(a, types.DocumentAttributeVideo)), None)
-    return {"name": name, "size": d.size, "caption": (m.message or "")[:200], "w": getattr(va, "w", 0) or 0, "h": getattr(va, "h", 0) or 0}
+    return {"name": name, "size": d.size, "caption": (m.message or "")[:200], "w": getattr(va, "w", 0) or 0, "h": getattr(va, "h", 0) or 0,
+            "dur": getattr(va, "duration", 0) or 0}
 
 def _is_1080_ok(vi):
     if not vi: return False
@@ -173,9 +174,9 @@ def _is_not_found(m):
 
 async def from_vault(c, vault, plan, ep, state):
     key = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
-    if state.get("vault_ver") != 2:
+    if state.get("vault_ver") != 3:      # v3: index rebuilt after trailers/short clips were wrongly picked (Dec 16)
         state["vault_index"] = {}
-        state["vault_ver"] = 2
+        state["vault_ver"] = 3
     idx = state.setdefault("vault_index", {})
     eng_ids = set(state.get("vault_eng_ids") or [])
     if key in idx and idx[key] in eng_ids and idx[key] not in set(state.get("vault_noeng") or []):
@@ -189,6 +190,9 @@ async def from_vault(c, vault, plan, ep, state):
         if not i or m.id in bad: continue
         lbl = i["name"] + " " + i["caption"]
         if _is_hindi_only(lbl): continue
+        # never a trailer/teaser/short clip as the source (it carries logos and wrong shots): name check + real length check
+        if BAD.search(lbl) or (i["size"] or 0) < (MIN_EP if ep is not None else MIN_MOVIE): continue
+        if i.get("dur") and i["dur"] < (1200 if ep is not None else 3600): continue
         if not matches(plan, lbl, ep, loose=True): continue
         if m.id in eng_ids or ENG_TAG.search(lbl):
             idx[key] = m.id; return m.id, key
