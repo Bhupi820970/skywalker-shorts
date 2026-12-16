@@ -514,6 +514,14 @@ def build(srcs, song, plan, cat_entry, out_path):
         if not (m["verified"] or m.get("unverified")):
             q.update({"status": "FAILED", "closest_start": m.get("closest_start"), "closest_end": m.get("closest_end")})
             QA["blocks"].append(q); log("M:x"); continue
+        if m.get("unverified"):     # wrong scene guard: the clip must really say (most of) the plan's line
+            heard = m.get("heard") or " ".join(str(w[2]) for w in words_of(vocals(srcs[k], m["st"], m["en"] - m["st"])))
+            want = [norm(w) for w in (s["dialogue_start_text"] + " " + (s.get("dialogue_end_text") or "")).split()]
+            got = [norm(w) for w in heard.split()]
+            sim = difflib.SequenceMatcher(None, want, got, autojunk=False).find_longest_match(0, len(want), 0, len(got)).size / max(1, min(len(want), 6))
+            if sim < 0.5:
+                q.update({"status": "FAILED", "why": "wrong_scene", "heard": heard[:200], "sim": round(sim, 2)})
+                QA["blocks"].append(q); log("M:wrong"); continue
         q.update({"status": "unverified" if m.get("unverified") else "verified", "method": m.get("method"), "matched": m["matched"],
                   "heard": m["heard"], "src_t": round(m["st"], 2), "dur": round(m["en"] - m["st"], 2)})
         if m.get("closest_start") is not None: q.update({"closest_start": m["closest_start"], "closest_end": m["closest_end"]})
