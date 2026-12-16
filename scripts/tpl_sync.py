@@ -15,8 +15,16 @@ def _model():
 
 def norm(w): return re.sub(r"[^a-z0-9']", "", w.lower())
 
+def _pcm(path):
+    # decode with ffmpeg ourselves (faster-whisper's own PyAV decoder breaks on some av versions: 'metadata_errors')
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
 def transcribe(wav):
-    segs, _ = _model().transcribe(wav, language="en", word_timestamps=True, vad_filter=False, beam_size=5)
+    segs, _ = _model().transcribe(_pcm(wav), language="en", word_timestamps=True, vad_filter=False, beam_size=5,
+                              condition_on_previous_text=False, no_speech_threshold=0.9)
     out = []
     for s in segs:
         for w in (s.words or []):
