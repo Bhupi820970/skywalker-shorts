@@ -17,7 +17,9 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q telethon cryptg numpy opencv-python-headless
+          pip install -q telethon cryptg numpy opencv-python-headless pillow
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -q open_clip_torch
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ 2>/dev/null; fc-cache -f >/dev/null
       - name: Free disk
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
