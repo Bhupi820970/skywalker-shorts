@@ -1,32 +1,70 @@
-"""Parallel Telegram download: N byte-range streams at once on one client (several times faster than download_media)."""
-import asyncio, os
+"""Fast Telegram download: many separate MTProto connections to the file's DC, each pulling 1 MB blocks in parallel.
+(One Telethon client serialises requests on one connection -> 70-85 min for a movie; this uses N connections.)
+Falls back to the old single-connection path on any error, so a run never breaks because of the downloader."""
+import asyncio, os, time
 CH = 1024 * 1024
 
-async def fast_download(c, msg, path, parts=8):
-    try: return await _fast(c, msg, path, parts)
-    except Exception as e:
-        print("D:fastx", flush=True); await msg.download_media(file=path); return path   # safe fallback
+async def _sender(c, dc_id):
+    from telethon.network import MTProtoSender
+    from telethon.tl.functions import InvokeWithLayerRequest
+    from telethon.tl.functions.auth import ExportAuthorizationRequest, ImportAuthorizationRequest
+    from telethon.tl.alltlobjects import LAYER
+    dc = await c._get_dc(dc_id)
+    same = dc_id == c.session.dc_id
+    s = MTProtoSender(c.session.auth_key if same else None, loggers=c._log)
+    await s.connect(c._connection(dc.ip_address, dc.port, dc.id, loggers=c._log, proxy=c._proxy, local_addr=getattr(c, "_local_addr", None)))
+    if not same:
+        auth = await c(ExportAuthorizationRequest(dc_id))
+        c._init_request.query = ImportAuthorizationRequest(id=auth.id, bytes=auth.bytes)
+        await s.send(InvokeWithLayerRequest(LAYER, c._init_request))
+    return s
 
-async def _fast(c, msg, path, parts):
-    size = getattr(getattr(msg, "file", None), "size", 0) or 0
-    if size < 64 * CH:                                      # small file: normal download is fine
-        await msg.download_media(file=path); return path
+async def _multi(c, msg, path, conns):
+    from telethon import utils
+    from telethon.tl.functions.upload import GetFileRequest
+    size = msg.file.size
+    dc_id, loc = utils.get_input_location(msg.media)
+    n_ch = (size + CH - 1) // CH
+    senders = []
+    for _ in range(conns):
+        try: senders.append(await _sender(c, dc_id))
+        except Exception as e: print(f"D:snd {type(e).__name__}", flush=True); break
+    if not senders: raise RuntimeError("no senders")
     with open(path, "wb") as f: f.truncate(size)
-    n_ch = (size + CH - 1) // CH; per = (n_ch + parts - 1) // parts
-    async def part(k):
-        first = k * per; cnt = min(per, n_ch - first)
-        if cnt <= 0: return
-        for attempt in range(4):
-            try:
-                pos = first * CH
-                with open(path, "r+b") as f:
-                    f.seek(pos)
-                    async for chunk in c.iter_download(msg.media, offset=pos, request_size=CH, limit=cnt):
-                        f.write(chunk)
-                return
-            except Exception:
-                if attempt == 3: raise
-                await asyncio.sleep(3 + attempt * 5)
-    await asyncio.gather(*(part(k) for k in range(parts)))
-    if os.path.getsize(path) != size: raise RuntimeError("fastdl size")
-    return path
+    q = asyncio.Queue()
+    for k in range(n_ch): q.put_nowait(k)
+    fd = os.open(path, os.O_WRONLY)
+    async def work(s):
+        while True:
+            try: k = q.get_nowait()
+            except asyncio.QueueEmpty: return
+            for a in range(6):
+                try:
+                    r = await s.send(GetFileRequest(loc, offset=k * CH, limit=CH, precise=False, cdn_supported=False))
+                    os.pwrite(fd, r.bytes, k * CH); break
+                except Exception as e:
+                    if a == 5: raise
+                    await asyncio.sleep(2 + a * 3)
+    try:
+        await asyncio.gather(*(work(s) for s in senders))
+    finally:
+        os.close(fd)
+        for s in senders:
+            try: await s.disconnect()
+            except Exception: pass
+    if os.path.getsize(path) != size: raise RuntimeError("size")
+    return len(senders)
+
+async def fast_download(c, msg, path, parts=16):
+    size = getattr(getattr(msg, "file", None), "size", 0) or 0
+    t0 = time.time()
+    if size < 32 * CH:
+        await msg.download_media(file=path); return path
+    try:
+        n = await _multi(c, msg, path, parts)
+        dt = max(1, time.time() - t0); print(f"D:multi {n}c {size // CH}MB {int(dt)}s {size / CH / dt:.1f}MB/s", flush=True)
+        return path
+    except Exception as e:
+        print(f"D:multix {type(e).__name__}: {str(e)[:120]}", flush=True)
+        if os.path.exists(path): os.remove(path)
+        await msg.download_media(file=path); return path
