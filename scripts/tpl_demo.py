@@ -7,7 +7,7 @@ Env: TPL_KEY (decrypt step), ONLY (template name or empty = all), MAX_EXTRA (ext
 import os, sys, json, glob, asyncio, subprocess, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tg_common import log, note
-import tg_source as S, tpl_match as M, tpl_render as R
+import tg_source as S, tpl_match as M, tpl_render as R, tpl_locate as L
 W = os.path.abspath("tplwork"); os.makedirs(W + "/out", exist_ok=True)
 REF = W + "/ref"; MAX_EXTRA = int(os.environ.get("MAX_EXTRA", "8"))
 
@@ -60,7 +60,7 @@ def main():
                 log(f"S:err {type(e).__name__}"); note(stream_err=str(e)[:200]); made = set()
             for i, (_, _, out) in zip(idx, jobs):
                 if out in made:
-                    s = shots[i]; smap[i] = {"src": out, "t": 0.0, "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)),
+                    s = shots[i]; smap[i] = {"src": out, "t": 0.0, "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "flip": bool(s.get("flip", False)),
                                              "score": 9.0, "plan": True, "key": k, "ts0": float(s["ts"])}
             json.dump(state, open(S.STATE, "w"), indent=1)
             log(f"S:{k} {sum(1 for i in idx if smap[i])}/{len(idx)}")
@@ -75,12 +75,12 @@ def main():
         for i, s in enumerate(shots):
             if not smap[i] and s.get("ts") is not None and paths.get(s.get("src", "main")):
                 smap[i] = {"src": paths[s.get("src", "main")], "t": float(s["ts"]),
-                           "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "score": 9.0, "plan": True}
+                           "cx": float(s.get("cx", 0.5)), "zoom": float(s.get("zoom", 1.0)), "flip": bool(s.get("flip", False)), "score": 9.0, "plan": True}
         log(f"P:plan {sum(1 for x in smap if x)}/{len(shots)}")
         for k, p in paths.items():
             miss = [i for i, x in enumerate(smap) if not x]
             if not miss: break
-            for i, x in enumerate(M.match(ref, tpl, p, log=log, only=miss)):
+            for i, x in enumerate(L.locate(ref, tpl, p, log=log, only=miss)):
                 if x and not smap[i]: smap[i] = x
             log(f"M:{k} {len(shots)-len([i for i, x in enumerate(smap) if not x])}/{len(shots)}")
         # never the same source moment twice: keep the stronger match, the other is re-filled below
@@ -120,7 +120,7 @@ def main():
         mp = f"{W}/{name}.map.json"; json.dump(full, open(mp, "w"))
         inv = {v: k for k, v in paths.items()}   # plan file record: which source + exact second for every shot
         json.dump({"sources": plan_srcs, "shots": [dict(t0=shots[i]["t0"], t1=shots[i]["t1"], src=x.get("key") or inv.get(x.get("src"), "main"),
-                   ts=round(x.get("ts0", x["t"]), 2), cx=x.get("cx", 0.5), zoom=x.get("zoom", 1.0), how=("plan" if x.get("plan") else "ext" if x.get("ext") else "match"))
+                   ts=round(x.get("ts0", x["t"]), 2), cx=x.get("cx", 0.5), zoom=x.get("zoom", 1.0), flip=bool(x.get("flip", False)), how=("plan" if x.get("plan") else "ext" if x.get("ext") else "match"))
                    for i, x in enumerate(smap)]}, open(f"{W}/out/plan-{name}.json", "w"), indent=1)
         aud = f"{W}/{name}.m4a"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", ref, "-vn", "-c:a", "aac", "-b:a", "256k", aud], check=True)
