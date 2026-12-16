@@ -1,0 +1,1584 @@
+{
+  "id": "20261216-1330-harrypotterhbo",
+  "status": "done",
+  "detail": "rendered 2160x3840 (chunked lanczos 1920x1080 source -> 2160x3840), QA ok (assigned from stock-harrypotterhbo-03)",
+  "at": "2026-12-16 13:15 IST",
+  "run_url": "https://github.com/Bhupi820970/skywalker-shorts/actions/runs/49727890846",
+  "slot": "2026-12-16T13:30:00+05:30",
+  "title": "Am I any granger? | Harry Potter #harrypotterhbo #movieedit",
+  "hook": "\"Am I any granger?\"",
+  "description": "Am I any granger. From the official Harry Potter trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#harrypotterhbo #movieedit #shorts #edit",
+  "tags": [
+    "harrypotterhbo",
+    "movieedit",
+    "edit",
+    "shorts",
+    "trending"
+  ],
+  "queue_meta": {
+    "hook": "Watch Harry Potter",
+    "title": "Watch Harry Potter | Harry Potter | #edit",
+    "description": "Watch Harry Potter. From official Harry Potter clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #harrypotterhbo",
+    "tags": [
+      "harrypotterhbo",
+      "edit",
+      "shorts",
+      "trending"
+    ]
+  },
+  "gemini_meta": true,
+  "hook_source": "fallback",
+  "hook_style": null,
+  "title_candidates": null,
+  "gemini_calls": [
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key4",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key5",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key6",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.5-flash",
+      "key": "key7",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key1",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key2",
+      "err": "HTTP 429"
+    },
+    {
+      "purpose": "logo_scenes",
+      "model": "gemini-3.8-flash",
+      "key": "key3",
+      "err": "HTTP 429"
+    }
+  ],
+  "backup_item": "backup-harrypotterhbo",
+  "stock": true,
+  "stock_topic": "backup-harrypotterhbo",
+  "spare": true,
+  "words": "HARRY POTTER",
+  "edit_format": null,
+  "title_swaps": null,
+  "swapped_from": null,
+  "swapped_to": null,
+  "auto_retries": 0,
+  "max_auto_retries": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+      "music": "bibi_roar_katy_perry.mp3",
+      "qc_status": "local_pass"
+    }
+  ],
+  "last_error": null,
+  "release_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/tag/backup-stock",
+  "asset_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-harrypotterhbo-03.mp4",
+  "qa": {
+    "no_crop": true,
+    "caption": true,
+    "audio": true,
+    "no_shake": true,
+    "no_logo": true,
+    "exposure": true
+  },
+  "drop_t": 11.36,
+  "energy": false,
+  "source": "gh:https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/harrypotterhbo_scene1_h264.mp4",
+  "music": "bibi_roar_katy_perry.mp3",
+  "music_credit": "Song: Katy Perry - Roar\nOfficial link: https://www.youtube.com/watch?v=CevxZvSJLk8",
+  "description_final": "Am I any granger. From the official Harry Potter trailer. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#harrypotterhbo #movieedit #shorts #edit\n\nMusic:\nSong: Katy Perry - Roar\nOfficial link: https://www.youtube.com/watch?v=CevxZvSJLk8",
+  "no_publish": false,
+  "cover_url": "https://github.com/Bhupi820970/skywalker-shorts/releases/download/backup-stock/stock-harrypotterhbo-03-cover.jpg",
+  "typo_style": "REF",
+  "caption_style": "REF",
+  "gate": {
+    "ok": true,
+    "failures": [],
+    "probe": {
+      "w": 2160,
+      "h": 3840,
+      "dur": 19.351,
+      "audio": true
+    },
+    "lufs": -14.9,
+    "audio_check": {
+      "mode": "dialogue_drop",
+      "isolated": true,
+      "act1_end": 11.3,
+      "act1_frac": 0.587,
+      "act1_voice_dbfs": -18.4,
+      "bed_under_voice_dbfs": -30.8,
+      "voice_over_bed_db": 12.4,
+      "voice_in_act2_dbfs": -180.0,
+      "act2_song_dbfs": -21.4,
+      "speech_segments": 3,
+      "bed_gain_db": -8.5
+    },
+    "subtitle_cues": 11,
+    "logo_scan": {
+      "ok": null,
+      "hits": {},
+      "frames": 40,
+      "error": "no gemini verdict"
+    },
+    "logo_verdict": null,
+    "gemini_qc": "local_pass (Gemini unavailable)",
+    "local_qc": {
+      "checks": "pipeline QA + auto_qc + tail freeze",
+      "issues": []
+    }
+  },
+  "layout": {
+    "bar_y": 656,
+    "bar_h": 0,
+    "plate_y": 656,
+    "video_y": 656,
+    "plate_x": 0,
+    "plate_w": 1080,
+    "plate_h": 608,
+    "region_h": 1920,
+    "block_h": 1920,
+    "drop_t": 11.36,
+    "energy": false,
+    "story_caption_boxes": [
+      {
+        "t0": 0.18,
+        "t1": 1.3,
+        "box": [
+          399,
+          1089,
+          282,
+          157
+        ],
+        "zone": "centre",
+        "text": "WHEN I CALL YOUR",
+        "faces": [
+          [
+            557,
+            824,
+            169,
+            234
+          ]
+        ],
+        "style": "S04"
+      },
+      {
+        "t0": 1.3,
+        "t1": 2.12,
+        "box": [
+          439,
+          1096,
+          202,
+          117
+        ],
+        "zone": "centre",
+        "text": "Name,",
+        "faces": [
+          [
+            557,
+            824,
+            169,
+            234
+          ]
+        ],
+        "style": "S08"
+      },
+      {
+        "t0": 2.12,
+        "t1": 3.22,
+        "box": [
+          314,
+          1099,
+          452,
+          111
+        ],
+        "zone": "centre",
+        "text": "YOU WILL COME",
+        "faces": [
+          [
+            557,
+            824,
+            169,
+            234
+          ]
+        ],
+        "style": "S10"
+      },
+      {
+        "t0": 3.22,
+        "t1": 4.08,
+        "box": [
+          437,
+          1094,
+          206,
+          120
+        ],
+        "zone": "centre",
+        "text": "Forth.",
+        "faces": [
+          [
+            557,
+            824,
+            169,
+            234
+          ]
+        ],
+        "style": "S05"
+      },
+      {
+        "t0": 4.513,
+        "t1": 5.513,
+        "box": [
+          294,
+          1096,
+          492,
+          116
+        ],
+        "zone": "centre",
+        "text": "I SHALL PLACE THE",
+        "faces": [
+          [
+            95,
+            908,
+            52,
+            73
+          ],
+          [
+            247,
+            932,
+            59,
+            71
+          ],
+          [
+            287,
+            785,
+            28,
+            36
+          ],
+          [
+            1013,
+            899,
+            57,
+            72
+          ],
+          [
+            843,
+            869,
+            57,
+            76
+          ],
+          [
+            653,
+            819,
+            23,
+            30
+          ],
+          [
+            357,
+            780,
+            43,
+            63
+          ],
+          [
+            1004,
+            736,
+            20,
+            26
+          ],
+          [
+            595,
+            835,
+            47,
+            63
+          ],
+          [
+            915,
+            773,
+            20,
+            27
+          ],
+          [
+            39,
+            770,
+            29,
+            39
+          ],
+          [
+            952,
+            887,
+            50,
+            62
+          ],
+          [
+            719,
+            872,
+            50,
+            68
+          ],
+          [
+            786,
+            768,
+            22,
+            27
+          ],
+          [
+            654,
+            900,
+            56,
+            71
+          ],
+          [
+            419,
+            943,
+            55,
+            69
+          ],
+          [
+            519,
+            890,
+            51,
+            62
+          ],
+          [
+            395,
+            878,
+            57,
+            71
+          ],
+          [
+            899,
+            875,
+            45,
+            65
+          ],
+          [
+            233,
+            799,
+            50,
+            62
+          ],
+          [
+            505,
+            773,
+            21,
+            26
+          ],
+          [
+            534,
+            767,
+            22,
+            28
+          ],
+          [
+            1001,
+            821,
+            47,
+            58
+          ],
+          [
+            657,
+            754,
+            19,
+            23
+          ],
+          [
+            955,
+            774,
+            20,
+            27
+          ],
+          [
+            752,
+            737,
+            16,
+            20
+          ],
+          [
+            739,
+            798,
+            17,
+            22
+          ],
+          [
+            813,
+            751,
+            15,
+            20
+          ],
+          [
+            486,
+            753,
+            17,
+            21
+          ],
+          [
+            689,
+            811,
+            47,
+            55
+          ],
+          [
+            971,
+            744,
+            20,
+            25
+          ],
+          [
+            482,
+            836,
+            44,
+            51
+          ],
+          [
+            83,
+            793,
+            25,
+            33
+          ],
+          [
+            268,
+            758,
+            19,
+            25
+          ],
+          [
+            611,
+            753,
+            17,
+            20
+          ],
+          [
+            593,
+            745,
+            15,
+            18
+          ],
+          [
+            566,
+            785,
+            48,
+            59
+          ],
+          [
+            113,
+            793,
+            20,
+            27
+          ],
+          [
+            785,
+            745,
+            14,
+            18
+          ],
+          [
+            888,
+            768,
+            17,
+            22
+          ],
+          [
+            626,
+            749,
+            15,
+            19
+          ],
+          [
+            110,
+            747,
+            20,
+            25
+          ],
+          [
+            408,
+            821,
+            48,
+            59
+          ],
+          [
+            721,
+            736,
+            14,
+            17
+          ],
+          [
+            855,
+            761,
+            17,
+            22
+          ],
+          [
+            837,
+            810,
+            35,
+            43
+          ],
+          [
+            899,
+            735,
+            16,
+            20
+          ],
+          [
+            275,
+            880,
+            51,
+            67
+          ],
+          [
+            1060,
+            751,
+            16,
+            25
+          ],
+          [
+            825,
+            737,
+            13,
+            16
+          ],
+          [
+            420,
+            739,
+            10,
+            13
+          ],
+          [
+            614,
+            793,
+            18,
+            25
+          ],
+          [
+            564,
+            738,
+            11,
+            14
+          ],
+          [
+            455,
+            748,
+            13,
+            17
+          ],
+          [
+            128,
+            732,
+            18,
+            22
+          ],
+          [
+            257,
+            740,
+            15,
+            19
+          ],
+          [
+            929,
+            745,
+            18,
+            23
+          ],
+          [
+            846,
+            788,
+            26,
+            31
+          ]
+        ],
+        "style": "S01"
+      },
+      {
+        "t0": 5.513,
+        "t1": 6.573,
+        "box": [
+          413,
+          1074,
+          253,
+          160
+        ],
+        "zone": "centre",
+        "text": "Sorting hat ON YOUR",
+        "faces": [
+          [
+            95,
+            908,
+            52,
+            73
+          ],
+          [
+            247,
+            932,
+            59,
+            71
+          ],
+          [
+            287,
+            785,
+            28,
+            36
+          ],
+          [
+            1013,
+            899,
+            57,
+            72
+          ],
+          [
+            843,
+            869,
+            57,
+            76
+          ],
+          [
+            653,
+            819,
+            23,
+            30
+          ],
+          [
+            357,
+            780,
+            43,
+            63
+          ],
+          [
+            1004,
+            736,
+            20,
+            26
+          ],
+          [
+            595,
+            835,
+            47,
+            63
+          ],
+          [
+            915,
+            773,
+            20,
+            27
+          ],
+          [
+            39,
+            770,
+            29,
+            39
+          ],
+          [
+            952,
+            887,
+            50,
+            62
+          ],
+          [
+            719,
+            872,
+            50,
+            68
+          ],
+          [
+            786,
+            768,
+            22,
+            27
+          ],
+          [
+            654,
+            900,
+            56,
+            71
+          ],
+          [
+            419,
+            943,
+            55,
+            69
+          ],
+          [
+            519,
+            890,
+            51,
+            62
+          ],
+          [
+            395,
+            878,
+            57,
+            71
+          ],
+          [
+            899,
+            875,
+            45,
+            65
+          ],
+          [
+            233,
+            799,
+            50,
+            62
+          ],
+          [
+            505,
+            773,
+            21,
+            26
+          ],
+          [
+            534,
+            767,
+            22,
+            28
+          ],
+          [
+            1001,
+            821,
+            47,
+            58
+          ],
+          [
+            657,
+            754,
+            19,
+            23
+          ],
+          [
+            955,
+            774,
+            20,
+            27
+          ],
+          [
+            752,
+            737,
+            16,
+            20
+          ],
+          [
+            739,
+            798,
+            17,
+            22
+          ],
+          [
+            813,
+            751,
+            15,
+            20
+          ],
+          [
+            486,
+            753,
+            17,
+            21
+          ],
+          [
+            689,
+            811,
+            47,
+            55
+          ],
+          [
+            971,
+            744,
+            20,
+            25
+          ],
+          [
+            482,
+            836,
+            44,
+            51
+          ],
+          [
+            83,
+            793,
+            25,
+            33
+          ],
+          [
+            268,
+            758,
+            19,
+            25
+          ],
+          [
+            611,
+            753,
+            17,
+            20
+          ],
+          [
+            593,
+            745,
+            15,
+            18
+          ],
+          [
+            566,
+            785,
+            48,
+            59
+          ],
+          [
+            113,
+            793,
+            20,
+            27
+          ],
+          [
+            785,
+            745,
+            14,
+            18
+          ],
+          [
+            888,
+            768,
+            17,
+            22
+          ],
+          [
+            626,
+            749,
+            15,
+            19
+          ],
+          [
+            110,
+            747,
+            20,
+            25
+          ],
+          [
+            408,
+            821,
+            48,
+            59
+          ],
+          [
+            721,
+            736,
+            14,
+            17
+          ],
+          [
+            855,
+            761,
+            17,
+            22
+          ],
+          [
+            837,
+            810,
+            35,
+            43
+          ],
+          [
+            899,
+            735,
+            16,
+            20
+          ],
+          [
+            275,
+            880,
+            51,
+            67
+          ],
+          [
+            1060,
+            751,
+            16,
+            25
+          ],
+          [
+            825,
+            737,
+            13,
+            16
+          ],
+          [
+            420,
+            739,
+            10,
+            13
+          ],
+          [
+            614,
+            793,
+            18,
+            25
+          ],
+          [
+            564,
+            738,
+            11,
+            14
+          ],
+          [
+            455,
+            748,
+            13,
+            17
+          ],
+          [
+            128,
+            732,
+            18,
+            22
+          ],
+          [
+            257,
+            740,
+            15,
+            19
+          ],
+          [
+            929,
+            745,
+            18,
+            23
+          ],
+          [
+            846,
+            788,
+            26,
+            31
+          ]
+        ],
+        "style": "S09"
+      },
+      {
+        "t0": 6.573,
+        "t1": 7.413,
+        "box": [
+          438,
+          1093,
+          203,
+          123
+        ],
+        "zone": "centre",
+        "text": "HEAD",
+        "faces": [
+          [
+            95,
+            908,
+            52,
+            73
+          ],
+          [
+            247,
+            932,
+            59,
+            71
+          ],
+          [
+            287,
+            785,
+            28,
+            36
+          ],
+          [
+            1013,
+            899,
+            57,
+            72
+          ],
+          [
+            843,
+            869,
+            57,
+            76
+          ],
+          [
+            653,
+            819,
+            23,
+            30
+          ],
+          [
+            357,
+            780,
+            43,
+            63
+          ],
+          [
+            1004,
+            736,
+            20,
+            26
+          ],
+          [
+            595,
+            835,
+            47,
+            63
+          ],
+          [
+            915,
+            773,
+            20,
+            27
+          ],
+          [
+            39,
+            770,
+            29,
+            39
+          ],
+          [
+            952,
+            887,
+            50,
+            62
+          ],
+          [
+            719,
+            872,
+            50,
+            68
+          ],
+          [
+            786,
+            768,
+            22,
+            27
+          ],
+          [
+            654,
+            900,
+            56,
+            71
+          ],
+          [
+            419,
+            943,
+            55,
+            69
+          ],
+          [
+            519,
+            890,
+            51,
+            62
+          ],
+          [
+            395,
+            878,
+            57,
+            71
+          ],
+          [
+            899,
+            875,
+            45,
+            65
+          ],
+          [
+            233,
+            799,
+            50,
+            62
+          ],
+          [
+            505,
+            773,
+            21,
+            26
+          ],
+          [
+            534,
+            767,
+            22,
+            28
+          ],
+          [
+            1001,
+            821,
+            47,
+            58
+          ],
+          [
+            657,
+            754,
+            19,
+            23
+          ],
+          [
+            955,
+            774,
+            20,
+            27
+          ],
+          [
+            752,
+            737,
+            16,
+            20
+          ],
+          [
+            739,
+            798,
+            17,
+            22
+          ],
+          [
+            813,
+            751,
+            15,
+            20
+          ],
+          [
+            486,
+            753,
+            17,
+            21
+          ],
+          [
+            689,
+            811,
+            47,
+            55
+          ],
+          [
+            971,
+            744,
+            20,
+            25
+          ],
+          [
+            482,
+            836,
+            44,
+            51
+          ],
+          [
+            83,
+            793,
+            25,
+            33
+          ],
+          [
+            268,
+            758,
+            19,
+            25
+          ],
+          [
+            611,
+            753,
+            17,
+            20
+          ],
+          [
+            593,
+            745,
+            15,
+            18
+          ],
+          [
+            566,
+            785,
+            48,
+            59
+          ],
+          [
+            113,
+            793,
+            20,
+            27
+          ],
+          [
+            785,
+            745,
+            14,
+            18
+          ],
+          [
+            888,
+            768,
+            17,
+            22
+          ],
+          [
+            626,
+            749,
+            15,
+            19
+          ],
+          [
+            110,
+            747,
+            20,
+            25
+          ],
+          [
+            408,
+            821,
+            48,
+            59
+          ],
+          [
+            721,
+            736,
+            14,
+            17
+          ],
+          [
+            855,
+            761,
+            17,
+            22
+          ],
+          [
+            837,
+            810,
+            35,
+            43
+          ],
+          [
+            899,
+            735,
+            16,
+            20
+          ],
+          [
+            275,
+            880,
+            51,
+            67
+          ],
+          [
+            1060,
+            751,
+            16,
+            25
+          ],
+          [
+            825,
+            737,
+            13,
+            16
+          ],
+          [
+            420,
+            739,
+            10,
+            13
+          ],
+          [
+            614,
+            793,
+            18,
+            25
+          ],
+          [
+            564,
+            738,
+            11,
+            14
+          ],
+          [
+            455,
+            748,
+            13,
+            17
+          ],
+          [
+            128,
+            732,
+            18,
+            22
+          ],
+          [
+            257,
+            740,
+            15,
+            19
+          ],
+          [
+            929,
+            745,
+            18,
+            23
+          ],
+          [
+            846,
+            788,
+            26,
+            31
+          ]
+        ],
+        "style": "S03"
+      },
+      {
+        "t0": 7.413,
+        "t1": 8.78,
+        "box": [
+          214,
+          1083,
+          652,
+          143
+        ],
+        "zone": "centre",
+        "text": "AM I ANY GRANGER?",
+        "faces": [
+          [
+            410,
+            793,
+            190,
+            253
+          ],
+          [
+            608,
+            688,
+            185,
+            211
+          ],
+          [
+            19,
+            685,
+            172,
+            226
+          ]
+        ],
+        "style": "S07"
+      },
+      {
+        "t0": 8.78,
+        "t1": 9.56,
+        "box": [
+          425,
+          1129,
+          229,
+          117
+        ],
+        "zone": "centre",
+        "text": "Mental,",
+        "faces": [
+          [
+            501,
+            827,
+            192,
+            258
+          ],
+          [
+            344,
+            830,
+            181,
+            266
+          ],
+          [
+            840,
+            844,
+            106,
+            166
+          ]
+        ],
+        "style": "S06"
+      },
+      {
+        "t0": 9.56,
+        "t1": 10.213,
+        "box": [
+          381,
+          1127,
+          317,
+          119
+        ],
+        "zone": "centre",
+        "text": "THAT ONE.",
+        "faces": [
+          [
+            501,
+            827,
+            192,
+            258
+          ],
+          [
+            344,
+            830,
+            181,
+            266
+          ],
+          [
+            840,
+            844,
+            106,
+            166
+          ]
+        ],
+        "style": "S02"
+      },
+      {
+        "t0": 10.213,
+        "t1": 11.3,
+        "box": [
+          358,
+          1135,
+          363,
+          111
+        ],
+        "zone": "centre",
+        "text": "I'm telling you.",
+        "faces": [
+          [
+            506,
+            823,
+            201,
+            259
+          ],
+          [
+            835,
+            842,
+            108,
+            162
+          ],
+          [
+            387,
+            853,
+            141,
+            239
+          ]
+        ],
+        "style": "S06"
+      }
+    ],
+    "dialogue_captions": {
+      "count": 11,
+      "text": "WHEN I CALL YOUR / Name, / YOU WILL COME / Forth. / I SHALL PLACE THE / Sorting hat ON YOUR / HEAD / AM I ANY GRANGER? / Mental, / THAT ONE. / I'm telling you.",
+      "style": "REF",
+      "name": "Reference mix: 15 styles, changing every line",
+      "font": "montserrat",
+      "look": "ref",
+      "renderer": "remotion"
+    },
+    "typo_style": "REF",
+    "caption_y": 1292,
+    "captions": [],
+    "speech_windows_uncaptioned": [
+      [
+        0.12,
+        7.013
+      ],
+      [
+        7.233,
+        8.393
+      ],
+      [
+        8.72,
+        11.093
+      ]
+    ],
+    "speech_windows": [],
+    "edit_mode": "dialogue_drop",
+    "edit_format": "action",
+    "blur_fill": true
+  },
+  "scenes_picked": [
+    {
+      "id": 39,
+      "src_start": 86.94,
+      "dur": 4.36
+    },
+    {
+      "id": 40,
+      "src_start": 91.3,
+      "dur": 2.9
+    },
+    {
+      "id": 41,
+      "src_start": 98.58,
+      "dur": 1.38
+    },
+    {
+      "id": 43,
+      "src_start": 106.42,
+      "dur": 1.44
+    },
+    {
+      "id": 43,
+      "src_start": 107.66,
+      "dur": 1.28
+    },
+    {
+      "id": 34,
+      "src_start": 59.631,
+      "dur": 1.4
+    },
+    {
+      "id": 32,
+      "src_start": 52.457,
+      "dur": 1.317
+    },
+    {
+      "id": 8,
+      "src_start": 13.6,
+      "dur": 1.347
+    },
+    {
+      "id": 16,
+      "src_start": 26.157,
+      "dur": 1.324
+    },
+    {
+      "id": 28,
+      "src_start": 44.3,
+      "dur": 1.324
+    },
+    {
+      "id": 20,
+      "src_start": 32.089,
+      "dur": 1.347
+    }
+  ],
+  "qc_status": "local_pass",
+  "stock_id": "stock-harrypotterhbo-03",
+  "assigned_from_stock": true
+}
