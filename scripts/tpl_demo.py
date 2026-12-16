@@ -35,6 +35,7 @@ async def _stream_cut(si, jobs, state):
         await c.disconnect()
 
 def main():
+    os.makedirs(os.path.dirname(S.STATE), exist_ok=True)
     srcs = json.load(open(REF + "/sources.json"))
     state = S.jload(S.STATE, {})
     try: asyncio.run(S.ledger_restore(state))
@@ -60,6 +61,12 @@ def main():
                 made = set(asyncio.run(_stream_cut(si, jobs, state)))
             except Exception as e:
                 log(f"S:err {type(e).__name__}"); note(stream_err=str(e)[:200]); made = set()
+            if os.environ.get("KEEP_CLIPS") == "1" and made:   # save the cut windows once, so exact frames can be fixed into the plan file
+                try:
+                    tb = f"{W}/out/clips-{name}-{k}.tar"; subprocess.run(["tar", "-cf", tb, "-C", W, *[os.path.basename(x) for x in sorted(made)]], check=True)
+                    subprocess.run("gh release view tpl-clips >/dev/null 2>&1 || gh release create tpl-clips --title tpl-clips --notes 'cut windows' --prerelease", shell=True, timeout=120)
+                    subprocess.run(["gh", "release", "upload", "tpl-clips", tb, "--clobber"], timeout=1200); os.remove(tb); log("U:clips")
+                except Exception as e: log(f"U:clips-x {type(e).__name__}")
             for i, (_, _, out) in zip(idx, jobs):
                 if out in made:
                     s = shots[i]; a0 = jobs[idx.index(i)][0]; off, fl = float(s["ts"]) - a0, bool(s.get("flip", False))
