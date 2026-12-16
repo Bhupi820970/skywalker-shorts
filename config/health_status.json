@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-16 11:29 IST",
-  "slots_checked": 8,
+  "at": "2026-12-16 11:30 IST",
+  "slots_checked": 9,
   "ready": [
     {
       "slot": "2026-12-16T11:30:00+05:30",
@@ -15,7 +15,8 @@
     "2026-12-16T20:30:00+05:30",
     "2026-12-16T22:30:00+05:30",
     "2026-12-17T06:30:00+05:30",
-    "2026-12-17T09:00:00+05:30"
+    "2026-12-17T09:00:00+05:30",
+    "2026-12-17T11:30:00+05:30"
   ],
   "need_render": [
     "20261216-1600-pulpvincent",
@@ -23,7 +24,8 @@
     "20261216-2030-jurassicworldrebirth",
     "20261216-2230-theavengers",
     "20261217-0630-shrek",
-    "20261217-0900-weatheringwithyou"
+    "20261217-0900-weatheringwithyou",
+    "20261217-1130-fnaf2"
   ],
   "backup_pool_size": 69,
   "backup_pool_preuploaded": 69,
@@ -270,6 +272,6 @@
   "ok": false,
   "issues": [
     "backup stock 0 ready (<= 2): BIBI's bot must step in (manual QC / pick) - Gemini or renders are not refilling",
-    "7 slot(s) in the next 24h without a finished video"
+    "8 slot(s) in the next 24h without a finished video"
   ]
 }
