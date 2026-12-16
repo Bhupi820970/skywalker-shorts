@@ -309,7 +309,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         r = await flood(lambda: c.forward_messages(vault, msg)); log("F:ok")
         return (r[0] if isinstance(r, list) else r).id
     except ChatForwardsRestrictedError:
-        log("F:x"); path = await msg.download_media(file="dl_tmp.bin"); log("D:ok"); await nap()
+        log("F:x"); import fastdl; path = await fastdl.fast_download(c, msg, "dl_tmp.bin"); log("D:ok"); await nap()
         r = await flood(lambda: c.send_file(vault, path, supports_streaming=True, caption=""))
         os.remove(path); log("U:ok"); return r.id
 

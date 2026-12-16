@@ -1,0 +1,553 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Daily edit plan v2 (modular)",
+ "type": "object",
+ "required": [
+  "job_id",
+  "history_key",
+  "content_type",
+  "title",
+  "sources",
+  "audio",
+  "timeline"
+ ],
+ "properties": {
+  "job_id": {
+   "type": "string",
+   "maxLength": 80
+  },
+  "history_key": {
+   "type": "string",
+   "maxLength": 160
+  },
+  "content_type": {
+   "enum": [
+    "movie",
+    "series",
+    "anime",
+    "cartoon",
+    "game_trailer"
+   ]
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120
+  },
+  "year": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "layout": {
+   "type": "object",
+   "properties": {
+    "frame_mode": {
+     "enum": [
+      "fullscreen",
+      "landscape",
+      "zoom_crop",
+      "full_9x16",
+      "top_pov_bar",
+      "blur_letterbox",
+      "rounded_border",
+      "vignette_rounded"
+     ]
+    },
+    "pov_header_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 80
+    },
+    "pov_header_duration_sec": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 60
+    },
+    "crop_focus": {
+     "enum": [
+      "auto_face",
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    "top_hook_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 90
+    },
+    "top_hook_style": {
+     "enum": [
+      null,
+      "white_box_above_video",
+      "clean_white_on_black"
+     ]
+    },
+    "top_hook_duration_sec": {
+     "anyOf": [
+      {
+       "const": "full_video"
+      },
+      {
+       "type": "number",
+       "minimum": 1,
+       "maximum": 60
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "top_bar_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 90
+    },
+    "background": {
+     "enum": [
+      "black",
+      "blur",
+      null
+     ]
+    }
+   }
+  },
+  "color_grade": {
+   "type": "object",
+   "properties": {
+    "lut_preset": {
+     "enum": [
+      "anime_vibrant_sharp",
+      "dark_teal_gold",
+      "icy_blue_dark",
+      "muted_minimal",
+      "hdr_gaming",
+      "natural_clean"
+     ]
+    },
+    "sharpen_strength": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 2
+    },
+    "upscale_4k": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,20}$"
+     },
+     "search_query": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 120
+     },
+     "season": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "episode": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "audio": {
+   "type": "object",
+   "required": [
+    "song_id"
+   ],
+   "properties": {
+    "song_id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,40}$"
+    },
+    "song_start_sec": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 900
+    },
+    "dialogue_vol_db": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -40,
+     "maximum": 0
+    },
+    "montage_vol_db": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -40,
+     "maximum": 0
+    },
+    "beat_drop_sync_block_order": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 10
+    },
+    "song_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 150
+    }
+   }
+  },
+  "caption_engine": {
+   "type": "object",
+   "properties": {
+    "style": {
+     "enum": [
+      "multicolor_glow_pill",
+      "minimal_white_center",
+      "one_word_stroke",
+      "cinematic_keyword_glow",
+      "neon_title_cards"
+     ]
+    },
+    "font": {
+     "enum": [
+      "Montserrat-Black",
+      "Cinzel-Bold",
+      "Inter-Bold"
+     ]
+    },
+    "allow_curved_emphasis": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "censor_profanity": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "speaker_colors": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 20
+     }
+    },
+    "highlight_words": {
+     "anyOf": [
+      {
+       "type": "array",
+       "maxItems": 30,
+       "items": {
+        "type": "string",
+        "maxLength": 30
+       }
+      },
+      {
+       "type": "object",
+       "maxProperties": 30,
+       "additionalProperties": {
+        "type": "string",
+        "maxLength": 20
+       }
+      }
+     ]
+    }
+   }
+  },
+  "timeline": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "order"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "dialogue_clip",
+       "beat_montage"
+      ]
+     },
+     "order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "source_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "dialogue_start": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 300
+     },
+     "dialogue_end": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 300
+     },
+     "approx_time": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^\\d{1,2}:\\d{2}:\\d{2}$"
+     },
+     "pad_sec": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 5
+      }
+     },
+     "context_bracket_note": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 60
+     },
+     "special_overlay": {
+      "enum": [
+       null,
+       "stopwatch_timer"
+      ]
+     },
+     "transition_out": {
+      "enum": [
+       null,
+       "hard_cut",
+       "white_flash",
+       "halftone_flash",
+       "crt_glitch",
+       "whip_pan",
+       "zoom_blur"
+      ]
+     },
+     "source_ids": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+       "type": "string"
+      }
+     },
+     "duration_sec": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 3,
+      "maximum": 40
+     },
+     "cut_on_beats": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "effects": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+       "enum": [
+        "zoom_in_beat",
+        "camera_shake",
+        "flash_on_kick",
+        "velocity_ramp",
+        "speed_ramp",
+        "light_leaks",
+        "zoom_shake"
+       ]
+      }
+     },
+     "overlay_voiceover_cues": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+       "type": "object",
+       "properties": {
+        "source_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "dialogue_start": {
+         "type": "string",
+         "maxLength": 300
+        },
+        "approx_time": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^\\d{1,2}:\\d{2}:\\d{2}$"
+        }
+       }
+      }
+     },
+     "title_cards": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+       "type": "string",
+       "maxLength": 40
+      }
+     },
+     "frame_mode": {
+      "enum": [
+       null,
+       "full_9x16",
+       "top_pov_bar",
+       "blur_letterbox",
+       "rounded_border",
+       "vignette_rounded",
+       "zoom_crop"
+      ]
+     },
+     "crop_focus": {
+      "enum": [
+       null,
+       "auto_face",
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "shot_list": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+       "type": "object",
+       "properties": {
+        "source_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "approx_time": {
+         "type": "string",
+         "pattern": "^\\d{1,2}:\\d{2}:\\d{2}$"
+        }
+       }
+      }
+     },
+     "push_in": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "publish_meta": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 150
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 1500
+    },
+    "hashtags": {
+     "type": "array",
+     "maxItems": 30,
+     "items": {
+      "type": "string",
+      "maxLength": 40
+     }
+    },
+    "credits": {
+     "type": [
+      "string",
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "export": {
+   "type": "object"
+  },
+  "brand": {
+   "type": "object",
+   "properties": {
+    "watermark_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 60
+    }
+   }
+  }
+ }
+}

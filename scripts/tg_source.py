@@ -138,7 +138,8 @@ async def fetch_file(t, ep, state):
     if not mid: await c.disconnect(); return None
     m = await c.get_messages(vault, ids=mid)
     path = os.path.join(WORK, "src" + os.path.splitext(F.vinfo(m)["name"] or "x.mkv")[1][:5])
-    log("D:start"); await m.download_media(file=path); log("D:ok")
+    log("D:start"); t0 = time.time()
+    import fastdl; await fastdl.fast_download(c, m, path); log(f"D:ok{int(time.time() - t0)}s")
     await c.disconnect(); return path
 
 # ---------------- media checks ----------------
