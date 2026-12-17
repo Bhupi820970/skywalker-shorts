@@ -302,36 +302,91 @@
  {
   "id": "20261218-1830-scoob",
   "slot": "2026-12-18T18:30:00+05:30",
-  "pillar": "cartoon",
-  "source_url": "https://www.youtube.com/watch?v=r8Itm0Pxjdc",
   "template": "whitebar",
-  "hook": "Scooby did not sign up",
-  "words": "SCOOB!",
-  "title": "Scooby did not sign up | Scoob! | #edit",
-  "description": "Scooby did not sign up. From official Scoob! clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #scoob #edit #shorts",
-  "tags": [
-   "scoob",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene3_h264.mp4"
+  "words": "DAN DA DAN",
+  "hook": "Evil Eye was a lonely kid",
+  "title": "Evil Eye was a lonely kid | Dan Da Dan Evil Eye | #edit",
+  "description": "Evil Eye was a lonely kid. From official Dan Da Dan Evil Eye clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #dandadanevil",
+  "tags": [
+   "dandadanevil",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "okarun"
   ],
+  "source_url": "https://www.youtube.com/watch?v=YuIR94VIC7k",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene4_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/scoob_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4",
+   "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "https://www.youtube.com/watch?v=XM6aRpeXh-M",
+   "https://www.youtube.com/watch?v=b2l8sz4TAY4",
+   "https://www.youtube.com/watch?v=f06mKPJU9EI",
+   "https://www.youtube.com/watch?v=RX-eGtIDjtk",
+   "https://www.youtube.com/watch?v=Ua4NZ3yW2lk"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/dandadanevil_scene9_h264.mp4",
+   "https://www.youtube.com/watch?v=YuIR94VIC7k",
+   "https://www.youtube.com/watch?v=XM6aRpeXh-M",
+   "https://www.youtube.com/watch?v=b2l8sz4TAY4",
+   "https://www.youtube.com/watch?v=f06mKPJU9EI",
+   "https://www.youtube.com/watch?v=RX-eGtIDjtk",
+   "https://www.youtube.com/watch?v=Ua4NZ3yW2lk"
+  ],
+  "fallback_asset": "dandadanevil_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "scoob_scene2_h264.mp4"
+  "official_channels": [
+   "GKIDS Films",
+   "Netflix Anime"
+  ],
+  "scene_assets": [
+   "dandadanevil_scene1_h264.mp4",
+   "dandadanevil_scene2_h264.mp4",
+   "dandadanevil_scene3_h264.mp4",
+   "dandadanevil_scene4_h264.mp4",
+   "dandadanevil_scene5_h264.mp4",
+   "dandadanevil_scene6_h264.mp4",
+   "dandadanevil_scene7_h264.mp4",
+   "dandadanevil_scene8_h264.mp4",
+   "dandadanevil_scene9_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "dandadanevil",
+  "edit_format": "love",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "scoob",
+    "from_words": "SCOOB!",
+    "to": "dandadanevil",
+    "to_words": "DAN DA DAN",
+    "reason": "queue_repair: scoob had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "scoob",
+  "swapped_to": "dandadanevil"
  },
  {
   "id": "20261218-2030-infinitywar",

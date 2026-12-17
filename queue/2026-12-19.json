@@ -36,35 +36,63 @@
  {
   "id": "20261219-0900-gladiator01",
   "slot": "2026-12-19T09:00:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=cGpIpZhV6Xg",
   "template": "whitebar",
-  "hook": "Why Commodus fears Maximus in the arena",
-  "words": "GLADIATOR",
-  "title": "Why Commodus fears Maximus in the arena | Maximus and Commodus | #edit",
-  "description": "Why Commodus fears Maximus in the arena. From official Gladiator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #gladiator #maximus #commodus",
-  "tags": [
-   "gladiator",
-   "maximus",
-   "commodus",
-   "movie",
-   "fight",
-   "edit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gladiator01_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gladiator01_scene2_h264.mp4"
+  "words": "THE BATMAN",
+  "hook": "Why Batman scares the criminals",
+  "title": "Why Batman scares the criminals | Batman enters the club | #edit",
+  "description": "Why Batman scares the criminals. From official The Batman clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #batman #thebatman #dc",
+  "tags": [
+   "batman",
+   "thebatman",
+   "dc",
+   "movieedit",
+   "phonk",
+   "brucewayne",
+   "action"
   ],
+  "source_url": "https://www.youtube.com/watch?v=GGZdoD7gYnE",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gladiator01_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/gladiator01_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thebatman_scene5_h264.mp4"
+  ],
+  "fallback_asset": "thebatman_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "gladiator01_scene1_h264.mp4"
+  "scene_assets": [
+   "thebatman_scene1_h264.mp4",
+   "thebatman_scene2_h264.mp4",
+   "thebatman_scene3_h264.mp4",
+   "thebatman_scene4_h264.mp4",
+   "thebatman_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thebatman",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "gladiator01",
+    "from_words": "GLADIATOR",
+    "to": "thebatman",
+    "to_words": "THE BATMAN",
+    "reason": "queue_repair: gladiator01 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "gladiator01",
+  "swapped_to": "thebatman"
  },
  {
   "id": "20261219-1130-supermariogalaxymovie",
@@ -139,131 +167,279 @@
  {
   "id": "20261219-1600-despicableme2",
   "slot": "2026-12-19T16:00:00+05:30",
-  "pillar": "cartoon",
-  "source_url": "https://www.youtube.com/watch?v=Ik8AZs1LFcg",
   "template": "whitebar",
-  "hook": "Gru did not see Lucy coming",
-  "words": "DESPICABLE ME 2",
-  "title": "Gru did not see Lucy coming | Despicable Me 2 | #edit",
-  "description": "Gru did not see Lucy coming. From official Despicable Me 2 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #despicableme2 #edit #shorts",
-  "tags": [
-   "despicableme2",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene4_h264.mp4"
+  "words": "EDGERUNNERS",
+  "hook": "David wanted to be a legend",
+  "title": "David wanted to be a legend | Cyberpunk Edgerunners | #edit",
+  "description": "David wanted to be a legend. From official Cyberpunk Edgerunners clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #cyberpunkedgerunners",
+  "tags": [
+   "cyberpunkedgerunners",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "david"
   ],
+  "source_url": "https://www.youtube.com/watch?v=YRL74JmhVgk",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene3_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/despicableme2_scene4_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene8_h264.mp4",
+   "https://www.youtube.com/watch?v=YRL74JmhVgk",
+   "https://www.youtube.com/watch?v=Zq4zTcIM0yQ",
+   "https://www.youtube.com/watch?v=Fn9gKhU_2_Q",
+   "https://www.youtube.com/watch?v=JtqIas3bYhg",
+   "https://www.youtube.com/watch?v=urV5GzXcXsQ",
+   "https://www.youtube.com/watch?v=ax5YUmkWf_Y"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/cyberpunkedgerunners_scene8_h264.mp4",
+   "https://www.youtube.com/watch?v=YRL74JmhVgk",
+   "https://www.youtube.com/watch?v=Zq4zTcIM0yQ",
+   "https://www.youtube.com/watch?v=Fn9gKhU_2_Q",
+   "https://www.youtube.com/watch?v=JtqIas3bYhg",
+   "https://www.youtube.com/watch?v=urV5GzXcXsQ",
+   "https://www.youtube.com/watch?v=ax5YUmkWf_Y"
+  ],
+  "fallback_asset": "cyberpunkedgerunners_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "despicableme2_scene1_h264.mp4"
+  "official_channels": [
+   "Netflix",
+   "Netflix Anime"
+  ],
+  "scene_assets": [
+   "cyberpunkedgerunners_scene1_h264.mp4",
+   "cyberpunkedgerunners_scene2_h264.mp4",
+   "cyberpunkedgerunners_scene3_h264.mp4",
+   "cyberpunkedgerunners_scene4_h264.mp4",
+   "cyberpunkedgerunners_scene5_h264.mp4",
+   "cyberpunkedgerunners_scene6_h264.mp4",
+   "cyberpunkedgerunners_scene7_h264.mp4",
+   "cyberpunkedgerunners_scene8_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "cyberpunkedgerunners",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "despicableme2",
+    "from_words": "DESPICABLE ME 2",
+    "to": "cyberpunkedgerunners",
+    "to_words": "EDGERUNNERS",
+    "reason": "queue_repair: despicableme2 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "despicableme2",
+  "swapped_to": "cyberpunkedgerunners"
  },
  {
   "id": "20261219-1830-zootopia",
   "slot": "2026-12-19T18:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=Kw3935PH01E",
   "template": "whitebar",
-  "hook": "Why Nick never trusted anyone",
-  "words": "ZOOTOPIA",
-  "title": "Why Nick never trusted anyone | Zootopia | #edit",
-  "description": "Why Nick never trusted anyone. From official Zootopia clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #zootopia #anime #edit",
-  "tags": [
-   "zootopia",
-   "anime",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+  "words": "FIGHT CLUB",
+  "hook": "Why Tyler Durden became an icon",
+  "title": "Why Tyler Durden became an icon | Tyler Durden speech | #edit",
+  "description": "Why Tyler Durden became an icon. From official Fight Club clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #fightclub #tylerdurden #bradpitt",
+  "tags": [
+   "fightclub",
+   "tylerdurden",
+   "bradpitt",
+   "hollywood",
+   "cinematic",
+   "movieedit",
+   "sigma"
   ],
+  "source_url": "https://www.youtube.com/watch?v=L6eLKzWXwi8",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/zootopia_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/fightclub_scene4_h264.mp4"
+  ],
+  "fallback_asset": "fightclub_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "zootopia_scene1_h264.mp4"
+  "scene_assets": [
+   "fightclub_scene1_h264.mp4",
+   "fightclub_scene2_h264.mp4",
+   "fightclub_scene3_h264.mp4",
+   "fightclub_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "fightclub",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "zootopia",
+    "from_words": "ZOOTOPIA",
+    "to": "fightclub",
+    "to_words": "FIGHT CLUB",
+    "reason": "queue_repair: zootopia had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "zootopia",
+  "swapped_to": "fightclub"
  },
  {
   "id": "20261219-2030-marvelzombies",
   "slot": "2026-12-19T20:30:00+05:30",
-  "pillar": "cartoon",
-  "source_url": "https://www.youtube.com/watch?v=VB3edzsTu5g",
   "template": "whitebar",
-  "hook": "Nobody survives this outbreak",
-  "words": "MARVEL ZOMBIES",
-  "title": "Nobody survives this outbreak | Marvel Zombies | #edit",
-  "description": "Nobody survives this outbreak. From official Marvel Zombies clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #marvelzombies #edit #shorts",
-  "tags": [
-   "marvelzombies",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4"
+  "words": "SAKAMOTO DAYS",
+  "hook": "Retired assassin still hits hardest",
+  "title": "Retired assassin still hits hardest | Sakamoto Days | #edit",
+  "description": "Retired assassin still hits hardest. From official Sakamoto Days clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #sakamotodays",
+  "tags": [
+   "sakamotodays",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "sakamoto"
   ],
+  "source_url": "https://www.youtube.com/watch?v=05EIB6kOu6Y",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/marvelzombies_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sakamotodays_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=9TbmxbckSjE",
+   "https://www.youtube.com/watch?v=fPopd3ZOGUY",
+   "https://www.youtube.com/watch?v=G_tIlhPC1Ys",
+   "https://www.youtube.com/watch?v=KqXEcl4Whj4"
+  ],
+  "fallback_asset": "sakamotodays_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "marvelzombies_scene1_h264.mp4"
+  "scene_assets": [
+   "sakamotodays_scene1_h264.mp4",
+   "sakamotodays_scene2_h264.mp4",
+   "sakamotodays_scene3_h264.mp4",
+   "sakamotodays_scene4_h264.mp4",
+   "sakamotodays_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "sakamotodays",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "marvelzombies",
+    "from_words": "MARVEL ZOMBIES",
+    "to": "sakamotodays",
+    "to_words": "SAKAMOTO DAYS",
+    "reason": "queue_repair: marvelzombies had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "marvelzombies",
+  "swapped_to": "sakamotodays"
  },
  {
   "id": "20261219-2230-oppenheimerbomb",
   "slot": "2026-12-19T22:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=5ZYD-H4V2M0",
   "template": "whitebar",
-  "hook": "Oppenheimer could not look away",
-  "words": "OPPENHEIMER",
-  "title": "Oppenheimer could not look away | Trinity Test | #edit",
-  "description": "Oppenheimer could not look away. From official Oppenheimer clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #oppenheimer #biopic #movieedit",
-  "tags": [
-   "oppenheimer",
-   "biopic",
-   "movieedit",
-   "universal",
-   "history",
-   "drama"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oppenheimerbomb_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oppenheimerbomb_scene2_h264.mp4"
+  "words": "ATTACK ON TITAN",
+  "hook": "Mikasa never stopped protecting him",
+  "title": "Mikasa never stopped protecting him | Attack on Titan | #edit",
+  "description": "Mikasa never stopped protecting him. From official Attack on Titan clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #aotfinal",
+  "tags": [
+   "aotfinal",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "eren"
   ],
+  "source_url": "https://www.youtube.com/watch?v=g2fGSThhFl4",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oppenheimerbomb_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oppenheimerbomb_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/aotfinal_scene2_h264.mp4",
+   "https://www.youtube.com/watch?v=g2fGSThhFl4",
+   "https://www.youtube.com/watch?v=sBLsE-NKEoI",
+   "https://www.youtube.com/watch?v=3xNH23QkNpk",
+   "https://www.youtube.com/watch?v=cR0zTG2czV0"
+  ],
+  "fallback_asset": "aotfinal_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "oppenheimerbomb_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Crunchyroll Dubs",
+   "The Official Dubbers"
+  ],
+  "scene_assets": [
+   "aotfinal_scene1_h264.mp4",
+   "aotfinal_scene2_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "aotfinal",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "oppenheimerbomb",
+    "from_words": "OPPENHEIMER",
+    "to": "aotfinal",
+    "to_words": "ATTACK ON TITAN",
+    "reason": "queue_repair: oppenheimerbomb had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "oppenheimerbomb",
+  "swapped_to": "aotfinal"
  }
 ]
