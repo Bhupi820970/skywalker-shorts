@@ -2,249 +2,539 @@
  {
   "id": "20261220-0630-purplehearts",
   "slot": "2026-12-20T06:30:00+05:30",
-  "pillar": "romance",
-  "source_url": "https://www.youtube.com/watch?v=SHMM4abUWfk",
   "template": "whitebar",
-  "hook": "She did not plan this",
-  "words": "PURPLE HEARTS",
-  "title": "She did not plan this | Purple Hearts | #edit",
-  "description": "She did not plan this. From official Purple Hearts clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #purplehearts #edit #shorts",
-  "tags": [
-   "purplehearts",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "edit_format": "love",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/purplehearts_scene1_h264.mp4"
+  "words": "YOUR NAME",
+  "hook": "He forgot her name again",
+  "title": "He forgot her name again | Your Name | #edit",
+  "description": "He forgot her name again. From official Your Name clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #yourname",
+  "tags": [
+   "yourname",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "taki"
   ],
+  "source_url": "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/purplehearts_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "https://www.youtube.com/watch?v=RuyHIkXdYf8"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/yourname_scene4_h264.mp4",
+   "https://www.youtube.com/watch?v=Ja1q9DnLI6M",
+   "https://www.youtube.com/watch?v=RuyHIkXdYf8"
+  ],
+  "fallback_asset": "yourname_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "purplehearts_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll India",
+   "GKIDS Films",
+   "TOHO animation",
+   "TOHO",
+   "CoMix Wave Films"
+  ],
+  "scene_assets": [
+   "yourname_scene1_h264.mp4",
+   "yourname_scene2_h264.mp4",
+   "yourname_scene3_h264.mp4",
+   "yourname_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "edit_format": "love",
+  "slug": "yourname",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "purplehearts",
+    "from_words": "PURPLE HEARTS",
+    "to": "yourname",
+    "to_words": "YOUR NAME",
+    "reason": "queue_repair: purplehearts had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "purplehearts",
+  "swapped_to": "yourname"
  },
  {
   "id": "20261220-0900-sonic3",
   "slot": "2026-12-20T09:00:00+05:30",
-  "pillar": "cartoon",
-  "source_url": "https://www.youtube.com/watch?v=kI7RdKPpPFc",
   "template": "whitebar",
-  "hook": "Sonic refuses to slow down",
-  "words": "SONIC THE HEDGEHOG 3",
-  "title": "Sonic refuses to slow down | Sonic The Hedgehog 3 | #edit",
-  "description": "Sonic refuses to slow down. From official Sonic The Hedgehog 3 clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #sonic3 #edit #shorts",
-  "tags": [
-   "sonic3",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sonic3_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sonic3_scene2_h264.mp4"
+  "words": "GOD OF WAR RAGNAROK",
+  "hook": "Why Kratos finally forgave his past",
+  "title": "Why Kratos finally forgave his past | God Of War Ragnarok | #edit",
+  "description": "Why Kratos finally forgave his past. From official God Of War Ragnarok clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #godofwar #kratos #atreus",
+  "tags": [
+   "godofwar",
+   "kratos",
+   "atreus",
+   "godofwarragnarok",
+   "playstation",
+   "gameedit"
   ],
+  "source_url": "https://www.youtube.com/watch?v=ZjucT-UZzgg",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sonic3_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/sonic3_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene4_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/godofwar_scene4_h264.mp4"
+  ],
+  "fallback_asset": "godofwar_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "sonic3_scene1_h264.mp4"
+  "scene_assets": [
+   "godofwar_scene1_h264.mp4",
+   "godofwar_scene2_h264.mp4",
+   "godofwar_scene3_h264.mp4",
+   "godofwar_scene4_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "godofwar",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "sonic3",
+    "from_words": "SONIC THE HEDGEHOG 3",
+    "to": "godofwar",
+    "to_words": "GOD OF WAR RAGNAROK",
+    "reason": "queue_repair: sonic3 had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "sonic3",
+  "swapped_to": "godofwar"
  },
  {
   "id": "20261220-1130-titanic",
   "slot": "2026-12-20T11:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=3q0mxPLg39I",
   "template": "whitebar",
-  "hook": "Iceberg, right ahead",
-  "words": "TITANIC",
-  "title": "Iceberg, right ahead | Titanic | #edit",
-  "description": "Iceberg, right ahead. From official Titanic clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #titanic #hollywood #leonardodicaprio",
-  "tags": [
-   "titanic",
-   "hollywood",
-   "leonardodicaprio",
-   "edit",
-   "shorts",
-   "aura"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene3_h264.mp4"
+  "words": "SPY X FAMILY",
+  "hook": "Loid almost blew his cover",
+  "title": "Loid almost blew his cover | Spy x Family Code White | #edit",
+  "description": "Loid almost blew his cover. From official Spy x Family Code White clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #spyxfamilycodewhite",
+  "tags": [
+   "spyxfamilycodewhite",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "anya"
   ],
+  "source_url": "https://www.youtube.com/watch?v=TLpqTS1iKSM",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/titanic_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=TLpqTS1iKSM",
+   "https://www.youtube.com/watch?v=I8OiDqpoUDE",
+   "https://www.youtube.com/watch?v=Ipr0YNnwlXA",
+   "https://www.youtube.com/watch?v=m5TxWbtQ7qU",
+   "https://www.youtube.com/watch?v=6Gx7EG8sBdw",
+   "https://www.youtube.com/watch?v=KLegMm-q97g"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/spyxfamilycodewhite_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=TLpqTS1iKSM",
+   "https://www.youtube.com/watch?v=I8OiDqpoUDE",
+   "https://www.youtube.com/watch?v=Ipr0YNnwlXA",
+   "https://www.youtube.com/watch?v=m5TxWbtQ7qU",
+   "https://www.youtube.com/watch?v=6Gx7EG8sBdw",
+   "https://www.youtube.com/watch?v=KLegMm-q97g"
+  ],
+  "fallback_asset": "spyxfamilycodewhite_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "titanic_scene2_h264.mp4"
+  "official_channels": [
+   "Crunchyroll",
+   "Netflix Anime",
+   "Sony Pictures Entertainment",
+   "Sony Pictures Releasing Australia"
+  ],
+  "scene_assets": [
+   "spyxfamilycodewhite_scene1_h264.mp4",
+   "spyxfamilycodewhite_scene2_h264.mp4",
+   "spyxfamilycodewhite_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "spyxfamilycodewhite",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "titanic",
+    "from_words": "TITANIC",
+    "to": "spyxfamilycodewhite",
+    "to_words": "SPY X FAMILY",
+    "reason": "queue_repair: titanic had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "titanic",
+  "swapped_to": "spyxfamilycodewhite"
  },
  {
   "id": "20261220-1330-thecrow",
   "slot": "2026-12-20T13:30:00+05:30",
-  "pillar": "hollywood",
-  "source_url": "https://www.youtube.com/watch?v=2wNOfSJDAoU",
   "template": "whitebar",
-  "hook": "Eric came back for revenge",
-  "words": "THE CROW",
-  "title": "Eric came back for revenge | The Crow | #edit",
-  "description": "Eric came back for revenge. From official The Crow clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecrow #edit #shorts",
-  "tags": [
-   "thecrow",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4"
+  "words": "FIRE FORCE",
+  "hook": "Shinra moves faster than fire",
+  "title": "Shinra moves faster than fire | Fire Force | #edit",
+  "description": "Shinra moves faster than fire. From official Fire Force clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #firforce3",
+  "tags": [
+   "firforce3",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "shinra"
   ],
+  "source_url": "https://www.youtube.com/watch?v=ThozbbykMdY",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene2_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecrow_scene3_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=ThozbbykMdY",
+   "https://www.youtube.com/watch?v=FSoNO2TbAAo",
+   "https://www.youtube.com/watch?v=CkXsyEEhYdo",
+   "https://www.youtube.com/watch?v=w-vkoK1asrc",
+   "https://www.youtube.com/watch?v=JOlRi9YFA5c",
+   "https://www.youtube.com/watch?v=voLZJvdwUEE"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/firforce3_scene3_h264.mp4",
+   "https://www.youtube.com/watch?v=ThozbbykMdY",
+   "https://www.youtube.com/watch?v=FSoNO2TbAAo",
+   "https://www.youtube.com/watch?v=CkXsyEEhYdo",
+   "https://www.youtube.com/watch?v=w-vkoK1asrc",
+   "https://www.youtube.com/watch?v=JOlRi9YFA5c",
+   "https://www.youtube.com/watch?v=voLZJvdwUEE"
+  ],
+  "fallback_asset": "firforce3_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "thecrow_scene1_h264.mp4"
+  "official_channels": [
+   "Crunchyroll"
+  ],
+  "scene_assets": [
+   "firforce3_scene1_h264.mp4",
+   "firforce3_scene2_h264.mp4",
+   "firforce3_scene3_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "firforce3",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "thecrow",
+    "from_words": "THE CROW",
+    "to": "firforce3",
+    "to_words": "FIRE FORCE",
+    "reason": "queue_repair: thecrow had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "thecrow",
+  "swapped_to": "firforce3"
  },
  {
   "id": "20261220-1600-legobatman",
   "slot": "2026-12-20T16:00:00+05:30",
-  "pillar": "cartoon",
-  "source_url": "https://www.youtube.com/watch?v=UaS4i1mP-fs",
   "template": "whitebar",
-  "hook": "Batman still works alone",
-  "words": "THE LEGO BATMAN MOVIE",
-  "title": "Batman still works alone | The Lego Batman Movie | #edit",
-  "description": "Batman still works alone. From official The Lego Batman Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #legobatman #edit #shorts",
-  "tags": [
-   "legobatman",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/legobatman_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/legobatman_scene2_h264.mp4"
+  "words": "UNDEAD UNLUCK",
+  "hook": "One touch changed his life",
+  "title": "One touch changed his life | Undead Unluck | #edit",
+  "description": "One touch changed his life. From official Undead Unluck clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #anime #undeadunluck",
+  "tags": [
+   "undeadunluck",
+   "anime",
+   "animeedit",
+   "edit",
+   "shorts",
+   "trending",
+   "andy"
   ],
+  "source_url": "https://www.youtube.com/watch?v=KouVeivPcOI",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/legobatman_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/legobatman_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=KouVeivPcOI",
+   "https://www.youtube.com/watch?v=o2EARYV9-94",
+   "https://www.youtube.com/watch?v=ot9mHEQGA5M",
+   "https://www.youtube.com/watch?v=_1XiSfrS2F0"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/undeadunluck_scene5_h264.mp4",
+   "https://www.youtube.com/watch?v=KouVeivPcOI",
+   "https://www.youtube.com/watch?v=o2EARYV9-94",
+   "https://www.youtube.com/watch?v=ot9mHEQGA5M",
+   "https://www.youtube.com/watch?v=_1XiSfrS2F0"
+  ],
+  "fallback_asset": "undeadunluck_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "legobatman_scene1_h264.mp4"
+  "official_channels": [
+   "Anime! on TMS Official Channel",
+   "vizmedia"
+  ],
+  "scene_assets": [
+   "undeadunluck_scene1_h264.mp4",
+   "undeadunluck_scene2_h264.mp4",
+   "undeadunluck_scene3_h264.mp4",
+   "undeadunluck_scene4_h264.mp4",
+   "undeadunluck_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "anime",
+  "slug": "undeadunluck",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "legobatman",
+    "from_words": "THE LEGO BATMAN MOVIE",
+    "to": "undeadunluck",
+    "to_words": "UNDEAD UNLUCK",
+    "reason": "queue_repair: legobatman had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "legobatman",
+  "swapped_to": "undeadunluck"
  },
  {
   "id": "20261220-1830-peanutsmovie",
   "slot": "2026-12-20T18:30:00+05:30",
-  "pillar": "cartoon",
-  "source_url": "",
   "template": "whitebar",
-  "hook": "Charlie Brown finally got his shot",
-  "words": "THE PEANUTS MOVIE",
-  "title": "Charlie Brown finally got his shot | The Peanuts Movie | #edit",
-  "description": "Charlie Brown finally got his shot. From official The Peanuts Movie clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #peanutsmovie",
+  "target_dur": 26,
+  "status": "queued",
+  "market": "US/UK",
+  "words": "TWISTERS",
+  "hook": "The sky turned against them",
+  "title": "The sky turned against them | Twisters | #edit",
+  "description": "The sky turned against them. From the official Twisters trailer. Edit by Skywalker.\nSource: official trailer. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #twisters",
   "tags": [
-   "peanutsmovie",
-   "snoopy",
+   "twisters",
+   "glenpowell",
+   "action",
    "edit",
    "shorts",
    "trending"
   ],
-  "target_dur": 26,
-  "status": "queued",
-  "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/peanutsmovie_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/peanutsmovie_scene2_h264.mp4"
-  ],
+  "source_url": "https://www.youtube.com/watch?v=jufrkwWbAy0",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/peanutsmovie_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/peanutsmovie_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene7_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/twisters_scene7_h264.mp4"
+  ],
+  "fallback_asset": "twisters_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "peanutsmovie_scene1_h264.mp4"
+  "scene_assets": [
+   "twisters_scene1_h264.mp4",
+   "twisters_scene2_h264.mp4",
+   "twisters_scene3_h264.mp4",
+   "twisters_scene4_h264.mp4",
+   "twisters_scene5_h264.mp4",
+   "twisters_scene6_h264.mp4",
+   "twisters_scene7_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "movie",
+  "slug": "twisters",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "peanutsmovie",
+    "from_words": "THE PEANUTS MOVIE",
+    "to": "twisters",
+    "to_words": "TWISTERS",
+    "reason": "queue_repair: peanutsmovie had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "peanutsmovie",
+  "swapped_to": "twisters"
  },
  {
   "id": "20261220-2030-howlsmovingcastle",
   "slot": "2026-12-20T20:30:00+05:30",
-  "pillar": "anime",
-  "source_url": "https://www.youtube.com/watch?v=HH6tnTQUJD4",
   "template": "whitebar",
-  "hook": "Why Howl risked everything for Sophie",
-  "words": "HOWLS MOVING CASTLE",
-  "title": "Why Howl risked everything for Sophie | Howl and Sophie | #edit",
-  "description": "Why Howl risked everything for Sophie. From official Howls Moving Castle clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #howlsmovingcastle #howl #sophie",
-  "tags": [
-   "howlsmovingcastle",
-   "howl",
-   "sophie",
-   "studioghibli",
-   "ghibliedit",
-   "animeedit"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/howlsmovingcastle_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/howlsmovingcastle_scene2_h264.mp4"
+  "words": "THE CREATOR",
+  "hook": "Watch The Creator",
+  "title": "Watch The Creator | The Creator | #edit",
+  "description": "Watch The Creator. From official The Creator clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #thecreator #edit #shorts",
+  "tags": [
+   "thecreator",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=25qw7THuP_g",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/howlsmovingcastle_scene1_h264.mp4",
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/howlsmovingcastle_scene2_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene5_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/thecreator_scene5_h264.mp4"
+  ],
+  "fallback_asset": "thecreator_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "howlsmovingcastle_scene1_h264.mp4"
+  "scene_assets": [
+   "thecreator_scene1_h264.mp4",
+   "thecreator_scene2_h264.mp4",
+   "thecreator_scene3_h264.mp4",
+   "thecreator_scene4_h264.mp4",
+   "thecreator_scene5_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "hollywood",
+  "slug": "thecreator",
+  "edit_format": "action",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "howlsmovingcastle",
+    "from_words": "HOWLS MOVING CASTLE",
+    "to": "thecreator",
+    "to_words": "THE CREATOR",
+    "reason": "queue_repair: howlsmovingcastle had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "howlsmovingcastle",
+  "swapped_to": "thecreator"
  },
  {
   "id": "20261220-2230-oneday",
   "slot": "2026-12-20T22:30:00+05:30",
-  "pillar": "romance",
-  "source_url": "https://www.youtube.com/watch?v=-dxvF9FmW2Q",
   "template": "whitebar",
-  "hook": "They kept missing it",
-  "words": "ONE DAY",
-  "title": "They kept missing it | One Day | #edit",
-  "description": "They kept missing it. From official One Day clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #oneday #edit #shorts",
-  "tags": [
-   "oneday",
-   "edit",
-   "shorts"
-  ],
   "target_dur": 26,
   "status": "queued",
   "market": "US/UK",
-  "content_kind": "best scene",
-  "edit_format": "love",
-  "fallback_mp4": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oneday_scene1_h264.mp4"
+  "words": "STRANGER THINGS",
+  "hook": "Why Vecna wanted Max",
+  "title": "Why Vecna wanted Max | Stranger Things | #edit",
+  "description": "Why Vecna wanted Max. From official Stranger Things clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #strangerthings #anime #edit",
+  "tags": [
+   "strangerthings",
+   "anime",
+   "edit",
+   "shorts"
   ],
+  "source_url": "https://www.youtube.com/watch?v=ermJ-iPg9xA",
   "sources": [
-   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/oneday_scene1_h264.mp4"
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4"
   ],
+  "fallback_mp4": [
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene1_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene2_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene3_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene4_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene5_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene6_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene7_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene8_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene9_h264.mp4",
+   "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/strangerthings_scene10_h264.mp4"
+  ],
+  "fallback_asset": "strangerthings_scene1_h264.mp4",
   "fallback_release": "sources",
-  "fallback_asset": "oneday_scene1_h264.mp4"
+  "scene_assets": [
+   "strangerthings_scene1_h264.mp4",
+   "strangerthings_scene2_h264.mp4",
+   "strangerthings_scene3_h264.mp4",
+   "strangerthings_scene4_h264.mp4",
+   "strangerthings_scene5_h264.mp4",
+   "strangerthings_scene6_h264.mp4",
+   "strangerthings_scene7_h264.mp4",
+   "strangerthings_scene8_h264.mp4",
+   "strangerthings_scene9_h264.mp4",
+   "strangerthings_scene10_h264.mp4"
+  ],
+  "content_kind": "best scene",
+  "pillar": "romance",
+  "slug": "strangerthings",
+  "edit_format": "love",
+  "edit_mode": "music_only",
+  "title_swaps": [
+   {
+    "from": "oneday",
+    "from_words": "ONE DAY",
+    "to": "strangerthings",
+    "to_words": "STRANGER THINGS",
+    "reason": "queue_repair: oneday had 0 fresh clips"
+   }
+  ],
+  "swapped_from": "oneday",
+  "swapped_to": "strangerthings"
  }
 ]
