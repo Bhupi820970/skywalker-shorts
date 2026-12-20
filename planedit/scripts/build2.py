@@ -1357,6 +1357,9 @@ def _join_fx(meta, out):
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", out])
 
 def build(srcs, song, plan, cat_entry, out_path):
+    _xc = exact_cuts_of(plan)
+    if _xc:
+        return build_exact(srcs, song, plan, cat_entry, out_path, _xc)
     QA.update({"blocks": [], "sync": [], "faces": {}, "layout": {}, "audio": {}, "checks": {}})
     audio = plan.get("audio") or {}
     dlg_db = min(-4.0, max(-12.0, float(audio.get("dialogue_db", -12))) + BED_BOOST_DB); mon_db = float(audio.get("montage_db", -3))
@@ -2198,6 +2201,188 @@ def build(srcs, song, plan, cat_entry, out_path):
     note(stage="qa", **QA)
     note(stage="render", total=round(total, 2), blocks=len(clips), montage_cuts=len(grid) - 1, tempo=round(tempo, 1))
     return total
+
+
+# ---------------- exact same-as-reference cuts (BiBi Dec 20) ----------------
+def exact_cuts_of(plan):
+    """Validated 'exact_cuts' list from the plan, or None. Each cut: kind dialogue|montage, start_sec, end_sec (source seconds)."""
+    cuts = plan.get("exact_cuts")
+    if not isinstance(cuts, list) or not cuts:
+        return None
+    out = []
+    for c in cuts:
+        if not isinstance(c, dict): raise RuntimeError("exact cut must be an object")
+        a, b = float(c["start_sec"]), float(c["end_sec"])
+        if b - a < 0.15: raise RuntimeError("exact cut too short")
+        kind = "montage" if str(c.get("kind") or "dialogue") == "montage" else "dialogue"
+        out.append({"kind": kind, "source_id": c.get("source_id") or "main", "episode": c.get("episode"), "st": a, "en": b})
+    return out
+
+
+def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
+    """Cut exactly the planned source spans in the planned order and lengths: no dialogue search, no trimming,
+    no gap tightening, no shot relocation, no 90 s cap. Landscape full frame, hard cuts, no flash/zoom/effects.
+    Song plays from 0 s at low background level and rises only for a planned montage."""
+    import kw_caps as KW
+    QA.clear(); QA.update({"blocks": [], "sync": [], "faces": {}, "layout": {}, "audio": {}, "checks": {}, "exact": True})
+    mode = "zoom_crop" if plan.get("frame_mode") == "zoom_crop" else "letterbox"
+    L = layout_for(mode); bx, by, bw, bh = L["bx"], L["by"], L["bw"], L["bh"]
+    QA["layout"] = {"mode": "fullscreen" if mode == "zoom_crop" else "landscape"}
+    lang_free = R.is_language_free(plan)
+    infos = {}
+    for k, p in srcs.items():
+        info, w, h = R.probe(p)
+        if not (h >= 700 or w >= 1200): log("Q:low"); raise RuntimeError("low res")
+        infos[k] = (info, w, h)
+        if not lang_free: R.verify_english_audio(p, require_english=True, info=info)
+    QA["checks"]["audio"] = {"ok": True, "language_free": lang_free}
+    grade = grade_of(plan.get("grade")); sharp = float(plan.get("sharpen") if plan.get("sharpen") is not None else 0.6)
+
+    def key_of(c):
+        for cand in (c.get("episode"), c.get("source_id")):
+            if cand is not None and str(cand) in srcs: return str(cand)
+        return "main" if "main" in srcs else next(iter(srcs))
+
+    segs, words, shots_tl, faces_tl, spans = [], [], [], [], []
+    tpos = 0.0
+    for i, c in enumerate(cuts):
+        k = key_of(c); src = srcs[k]; d = c["en"] - c["st"]
+        p = os.path.join(WORK, f"x{i}.mp4")
+        info = box_segment(src, c["st"], d, infos[k][1], infos[k][2], mode, "auto_face", L, grade, sharp, p, f"x{i}")
+        segs.append(p)
+        d_real = real_dur(p, d)
+        for sh_ in info:
+            shots_tl.append((tpos + sh_["t0"], tpos + sh_["t1"]))
+            x, sc, ox, oy = sh_["map"]
+            for t, ff in sh_["samples"]:
+                faces_tl.append((tpos + t, [((bx + ox + (f[0] - x) * sc) / 2, (by + oy + f[1] * sc) / 2, f[2] * sc / 2, f[3] * sc / 2) for f in ff]))
+        caps = []
+        if c["kind"] == "dialogue":
+            try: caps = [(a, b, getattr(w_, "raw", "") or str(w_)) for a, b, w_ in src_words(src, c["st"], d) if -0.05 <= a < d - 0.05]
+            except Exception as e: note(stage="exact_caps", err=type(e).__name__)
+            caps = [(max(0.0, a), min(d, max(b, a + 0.08)), w) for a, b, w in caps]
+        words += [{"t0": tpos + a, "t1": tpos + b, "word": str(w).upper()} for a, b, w in caps]
+        spans.append((k, c["st"], d, d_real, tpos, c["kind"], caps))
+        QA["blocks"].append({"cut": i + 1, "kind": c["kind"], "src_start": round(c["st"], 2), "src_end": round(c["en"], 2),
+                             "dur": round(d_real, 2), "out_start": round(tpos, 2)})
+        tpos += d_real
+    total = tpos
+    tl = os.path.join(WORK, "box_tl.mp4")
+    R.assemble(segs, tl); log("C:ok")
+    for p in segs: os.remove(p)
+    try:
+        tl_dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", tl],
+                                               text=True, timeout=20).strip())
+        if 1.0 < tl_dur < total: total = tl_dur
+    except Exception:
+        pass
+
+    # ---- dialogue audio (characters' voices), each cut at its exact planned span
+    n = int(total * SR) + SR
+    dlg = np.zeros((n, 2), np.float32)
+    for k, st, d, d_real, at, kind, caps in spans:
+        a = np.array(vocals48(srcs[k], st, d), np.float32)
+        fr = a[: len(a) // 480 * 480].reshape(-1, 480, 2)
+        if len(fr):
+            e = np.sqrt((fr ** 2).mean(axis=(1, 2))); act = e[e > 10 ** (-45 / 20)]
+            if len(act):
+                g = 10 ** (-18 / 20) / float(np.sqrt((act ** 2).mean()))
+                a = a * min(g, 0.98 / max(1e-6, float(np.abs(a).max())))
+        i0 = int(at * SR); m_ = min(len(a), n - i0, int(d_real * SR) + 480)
+        if m_ > 0: dlg[i0:i0 + m_] += a[:m_]
+    n = int(total * SR); dlg = dlg[:n]
+
+    # ---- song: continuous from 0 s, low under dialogue, louder on a planned montage
+    audio = plan.get("audio") or {}
+    song_p = plan.get("song") or {}
+    s0 = float(song_p.get("start_sec") or 0)
+    mus = pcm(song, max(0.0, s0), total + 2, SR, 2)
+    if len(mus) < n and len(mus) > SR:
+        mus = np.tile(mus, ((n // len(mus)) + 2, 1))
+    mus = np.array(mus[:n], np.float32)
+    if len(mus) < n: mus = np.concatenate([mus, np.zeros((n - len(mus), 2), np.float32)])
+    def _rms(x):
+        return float(np.sqrt((x ** 2).mean())) if len(x) else 0.0
+    mus_r = _rms(mus) or 1e-6
+    dref = 10 ** (-18 / 20)
+    low_db = float(audio.get("dialogue_db", -18))
+    hi_db = float(audio.get("montage_db", -3))
+    g_low = dref * 10 ** (low_db / 20) / mus_r
+    g_hi = dref * 10 ** (hi_db / 20) / mus_r
+    env = np.full(n, g_low, np.float32)
+    mon = [(at, at + d_real) for k, st, d, d_real, at, kind, caps in spans if kind == "montage"]
+    rise = int(RISE_SEC * SR)
+    for a_, b_ in mon:
+        i0, i1 = int(a_ * SR), min(n, int(b_ * SR))
+        env[i0:i1] = g_hi
+        r0 = max(0, i0 - rise)
+        if i0 > r0: env[r0:i0] = np.maximum(env[r0:i0], np.linspace(g_low, g_hi, i0 - r0).astype(np.float32))
+        r1 = min(n, i1 + rise)
+        if r1 > i1 and i1 < n: env[i1:r1] = np.maximum(env[i1:r1], np.linspace(g_hi, g_low, r1 - i1).astype(np.float32))
+    mus *= env[:, None]
+    mix = dlg + mus
+    wav = os.path.join(WORK, "mix.f32")
+    mix.astype(np.float32).tofile(wav)
+    afin = loud_chain(wav)
+    QA["audio"]["montage_spans"] = [[round(a_, 2), round(b_, 2)] for a_, b_ in mon]
+
+    # ---- captions: small, inside the lower part of the picture, only while someone speaks
+    ass = os.path.join(WORK, "caps.ass"); sky = False
+    if L["full"]: pt, pb = int(CH * 0.54), int(CH * 0.70)
+    else: pt, pb = by + int(bh * 0.55), by + bh
+    lay = {"plate_x": 0, "plate_y": pt // 2, "plate_w": bw // 2, "plate_h": (pb - pt) // 2}
+    def faces_at(tt):
+        best = min(faces_tl, key=lambda z: abs(z[0] - tt), default=(0, []))
+        return best[1] if abs(best[0] - tt) < 0.5 else []
+    words = drop_repeated_phrases(words)
+    if (plan.get("caption") or {}).get("style", "serif_keyword_glow") == "serif_keyword_glow" and not L["full"]:
+        try:
+            cap_ = plan.get("caption") or {}
+            hl = {w: "#%02X%02X%02X" % _rgb((cap_.get("highlight_colors") or {}).get(str(w).upper(), KW.PALETTE[i % len(KW.PALETTE)]))
+                  if (cap_.get("highlight_colors") or {}).get(str(w).upper()) else KW.PALETTE[i % len(KW.PALETTE)]
+                  for i, w in enumerate(cap_.get("highlight_words") or [])}
+            def faces_px(tt):
+                return [(f[0] * 2, f[1] * 2, f[2] * 2, f[3] * 2) for f in faces_at(tt)]
+            QA["captions"] = KW.build(words, ass, (bx, by, bw, bh), pr_rows(tl, bh), faces_px, hl, CW, CH, fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro")
+            sky = True; log("CAP:kw")
+        except Exception as e:
+            note(stage="kwcaps", err=f"{type(e).__name__}: {str(e)[:300]}")
+    if not sky:
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(ROOT, "skycaps"))
+            import dialogue_caps as DC
+            from pathlib import Path
+            import caption_rotation as CRot
+            sty = CRot.STYLES.get((plan.get("caption") or {}).get("sky_style") or "P07") or CRot.STYLES["P07"]
+            DC.place = _center_place
+            sky = bool(DC.build(words, total, lay, faces_at=faces_at, out_ass=Path(ass), shots=shots_tl, style=sty))
+            if sky: _recolor(ass, plan.get("caption") or {})
+        except Exception as e:
+            note(stage="skycaps", err=f"{type(e).__name__}: {str(e)[:300]}")
+    if not sky:
+        R.make_ass([(w["t0"], w["t1"], w["word"]) for w in words], "", [], "glow", bh, ass, False); log("CAP:fb")
+
+    bg = (f"[v2]scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:3,eq=brightness=-0.14:saturation=0.80:contrast=0.95,scale={CW}:{CH},setsar=1[bg];"
+          if plan.get("background") == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
+    fc = ("[0:v]split=2[bx0][v2];[bx0]null[box];" + bg + f"[bg][box]overlay={bx}:{by}[c2];"
+          f"[c2]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
+          f"[1:a]{afin}[aout]")
+    run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav,
+         "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-aspect", "9:16", "-shortest", "-t", f"{total:.3f}",
+         "-c:v", "libx264", "-preset", "faster", "-threads", "0", "-profile:v", "high", "-level", "5.2", "-b:v", "35M", "-maxrate", "40M", "-bufsize", "70M",
+         "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
+    log("X:exact"); os.remove(tl); os.remove(wav)
+    qa_frames(out_path, total, L)
+    note(stage="qa", **QA)
+    note(stage="render", total=round(total, 2), exact_cuts=len(cuts))
+    return total
+
+
+def pr_rows(tl, bh):
+    import kw_caps as KW
+    return KW.pic_rows(tl, bh)
+
 
 def loud_chain(wav):
     """two-pass loudnorm (EBU R128) -> -14 LUFS integrated, -1 dBTP, linear gain when possible; safe single-pass fallback"""

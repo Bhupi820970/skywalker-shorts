@@ -719,7 +719,8 @@ def final_qa_check(out_path, plan, qa_dict=None, info=None):
     if w < 720 or h < 1280:
         _fail("res")
     dur = float((j.get("format") or {}).get("duration") or 0.0)
-    if dur < 12.0 or dur > 95.0:
+    _exact = bool((plan or {}).get("exact_cuts"))   # exact same-as-reference copies may be as long as the reference
+    if dur < 12.0 or dur > (180.0 if _exact else 95.0):
         _fail("dur")
     if dur < 15.0 or dur > 75.0:
         log("QA:warn:dur")
