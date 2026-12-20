@@ -663,6 +663,33 @@ def match_block(src, L, start_txt, end_txt, ap, pad, cap):
             fb_.update(extra); return fb_
     return {"verified": False, "npairs": len(pairs), **extra}
 
+def ai_block(src, L, s, ap, cap, plan):
+    """BiBi Dec 21: the AI scene finder names the planned passage in the REAL subtitle cues (whole film, any wording
+    drift). That cue span is then cut and checked exactly like a subtitle match: the clip's own audio must say the
+    cue words (whisper on the vocals stem), and the caption words + timing come from that same check. Anything
+    else (no subtitles, no keys, limits hit, wrong / made-up answer, audio does not agree) -> None, and the normal
+    no-API whole-film matcher runs. Exact-copy and scene/song-only plans never get here."""
+    try:
+        import ai_scene_finder as AISF
+        if not L or AISF.bypass(plan) or not AISF.enabled():
+            return None
+        hit = AISF.find_span(s["dialogue_start_text"], s.get("dialogue_end_text"), L, cap,
+                             approx=s.get("approx_time"))
+    except Exception as e:
+        log(f"AI:x:{type(e).__name__}"); return None
+    if not hit:
+        return None
+    a1, b2 = int(hit["a1"]), int(hit["b2"])
+    sub = L[a1:b2 + 1]
+    try:
+        m = match_block(src, sub, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35], cap)
+    except Exception as e:
+        log(f"AI:v:{type(e).__name__}"); return None
+    if m.get("verified") and m.get("method") in ("subtitle+vocals", "vocals_transcript") and m.get("st") is not None:
+        m["ai"] = {"provider": hit["provider"], "cues": [a1, b2], "montage_sec": hit.get("montage_sec") or []}
+        log("AI:use"); return m
+    log("AI:noaudio"); return None
+
 def relaxed_or_fallback(src, start_txt, end_txt, ap, pad, cap):
     """relaxed in-order fuzzy match of the planned line in the demucs-vocals transcript of ap+-120 s (cached chunks).
     BiBi Dec 21: no blind fallback any more. If the planned words are not heard, the block fails (empty result)
@@ -1538,7 +1565,8 @@ def build(srcs, song, plan, cat_entry, out_path):
         if m is not None:
             log("VC:blkok")
         else:
-            m = match_block(srcs[k], Ls, s["dialogue_start_text"], s.get("dialogue_end_text"), ap, s.get("pad") or [0.2, 0.35], cap)
+            m = ai_block(srcs[k], Ls, s, ap, cap, plan) or \
+                match_block(srcs[k], Ls, s["dialogue_start_text"], s.get("dialogue_end_text"), ap, s.get("pad") or [0.2, 0.35], cap)
         q = {"order": s["order"], "expected": (s["dialogue_start_text"] + " ... " + (s.get("dialogue_end_text") or ""))[:200],
              "tried": m.get("tried")}
         # BiBi Dec 18 (Endgame + Weathering wrong-scene fix): the scene is found by the plan's exact lines (subtitle text,
@@ -1618,6 +1646,7 @@ def build(srcs, song, plan, cat_entry, out_path):
         q.update({"status": "unverified" if m.get("unverified") else "verified", "method": m.get("method"), "matched": m["matched"],
                   "heard": m["heard"], "src_t": round(m["st"], 2), "dur": round(m["en"] - m["st"], 2)})
         if m.get("closest_start") is not None: q.update({"closest_start": m["closest_start"], "closest_end": m["closest_end"]})
+        if m.get("ai"): q["ai"] = m["ai"]
         QA["blocks"].append(q)
         if m.get("st") is not None and not m.get("unverified"):
             _co(k)["blocks"][bk] = [round(float(m["st"]), 2), round(float(m["en"]), 2)]
