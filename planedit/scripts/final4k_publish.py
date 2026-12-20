@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 STATE = "data/posted_final4k.enc"
 POST_SINCE = "2026-12-20T15:45:00+00:00"   # edits uploaded before the caption / logo / light fixes are demos: never posted
-MIN_GAP_MIN = 240                          # >= 4 h between two posts (YouTube upload quota ~6/day)
+MIN_GAP_MIN = 140                          # >= 2h20m guard for 7 peak-time slots/day (3h apart, absorbs cron jitter)
 MAX_FAILS = 3
 DEFAULT_TITLE = "This scene hits different"
 BASE_TAGS = ["Shorts", "movieedit", "edit"]

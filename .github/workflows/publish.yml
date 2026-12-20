@@ -1,13 +1,19 @@
 name: publish
 
 # BiBi Dec 20: auto-post finished edits from the private Final 4K Telegram channel to YouTube Shorts.
-# One video per run (>= 4 h apart, oldest first), never the same Telegram message twice
+# One video per run (7 peak-time slots/day, oldest unposted first), never the same Telegram message twice
 # (encrypted ledger planedit/data/posted_final4k.enc), uploaded with the SKY_YT_* secrets.
 # plan-edit and publish use the SAME Telegram session, so the posting job shares plan-edit's
 # 'skywalker-telegram' concurrency group and is skipped while a plan-edit run is queued or rendering.
 on:
   schedule:
-    - cron: "40 */2 * * *"
+    - cron: "0 4 * * *"   # 9:30 AM IST (India morning)
+    - cron: "0 7 * * *"   # 12:30 PM IST (India lunch / EU morning)
+    - cron: "0 10 * * *"  # 3:30 PM IST (India afternoon / EU midday)
+    - cron: "0 13 * * *"  # 6:30 PM IST (India evening / US East morning)
+    - cron: "0 16 * * *"  # 9:30 PM IST (India night peak / US afternoon)
+    - cron: "0 20 * * *"  # 1:30 AM IST (US East evening prime)
+    - cron: "0 23 * * *"  # 4:30 AM IST (US West evening prime)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,7 +21,7 @@ on:
         type: boolean
         default: false
       force_now:
-        description: "Ignore the 4 h gap between two posts"
+        description: "Ignore the min gap between two posts"
         type: boolean
         default: false
 

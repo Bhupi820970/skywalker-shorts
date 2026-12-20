@@ -1,7 +1,9 @@
 name: plan-edit
 on:
   schedule:
-    - cron: "15 * * * *"                 # hourly: new Skywalker plan files in Drive
+    - cron: "30 1 * * *"   # 7:00 AM IST (2.5h before morning/midday posts)
+    - cron: "30 10 * * *"  # 4:00 PM IST (2.5h before evening/night posts)
+    - cron: "30 17 * * *"  # 11:00 PM IST (2.5h before US prime-time posts)
   workflow_dispatch:
     inputs:
       plan_blob:
