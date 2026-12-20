@@ -974,76 +974,105 @@ def snap_onsets(caps, v, sr=16000, win=0.12):
         out.append((na, nb, w)); prev_end = na
     return out
 
+# BiBi Dec 20 (sync fix): the second pass (base.en) is only a cross-check. Measured against true word onsets it
+# hears words a steady ~0.25-0.3 s early and a lone short word ("i", "you") can match the wrong place, so its
+# times are never copied onto the captions as they are. It may only move a caption word that is clearly
+# misplaced, after its own constant lead/lag is taken out.
+RESYNC_MAX_DEV = 0.5      # a caption word further than this from the (bias-free) second pass is misplaced
+RESYNC_MAX_MOVE = 2.0     # a bigger disagreement means one of the passes is broken there: keep the caption time
+HEARD_WORD_MAX = 1.0      # a heard word longer than this was stretched over silence; its start is not reliable
+BLOCK_DRIFT_MIN = 0.6     # a whole clip offset smaller than this is model timing bias, not caption drift
+
+def _ref_words(src, st, d):
+    pre = min(1.5, st)
+    return [(a - pre, b - pre, w) for a, b, w in src_words(src, st - pre, d + 3.0, "base.en") if -0.3 <= a - pre <= d]
+
+def _anchor_offsets(caps, ws):
+    """caption index -> (heard start - caption start), only from words matched in runs of 2+ words or from one
+    longer word (4+ letters); a single short word matched alone is too often the same word somewhere else.
+    A heard word stretched over more than HEARD_WORD_MAX (whisper pulls the first word after a pause back into
+    the silence before it) gives no anchor."""
+    a = [norm(str(w)) for _, _, w in caps]; b = [norm(str(x[2])) for x in ws]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False); off = {}
+    for blk in sm.get_matching_blocks():
+        if blk.size == 0 or (blk.size == 1 and len(a[blk.a]) < 4): continue
+        for q in range(blk.size):
+            h = ws[blk.b + q]
+            if h[1] - h[0] > HEARD_WORD_MAX: continue
+            off[blk.a + q] = h[0] - caps[blk.a + q][0]
+    return off
+
 def resync(src, st, d, caps):
-    """lip-sync fix: second whisper pass on the clip; every caption word that matches a heard word takes the
-    heard word's real start; unmatched words shift by the local offset of their matched neighbours."""
+    """lip-sync guard: a second transcription pass checks every caption word. Its constant offset (median over the
+    matched words) is its own timing bias and is removed; a caption word still more than RESYNC_MAX_DEV away
+    from it is misplaced and takes the bias-free heard time. Every other word keeps its time."""
     try:
         if not caps: return caps
-        pre = min(1.5, st)
-        ws = [(a - pre, b - pre, w) for a, b, w in src_words(src, st - pre, d + 3.0, "base.en") if -0.3 <= a - pre <= d]
+        ws = _ref_words(src, st, d)
         if not ws: return caps
-        sm = difflib.SequenceMatcher(None, [norm(w) for _, _, w in caps], [w[2] for w in ws], autojunk=False)
-        off = [None] * len(caps)
-        for blk in sm.get_matching_blocks():
-            for q in range(blk.size): off[blk.a + q] = ws[blk.b + q][0] - caps[blk.a + q][0]
-        known = [i for i, o in enumerate(off) if o is not None]
-        if not known: return caps
-        out, prev = [], -1.0
+        off = _anchor_offsets(caps, ws)
+        if len(off) < 3:
+            QA.setdefault("resync", []).append({"n": len(caps), "matched": len(off), "moved": 0})
+            return caps
+        bias = statistics.median(off.values())
+        out, moved, prev = [], 0, -1.0
         for i, (a, b, w) in enumerate(caps):
-            o = off[i]
-            if o is None:
-                l = max([j for j in known if j < i], default=None); r = min([j for j in known if j > i], default=None)
-                o = off[l] if r is None else off[r] if l is None else (off[l] + off[r]) / 2
-            na = max(0.0, a + o, prev + 0.06); nb = max(na + 0.12, b + o)
-            out.append((na, min(nb, d), w)); prev = na
-        QA.setdefault("resync", []).append({"n": len(caps), "matched": len(known), "med_ms": round(statistics.median([abs(off[j]) for j in known]) * 1000)})
+            r = off.get(i)
+            if r is not None and RESYNC_MAX_DEV < abs(r - bias) <= RESYNC_MAX_MOVE:
+                o = r - bias; moved += 1
+                na = max(0.0, a + o, prev + 0.06); nb = max(na + 0.12, b + o)
+                out.append((na, min(nb, d), w))
+            else:
+                out.append((a, b, w))
+            prev = out[-1][0]
+        QA.setdefault("resync", []).append({"n": len(caps), "matched": len(off), "moved": moved,
+                                            "bias_ms": round(bias * 1000),
+                                            "med_ms": round(statistics.median([abs(r - bias) for r in off.values()]) * 1000)})
         return out
     except Exception as e:
         note(stage="resync", err=f"{type(e).__name__}: {str(e)[:120]}"); return caps
 
-def sync_check(src, st, d, caps):
-    """independent second whisper pass (base.en, padded window) -> median |caption start - spoken start| in ms"""
+def _sync_offsets(src, st, d, caps):
     try:
-        pre = min(1.5, st)
-        ws = [(a - pre, b - pre, w) for a, b, w in src_words(src, st - pre, d + 3.0, "base.en") if -0.3 <= a - pre <= d]
-        a = [norm(w) for _, _, w in caps]; b = [w[2] for w in ws]
-        sm = difflib.SequenceMatcher(None, a, b, autojunk=False); d = []
-        for blk in sm.get_matching_blocks():
-            for q in range(blk.size): d.append(abs(caps[blk.a + q][0] - ws[blk.b + q][0]) * 1000)
-        return (round(statistics.median(d)), len(d)) if d else (None, 0)
+        return list(_anchor_offsets(caps, _ref_words(src, st, d)).values())
     except Exception as e:
-        note(stage="sync", err=type(e).__name__); return (None, 0)
+        note(stage="sync", err=type(e).__name__); return []
+
+def sync_check(src, st, d, caps):
+    """independent second pass -> median |caption start - spoken start| in ms after removing that pass's own
+    constant offset (so it measures how far single words/lines sit from the speech, not the model's bias)"""
+    off = _sync_offsets(src, st, d, caps)
+    if not off: return (None, 0)
+    bias = statistics.median(off)
+    return (round(statistics.median([abs(r - bias) for r in off]) * 1000), len(off))
 
 def realign_if_drift(src, st, d, caps, max_drift_ms=250):
-    """Auto-check & fix lip-sync drift: if median |caption - spoken| > 250 ms, snap/shift cleanly to spoken onsets."""
-    med, nm = sync_check(src, st, d, caps)
-    if med is None or med <= max_drift_ms or nm < 3:
-        return caps, med, nm, False
+    """whole-clip drift fix: if every caption sits more than BLOCK_DRIFT_MIN away from the speech (the clip's
+    captions belong to another moment), shift them onto the spoken words. A smaller constant offset is the second
+    pass's own timing bias and never moves the captions. Returns (caps, med_ms, n, fixed, bias_ms)."""
+    off = _sync_offsets(src, st, d, caps)
+    if len(off) < 3:
+        med, nm = sync_check(src, st, d, caps)
+        return caps, med, nm, False, None
+    bias = statistics.median(off)
+    med = round(statistics.median([abs(r - bias) for r in off]) * 1000)
+    if abs(bias) < BLOCK_DRIFT_MIN:
+        return caps, med, len(off), False, round(bias * 1000)
     try:
-        pre = min(1.5, st)
-        ws = [(a - pre, b - pre, w) for a, b, w in src_words(src, st - pre, d + 3.0, "base.en") if -0.3 <= a - pre <= d]
-        a = [norm(w) for _, _, w in caps]; b = [w[2] for w in ws]
-        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-        signed = []
-        for blk in sm.get_matching_blocks():
-            for q in range(blk.size):
-                signed.append(ws[blk.b + q][0] - caps[blk.a + q][0])
-        if len(signed) >= 3:
-            shift = statistics.median(signed)
-            shifted = [(max(0.0, ca + shift), min(d, max(ca + shift + 0.12, cb + shift)), cw) for ca, cb, cw in caps]
-            shifted = mono(shifted, d)
-            try:
-                shifted = snap_onsets(shifted, vocals(src, st, d))
-                shifted = mono(shifted, d)
-            except Exception:
-                pass
-            med2, nm2 = sync_check(src, st, d, shifted)
-            if med2 is not None and med2 < med:
-                log("CHK:sync_fix")
-                return shifted, med2, nm2, True
+        shifted = [(max(0.0, ca + bias), min(d, max(ca + bias + 0.12, cb + bias)), cw) for ca, cb, cw in caps]
+        shifted = mono(shifted, d)
+        try:
+            shifted = mono(snap_onsets(shifted, vocals(src, st, d)), d)
+        except Exception:
+            pass
+        off2 = _sync_offsets(src, st, d, shifted)
+        if len(off2) >= 3 and abs(statistics.median(off2)) < abs(bias):
+            log("CHK:sync_fix")
+            b2 = statistics.median(off2)
+            return shifted, round(statistics.median([abs(r - b2) for r in off2]) * 1000), len(off2), True, round(b2 * 1000)
     except Exception as e:
         note(stage="sync_fix", err=type(e).__name__)
-    return caps, med, nm, False
+    return caps, med, len(off), False, round(bias * 1000)
 
 # ---------------- faces / shots / windows ----------------
 _FD = None
@@ -1791,16 +1820,16 @@ def build(srcs, song, plan, cat_entry, out_path):
             caps = speech_only(caps, ws_clip)
             try: caps = snap_onsets(caps, vocals(srcs[k], m["st"], d))
             except Exception as e: note(stage="snap", err=type(e).__name__)
-            # BiBi Dec 19 (sync fix): forced-alignment caption times now go through the same second
-            # transcription pass + drift fix as every other clip. resync/realign_if_drift only move
-            # words the audio clearly places elsewhere and only keep a change that improves the
-            # measured offset, so confirmed times survive when the independent pass agrees with them.
+            # BiBi Dec 19/20 (sync fix): every clip's caption times go through the second transcription pass as a
+            # cross-check. resync only moves a word that is clearly misplaced (more than RESYNC_MAX_DEV from the
+            # bias-free heard time); realign_if_drift only shifts a whole clip that is off by BLOCK_DRIFT_MIN+.
             caps = resync(srcs[k], m["st"], d, caps)
             caps = dedupe_consecutive_caps(caps)
             caps = mono(caps, d)
             qb[s["order"]]["caption_timing"] = tsrc
-            caps, med, nm, sync_fixed = realign_if_drift(srcs[k], m["st"], d, caps)
-            QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc, "fixed": sync_fixed})
+            caps, med, nm, sync_fixed, ref_bias = realign_if_drift(srcs[k], m["st"], d, caps)
+            QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc,
+                               "fixed": sync_fixed, "ref_bias_ms": ref_bias})
             # tighten dead gaps (> GAP_MAX s) between two lines: the clip is cut into speech runs played back to back
             runs_, cur_ = [], None
             for a, b, _w in sorted(caps):
