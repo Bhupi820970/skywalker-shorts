@@ -99,7 +99,7 @@ def normalize_v2(p):
         "frame_mode": "zoom_crop" if lay.get("frame_mode") in ("fullscreen", "zoom_crop") else "landscape",   # default: full-width landscape, never cropped
         "top_hook": {"text": lay.get("top_bar_text") or lay.get("top_hook_text"), "style": lay.get("top_hook_style") or "white_box_above_video",
                      "duration": lay.get("top_hook_duration_sec") or "full_video"} if (lay.get("top_bar_text") or lay.get("top_hook_text")) else None,
-        "publish_meta": p.get("publish_meta"), "background": lay.get("background") or "black",
+        "publish_meta": p.get("publish_meta"), "background": "blur",   # BiBi Dec 21: Skywalker always uses the blurred video background
         "exact_cuts": p.get("exact_cuts") if isinstance(p.get("exact_cuts"), list) else None,
         "drop_grade": p.get("drop_grade") or (montage or {}).get("drop_grade"),
         "drop_grade_at_sec": p.get("drop_grade_at_sec") if p.get("drop_grade_at_sec") is not None else (montage or {}).get("drop_grade_at_sec"),

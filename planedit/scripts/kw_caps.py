@@ -3,8 +3,12 @@ glow, white fillers, word-by-word pop on the real voice onset. 2-4 word chunks m
 clips; always INSIDE the real picture rows (never on letterbox bars), never over a face. Pure data in -> ASS text out."""
 import os, re
 
-FONT_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tpl", "fonts", "PlayfairDisplay.ttf")
-FONT_NAME = "Playfair Display"
+# BiBi Dec 21 (Option 1): a STATIC Bold 700 cut of the serif caption font. The variable font made libass draw its
+# default (Regular) instance, so real captions came out thinner than the approved preview.
+FONT_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skycaps", "remotion", "public", "fonts", "PFD700.ttf")
+FONT_NAME = "PFD700"
+OPT1_FS = 112            # caption size at 2160 px wide (approved Option 1)
+OPT1_TAGS = r"\bord3\blur1\shad3\3c&H000000&\4c&H000000&\3a&H40&\4a&H70&"   # outline 3, blur 1, shadow 3
 PALETTE = ["#FFC300", "#FF3B5C", "#22D3EE", "#FF8C00", "#A855F7", "#22C55E"]
 STOP = set("the a an and or but to of in on at for with from this that these those is are was were be been am i you he she "
            "it we they me him her us them my your his its our their not no yes do does did have has had will would can "
@@ -25,10 +29,7 @@ def text_w(txt, fs):
     try:
         from PIL import ImageFont
         if fs not in _F:
-            f = ImageFont.truetype(FONT_FILE, fs)
-            try: f.set_variation_by_name("Bold")
-            except Exception: pass
-            _F[fs] = f
+            _F[fs] = ImageFont.truetype(FONT_FILE, fs)
         return _F[fs].getlength(txt.upper()) * 1.06 + 2 * 28
     except Exception:
         return 0.62 * fs * len(txt) + 56
@@ -104,8 +105,8 @@ def _layers(fx, body, pos, sc):
         return [f"{pos2}{{\\bord0\\shad0\\blur{r(8)}}}" + sh, f"{pos}{{\\bord0\\shad0}}{plain}"]
     if fx == "thin_outline":    # no glow: thin dark outline only
         return [f"{pos}{{\\bord{r(3)}\\blur{r(1)}\\shad0\\3c&H0A0A0A&}}{plain}"]
-    if fx == "minimal_pro":     # clean white text, very subtle shadow, keyword colour only
-        return [f"{pos}{{\\bord{r(1.5)}\\blur{r(2)}\\shad{r(3)}\\3c&H000000&\\4c&H000000&}}" + inj(plain, "\\3a&H80&\\4a&H90&")]
+    if fx == "minimal_pro":     # BiBi Dec 21 Option 1: bold white serif, black outline 3 + blur 1 + shadow 3, keyword colour only
+        return [f"{pos}{{{OPT1_TAGS}}}{plain}"]
     if fx == "cinematic_box":   # semi-transparent dark box behind the line (BorderStyle 3), no glow
         return [f"{pos}{{\\bord{r(18)}\\shad0\\3c&H000000&}}" + inj(plain, "\\3c&H000000&\\3a&H58&\\4c&H000000&\\4a&H58&")]
     return [f"{pos}{{\\bord11\\blur16\\shad0}}{body}",
@@ -122,7 +123,7 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
     if p1 < by + bh * BOTTOM_BAND_MIN: p1 = by + bh        # dark lower frame rows are still picture
     if p0 > by + bh * (1 - BOTTOM_BAND_MIN): p0 = by
     M = max(60, int(side_clear or 0))                       # keeps centred captions clear of the corner logo
-    fs = max(64, min(118, int(round(bw * 0.05)), int((p1 - p0) * 0.14)))
+    fs = max(48, min(int(round(OPT1_FS * W / 2160.0)), int((p1 - p0) * 0.14)))
     # real rendered extent: line box ~1.25*fs (ascenders+descenders) scaled by the 112% pop, + 2*(bord11+blur16) glow + shad5
     th = fs * 1.25 * 1.12 + 2 * (11 + 16) + 5
     hl = {_key(k): v for k, v in (highlight or {}).items()}
@@ -170,15 +171,15 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
                 pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if j == k else ""
                 parts.append(pop + "{\\alpha&H00&\\1c" + ass_c(col) + "\\3c" + ass_c(col if col != "#FFFFFF" else "#202020") + "}" + t + "{\\fscx100\\fscy100}")
             body = " ".join(parts)
-            pos = f"{{\\an5\\pos({x:.0f},{y:.0f})\\fn{FONT_NAME}\\b1\\fs{fs_c}\\q2}}"
+            pos = f"{{\\an5\\pos({x:.0f},{y:.0f})\\fn{FONT_NAME}\\b0\\fs{fs_c}\\q2}}"
             sty = "Box" if fx == "cinematic_box" else "Txt"
             for li, txt_ in enumerate(_layers(fx, body, pos, W / 2160.0)):
                 ev.append(f"Dialogue: {li + 1},{ts(a)},{ts(b)},{sty},,0,0,0,,{txt_}")
     head = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
             "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: Txt,{FONT_NAME},{fs},&H00F2F2F2,&H00F2F2F2,&H00101010,&H80000000,1,0,0,0,100,100,2,0,1,3,3,5,40,40,0,1\n"
-            f"Style: Box,{FONT_NAME},{fs},&H00F2F2F2,&H00F2F2F2,&H58000000,&H58000000,1,0,0,0,100,100,2,0,3,18,0,5,40,40,0,1\n\n"
+            f"Style: Txt,{FONT_NAME},{fs},&H00F2F2F2,&H00F2F2F2,&H00101010,&H80000000,0,0,0,0,100,100,2,0,1,3,3,5,40,40,0,1\n"
+            f"Style: Box,{FONT_NAME},{fs},&H00F2F2F2,&H00F2F2F2,&H58000000,&H58000000,0,0,0,0,100,100,2,0,3,18,0,5,40,40,0,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     open(path, "w").write(head + "\n".join(ev) + "\n")
     layout_qa = check_caption_layout(rows, box, (p0, p1), W, H, clipped_fixes=clipped_fixes)

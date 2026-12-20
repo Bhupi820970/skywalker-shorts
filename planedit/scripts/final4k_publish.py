@@ -13,6 +13,7 @@ STATE = "data/posted_final4k.enc"
 POST_SINCE = "2026-12-20T15:45:00+00:00"   # edits uploaded before the caption / logo / light fixes are demos: never posted
 MIN_GAP_MIN = 140                          # >= 2h20m guard for 7 peak-time slots/day (3h apart, absorbs cron jitter)
 MAX_FAILS = 3
+MIN_POST_SEC = 25.0                        # BiBi Dec 20: never post an edit shorter than 25 s
 DEFAULT_TITLE = "This scene hits different"
 BASE_TAGS = ["Shorts", "movieedit", "edit"]
 
@@ -62,21 +63,54 @@ def is_video(msg):
     return bool(doc and str(getattr(doc, "mime_type", "") or "").startswith("video/"))
 
 
+def video_duration(msg):
+    """seconds from the Telegram video attributes, or None when Telegram does not say."""
+    f = getattr(msg, "file", None)
+    d = getattr(f, "duration", None) if f is not None else None
+    if d:
+        return float(d)
+    for holder in (getattr(msg, "video", None), getattr(msg, "document", None)):
+        for a in (getattr(holder, "attributes", None) or []):
+            if getattr(a, "duration", None):
+                return float(a.duration)
+    return None
+
+
+def mark_skipped(state, msg_id, dur, now):
+    state.setdefault("skipped", {})[str(msg_id)] = {"why": "short", "dur": round(float(dur), 1), "at": now.isoformat()}
+    return state
+
+
 def _utc(d):
     return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
 
-def pick_next(msgs, state, since):
-    """Oldest video message after 'since' that was never posted and has not failed MAX_FAILS times, or None."""
+def pick_next(msgs, state, since, now=None):
+    """Oldest video message after 'since' that was never posted, never skipped and has not failed MAX_FAILS times,
+    or None. Videos shorter than MIN_POST_SEC are marked skipped in the ledger and never posted."""
     done = state.get("posted") or {}
     fails = state.get("failed") or {}
     for m in sorted(msgs, key=lambda m: m.id):
         if not is_video(m):
             continue
-        if _utc(m.date) < since or str(m.id) in done or int((fails.get(str(m.id)) or {}).get("n", 0)) >= MAX_FAILS:
+        if _utc(m.date) < since or str(m.id) in done or str(m.id) in (state.get("skipped") or {}) \
+                or int((fails.get(str(m.id)) or {}).get("n", 0)) >= MAX_FAILS:
+            continue
+        d = video_duration(m)
+        if d is not None and d < MIN_POST_SEC:
+            mark_skipped(state, m.id, d, now or datetime.now(timezone.utc)); log("P:skip:short")
             continue
         return m
     return None
+
+
+def probe_duration(path):
+    import subprocess
+    try:
+        return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                              "-of", "default=nk=1:nw=1", path], text=True, timeout=60).strip())
+    except Exception:
+        return None
 
 
 def gap_ok(state, now, min_gap_min=MIN_GAP_MIN):
@@ -117,7 +151,10 @@ async def run():
             if _utc(m.date) < since:
                 break                      # newest first: everything after this is older
             msgs.append(m)
-        m = pick_next(msgs, state, since)
+        n_skip = len(state.get("skipped") or {})
+        m = pick_next(msgs, state, since, now)
+        if len(state.get("skipped") or {}) != n_skip and not dry:
+            save_enc(STATE, state)
         if m is None:
             log("P:none"); return 0
         meta = meta_from_caption(m.message or "")
@@ -128,6 +165,12 @@ async def run():
         await c.download_media(m, file=tmp)
     finally:
         await c.disconnect()
+    d = probe_duration(tmp)
+    if d is not None and d < MIN_POST_SEC:     # Telegram said nothing / wrong: the file itself decides
+        save_enc(STATE, mark_skipped(state, m.id, d, now)); log("P:skip:short")
+        try: os.remove(tmp)
+        except Exception: pass
+        return 0
     try:
         repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         sys.path.insert(0, os.path.join(repo, "scripts")); sys.path.insert(0, repo)

@@ -17,6 +17,9 @@ def probe(p):
 class NoEnglishAudioError(RuntimeError):
     """Raised when no audio track in a dialogue-edit source has verified spoken English."""
 
+MIN_FINAL_SEC = 25.0   # BiBi Dec 20: every edit is at least 25 s long; shorter renders fail QA and are never uploaded
+
+
 class FinalQAFailError(RuntimeError):
     """Raised when the final rendered MP4 fails pre-Telegram auto-QA."""
 
@@ -729,7 +732,7 @@ def final_qa_check(out_path, plan, qa_dict=None, info=None):
         _fail("res")
     dur = float((j.get("format") or {}).get("duration") or 0.0)
     _exact = bool((plan or {}).get("exact_cuts"))   # exact same-as-reference copies may be as long as the reference
-    if dur < 12.0 or dur > (180.0 if _exact else 95.0):
+    if dur < MIN_FINAL_SEC or dur > (180.0 if _exact else 95.0):   # BiBi Dec 20: never shorter than 25 s
         _fail("dur")
     if dur < 15.0 or dur > 75.0:
         log("QA:warn:dur")

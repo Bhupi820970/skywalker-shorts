@@ -236,10 +236,28 @@ def find_seq(exp, ws, last=False, lo=0):
     return best
 
 # ---------------- subtitle matching ----------------
+STRONG_MATCH = 90
+ALIGN_COVER_MIN = 0.5
+
+def bg_mode(plan):
+    """BiBi Dec 21: every Skywalker edit gets the blurred copy of the playing video behind the full landscape picture
+    (top and bottom). Plain black only when SKY_BACKGROUND=black is set (tests)."""
+    return "black" if os.environ.get("SKY_BACKGROUND", "").strip().lower() == "black" else "blur"
+
+def tok_overlap(want, got):
+    """word-overlap score 0-100: share of the planned words found (in order) in a subtitle window, minus a penalty
+    when the window holds many extra words. Catches lines whose wording differs a little (fillers, swear words)."""
+    if len(want) < 3 or not got: return 0
+    sm = difflib.SequenceMatcher(None, want, got, autojunk=False)
+    hit = sum(b.size for b in sm.get_matching_blocks()) / len(want)
+    extra = max(0, len(got) - 2 * len(want)) / max(1, len(got))
+    return int(round(100 * hit - 40 * extra)) - 2
+
 def sub_cands(L, text, ap, win=240):
     from rapidfuzz import fuzz
     c = norm(text)
     if not c: return []
+    want = c.split()
     def _scan(use_win):
         out = {}
         for i, (a, b, t) in enumerate(L):
@@ -250,11 +268,13 @@ def sub_cands(L, text, ap, win=240):
                 txt = norm(" ".join(x[2] for x in L[i:i + k]))
                 sc = fuzz.ratio(c, txt)
                 if len(txt) > len(c) and len(c) >= 6: sc = max(sc, fuzz.partial_ratio(c, txt) - 3)
+                sc = max(sc, tok_overlap(want, txt.split()))
                 key = (i, i + k - 1)
                 if sc >= 72 and sc > out.get(key, 0): out[key] = sc
         return [(sc, a, b) for (a, b), sc in out.items()]
     res = _scan(None)       # whole subtitle track: AI timestamps can be minutes off
-    if ap is not None and win is not None:
+    # BiBi Dec 21: a strong match anywhere in the film wins over a weaker one near the planned time
+    if ap is not None and win is not None and not any(sc >= STRONG_MATCH for sc, _a, _b in res):
         res = [(min(100, sc + 4) if ap - win <= L[a][0] <= ap + win else sc, a, b) for sc, a, b in res]
     return res
 
@@ -620,9 +640,9 @@ def match_block(src, L, start_txt, end_txt, ap, pad, cap):
         tm.update(extra); return tm
     if S:   # fallback: start dialogue matched cleanly in subtitles even if end line was paraphrased
         S_best = sorted(S, key=lambda x: (-x[0], abs(L[x[1]][0] - ap) if ap is not None else 0))[0]
-        if S_best[0] >= 62:
+        if S_best[0] >= 80:
             a1, b2 = S_best[1], S_best[2]
-            # BiBi Dec 17 (Gladiator fix): a long speech must not be cut to ~10 s -> run to the best end-line match after
+            # BiBi Dec 17 (long speech fix): a long speech must not be cut to ~10 s -> run to the best end-line match after
             # the start (whole track), else keep the continuous speech run (gaps < 2.5 s) up to min(cap, 25 s)
             ends = [e for e in (E or []) if e[1] >= a1 and e[0] >= 72 and L[e[2]][1] - L[a1][0] <= max(cap + 4, 48.0)] if end_txt else []
             if ends:
@@ -639,26 +659,28 @@ def match_block(src, L, start_txt, end_txt, ap, pad, cap):
                     "matched": " / ".join(x[2] for x in L[a1:b2 + 1])[:300], "heard": "", **extra}
     if ap is not None:
         fb_ = relaxed_or_fallback(src, start_txt, end_txt, ap, pad, cap)
-        fb_.update(extra); return fb_
+        if fb_.get("st") is not None:
+            fb_.update(extra); return fb_
     return {"verified": False, "npairs": len(pairs), **extra}
 
 def relaxed_or_fallback(src, start_txt, end_txt, ap, pad, cap):
-    """never drop a requested block: (1) relaxed in-order fuzzy match of the line in the demucs-vocals transcript
-    of ap+-120 s (cached chunks), (2) else the spoken run nearest approx_time inside ap+-20 s."""
+    """relaxed in-order fuzzy match of the planned line in the demucs-vocals transcript of ap+-120 s (cached chunks).
+    BiBi Dec 21: no blind fallback any more. If the planned words are not heard, the block fails (empty result)
+    instead of cutting whatever someone says near approx_time."""
     es = toks(start_txt); ee = toks(end_txt or "")
     ws = vwords(src, ap - 120, ap + 120) if ap is not None else []
-    best = None
+    cands_ = []
     for rs, i0, j0 in seq_scores(es, ws, 0, len(ws)):
-        need = 0.5 if len(es) <= 3 else 0.4
+        need = 0.75 if len(es) <= 4 else 0.6
         if rs < need: continue
-        cand = (rs, -abs(ws[i0][0] - ap), i0, j0)
-        if best is None or cand > best: best = cand
-    if best:
+        cands_.append((rs, -abs(ws[i0][0] - ap), i0, j0))
+    for best in sorted(cands_, reverse=True):
         rs, _, i0, j1 = best
         hi = [q for q in range(i0, len(ws)) if ws[q][1] <= ws[i0][0] + min(cap, 14.0)]
         if ee:
             e_ = [e for e in seq_scores(ee, ws, i0, (hi[-1] + 1) if hi else i0 + 1) if e[0] >= 0.4 and e[2] is not None]
-            if e_: j1 = max(e_, key=lambda e: (e[0], e[2]))[2]
+            if not e_: continue   # the planned end line must be heard too
+            j1 = max(e_, key=lambda e: (e[0], e[2]))[2]
         q = j1
         while q + 1 < len(ws) and ws[q + 1][0] - ws[q][1] < 0.7 and ws[q + 1][1] - ws[i0][0] <= min(cap, 12.0): q += 1
         j1 = max(j1, q) if not ee else j1
@@ -667,23 +689,8 @@ def relaxed_or_fallback(src, start_txt, end_txt, ap, pad, cap):
         log("M:rx")
         return {"st": st, "en": en, "ws": seg, "caption": [w[2].raw for w in seg], "heard": " ".join(w[2] for w in seg)[:300],
                 "verified": False, "unverified": True, "method": "relaxed_transcript", "score": round(rs, 2), "matched": ""}
-    near = [w for w in ws if ap - 20 <= w[0] <= ap + 20]
-    runs, cur = [], []
-    for w in near:
-        if cur and w[0] - cur[-1][1] > 0.8: runs.append(cur); cur = []
-        cur.append(w)
-    if cur: runs.append(cur)
-    runs = [r for r in runs if len(r) >= 3] or runs
-    if runs:
-        r = min(runs, key=lambda r: abs(r[0][0] - ap))
-        st = max(0.0, r[0][0] - float(pad[0])); en = min(st + min(cap, 12.0), r[-1][1] + float(pad[-1]))
-        en = max(en, st + 2.5)
-    else:
-        st = max(0.0, float(ap)); en = st + min(cap, 6.0)
-    seg = [(a - st, b - st, w) for a, b, w in ws if st <= a < en]
-    log("M:fb")
-    return {"st": st, "en": en, "ws": seg, "caption": [w[2].raw for w in seg], "heard": " ".join(w[2] for w in seg)[:300],
-            "verified": False, "unverified": True, "method": "clean_fallback_pm20", "matched": ""}
+    log("M:nofb")
+    return {"verified": False, "method": "not_found"}
 
 def speech_spans(caps, dur, gap=0.5, pad=0.15):
     """merged spoken-word spans (for ducking music only while someone talks)"""
@@ -1591,7 +1598,18 @@ def build(srcs, song, plan, cat_entry, out_path):
             win_ = min(29.0, max(8.0, cap + 6.0, _span_ + 6.0))
             af_ = alignment_find(srcs[k], txt_, centers_, win_, s.get("pad") or [LEAD_PAD, HOLD_DEF], cap)
             if af_:
-                m = af_; ok_ = True; log("M:align")
+                # BiBi Dec 21: forced alignment can stretch the planned words over ANY speech. The speech at the
+                # found place must also be heard saying a good part of the planned words, else it is a random scene.
+                try:
+                    hw_ = src_words(srcs[k], float(af_["st"]), float(af_["en"]) - float(af_["st"]))
+                    cv_ = _cover(" ".join(str(w[2]) for w in hw_))
+                except Exception:
+                    cv_ = 0.0
+                q["align_cover"] = round(cv_, 2)
+                if cv_ >= ALIGN_COVER_MIN:
+                    m = af_; ok_ = True; log("M:align")
+                else:
+                    log("M:align:x")
         if not ok_:
             q.update({"status": "FAILED", "why": "planned_lines_not_found", "method_seen": m.get("method"),
                       "fail_note": "planned dialogue not found in subtitles/audio with high confidence -> edit not made (no random scene)",
@@ -2125,7 +2143,7 @@ def build(srcs, song, plan, cat_entry, out_path):
         m = match_block(srcs[k], Ls, c["dialogue"], None, ap, [0.08, 0.15], 6)
         q = {"cue": c["dialogue"][:80], "tried": m.get("tried"), "status": "verified" if m["verified"] else ("unverified" if m.get("unverified") else "FAILED"),
              "method": m.get("method"), "closest_start": m.get("closest_start")}
-        if m["verified"] or m.get("unverified"):
+        if m.get("st") is not None and (m["verified"] or m.get("unverified")):
             d = m["en"] - m["st"]
             at = min(max(mon_start + 0.5, (tl_beats[1] if len(tl_beats) > 1 else mon_start + 1.0)), max(mon_start, total - d - 0.3))
             put_audio(srcs[k], m["st"], d, at)
@@ -2301,7 +2319,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     boxfx = "[0:v]split=2[bx0][v2];"   # clean cuts only (no bounce/shake/glitch)
     boxfx += "[bx0]null[box];"          # no white flash / flashback look (BiBi)
     bg = (f"[v2]scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:3,eq=brightness=-0.14:saturation=0.80:contrast=0.95,scale={CW}:{CH},setsar=1[bg];"
-          if plan.get("background") == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
+          if bg_mode(plan) == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
     fc = (boxfx + bg + f"[bg][box]overlay={bx}:{by}[c2];" + (hook_f if hook_f else "[c2]null[c3];") + logo_f +
           f"[{wm_out}]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
           f"[1:a]{afin}[aout]")
@@ -2505,7 +2523,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         R.make_ass([(w["t0"], w["t1"], w["word"]) for w in words], "", [], "glow", bh, ass, False); log("CAP:fb")
 
     bg = (f"[v2]scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:3,eq=brightness=-0.14:saturation=0.80:contrast=0.95,scale={CW}:{CH},setsar=1[bg];"
-          if plan.get("background") == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
+          if bg_mode(plan) == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
     ov_in, ov_f, ov_out = overlay_chain(L, hook_png, hh, lg)
     fc = ("[0:v]split=2[bx0][v2];[bx0]null[box];" + bg + f"[bg][box]overlay={bx}:{by}[c2];" +
           ov_f + f"[{ov_out}]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
