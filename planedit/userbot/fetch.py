@@ -259,52 +259,73 @@ def _is_not_found(m):
     t = norm(m.message or "")
     return any(p in t for p in ("not found", "no results", "couldn t find", "could not find", "not available", "check spelling", "no files", "sorry"))
 
+# BiBi Dec 21: the own vault is ALWAYS searched first and its files reused; the movie bot is asked only when no usable
+# vault file exists. The render accepts 720p (>= 700 px), so a 720p name tag no longer hides a vault file.
+BAD_VAULT = re.compile(BAD.pattern.replace("|720p", ""), re.I)
+
+def loose_key(plan, ep):
+    """title-level vault reference: cleaned title (dots/underscores/brackets/quality words gone) + year (+ episode)."""
+    core = norm(NOISE.sub(" ", clean_title(plan.get("title") or ""))) or norm(plan.get("title") or "")
+    return "L|" + core + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
+
+def vault_candidate_ok(i, ep, al, title=""):
+    """pure: is this vault file usable as a source at all (length, size, resolution, not a trailer/cam, language tag)?
+    The plan's own title words are removed first, so a title word that looks like a tag never hides the file."""
+    if not i: return False
+    w_, h_ = i.get("w") or 0, i.get("h") or 0
+    if (w_ or h_) and not (h_ >= 700 or w_ >= 1200): return False
+    lbl = (i.get("name") or "") + " " + (i.get("caption") or "")
+    lbl_s = lbl.replace(".", " ").replace("_", " ")
+    own = set(norm(title).split())
+    if BAD_VAULT.search(" ".join(w for w in norm(lbl_s).split() if w not in own)): return False
+    if (i.get("size") or 0) < (MIN_EP if ep is not None else MIN_MOVIE): return False
+    if i.get("dur") and i["dur"] < (1200 if ep is not None else 3600): return False
+    # "Org Hindi" releases carry the original audio too, so do not skip them just because Hindi is in the name.
+    org_dual = bool(re.search(r"\b(org|original)\b", lbl_s, re.I)) and not bool(re.search(r"\b(japanese|jap|jpn)\b", lbl_s, re.I))
+    if not al and _is_hindi_only(lbl_s) and not org_dual: return False
+    return True
+
+async def _vault_lang_ok(c, m, state, al):
+    """dialogue edits: English audio inside (checked once per file, remembered). 'unk' (untagged) is allowed."""
+    if al: return True
+    eng = set(state.get("vault_eng_ids") or [])
+    if m.id in eng: return True
+    lc = await _lang_check(c, m)
+    if lc == "no":
+        noeng = set(state.get("vault_noeng") or []); noeng.add(m.id)
+        state["vault_noeng"] = sorted(noeng)[-500:]; log("V:noeng"); return False
+    if lc == "eng":
+        eng.add(m.id); state["vault_eng_ids"] = sorted(eng)[-500:]
+    return True
+
 async def from_vault(c, vault, plan, ep, state):
     key = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
+    lk = loose_key(plan, ep)
     if state.get("vault_ver") != 3:      # v3: index rebuilt after trailers/short clips were wrongly picked (Dec 16)
         state["vault_index"] = {}
         state["vault_ver"] = 3
     idx = state.setdefault("vault_index", {})
-    eng_ids = set(state.get("vault_eng_ids") or [])
     al = any_lang(plan)
-    low = set(state.get("vault_lowres") or [])
-    # BiBi Dec 18: he put the files into Raw_Media_Vault himself. Scan the vault and use the newest matching
-    # file, instead of returning an older indexed file that already failed.
-    # whole vault (not just the newest 300). A file already in the vault is ALWAYS used before asking the bot:
-    # English-tagged/verified first, then any untagged non-Hindi file (original-language releases carry no "English" tag).
-    # Only files proven to have no English audio and no English subtitles (vault_noeng) are skipped.
+    # Only files proven to have no English audio and no English subtitles (vault_noeng), files the render already
+    # rejected as low resolution, and the per-job failed files being retried (noeng/dlg/lowres) are skipped.
     bad = set() if al else set(state.get("vault_noeng") or [])
-    bad |= set(state.get("vault_lowres") or [])   # files render already rejected as low resolution
-    bad |= _skip_vault_ids()                      # per-job failed files being retried
-    second = None
-    anyl = set(state.get("vault_anylang_ids") or [])   # fetched for music_only, language never checked
+    bad |= set(state.get("vault_lowres") or [])
+    bad |= _skip_vault_ids()
+    # 1) the saved vault reference of this movie (an earlier plan of the same title): no scan, no bot
+    for kk in (key, lk):
+        mid = idx.get(kk)
+        if not mid or int(mid) in bad: continue
+        try: m = await c.get_messages(vault, ids=int(mid))
+        except Exception: m = None
+        if m and vault_candidate_ok(vinfo(m), ep, al, plan.get("title") or "") and await _vault_lang_ok(c, m, state, al):
+            idx[key] = idx[lk] = m.id; log("V:ref"); return m.id, key
+    # 2) scan the whole vault, newest first (the file he just added wins); "English" is never required in the name
     async for m in c.iter_messages(vault, limit=None):
         i = vinfo(m)
-        if not i or m.id in bad: continue
-        w_, h_ = i.get("w") or 0, i.get("h") or 0
-        if (w_ or h_) and not (h_ >= 700 or w_ >= 1200): continue
-        lbl = i["name"] + " " + i["caption"]
-        # "Org Hindi" releases carry the original audio too, so do not skip them just because Hindi is in the name.
-        org_dual = bool(re.search(r"\b(org|original)\b", lbl, re.I)) and not bool(re.search(r"\b(japanese|jap|jpn)\b", lbl, re.I))
-        if not al and ((_is_hindi_only(lbl) and not org_dual) or (m.id in anyl and m.id not in eng_ids)): continue
-        # never a trailer/teaser/short clip as the source (it carries logos and wrong shots): name check + real length check
-        if BAD.search(lbl) or (i["size"] or 0) < (MIN_EP if ep is not None else MIN_MOVIE): continue
-        if i["dur"] and i["dur"] < (1200 if ep is not None else 3600): continue
-        if not matches(plan, lbl, ep, loose=True): continue
-        # Verify dialogue-edit vault files actually have English audio (skips cached Japanese-only files).
-        if not al:
-            lc = await _lang_check(c, m)
-            if lc == "no":
-                noeng = set(state.get("vault_noeng") or [])
-                noeng.add(m.id)
-                state["vault_noeng"] = sorted(noeng)[-500:]
-                log("V:noeng")
-                continue
-        # Telegram returns the newest messages first. The first matching file is the newest one,
-        # which is the file he just added to Raw_Media_Vault.
-        idx[key] = m.id; return m.id, key
-    if second is not None:
-        idx[key] = second; return second, key
+        if not i or m.id in bad or not vault_candidate_ok(i, ep, al, plan.get("title") or ""): continue
+        if not matches(plan, i["name"] + " " + i["caption"], ep, loose=True): continue
+        if not await _vault_lang_ok(c, m, state, al): continue
+        idx[key] = idx[lk] = m.id; return m.id, key
     return None, key
 
 async def ask_bot(c, bot, q, plan, ep, state, loose):
@@ -591,6 +612,7 @@ async def main():
             log("V:miss"); mid = await from_bot(c, vault, plan, ep, state)
             if mid:
                 state["vault_index"][key] = mid
+                state["vault_index"][loose_key(plan, ep)] = mid      # next plan of this movie reuses it (no bot)
                 lk = "vault_anylang_ids" if any_lang(plan) else "vault_eng_ids"   # music_only files are not language-checked
                 ids_ = set(state.get(lk) or [])
                 ids_.add(mid)
