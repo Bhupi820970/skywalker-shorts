@@ -343,9 +343,17 @@ def gemini_attempts(env=None):
             yield "gemini", i, key, mdl
 
 
-def make_contact_sheet(frames, out, cell=(320, 180), cols=4, quality=68):
-    """frames: [(label, jpeg path)] -> one labelled JPEG grid ('#0', '#1', ...) at out. Returns out."""
+REF_TAG = "REF"
+
+
+def make_contact_sheet(frames, out, cell=(320, 180), cols=4, quality=68, ref_frame=None):
+    """frames: [(label, jpeg path)] -> one labelled JPEG grid ('#0', '#1', ...) at out. Returns out.
+    ref_frame: optional jpeg of the main speaking character (from the edit's own dialogue clip). It goes FIRST with a
+    blue 'REF' tag; it is only a reference, never a candidate."""
     from PIL import Image, ImageDraw, ImageFont
+    frames = list(frames)
+    if ref_frame and os.path.exists(ref_frame):
+        frames = [(REF_TAG, ref_frame)] + frames
     n = len(frames); cols = max(1, min(cols, n)); rows = (n + cols - 1) // cols
     sheet = Image.new("RGB", (cols * cell[0], rows * cell[1]), (30, 30, 30))
     try:
@@ -360,23 +368,38 @@ def make_contact_sheet(frames, out, cell=(320, 180), cols=4, quality=68):
             sheet.paste(im, (x0 + (cell[0] - im.width) // 2, y0 + (cell[1] - im.height) // 2))
         except Exception:
             pass
-        tag = f"#{label}"
-        d.rectangle((x0 + 4, y0 + 4, x0 + 14 + 17 * len(tag), y0 + 38), fill=(255, 214, 0))
-        d.text((x0 + 9, y0 + 7), tag, fill=(0, 0, 0), font=font)
+        ref = label == REF_TAG
+        tag = REF_TAG if ref else f"#{label}"
+        if ref:
+            d.rectangle((x0, y0, x0 + cell[0] - 1, y0 + cell[1] - 1), outline=(30, 120, 255), width=4)
+        d.rectangle((x0 + 4, y0 + 4, x0 + 14 + 17 * len(tag), y0 + 38), fill=(30, 120, 255) if ref else (255, 214, 0))
+        d.text((x0 + 9, y0 + 7), tag, fill=(255, 255, 255) if ref else (0, 0, 0), font=font)
     sheet.save(out, "JPEG", quality=quality, optimize=True)
     return out
 
 
-def vision_prompt(labels, context):
-    return ("This image is a contact sheet of candidate shots for a short cinematic film edit. Each tile is ONE "
-            "candidate, labelled with a yellow tag #<number> in its top-left corner (the tag itself is not part of the "
-            "shot). %s"
+MUNDANE_BROLL = ("boring filler / empty B-roll with no compelling person or action in it: running water, a tap / faucet / "
+                 "sink, empty rain, sky, clouds or streets, plain walls, doors, ceilings, floors, empty rooms or corridors, "
+                 "or a mundane object / furniture on its own")
+
+
+def vision_prompt(labels, context, has_ref=False):
+    ref = ("The FIRST tile, with a BLUE 'REF' tag and blue border, is NOT a candidate: it is a frame from this edit's "
+           "dialogue scene and shows the MAIN character the edit is about. Never put REF in your answer. Rank highest "
+           "the candidates that show THIS SAME main character in intense cinematic action, an iconic pose or strong "
+           "emotion; then other people in strong dramatic moments of the same story. " if has_ref else "")
+    return ("This image is a contact sheet of candidate shots for the montage of a short cinematic film edit. Each "
+            "candidate tile is labelled with a yellow tag #<number> in its top-left corner (the tag itself is not part "
+            "of the shot). The tiles are mostly the edit plan's OWN chosen shots: keep every tile that is a decent "
+            "cinematic shot and reject ONLY genuinely bad / junk ones. %s%s"
             "REJECT a tile if it shows: end/opening credits, a title card, a studio or channel logo, burned-in "
-            "subtitles or any large on-screen text, a black / blank / faded / very blurry frame, or an awkward extreme "
-            "close-up (a face or object filling the whole tile). RANK the remaining tiles best first: clean, sharp, "
-            "wide or medium cinematic shots that fit the mood. Never list a tile twice. Answer ONLY with JSON: "
-            '{"reject": [<numbers>], "ranked": [<numbers>]}. Tiles: %s. Mood / moment: %s'
-            % (WATERMARK_NOTE, ", ".join(f"#{x}" for x in labels), context or "intense cinematic montage"))
+            "subtitles or any large on-screen text, a black / blank / faded / very blurry frame, an awkward extreme "
+            "close-up (a face or object filling the whole tile), or %s. RANK the remaining tiles best first: clean, "
+            "sharp, wide or medium cinematic shots of people in action or emotion that fit the mood. Never list a tile "
+            "twice. Answer ONLY with JSON: "
+            '{"reject": [<numbers>], "ranked": [<numbers>]}. Candidate tiles: %s. Mood / moment: %s'
+            % (WATERMARK_NOTE, ref, MUNDANE_BROLL, ", ".join(f"#{x}" for x in labels),
+               context or "intense cinematic montage"))
 
 
 def parse_vision(ans, labels):
@@ -401,22 +424,24 @@ def parse_vision(ans, labels):
     return {"reject": rej, "ranked": ranked}
 
 
-def vet_candidate_clips_with_vision(frames, context="", env=None, post=None, sheet_path=None):
+def vet_candidate_clips_with_vision(frames, context="", env=None, post=None, sheet_path=None, ref_frame=None):
     """frames: [(label, jpeg path)] of candidate shots (one small frame each, never video). Builds ONE contact sheet
     and asks Gemini vision once (rotating key 1 model 1..N, key 2 model 1..N, ...). -> {"reject", "ranked", "model"}
-    or None (no keys, all limits hit, bad answers, any error) so the local shot picker is used unchanged."""
+    or None (no keys, all limits hit, bad answers, any error) so the local shot picker is used unchanged.
+    ref_frame: optional jpeg of the main speaking character, shown as a blue REF tile (never a candidate)."""
     import base64, tempfile
     frames = [(int(l), p) for l, p in frames if p and os.path.exists(p)][:VISION_MAX]
     if len(frames) < 2 or not keys(env)["gemini"] or str((os.environ if env is None else env).get("VISION_VET", "1")) == "0":
         return None
     try:
         out = sheet_path or os.path.join(tempfile.mkdtemp(), "sheet.jpg")
-        make_contact_sheet(frames, out)
+        ref_frame = ref_frame if ref_frame and os.path.exists(ref_frame) else None
+        make_contact_sheet(frames, out, ref_frame=ref_frame)
         b64 = base64.b64encode(open(out, "rb").read()).decode()
     except Exception as e:
         log(f"VV:sheet:{type(e).__name__}"); return None
     labels = [l for l, _ in frames]
-    body = {"contents": [{"role": "user", "parts": [{"text": vision_prompt(labels, context)},
+    body = {"contents": [{"role": "user", "parts": [{"text": vision_prompt(labels, context, bool(ref_frame))},
                                                     {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 400}}
     post = post or _http

@@ -838,12 +838,16 @@ def gemini_cut_qa(src, m, s, plan, extract=frame_jpg, check=None):
         out["trim"] = [round(ns - st, 2), round(ne - en, 2)]; log("CQ:trim")
     return out
 
-def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, extract=frame_jpg, vet=None, mid=1.2):
+def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, extract=frame_jpg, vet=None, mid=1.2,
+                       ref=None):
     """BiBi Dec 21: montage / scene-only shots are checked by Gemini vision on ONE contact sheet of small frames
     (credits, title cards, logos, burned-in text, black / blurry frames and extreme close-ups are dropped; clean
     wide / medium shots ranked). More candidates than needed (planned shots first, then nearby spots), at most 16.
     Planned shots that pass keep their plan order; dropped ones are replaced by the best ranked extra shots.
-    Exact reference copies never get here. Any problem -> the planned moments are returned unchanged."""
+    Exact reference copies never get here. Any problem -> the planned moments are returned unchanged.
+    BiBi Dec 21 (2): the plan's own shots stay unless they are junk (also boring empty B-roll: taps, rain, walls ...).
+    ref=(src key, second): middle of the edit's dialogue clip -> one blue REF tile so Gemini knows the main character
+    and ranks shots of that character in action highest. Scene-only edits have no dialogue clip -> no REF."""
     import ai_scene_finder as AISF
     if not moments or (plan or {}).get("exact_cuts") or not AISF.keys()["gemini"] or os.environ.get("VISION_VET", "1") == "0":
         return moments
@@ -864,9 +868,16 @@ def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, 
     with ThreadPoolExecutor(max_workers=4) as ex:
         paths = list(ex.map(grab, range(len(cands))))
     frames = [(i, p) for i, p in enumerate(paths) if p]
+    ref_p = None
+    if ref:
+        try:
+            ref_p = extract(srcs[ref[0]], float(ref[1]), os.path.join(WORK, "vv_ref.jpg"))
+        except Exception as e:
+            log(f"VV:ref:{type(e).__name__}"); ref_p = None
     ctx = " ".join(str(x) for x in ((plan.get("top_hook") or {}).get("text"), (plan.get("song") or {}).get("name")) if x)[:200]
-    res = vet(frames, ctx, sheet_path=os.path.join(WORK, "vv_sheet.jpg"))
-    for p in paths:
+    kw = {"ref_frame": ref_p} if ref_p else {}
+    res = vet(frames, ctx, sheet_path=os.path.join(WORK, "vv_sheet.jpg"), **kw)
+    for p in paths + [ref_p]:
         try:
             if p: os.remove(p)
         except Exception:
@@ -2066,8 +2077,11 @@ def build(srcs, song, plan, cat_entry, out_path):
     shot_meta = []   # per rendered montage shot: transition in, output start/length
     if not moments: moments = [(c[0], c[2]["st"]) for c in clips]
     try:     # BiBi Dec 21: one Gemini vision look at all candidate shots (no credits / text / black / extreme close-ups)
+        _ref = None      # main speaking character: middle of the edit's first dialogue clip (none on scene-only edits)
+        if clips and not music_only:
+            _ref = (clips[0][0], (clips[0][2]["st"] + clips[0][2]["en"]) / 2.0)
         moments = vision_vet_moments(plan, srcs, moments, (len(grid) - 1) if mon_it and len(grid) > 1 else len(moments),
-                                     _safe, _free, explicit)
+                                     _safe, _free, explicit, ref=_ref)
     except Exception as e:
         log(f"VV:x:{type(e).__name__}")
     for kind, ordv, t0_, dur_, idx in plan_items:

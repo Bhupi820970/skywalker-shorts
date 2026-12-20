@@ -288,6 +288,40 @@ class Vision(unittest.TestCase):
         r_, g_, b_ = im.getpixel((10, 10))
         self.assertTrue(r_ > 220 and g_ > 180 and b_ < 80)                  # yellow #n tag drawn on the tile
 
+    def test_ref_tile_is_first_blue_and_not_a_candidate(self):
+        from PIL import Image
+        ref = os.path.join(self.d, "ref.jpg"); Image.new("RGB", (640, 360), (200, 30, 30)).save(ref, "JPEG")
+        out = A.make_contact_sheet(jpgs(self.d, 3), os.path.join(self.d, "s.jpg"), ref_frame=ref)
+        im = Image.open(out).convert("RGB")
+        self.assertEqual(im.size, (4 * 320, 180))                            # REF + 3 candidates in one row
+        r_, g_, b_ = im.getpixel((10, 10))
+        self.assertTrue(b_ > 200 and r_ < 80)                                 # blue REF tag on the first tile
+        r2, g2, b2 = im.getpixel((320 + 10, 10))
+        self.assertTrue(r2 > 220 and g2 > 180 and b2 < 80)                    # candidates keep yellow #n tags
+        plain = A.make_contact_sheet(jpgs(self.d, 3), os.path.join(self.d, "p.jpg"), ref_frame=os.path.join(self.d, "nope.jpg"))
+        self.assertEqual(Image.open(plain).size, (3 * 320, 180))              # missing ref -> no REF tile
+
+    def test_ref_in_prompt_and_answer_never_returns_ref(self):
+        from PIL import Image
+        ref = os.path.join(self.d, "ref.jpg"); Image.new("RGB", (640, 360), (200, 30, 30)).save(ref, "JPEG")
+        rec = HeaderRecorder(lambda n, url, body: vis_ok(["REF", "#2"], ["REF", 1, "#ref", 0]))
+        res = A.vet_candidate_clips_with_vision(jpgs(self.d, 4), "", env=ENV, post=rec, ref_frame=ref)
+        self.assertEqual(len(rec.calls), 1)
+        self.assertEqual(res["reject"], [2])
+        self.assertEqual(res["ranked"], [1, 0, 3])                            # REF never a candidate in any list
+        txt = rec.calls[0][2]["contents"][0]["parts"][0]["text"]
+        self.assertIn("REF", txt); self.assertIn("MAIN character", txt); self.assertIn("Never put REF", txt)
+        rec2 = HeaderRecorder(lambda n, url, body: vis_ok([], [0]))
+        A.vet_candidate_clips_with_vision(jpgs(self.d, 3), "", env=ENV, post=rec2)
+        self.assertNotIn("REF", rec2.calls[0][2]["contents"][0]["parts"][0]["text"])   # scene-only: no REF wording
+
+    def test_prompt_rejects_mundane_empty_broll_and_keeps_plan_shots(self):
+        txt = A.vision_prompt([0, 1], "x")
+        for w in ("running water", "faucet", "sink", "rain", "walls", "doors", "ceilings", "empty rooms", "furniture",
+                  "B-roll", "credits", "title card", "logo", "burned-in", "blurry", "close-up"):
+            self.assertIn(w, txt)
+        self.assertIn("reject ONLY genuinely bad", txt)
+
     def test_one_call_rejects_credits_text_closeups_and_keeps_ranked_clean_picks(self):
         rec = HeaderRecorder(lambda n, url, body: vis_ok(["#1", 3, 3, 42], [5, 1, 0, "x", 5]))
         res = A.vet_candidate_clips_with_vision(jpgs(self.d, 6), "dark heist montage", env=ENV, post=rec)
@@ -356,6 +390,28 @@ class MontageWiring(unittest.TestCase):
         self.assertEqual(len(out), 6)
         self.assertEqual(len(set(out)), len(out))                             # never repeats a shot
         self.assertNotIn((0, 2000.0), out)
+
+    def test_ref_frame_from_dialogue_clip_passed_to_vision(self):
+        seen = {}
+        def ext(src, t, out):
+            seen.setdefault("t", []).append(round(t, 1)); return self.extract(src, t, out)
+        def vet(frames, ctx, sheet_path=None, ref_frame=None):
+            seen["ref"] = ref_frame; seen["n"] = len(frames)
+            return {"reject": [], "ranked": list(range(len(frames))), "model": "m"}
+        out = B.vision_vet_moments({}, {0: "x.mp4"}, self.moments, 4, self.safe, self.free, extract=ext, vet=vet,
+                                   ref=(0, 1234.5))
+        self.assertTrue(seen["ref"] and seen["ref"].endswith("vv_ref.jpg"))
+        self.assertIn(1234.5, seen["t"])
+        self.assertEqual(out[:4], self.moments)                               # plan's own shots kept when they pass
+        self.assertFalse(os.path.exists(os.path.join(self.d, "vv_ref.jpg")))  # temp frame cleaned up
+        seen.clear()
+        B.vision_vet_moments({}, {0: "x.mp4"}, self.moments, 4, self.safe, self.free, extract=ext, vet=vet)
+        self.assertIsNone(seen["ref"])                                        # no dialogue clip -> no REF
+
+    def test_build_passes_ref_only_with_dialogue(self):
+        src = open(B.__file__).read()
+        self.assertIn("if clips and not music_only:", src)
+        self.assertIn("_safe, _free, explicit, ref=_ref)", src)
 
     def test_explicit_scene_only_plan_swaps_only_rejected_shot(self):
         vet = lambda frames, ctx, sheet_path=None: {"reject": [2], "ranked": [5, 0, 1, 3, 4], "model": "m"}
