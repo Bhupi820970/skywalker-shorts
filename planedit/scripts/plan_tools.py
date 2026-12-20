@@ -88,7 +88,7 @@ def normalize_v2(p):
         "flashback": {"present": montage is not None, "block_order": (montage or {}).get("order"), "moments": moments, "style": "fast_cuts" if (montage or {}).get("cut_on_beats", True) else "desaturated",
                       "start_at": "beat_drop", "duration_sec": (montage or {}).get("duration_sec"),
                       "title_cards": (montage or {}).get("title_cards") or [], "voiceover": True},
-        "song": {"catalog_id": a["song_id"], "name": a.get("song_name"), "start_sec": a.get("song_start_sec"), "beat_drop_sec": a.get("beat_drop_sec")},
+        "song": {"catalog_id": a["song_id"], "name": a.get("song_name"), "mood": a.get("song_mood"), "start_sec": a.get("song_start_sec"), "beat_drop_sec": a.get("beat_drop_sec")},
         "audio": {"dialogue_db": a.get("dialogue_vol_db") if a.get("dialogue_vol_db") is not None else -18,
                   "montage_db": a.get("montage_vol_db") if a.get("montage_vol_db") is not None else -3,
                   "drop_order": a.get("beat_drop_sync_block_order")},

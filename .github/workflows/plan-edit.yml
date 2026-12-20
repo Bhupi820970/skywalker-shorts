@@ -26,6 +26,11 @@ on:
         description: "only plans whose Drive file name contains this text"
         required: false
         default: ""
+      allow_same_title:
+        description: "allow a title already made in the last 7 days (manual test runs)"
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 jobs:
@@ -128,6 +133,7 @@ jobs:
           RETRY_FAILED: ${{ inputs.retry_failed }}
           MAX_ITEMS: ${{ inputs.max_items }}
           ONLY_NAME: ${{ inputs.only_name }}
+          ALLOW_SAME_TITLE: ${{ inputs.allow_same_title && '1' || '0' }}
           PLAN_RUN: "1"
         run: nice -n 5 python -u planedit/scripts/plan_queue.py run
       - name: Save state + wipe

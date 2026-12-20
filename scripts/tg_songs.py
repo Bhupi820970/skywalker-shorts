@@ -41,6 +41,44 @@ async def add(c, d):
             await c.send_file(g, f, reply_to=tid, caption=title, attributes=None); print("SG:add")
             await asyncio.sleep(2)
 
+# BiBi Dec 21: a missing song never fails the render -> next best mood-matched HARD-BEAT song (never soft/ambient).
+HARD = ("montagem", "funk", "phonk", "slowed", "passo", "sem demora", "mandala", "royal", "struct", "matadora", "dune",
+        "pyre", "luz roja", "velas", "metamorphosis", "murder", "zora", "power", "elder", "nada", "guerreiro", "criminal",
+        "interworld", "kordhell", "drift", "trap", "bass")
+SOFT = ("snowfall", "time", "idea", "solitude", "dark beach", "after dark", "piano", "ambient", "lofi", "lo fi", "acoustic",
+        "moon river", "unchained", "wonderful world", "summer place", "falling in love", "night we met", "sweater weather",
+        "another love", "summertime sadness", "creep", "perfect girl", "taking flight", "veridis", "duvet", "let it happen",
+        "moth to a flame", "les", "kiss", "romantic", "sad", "love", "lullaby", "calm", "relax", "sleep", "rain")
+MOOD_PREF = (
+    (("dark", "villain", "gangster", "smooth", "evil", "crime", "menace"), ("criminal", "mandala", "royal", "luz roja", "velas", "elder")),
+    (("hype", "swagger", "flex", "money", "boss", "party"), ("passo", "sem demora", "zora", "power", "matadora", "funk")),
+    (("intense", "aggressive", "war", "action", "fight", "rebel", "epic", "rage"), ("struct", "metamorphosis", "murder", "dune", "pyre", "guerreiro", "royal")),
+)
+
+def _has(text, word):
+    return re.search(r"(^| )" + re.escape(word) + r"( |$)", text) is not None
+
+def song_score(caption, mood):
+    """-> score or None (soft / not hard-beat). Pure, unit-tested."""
+    t = norm(caption); m = norm(mood)
+    if not t or any(_has(t, w) for w in SOFT): return None
+    hard = sum(1 for w in HARD if _has(t, w))
+    if not hard: return None
+    pref = 0
+    for moods, words in MOOD_PREF:
+        if any(_has(m, x) for x in moods):
+            pref += sum(2 for w in words if _has(t, w))
+    return hard + pref
+
+def fallback_index(captions, mood, avoid=""):
+    """index of the best hard-beat, mood-matched caption (ties: first), or None."""
+    best = None; av = norm(avoid)
+    for i, cap in enumerate(captions):
+        sc = song_score(cap, mood)
+        if sc is None or (av and norm(cap) == av): continue
+        if best is None or sc > best[0]: best = (sc, i)
+    return None if best is None else best[1]
+
 async def pick(c, out, genre="", words=""):
     pools = []
     for name in (f"{P} Songs", "Common Songs"):
@@ -56,6 +94,10 @@ async def pick(c, out, genre="", words=""):
         for allm, _ in pools:
             hit = [m for m in allm if w in norm(m.message)]
             if hit: await c.download_media(hit[0], out); print("SG:pickx"); return 0
+    for allm, _ in pools:                                   # asked song missing -> best hard-beat song for the mood
+        i = fallback_index([m.message or "" for m in allm], genre)
+        if i is not None:
+            await c.download_media(allm[i], out); print("SG:fallback"); return 0
     for allm, gm in pools:                                  # else a song of that mood
         pool = gm or ([] if genre else allm)
         if pool: await c.download_media(random.choice(pool), out); print("SG:pickr"); return 0

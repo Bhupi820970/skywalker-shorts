@@ -24,6 +24,41 @@ def wanted(name, mime):
     if any(n.startswith(x) for x in SKIP_NAMES): return False
     return n.endswith(".json") or mime in ("application/vnd.google-apps.document", "text/plain", "application/json")
 
+# BiBi Dec 21: the same title is not made again within 7 days (scheduled runs; a manual run may allow it).
+# State keeps only a hash of the normalised title, never the title itself.
+TITLE_COOLDOWN_DAYS = 7
+
+def title_key(title):
+    from preflight import title_hash
+    return title_hash(title)[:24]
+
+def cooldown_on():
+    return os.environ.get("ALLOW_SAME_TITLE", "0").strip().lower() not in ("1", "true", "yes")
+
+def _day_epoch(d):
+    try: return datetime.datetime.strptime(str(d)[:10], "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc).timestamp()
+    except Exception: return None
+
+def title_cooldown_until(state, history, title, now=None):
+    """-> epoch when this title may be made again, or None (free now). Uses state title_done + rendered history."""
+    now = time.time() if now is None else now; win = TITLE_COOLDOWN_DAYS * 86400
+    k = title_key(title); last = []
+    ts = (state.get("title_done") or {}).get(k)
+    if ts: last.append(float(ts))
+    for it in (history or {}).get("items") or []:
+        if isinstance(it, dict) and it.get("title") and title_key(it["title"]) == k:
+            d = _day_epoch(it.get("date"))
+            if d: last.append(d)
+    recent = [x for x in last if now - x < win]
+    return (max(recent) + win) if recent else None
+
+def record_title_done(state, title, now=None):
+    now = time.time() if now is None else now
+    td = state.setdefault("title_done", {})
+    td[title_key(title)] = int(now)
+    for k in [k for k, v in td.items() if now - float(v) > 30 * 86400]: td.pop(k, None)
+    return state
+
 def migrate(state, files):
     """First run on the new schema: old 'processed' id list -> done; older leftovers (never picked by the old newest-first
     logic) are baselined as skipped so they are not rendered by surprise."""
@@ -51,6 +86,8 @@ def unprocessed(state, files, retry_failed=False):
         if not same: out.append(f); continue                 # edited / re-uploaded -> new version
         if retry_failed and e.get("status") == "invalid": out.append(f); continue   # cheap local re-check (was often a network hiccup)
         if e.get("status") in FINAL: continue
+        if e.get("reason") == "cooldown" and cooldown_on() and float(e.get("cool_until") or 0) > time.time():
+            continue                                         # same title made < 7 days ago: waits, file untouched on Drive
         if e.get("status") == "failed":
             if retry_failed and e.get("reason") in ("fetch", "cap", "render"):
                 out.append(f)
@@ -444,6 +481,17 @@ def process(plan, fid, n, state_marks=True):
     cleanup()
     return False, last_code, False, False
 
+def run_preflight(plan, n, note):
+    """pre-download check/auto-fix (preflight.py). Any error -> plan unchanged, never blocks."""
+    try:
+        import preflight as PF
+        plan, verdict, info = PF.preflight_plan(plan)
+        note(stage="preflight", n=n, verdict=verdict, fixes=info.get("fixes"))
+        return plan, verdict
+    except Exception as e:
+        log(f"PF:x:{type(e).__name__}")
+        return plan, "ok"
+
 def run():
     from common import load_enc, save_enc, note, write_report, dec_bytes
     from plan_tools import extract_json, validate, is_duplicate
@@ -458,6 +506,9 @@ def run():
             try: plan = validate(pl)
             except Exception as e:
                 note(stage="queue", invalid=str(e)[:300]); summary["invalid"] += 1; log(f"Q:{n}:invalid"); continue
+            plan, pfv = run_preflight(plan, n, note)
+            if pfv == "banned":
+                summary["invalid"] += 1; log(f"Q:{n}:banned"); continue
             ok, why, auth, cap = process(plan, None, n)
             log(f"Q:{n}:{'done' if ok else 'fail:' + why}"); summary["done" if ok else "failed"] += 1
             if not ok: tell_fail(plan, why)
@@ -505,11 +556,21 @@ def run():
                 mark(f["id"], status="dup", reason="same_content"); summary["dup"] += 1; log(f"Q:{n}:dup:content"); push_state(); continue
             if not os.environ.get("ONLY_NAME") and is_duplicate(plan, load_enc("data/history.enc", {})):
                 mark(f["id"], status="dup", reason="history"); summary["dup"] += 1; log(f"Q:{n}:dup"); push_state(); continue
+            if cooldown_on():
+                until = title_cooldown_until(load_enc("data/state.enc", {}), load_enc("data/history.enc", {}), plan["title"])
+                if until:
+                    mark(f["id"], status="retry", attempts=att - 1, reason="cooldown", cool_until=int(until))
+                    log(f"Q:{n}:cooldown"); push_state(); continue
+            plan, pfv = run_preflight(plan, n, note)      # seconds, before any Telegram download
+            if pfv == "banned":
+                mark_final_failure(f["id"], f["name"], raw, "invalid", "banned")
+                summary["invalid"] += 1; log(f"Q:{n}:banned"); push_state(); continue
             plan.setdefault("date", datetime.date.today().isoformat())
             note(stage="queue", n=n, title=plan["title"])
             ok, why, auth, cap = process(plan, f["id"], n)
             if ok:
                 mark(f["id"], status="done", reason="", sha256=sha, name=f["name"], fp_pending=False); summary["done"] += 1; log(f"Q:{n}:done")
+                st = load_enc("data/state.enc", {}); save_enc("data/state.enc", record_title_done(st, plan["title"]))
             elif auth:                                 # not the plan's fault: don't burn an attempt, stop, back off
                 mark(f["id"], status="retry", attempts=att - 1, reason="auth")
                 st = load_enc("data/state.enc", {}); st["auth_fail"] = int(time.time()); save_enc("data/state.enc", st)

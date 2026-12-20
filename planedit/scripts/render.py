@@ -522,6 +522,25 @@ def text_behind(canvas_in, canvas_out, hook, secs=3.0):
     if enc.returncode != 0: raise RuntimeError("tbh enc")
 
 # ---------- main build ----------
+def local_fallback_song(mood, out):
+    """last resort when Telegram has no usable song: best hard-beat track of the repo's own music/ folder."""
+    try:
+        import shutil
+        sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "scripts"))
+        import tg_songs as TS
+        md = os.path.join(os.path.dirname(ROOT), "music")
+        lib = json.load(open(os.path.join(md, "library.json"))).get("tracks") or []
+        have = [(t_, os.path.join(md, t_.get("file") or "")) for t_ in lib if t_.get("file")]
+        have += [(t_, os.path.join(md, "lib", t_.get("file") or "")) for t_ in lib if t_.get("file")]
+        have = [(t_, f) for t_, f in have if os.path.isfile(f)]
+        caps = [" ".join(str(t_.get(k) or "") for k in ("title", "genre")) for t_, _ in have]
+        i = TS.fallback_index(caps, mood)
+        if i is None: return None
+        shutil.copyfile(have[i][1], out); log("SONG:local")
+        return out
+    except Exception as e:
+        log(f"SONG:local:x:{type(e).__name__}"); return None
+
 def build(srcs, song, plan, cat_entry, out_path):
     audio = plan.get("audio") or {}
     dlg_lin = 10 ** (audio.get("dialogue_db", -18) / 20); mon_lin = 10 ** (audio.get("montage_db", -3) / 20)
@@ -800,11 +819,22 @@ async def tg_part(blob):
     os.makedirs(WORK, exist_ok=True)
     env = {**os.environ, "PREFIX": "Skywalker"}
     sg = os.path.join(os.path.dirname(ROOT), "scripts", "tg_songs.py")
-    rq = subprocess.run([sys.executable, sg, "pick", song, str(sp.get("genre") or sp.get("mood") or ""), str(sp.get("name") or "")], env=env)
+    rq = subprocess.run([sys.executable, sg, "pick", song, str(sp.get("genre") or sp.get("mood") or ""), str(sp.get("name") or "")],
+                        env=env, capture_output=True, text=True)
+    print(rq.stdout, end="", flush=True)
+    song_fb = "SG:fallback" in (rq.stdout or "")
     if rq.returncode != 0 or not os.path.exists(song):
-        if sp.get("name"): log("E:song"); raise RuntimeError("song not found")
-        subprocess.run([sys.executable, sg, "pick", song, "", ""], env=env)
+        # BiBi Dec 21: never fail on a missing song -> any hard-beat song (local catalog last)
+        rq = subprocess.run([sys.executable, sg, "pick", song, str(sp.get("mood") or "hype"), ""], env=env, capture_output=True, text=True)
+        song_fb = True
+        if not os.path.exists(song):
+            lp = local_fallback_song(sp.get("mood") or "", song)
+            if lp: song_fb = True
     if not os.path.exists(song): log("E:song"); raise RuntimeError("song not found")
+    if song_fb:
+        log("SONG:fallback"); note(stage="song", fallback=True)
+        plan["_song_fallback"] = True
+        entry["beat_drop_sec"] = 0; sp["beat_drop_sec"] = None     # the plan's drop second belongs to the missing song
     log("P:s")
     c = await tg_client(); ch = await channels(c)
     srcs = {}; servers = []; src_fps = {}

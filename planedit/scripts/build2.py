@@ -887,15 +887,26 @@ def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, 
     rej = set(res["reject"])
     extras = [cands[i] for i in res["ranked"] if cands[i][2] is None and i not in rej]
     QA["vision"] = {"cands": len(cands), "sheet": len(frames), "reject": len(rej), "model": res.get("model")}
+    # BiBi Dec 21: compact list of dropped shots for the encrypted QA report (seconds only, never names or AI text)
+    QA["vision_rejected"] = rejected = []
     if explicit:        # planned shot list with planned lengths: swap only the rejected shots, keep the order
         out = list(moments)
         for n in range(len(moments)):
-            if n in rej and extras:
-                k, t, _ = extras.pop(0); out[n] = (k, t)
+            if n in rej:
+                rec = {"sec": round(float(moments[n][1]), 1), "replaced_by": None}
+                if extras:
+                    k, t, _ = extras.pop(0); out[n] = (k, t); rec["replaced_by"] = round(float(t), 1)
+                rejected.append(rec)
         log(f"VV:swap:{sum(1 for n in range(len(moments)) if n in rej)}")
+        QA["vision"]["rejected"] = len(rejected)
         return out
     keep = [(k, t) for k, t, n in cands if n is not None and n not in rej]
-    keep += [(k, t) for k, t, _ in extras][:max(0, max(needed, len(moments)) - len(keep))]
+    fill = [(k, t) for k, t, _ in extras][:max(0, max(needed, len(moments)) - len(keep))]
+    planned_out = [t for k, t, n in cands if n is not None and n in rej]
+    for i, t in enumerate(planned_out):
+        rejected.append({"sec": round(float(t), 1), "replaced_by": round(float(fill[i][1]), 1) if i < len(fill) else None})
+    keep += fill
+    QA["vision"]["rejected"] = len(rejected)
     log(f"VV:use:{len(keep)}")
     return keep or moments
 
@@ -2602,6 +2613,7 @@ def build(srcs, song, plan, cat_entry, out_path):
          "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
     log("X:ok"); os.remove(tl); os.remove(wav)
     qa_frames(out_path, total, L)
+    if plan.get("_song_fallback"): QA["song"] = "fallback"
     note(stage="qa", **QA)
     note(stage="render", total=round(total, 2), blocks=len(clips), montage_cuts=len(grid) - 1, tempo=round(tempo, 1))
     return total
@@ -2807,6 +2819,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
          "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
     log("X:exact"); os.remove(tl); os.remove(wav)
     qa_frames(out_path, total, L)
+    if plan.get("_song_fallback"): QA["song"] = "fallback"
     note(stage="qa", **QA)
     note(stage="render", total=round(total, 2), exact_cuts=len(cuts))
     return total
