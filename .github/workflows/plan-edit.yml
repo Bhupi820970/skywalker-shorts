@@ -79,7 +79,9 @@ jobs:
           path: |
             ~/.cache/torch/hub/checkpoints
             ~/.cache/huggingface
-          key: models-htdemucs-whisper-v1
+            ~/.cache/pip
+          key: models-htdemucs-whisper-pip-v2
+          restore-keys: models-htdemucs-whisper-
       - run: |
           pip install -q --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1" "torchaudio==2.5.1"
           pip install -q "numpy<2" "demucs==4.0.1" "scipy==1.17.1" telethon cryptg pynacl jsonschema google-api-python-client google-auth rapidfuzz librosa soundfile pysubs2 "faster-whisper==1.2.1" pillow "opencv-python-headless==4.11.0.86"
@@ -92,6 +94,8 @@ jobs:
           TG_SESSION: ${{ secrets.TG_SESSION }}
           PRIMARY_FILTER_BOT: ${{ secrets.PRIMARY_FILTER_BOT }}
           FILTER_BOT: ${{ secrets.FILTER_BOT }}
+          FALLBACK_FILTER_BOTS: ${{ secrets.FALLBACK_FILTER_BOTS }}
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
           WANT_ARTIFACT: ${{ inputs.want_artifact }}
           GH_TOKEN: ${{ github.token }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
