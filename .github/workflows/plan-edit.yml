@@ -98,6 +98,10 @@ jobs:
           FILTER_BOT: ${{ secrets.FILTER_BOT }}
           FALLBACK_FILTER_BOTS: ${{ secrets.FALLBACK_FILTER_BOTS }}
           OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
+          OPENSUBTITLES_API_KEY_2: ${{ secrets.OPENSUBTITLES_API_KEY_2 }}
+          OPENSUBTITLES_API_KEY_3: ${{ secrets.OPENSUBTITLES_API_KEY_3 }}
+          OPENSUBTITLES_API_KEY_4: ${{ secrets.OPENSUBTITLES_API_KEY_4 }}
+          OPENSUBTITLES_API_KEY_5: ${{ secrets.OPENSUBTITLES_API_KEY_5 }}
           # BiBi Dec 21: AI scene finder (Gemini first, then Groq, then OpenRouter; unset keys arrive empty and are skipped)
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
