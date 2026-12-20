@@ -134,6 +134,18 @@ def mark_failed(state, msg_id, err, now):
 
 
 # ---------------- Telegram + YouTube ----------------
+def use_publish_session():
+    """BiBi Dec 21: publishing has its OWN Telegram login (TG_PUBLISH_SESSION) so it can read the finished-edits
+    channel while a render uses TG_SESSION. Falls back to TG_SESSION only when the dedicated login is not set."""
+    own = (os.environ.get("TG_PUBLISH_SESSION") or "").strip()
+    if own:
+        os.environ["TG_SESSION"] = own
+        log("P:session:own")
+    else:
+        log("P:session:shared")
+    return bool(own)
+
+
 async def run():
     from common import load_enc, save_enc, tg_client, channels
     dry = os.environ.get("DRY_RUN") == "1"
@@ -143,6 +155,7 @@ async def run():
     if not gap_ok(state, now) and os.environ.get("FORCE_NOW") != "1" and not dry:
         log("P:gap"); return 0
     tmp = None
+    use_publish_session()
     c = await tg_client()
     try:
         ch = (await channels(c, ("Final_4K_Outputs",)))["Final_4K_Outputs"]

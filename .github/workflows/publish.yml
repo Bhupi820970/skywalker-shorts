@@ -3,8 +3,9 @@ name: publish
 # BiBi Dec 20: auto-post finished edits from the private Final 4K Telegram channel to YouTube Shorts.
 # One video per run (7 peak-time slots/day, oldest unposted first), never the same Telegram message twice
 # (encrypted ledger planedit/data/posted_final4k.enc), uploaded with the SKY_YT_* secrets.
-# plan-edit and publish use the SAME Telegram session, so the posting job shares plan-edit's
-# 'skywalker-telegram' concurrency group and is skipped while a plan-edit run is queued or rendering.
+# BiBi Dec 21: publish uses its OWN Telegram login (TG_PUBLISH_SESSION), so it runs alongside plan-edit and is
+# never skipped while a render is queued or running. Its own 'skywalker-publish' group only stops two publish runs
+# from overlapping. TG_SESSION stays wired as a fallback for the case the dedicated login is missing.
 on:
   schedule:
     - cron: "0 4 * * *"   # 9:30 AM IST (India morning)
@@ -29,32 +30,10 @@ permissions:
   contents: read
 
 jobs:
-  gate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      actions: read
-    outputs:
-      go: ${{ steps.g.outputs.go }}
-    steps:
-      - id: g
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          busy=0
-          for s in queued in_progress waiting pending requested; do
-            n=$(gh api "repos/$REPO/actions/workflows/plan-edit.yml/runs?status=$s&per_page=1" -q '.total_count' 2>/dev/null || echo 0)
-            [ "$n" != "0" ] && busy=1
-          done
-          if [ "$busy" = "1" ]; then echo "G:busy"; echo "go=0" >> "$GITHUB_OUTPUT"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
-
   post:
-    needs: gate
-    if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    concurrency: { group: skywalker-telegram, cancel-in-progress: false }
+    concurrency: { group: skywalker-publish, cancel-in-progress: false }
     permissions:
       contents: write
     steps:
@@ -71,6 +50,7 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
+          TG_PUBLISH_SESSION: ${{ secrets.TG_PUBLISH_SESSION }}
           SKY_YT_CLIENT_ID: ${{ secrets.SKY_YT_CLIENT_ID }}
           SKY_YT_CLIENT_SECRET: ${{ secrets.SKY_YT_CLIENT_SECRET }}
           SKY_YT_REFRESH_TOKEN: ${{ secrets.SKY_YT_REFRESH_TOKEN }}

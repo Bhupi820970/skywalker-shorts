@@ -67,22 +67,41 @@ class NoDoublePost(unittest.TestCase):
 
 
 class WorkflowGuards(unittest.TestCase):
-    """plan-edit and publish share ONE Telegram session: they must never run at the same time."""
+    """BiBi Dec 21: publish has its own Telegram login, so it never waits for or skips because of a render."""
     def read(self, name):
         return open(os.path.join(os.path.dirname(ROOT), ".github", "workflows", name)).read()
 
-    def test_shared_telegram_concurrency_group(self):
+    def test_publish_has_own_concurrency_group(self):
         pe, pub = self.read("plan-edit.yml"), self.read("publish.yml")
-        grp = "concurrency: { group: skywalker-telegram, cancel-in-progress: false }"
-        self.assertIn(grp, pe)
-        self.assertIn(grp, pub)
+        self.assertIn("concurrency: { group: skywalker-telegram, cancel-in-progress: false }", pe)
+        self.assertIn("concurrency: { group: skywalker-publish, cancel-in-progress: false }", pub)
+        self.assertNotIn("skywalker-telegram", pub)
         self.assertIn("final4k_publish.py", pub)
         self.assertNotIn("results/*.json", pub)
 
-    def test_publish_skips_while_render_busy(self):
+    def test_publish_not_gated_on_render(self):
         pub = self.read("publish.yml")
-        self.assertIn("plan-edit.yml/runs", pub)
-        self.assertIn("needs.gate.outputs.go == '1'", pub)
+        self.assertNotIn("plan-edit.yml/runs", pub)
+        self.assertNotIn("needs.gate", pub)
+        self.assertNotIn("gate:", pub)
+        self.assertIn("TG_PUBLISH_SESSION: ${{ secrets.TG_PUBLISH_SESSION }}", pub)
+
+    def test_own_session_preferred(self):
+        old_pub, old_main = os.environ.get("TG_PUBLISH_SESSION"), os.environ.get("TG_SESSION")
+        try:
+            os.environ["TG_SESSION"] = "shared-placeholder"
+            os.environ["TG_PUBLISH_SESSION"] = "own-placeholder"
+            self.assertTrue(P.use_publish_session())
+            self.assertEqual(os.environ["TG_SESSION"], "own-placeholder")
+            os.environ["TG_PUBLISH_SESSION"] = "   "
+            self.assertFalse(P.use_publish_session())
+            self.assertEqual(os.environ["TG_SESSION"], "own-placeholder")
+        finally:
+            for k, v in (("TG_PUBLISH_SESSION", old_pub), ("TG_SESSION", old_main)):
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 if __name__ == "__main__":
