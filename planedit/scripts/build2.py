@@ -1320,6 +1320,33 @@ def srt_caps_for_cut(L, st, d, heard, tag, origin):
     return mono(new, d)
 
 
+def make_hook(plan):
+    """White top hook bar + bold black savage hook from plan layout.top_bar_text -> (png, height) or (None, 0)."""
+    th = plan.get("top_hook") or {}
+    if not str(th.get("text") or "").strip():
+        return None, 0
+    try:
+        import top_hook
+        png, _x, _y, hh = top_hook.make_box(str(th["text"]).strip(), th.get("style") or "white_box_above_video", 0, 0, CW,
+                                           os.path.join(WORK, "tophook.png"), gap=0, y_abs=0)
+        return png, int(hh)
+    except Exception as e:
+        note(stage="top_hook", err=f"{type(e).__name__}: {str(e)[:200]}"); log("TH:x"); return None, 0
+
+
+def overlay_chain(L, hook_png, hh, lg, first_input=2, src="c2"):
+    """ffmpeg inputs + filter text that put the hook bar on top of the video box (its bottom edge touching the
+    picture's top edge, never over the picture) and the corner logo inside the picture. -> (inputs, filters, label)"""
+    ins, f, cur, n = [], "", src, first_input
+    if hook_png:
+        hy = 0 if L["full"] else L["by"] - hh
+        ins += ["-loop", "1", "-i", hook_png]; f += f"[{cur}][{n}:v]overlay=0:{hy}:shortest=1[{cur}h];"; cur += "h"; n += 1
+        QA.setdefault("layout", {})["hook"] = [0, hy, CW, hh, "gap_to_video_px", 0]; log("TH:ok")
+    if lg:
+        ins += ["-i", lg["png"]]; f += f"[{cur}][{n}:v]overlay={lg['x']}:{lg['y']}:format=auto[{cur}l];"; cur += "l"; n += 1
+    return ins, f, cur
+
+
 def logo_spec(L, tl):
     """BiBi Dec 20 (approved preview): small extra-transparent SKYWALKER mark, bottom-left INSIDE the landscape
     picture. -> {"png", "x", "y", "w", "h", "clear"} in canvas px, or None (SKY_LOGO=0 or any error)."""
@@ -2312,7 +2339,8 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     import kw_caps as KW
     QA.clear(); QA.update({"blocks": [], "sync": [], "faces": {}, "layout": {}, "audio": {}, "checks": {}, "exact": True})
     mode = "zoom_crop" if plan.get("frame_mode") == "zoom_crop" else "letterbox"
-    L = layout_for(mode); bx, by, bw, bh = L["bx"], L["by"], L["bw"], L["bh"]
+    hook_png, hh = make_hook(plan)      # BiBi Dec 20: top hook bar + savage hook on exact-copy edits too
+    L = layout_for(mode, bar=hh); bx, by, bw, bh = L["bx"], L["by"], L["bw"], L["bh"]
     QA["layout"] = {"mode": "fullscreen" if mode == "zoom_crop" else "landscape"}
     lang_free = R.is_language_free(plan)
     infos = {}
@@ -2478,11 +2506,11 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
 
     bg = (f"[v2]scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:3,eq=brightness=-0.14:saturation=0.80:contrast=0.95,scale={CW}:{CH},setsar=1[bg];"
           if plan.get("background") == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
+    ov_in, ov_f, ov_out = overlay_chain(L, hook_png, hh, lg)
     fc = ("[0:v]split=2[bx0][v2];[bx0]null[box];" + bg + f"[bg][box]overlay={bx}:{by}[c2];" +
-          (f"[c2][2:v]overlay={lg['x']}:{lg['y']}:format=auto[c2l];" if lg else "[c2]null[c2l];") +
-          f"[c2l]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
+          ov_f + f"[{ov_out}]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
           f"[1:a]{afin}[aout]")
-    run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, *(["-i", lg["png"]] if lg else []),
+    run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, *ov_in,
          "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-aspect", "9:16", "-shortest", "-t", f"{total:.3f}",
          "-c:v", "libx264", "-preset", "faster", "-threads", "0", "-profile:v", "high", "-level", "5.2", "-b:v", "35M", "-maxrate", "40M", "-bufsize", "70M",
          "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
