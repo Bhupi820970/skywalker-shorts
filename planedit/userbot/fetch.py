@@ -1,5 +1,5 @@
 """Get the plan's media into Raw_Media_Vault (vault first, else AUTO FILTER BOT), then dispatch render."""
-import os, sys, re, json, time, random, asyncio, datetime
+import os, sys, re, json, time, random, asyncio, datetime, hashlib
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from common import log, note, load_enc, save_enc, enc_bytes, write_report, norm, nap, flood, tg_client, channels, gh_dispatch
 from telethon import types, functions
@@ -7,12 +7,22 @@ from telethon.errors import ChatForwardsRestrictedError
 from telethon.helpers import add_surrogate, del_surrogate
 
 PRIMARY_BOT = os.environ.get("PRIMARY_FILTER_BOT", "")  # primary bot username (secret)
-BOT = os.environ.get("FILTER_BOT", "")                  # fallback bot username (secret)
+BOT = os.environ.get("FILTER_BOT", "")                  # old bot username (secret, not used when PRIMARY is set)
+# BiBi Dec 18: 2nd + 3rd fallback bots, comma list in a secret (never in the repo / logs).
+# An entry is a username, or "name:<chat title words>" resolved from the account's own dialogs at run time.
+FALLBACK_BOTS = os.environ.get("FALLBACK_FILTER_BOTS", "")
+
+from common import is_language_free
+
+def any_lang(plan):
+    """BiBi Dec 18: music_only / language_free / dialogue-free edits accept any audio language (Firefly-style);
+    dialogue edits need English audio. Shared definition in scripts/common.py."""
+    return is_language_free(plan)
 MIN_MOVIE, MIN_EP = 300 * 1024 ** 2, 50 * 1024 ** 2
 MAX_PREF, MAX = 3 * 1024 ** 3, 8 * 1024 ** 3
 QRE = re.compile(r"(1080p|2160p|4k|uhd)", re.I)
-BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
-DM_MAX, JOIN_MAX = 30, 6
+BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|trailers|teaser|promo|preview|recap|featurette|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
+DM_MAX, JOIN_MAX = 60, 12
 
 def ep_tag(plan, ep):
     return f"S{int(plan.get('season') or 1):02d}E{int(ep):02d}"
@@ -23,7 +33,8 @@ def vinfo(m):
     name = next((a.file_name for a in d.attributes if isinstance(a, types.DocumentAttributeFilename)), "") or ""
     if not ((d.mime_type or "").startswith("video") or name.lower().endswith((".mkv", ".mp4", ".avi", ".mov", ".webm"))): return None
     va = next((a for a in d.attributes if isinstance(a, types.DocumentAttributeVideo)), None)
-    return {"name": name, "size": d.size, "caption": (m.message or "")[:200], "w": getattr(va, "w", 0) or 0, "h": getattr(va, "h", 0) or 0}
+    return {"name": name, "size": d.size, "caption": (m.message or "")[:200], "w": getattr(va, "w", 0) or 0, "h": getattr(va, "h", 0) or 0,
+            "dur": getattr(va, "duration", 0) or 0}
 
 def _is_1080_ok(vi):
     if not vi: return False
@@ -66,6 +77,14 @@ def query_variants(plan, ep):
     if ep is not None:
         s_num = int(plan.get("season") or 1); e_num = int(ep)
         cand.append(f"{base_ct} {tag} 1080p")      # bot searches filenames: ask for 1080p directly
+        # plan's own search_query (may carry an alternate / romaji title) is tried within the 3-DM cap;
+        # skipped when it is just the title again (then the old order stays exactly as before)
+        for sq in (plan.get("search_queries") or []):
+            csq = clean_title(sq)
+            csq = re.sub(r"\b(?:season|s)\s*0?\d+\b|\b(?:episode|ep|e)\s*0?\d+\b", " ", csq, flags=re.I)
+            csq = re.sub(r"\s+", " ", csq).strip()
+            if csq and norm(csq) != norm(base_ct) and not norm(csq).startswith(norm(base_ct)):
+                cand.append(_with_tag(csq, tag))
         cand.append(f"{base_ct} {tag}")
         cand.append(f"{base_ct} S{s_num}E{e_num:02d}")
         for sq in (plan.get("search_queries") or []):
@@ -76,6 +95,11 @@ def query_variants(plan, ep):
             cand.append(f"{core} {tag}")
     else:
         cand.append(base_ct + yr + " 1080p")       # bot searches filenames: ask for 1080p directly
+        # movie alternate title from the plan must be inside the 3-DM cap (it used to sit after the slice)
+        for sq in (plan.get("search_queries") or []):
+            csq = clean_title(sq)
+            if csq and norm(csq) != norm(base_ct):
+                cand.append(csq + " 1080p")
         cand.append(base_ct + " 1080p")
         cand.append(base_ct + yr)
         cand.append(base_ct)
@@ -99,7 +123,32 @@ def ep_matches(plan, n, ep, loose=False):
     if re.search(rf"\bs0?{s_num}\s*(?:e|ep|episode)\s*0?{e_num}\b", n): return True
     if re.search(rf"\bseason\s*0?{s_num}\b.*\b(?:e|ep|episode)\s*0?{e_num}\b", n): return True
     if ep_tag(plan, ep).lower() in n.replace(" ", ""): return True
+    # Release names such as "[SubsPlease] Ore dake Level Up na Ken - 12" write the episode after a dash.
+    # Normalization removes the dash, leaving "... ken 12 1080p".
+    # Do not use this when the file name names a different season.
+    other_season = re.search(r"\bs0?(\d+)\s*(?:e|ep|episode)\s*0?\d+\b", n) or re.search(r"\bseason\s*0?(\d+)\b", n)
+    if other_season and int(other_season.group(1)) != s_num: return False
+    if re.search(rf"\b0?{e_num}\s+(?:\d{{3,4}}p|4k|uhd)\b", n) or re.search(rf"\b0?{e_num}$", n): return True
     if loose and re.search(rf"\b(?:e|ep|episode)\s*0?{e_num}\b", n): return True
+    return False
+
+# Alternate names used in file names. A file named with one of these is the same title.
+TITLE_ALIASES = {
+    "jujutsu kaisen": ["jjk"],
+    "solo leveling": ["ore dake level up na ken"],
+    "demon slayer": ["kimetsu no yaiba"],
+    "attack on titan": ["shingeki no kyojin"],
+}
+
+def _alias_hit(plan, n):
+    title = norm(plan.get("title") or "")
+    for key, alts in TITLE_ALIASES.items():
+        if key in title and any(re.search(rf"\b{re.escape(a)}\b", n) for a in alts):
+            return True
+    for sq in (plan.get("search_queries") or []):
+        q = norm(re.sub(r"\b(?:s\d+\s*e\d+|season\s*\d+|episode\s*\d+|\d{3,4}p|english|dub)\b", " ", str(sq), flags=re.I))
+        if q and len(q) >= 3 and re.search(rf"\b{re.escape(q)}\b", n):
+            return True
     return False
 
 def matches(plan, name, ep, loose=False):
@@ -108,7 +157,7 @@ def matches(plan, name, ep, loose=False):
     toks = norm(base_title).split()
     if loose:    # drop filler words (chapter/part/the/movie...) so "John Wick 3 Parabellum" still matches "...Chapter 3..."
         toks = [t for t in norm(NOISE.sub(" ", base_title)).split()] or toks
-    if not all(t in n.split() or t in n for t in toks): return False
+    if not all(t in n.split() or t in n for t in toks) and not _alias_hit(plan, n): return False
     if plan.get("year") and plan["content_type"] == "movie":
         y = int(plan["year"])
         yrs = [int(x) for x in YEAR_RE.findall(n)]
@@ -127,17 +176,51 @@ def rank(line, year=None):
     sz = int(float(m.group(1)) * (1024 ** 3 if m.group(2).upper() == "GB" else 1024 ** 2)) if m else 0
     yr_hit = 1 if (year and str(year) in line) else 0
     pref_sz = 1 if (not sz or sz <= MAX_PREF) else 0
-    eng_hit = 1 if re.search(r"\b(eng|english|dual)\b", line, re.I) else 0
+    eng_hit = 1 if ENG_TAG.search(line) else 0
     return (has_q, eng_hit, yr_hit, res, codec, pref_sz, sz), sz
 
-HINDI_ONLY = re.compile(r"\b(hindi|hin|tamil|tam|telugu|tel|malayalam|kannada|punjabi|bengali|bhojpuri|urdu)\b", re.I)
-ENG_TAG = re.compile(r"\b(eng|english|dual)\b", re.I)
+# BiBi Dec 18: dialogue edits require English audio (no Japanese-only / Hindi-only audio).
+# Multi-audio releases (e.g. English + Hindi + Japanese) must be kept because they include English.
+HINDI_ONLY = re.compile(r"\b(hindi|hin|tamil|tam|telugu|tel|malayalam|kannada|punjabi|bengali|bhojpuri|urdu|japanese|jap|jpn)\b", re.I)
+ENG_TAG = re.compile(r"\b(?:eng(?:lish)?(?![\s._-]*sub(?:s|titles?)?\b)|dual|multi(?:[\s\-]*audio)?|multiaudio)\b", re.I)
 
 def _is_hindi_only(text):
     t = text or ""
     return bool(HINDI_ONLY.search(t)) and not bool(ENG_TAG.search(t))
 
 NAV_BTN = re.compile(r"^(?:next|back|prev|previous|pages?\b|send\s*all|language|quality|season|episode|year|close|cancel|help|home|backup|join|updates|how\s*to)", re.I)
+PREV_BTN = re.compile(r"(?:\bprev(?:ious)?\b|\bback\b|«|⬅|◀|⏮)", re.I)
+NEXT_BTN = re.compile(r"(?:\bnext\b|»|›|➡️|➡|▶|⏭|\bpage\s*[2-9]\b|\b1\s*/\s*[2-9]\d*\b)", re.I)
+
+def _pick_hash(line):
+    return hashlib.sha1((line or "").encode("utf-8", "ignore")).hexdigest()[:12]
+
+def _skip_vault_ids():
+    raw = os.environ.get("SKIP_VAULT_IDS", "").strip()
+    out = set()
+    for part in raw.split(","):
+        part = part.strip()
+        if part.isdigit():
+            out.add(int(part))
+    return out
+
+def _skip_pick_hashes():
+    raw = os.environ.get("SKIP_PICK_HASHES", "").strip()
+    return {p.strip() for p in raw.split(",") if p.strip()}
+
+def find_next_button(buttons):
+    """Locate a 'Next' pagination button in inline keyboard rows; ignores Prev/Back/«."""
+    for ri, row in enumerate(buttons or []):
+        for ci, bt in enumerate(row or []):
+            txt = (getattr(bt, "text", "") or "").strip()
+            if not txt or PREV_BTN.search(txt):
+                continue
+            if NEXT_BTN.search(txt):
+                # Avoid plain non-clickable page indicator like "1/5" unless it has a forward cue or callback data
+                if re.fullmatch(r"\d+\s*/\s*\d+", txt) and not getattr(bt, "data", None):
+                    continue
+                return (ri, ci)
+    return None
 
 def _result_links(m):
     """Extract (line, action) pairs from start= TextUrl/URL buttons OR Kakashi-style inline callback file buttons."""
@@ -155,9 +238,17 @@ def _result_links(m):
             u = getattr(bt, "url", None) or ""
             if "start=" in u:
                 out.append((txt, ("url", u)))
-            elif getattr(bt, "data", None) and txt and not NAV_BTN.match(re.sub(r"^[^\w]+", "", txt)):
-                if re.search(r"\d+(?:\.\d+)?\s*(?:GB|MB)|\b(?:mkv|mp4|1080p|2160p|4k)\b", txt, re.I):
-                    out.append((txt, ("cb", (ri, ci))))
+            elif txt and not NAV_BTN.match(re.sub(r"^[^\w]+", "", txt)):
+                # BiBi Dec 18: Solo Leveling S01E12 results were listed as file buttons but skipped.
+                # Accept a file button whether it is a callback button or a URL button.
+                if re.search(r"\d+(?:\.\d+)?\s*(?:GB|MB)|\b(?:mkv|mp4|1080p|2160p|4k|720p)\b", txt, re.I):
+                    if getattr(bt, "data", None):
+                        out.append((txt, ("cb", (ri, ci))))
+                    elif u:
+                        out.append((txt, ("urlbtn", (ri, ci, u))))
+                    else:
+                        # File label is visible on the button; click it by its position.
+                        out.append((txt, ("cb", (ri, ci))))
     return out
 
 def _is_searching(m):
@@ -170,26 +261,48 @@ def _is_not_found(m):
 
 async def from_vault(c, vault, plan, ep, state):
     key = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
-    if state.get("vault_ver") != 2:
+    if state.get("vault_ver") != 3:      # v3: index rebuilt after trailers/short clips were wrongly picked (Dec 16)
         state["vault_index"] = {}
-        state["vault_ver"] = 2
+        state["vault_ver"] = 3
     idx = state.setdefault("vault_index", {})
     eng_ids = set(state.get("vault_eng_ids") or [])
-    if key in idx and idx[key] in eng_ids and idx[key] not in set(state.get("vault_noeng") or []):
-        return idx[key], key
+    al = any_lang(plan)
+    low = set(state.get("vault_lowres") or [])
+    # BiBi Dec 18: he put the files into Raw_Media_Vault himself. Scan the vault and use the newest matching
+    # file, instead of returning an older indexed file that already failed.
     # whole vault (not just the newest 300). A file already in the vault is ALWAYS used before asking the bot:
     # English-tagged/verified first, then any untagged non-Hindi file (original-language releases carry no "English" tag).
     # Only files proven to have no English audio and no English subtitles (vault_noeng) are skipped.
-    bad = set(state.get("vault_noeng") or []); second = None
+    bad = set() if al else set(state.get("vault_noeng") or [])
+    bad |= set(state.get("vault_lowres") or [])   # files render already rejected as low resolution
+    bad |= _skip_vault_ids()                      # per-job failed files being retried
+    second = None
+    anyl = set(state.get("vault_anylang_ids") or [])   # fetched for music_only, language never checked
     async for m in c.iter_messages(vault, limit=None):
         i = vinfo(m)
         if not i or m.id in bad: continue
+        w_, h_ = i.get("w") or 0, i.get("h") or 0
+        if (w_ or h_) and not (h_ >= 700 or w_ >= 1200): continue
         lbl = i["name"] + " " + i["caption"]
-        if _is_hindi_only(lbl): continue
+        # "Org Hindi" releases carry the original audio too, so do not skip them just because Hindi is in the name.
+        org_dual = bool(re.search(r"\b(org|original)\b", lbl, re.I)) and not bool(re.search(r"\b(japanese|jap|jpn)\b", lbl, re.I))
+        if not al and ((_is_hindi_only(lbl) and not org_dual) or (m.id in anyl and m.id not in eng_ids)): continue
+        # never a trailer/teaser/short clip as the source (it carries logos and wrong shots): name check + real length check
+        if BAD.search(lbl) or (i["size"] or 0) < (MIN_EP if ep is not None else MIN_MOVIE): continue
+        if i["dur"] and i["dur"] < (1200 if ep is not None else 3600): continue
         if not matches(plan, lbl, ep, loose=True): continue
-        if m.id in eng_ids or ENG_TAG.search(lbl):
-            idx[key] = m.id; return m.id, key
-        if second is None: second = m.id
+        # Verify dialogue-edit vault files actually have English audio (skips cached Japanese-only files).
+        if not al:
+            lc = await _lang_check(c, m)
+            if lc == "no":
+                noeng = set(state.get("vault_noeng") or [])
+                noeng.add(m.id)
+                state["vault_noeng"] = sorted(noeng)[-500:]
+                log("V:noeng")
+                continue
+        # Telegram returns the newest messages first. The first matching file is the newest one,
+        # which is the file he just added to Raw_Media_Vault.
+        idx[key] = m.id; return m.id, key
     if second is not None:
         idx[key] = second; return second, key
     return None, key
@@ -205,7 +318,7 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
         await asyncio.sleep(4)
         async for m in c.iter_messages(bot, min_id=base, limit=15):
             if m.out: continue
-            if _result_links(m):
+            if _result_links(m) or vinfo(m):     # button/link list OR a bot that sends the file straight away
                 reply = m; break
             if _is_not_found(m):
                 not_found_at = not_found_at or time.time()
@@ -221,14 +334,75 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
     if reply is None:
         log("B:notfound" if not_found_at else "B:noreply")
         return None
+    skip_hashes = _skip_pick_hashes()
+    pool, cands, fallback, links, rej = _parse_candidates(reply, plan, ep, loose, skip_hashes=skip_hashes)
+    pages_checked = 1
+    # Paginate up to 3 pages total (page 1 + up to 2 Next clicks) when page 1 has no valid 1080p English candidate
+    cur_reply = reply
+    while not pool and pages_checked < 3 and getattr(cur_reply, "buttons", None):
+        nxt = find_next_button(cur_reply.buttons)
+        if not nxt:
+            break
+        ri, ci = nxt
+        prev_txt = cur_reply.message or ""
+        prev_links = [x[0] for x in links]
+        last_p = await c.get_messages(bot, limit=1)
+        base_p = max(cur_reply.id, last_p[0].id if last_p else 0)
+        await asyncio.sleep(random.uniform(3, 6))
+        try:
+            await flood(lambda: cur_reply.click(ri, ci))
+            pages_checked += 1
+            log(f"B:page{pages_checked}")
+        except Exception:
+            log("B:pagex")
+            break
+        # Wait briefly for either the message to edit in place or a new result message to arrive
+        new_reply = None
+        wait_end = time.time() + 14
+        while time.time() < wait_end and new_reply is None:
+            await asyncio.sleep(2)
+            try:
+                edited = await c.get_messages(bot, ids=cur_reply.id)
+                if edited:
+                    e_links = _result_links(edited)
+                    if (edited.message or "") != prev_txt or [x[0] for x in e_links] != prev_links:
+                        new_reply = edited
+                        break
+            except Exception:
+                pass
+            async for m in c.iter_messages(bot, min_id=base_p, limit=5):
+                if not m.out and (_result_links(m) or vinfo(m)):
+                    new_reply = m
+                    break
+        if new_reply is None:
+            break
+        cur_reply = new_reply
+        pool, cands, fallback, links, rej = _parse_candidates(cur_reply, plan, ep, loose, skip_hashes=skip_hashes)
+    note(stage="fetch", bot_lines=len(cands), fallback_lines=len(fallback), loose=loose, links=len(links), pages=pages_checked, rej=rej[:25])
+    if not pool:
+        log("B:c0")
+        if links:
+            # The bot already answered with a file list. Asking it again only repeats the same list.
+            state["_listed"] = True
+        return None
+    return pool[:6]
+
+def _parse_candidates(reply, plan, ep, loose, skip_hashes=None):
     min_sz = MIN_EP if ep is not None else MIN_MOVIE
-    cands, fallback = [], []
-    rej = []   # coded reasons only (no titles) so a 0-result reply can be diagnosed
+    cands, fallback, rej = [], [], []
+    skip_hashes = skip_hashes or set()
     links = _result_links(reply)
+    if not links and vinfo(reply):             # direct-file bot: the reply itself is the candidate
+        vi0 = vinfo(reply); links = [((vi0["name"] or "") + " " + (vi0["caption"] or ""), ("direct", reply))]
+    al = any_lang(plan)
     for line, action in links:
+        if _pick_hash(line) in skip_hashes:
+            rej.append(("skip", "")); continue
         qt = (re.search(r"2160p|4k|uhd|1080p|720p|480p", line, re.I) or [""])[0].lower()
         if BAD.search(line): rej.append(("bad", qt, BAD.search(line).group(0).lower())); continue
-        if _is_hindi_only(line): rej.append(("hin", qt)); continue
+        # "Org Hindi" releases carry the original audio too, so keep them when the bot lists them.
+        org_dual = bool(re.search(r"\b(org|original)\b", line, re.I)) and not bool(re.search(r"\b(japanese|jap|jpn)\b", line, re.I))
+        if not al and _is_hindi_only(line) and not org_dual: rej.append(("hin", qt)); continue
         if not matches(plan, line, ep, loose): rej.append(("nomatch", qt)); continue
         k, sz = rank(line, plan.get("year"))
         if sz and not (min_sz <= sz <= MAX): rej.append(("size", qt, round(sz / 1024 ** 3, 1))); continue
@@ -236,10 +410,7 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
         else: fallback.append((k, line, action, reply))   # bot truncates filenames at ~55 chars so '1080p' can be cut off
     cands.sort(key=lambda x: x[0], reverse=True)
     fallback.sort(key=lambda x: x[0], reverse=True)
-    pool = cands + fallback
-    note(stage="fetch", bot_lines=len(cands), fallback_lines=len(fallback), loose=loose, links=len(links), rej=rej[:25])
-    if not pool: log("B:c0"); return None
-    return pool[:6]
+    return cands + fallback, cands, fallback, links, rej
 
 
 LANG_NON_EN = re.compile(r"\b(hin|hindi|tam|tamil|tel|telugu|mal|kan|ben|urd|mar|guj|pan|jpn|ja|japanese|kor|ko|spa|es|fre|fra|fr|ger|deu|de|ita|it|rus|ru|chi|zho|zh|por|pt|ara|tha|ind|vie|tur|pol)\b", re.I)
@@ -248,7 +419,7 @@ LANG_EN = re.compile(r"\b(eng|en|english)\b", re.I)
 async def _lang_check(c, msg):
     """Userbot-side language check right when the bot sends a file: reads only the first few MB
     (MKV/MP4 headers hold the track list), never the whole file.
-    'eng' = English audio or English subtitles inside; 'no' = every track tagged with another language; 'unk' = untagged."""
+    'eng' = English audio inside (including Multi Audio with English); 'no' = non-English audio only (e.g. Japanese/Hindi); 'unk' = untagged."""
     import subprocess, json as _j
     tmp = "lang_head.bin"
     try:
@@ -266,25 +437,32 @@ async def _lang_check(c, msg):
         except OSError: pass
     def tag(s): return ((s.get("tags") or {}).get("language", "") + " " + (s.get("tags") or {}).get("title", "")).lower()
     auds = [tag(s) for s in ss if s.get("codec_type") == "audio"]
-    subs = [tag(s) for s in ss if s.get("codec_type") == "subtitle"]
-    if any(LANG_EN.search(t) for t in auds + subs): return "eng"
+    # BiBi Dec 18: dialogue edits require English audio (never Japanese-only audio, even if English subs exist).
+    # Multi-audio files (e.g. Hindi + Japanese + English) pass here because one audio stream is English.
+    if any(LANG_EN.search(t) for t in auds): return "eng"
     if auds and all(LANG_NON_EN.search(t) for t in auds): return "no"
+    if any(LANG_NON_EN.search(t) for t in auds) and not any(not t.strip() for t in auds): return "no"
     nm = ((getattr(getattr(msg, "file", None), "name", "") or "") + " " + (msg.message or "")).replace(".", " ").replace("_", " ")
-    if re.search(r"\b(hindi|hin|tamil|telugu|malayalam|kannada|bengali|marathi|punjabi|urdu)\b", nm, re.I) and not re.search(r"\b(eng|english|multi|dual)\b", nm, re.I):
-        return "no"                              # Hindi/other-language-only release: blocked for good
+    if HINDI_ONLY.search(nm) and not ENG_TAG.search(nm):
+        return "no"                              # Hindi/Japanese/other-language-only release: blocked for good
     return "unk"
 
 async def from_bot(c, vault, plan, ep, state):
     # Strictly use Kakashi (PRIMARY_BOT) when configured; never fall back to old Hindi bot
     src_bots = PRIMARY_BOT if PRIMARY_BOT.strip() else BOT
-    bots = [b.strip() for b in src_bots.split(",") if b.strip()]
+    bots = []
+    for b in (src_bots + "," + FALLBACK_BOTS).split(","):     # 1st primary, then 2nd, then 3rd
+        b = b.strip()
+        if b and b not in bots: bots.append(b)
     # cooldown ledger: a title the bot could not give us is NOT asked again for 3 days (stops repeat requests)
     akey = norm(plan["title"]) + "|" + str(plan.get("year") or "") + "|" + (ep_tag(plan, ep) if ep is not None else "")
     asked = state.setdefault("asked", {}); today = datetime.date.today()
     last = asked.get(akey)
-    if last and (today - datetime.date.fromisoformat(last)).days < 3 and not os.environ.get("ONLY_TITLE") and not os.environ.get("PLAN_RUN"):   # manual + plan runs skip cooldown (a plan run never stops on it)
+    is_retry = bool(_skip_vault_ids() or _skip_pick_hashes())
+    if last and (today - datetime.date.fromisoformat(last)).days < 3 and not os.environ.get("ONLY_TITLE") and not os.environ.get("PLAN_RUN") and not is_retry:   # manual + plan + retry runs skip cooldown
         log("B:cool"); return None
-    for bname in bots:
+    for bi, bname in enumerate(bots):
+        if bi: log(f"B:next{bi + 1}")
         res = await _from_one_bot(c, vault, plan, ep, state, bname)
         if res: asked.pop(akey, None); return res
         if state.get("_hit_cap"): return None
@@ -292,12 +470,30 @@ async def from_bot(c, vault, plan, ep, state):
     if len(asked) > 2000: state["asked"] = dict(sorted(asked.items(), key=lambda kv: kv[1])[-2000:])
     return None
 
+async def _resolve_bot(c, bname, state):
+    if not bname.lower().startswith("name:"):
+        return await c.get_entity(bname.lstrip("@"))
+    want = norm(bname[5:]).split()
+    cache = state.setdefault("bot_ids", {})
+    if cache.get(bname):
+        try: return await c.get_entity(cache[bname])
+        except Exception: cache.pop(bname, None)
+    async for d in c.iter_dialogs(limit=400):
+        e = d.entity
+        if not getattr(e, "bot", False): continue
+        hay = norm((d.name or "") + " " + (getattr(e, "username", "") or "")).replace(" ", "")
+        if want and all(w in hay for w in want):
+            cache[bname] = e.id; return e
+    return None
+
 async def _from_one_bot(c, vault, plan, ep, state, bname):
     if state["dms"] >= DM_MAX:
         state["_hit_cap"] = True; log("B:cap"); return None
     try:
-        bot = await c.get_entity(bname)
+        bot = await _resolve_bot(c, bname, state)
     except Exception:
+        bot = None
+    if bot is None:
         log("B:nobot"); return None
     cands = None
     for i, q in enumerate(query_variants(plan, ep)):
@@ -305,19 +501,41 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
             state["_hit_cap"] = True; log("B:cap"); break
         if i: log(f"B:retry{i}"); await asyncio.sleep(random.uniform(25, 50))     # polite gap between tries
         note(stage="fetch", query=q)                                               # encrypted report only
+        state.pop("_listed", None)
         cands = await ask_bot(c, bot, q, plan, ep, state, loose=i > 0)
         if cands: break
+        if state.pop("_listed", False):
+            log("B:listed")
+            break
     if not cands: return None
     msg = None; best_hd = None
-    for _, line, action, reply_msg in cands[:3]:   # max 3 file requests per title
+    for _, line, action, reply_msg in cands[:5]:   # try up to 5 files per bot before falling back to next bot
         note(stage="fetch", pick=line)
         last2 = await c.get_messages(bot, limit=1); base2 = max(reply_msg.id, last2[0].id if last2 else 0)
         await asyncio.sleep(random.uniform(5, 12))
         kind, val = action
-        if kind == "url":
+        got = None
+        if kind == "direct":
+            got = val
+        elif kind == "url":
             m_pay = re.search(r"start=([\w-]+)", val)
             if not m_pay: continue
             await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+        elif kind == "urlbtn":
+            ri, ci, u = val
+            m_pay = re.search(r"start=([\w-]+)", u or "")
+            if m_pay:
+                await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+            else:
+                try:
+                    res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb")
+                    ru = getattr(res, "url", None) or ""
+                    m_pay = re.search(r"start=([\w-]+)", ru)
+                    if m_pay:
+                        await asyncio.sleep(random.uniform(3, 7))
+                        await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                except Exception:
+                    log("B:cbx"); continue
         else:
             ri, ci = val
             try:
@@ -330,7 +548,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
                         await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
             except Exception:
                 log("B:cbx"); continue
-        end = time.time() + 120; got = None
+        end = time.time() + (0 if got is not None else 120)
         while time.time() < end and got is None:
             await asyncio.sleep(5)
             async for m in c.iter_messages(bot, min_id=base2, limit=10):
@@ -338,9 +556,13 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         if got is None: log("B:nofile"); continue
         vi = vinfo(got)
         if _is_1080_ok(vi):
+            if any_lang(plan):                   # music_only: any audio language is fine
+                msg = got; break
             lc = await _lang_check(c, got); log(f"B:lang:{lc}")
-            if lc == "no":                       # no English audio and no English subtitles: try the next file, never store it
+            if lc == "no":                       # no English audio (e.g. Japanese/Hindi only): try the next file, never store it
                 note(stage="fetch", rejected_noeng=vi.get("name")); continue
+            try: json.dump({"pick_hash": _pick_hash(line)}, open("last_pick.json", "w"))
+            except OSError: pass
             msg = got; break
         log("B:lowres"); note(stage="fetch", rejected_lowres={"w": vi.get("w"), "h": vi.get("h")})
     if msg is None: return None
@@ -349,7 +571,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         r = await flood(lambda: c.forward_messages(vault, msg)); log("F:ok")
         return (r[0] if isinstance(r, list) else r).id
     except ChatForwardsRestrictedError:
-        log("F:x"); import fastdl; path = await fastdl.fast_download(c, msg, "dl_tmp.bin"); log("D:ok"); await nap()
+        log("F:x"); path = await msg.download_media(file="dl_tmp.bin"); log("D:ok"); await nap()
         r = await flood(lambda: c.send_file(vault, path, supports_streaming=True, caption=""))
         os.remove(path); log("U:ok"); return r.id
 
@@ -369,9 +591,10 @@ async def main():
             log("V:miss"); mid = await from_bot(c, vault, plan, ep, state)
             if mid:
                 state["vault_index"][key] = mid
-                eng_ids = set(state.get("vault_eng_ids") or [])
-                eng_ids.add(mid)
-                state["vault_eng_ids"] = sorted(eng_ids)[-500:]
+                lk = "vault_anylang_ids" if any_lang(plan) else "vault_eng_ids"   # music_only files are not language-checked
+                ids_ = set(state.get(lk) or [])
+                ids_.add(mid)
+                state[lk] = sorted(ids_)[-500:]
         if not mid:
             hit_cap = bool(state.pop("_hit_cap", False))
             save_enc("data/state.enc", state)
@@ -388,8 +611,9 @@ async def main():
         st = gh_dispatch("media_ready", {"blob": blob}); log(f"R:{st}")
     return 0
 
-try:
-    rc = asyncio.run(main())
-except Exception as e:
-    note(stage="fetch", error=f"{type(e).__name__}: {str(e)[:300]}"); log("E:fetch"); rc = 1
-write_report("report_fetch.enc"); sys.exit(rc)
+if __name__ == "__main__":
+    try:
+        rc = asyncio.run(main())
+    except Exception as e:
+        note(stage="fetch", error=f"{type(e).__name__}: {str(e)[:300]}"); log("E:fetch"); rc = 1
+    write_report("report_fetch.enc"); sys.exit(rc)

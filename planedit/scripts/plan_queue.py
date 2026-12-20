@@ -4,7 +4,7 @@
 Tracking = data/state.enc (encrypted): plans[drive_file_id] = {mt: modifiedTime, status, attempts, reason}.
 Plans are data only: parsed + schema-validated, never executed."""
 import time
-import os, sys, json, time, fnmatch, datetime, subprocess, urllib.request
+import os, sys, json, time, fnmatch, datetime, subprocess, urllib.request, hashlib, re, io, asyncio
 sys.path.insert(0, os.path.dirname(__file__))
 
 MAX_ATTEMPTS = 3
@@ -66,6 +66,158 @@ def attempts_for(state, f, retry_failed=False):
     if retry_failed and (e.get("status") == "invalid" or (e.get("status") == "failed" and e.get("reason") in ("fetch", "cap", "render"))): return 0
     return e.get("attempts", 0)
 
+# ---------------- content fingerprint + failed-plan log ----------------
+HASH_STATUSES = ("done", "dup", "failed", "invalid")
+
+def sha_of(raw):
+    if raw is None: return None
+    b = raw.encode("utf-8") if isinstance(raw, str) else bytes(raw)
+    return hashlib.sha256(b).hexdigest()
+
+def content_dup(state, f, sha):
+    """Another Drive id with the same file name AND the same bytes that already ended as done/dup/failed/invalid."""
+    if not sha: return False
+    for oid, e in state.get("plans", {}).items():
+        if oid == f["id"]: continue
+        if e.get("sha256") == sha and e.get("name") == f.get("name") and e.get("status") in HASH_STATUSES:
+            return True
+    return False
+
+FP_ENV = ("FAILED_PLANS_CHAT_ID", "TG_SESSION", "TG_API_ID", "TG_API_HASH")
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+def fp_configured():
+    return all(os.environ.get(k, "").strip() for k in FP_ENV)
+
+def _safe_name(name):
+    n = re.sub(r'[\\/\r\n"]+', "_", str(name or "plan")).strip() or "plan"
+    return n[:150]
+
+def failed_caption(name, status, reason, attempts):
+    why = WHY_MSG.get(reason or "", "")
+    r = f"{reason} ({why})" if (reason and why) else (reason or why or "-")
+    ts = datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
+    return f"Failed plan: {name}\nstatus: {status}\nreason: {r}\nattempts: {attempts}\ntime: {ts}"[:1024]
+
+def fp_topic_id():
+    try:
+        t = int(os.environ.get("FAILED_PLANS_TOPIC_TGEF", "").strip() or 0)
+    except ValueError:
+        return None
+    return t if t > 0 else None
+
+async def _fp_entity(c, chat_id):
+    """Resolve the target chat; a fresh session may not know a private supergroup until dialogs are loaded."""
+    try:
+        return await c.get_entity(chat_id)
+    except Exception:
+        pass
+    dialogs = await c.get_dialogs()
+    try:
+        return await c.get_entity(chat_id)
+    except Exception:
+        pass
+    from telethon import utils
+    for d in dialogs or []:
+        ent = getattr(d, "entity", d)
+        try:
+            if utils.get_peer_id(ent) == chat_id: return ent
+        except Exception:
+            continue
+    raise ValueError("failed-plans chat not found")
+
+async def _fp_send(chat_id, topic_id, fname, data, caption):
+    from common import tg_client                       # same Telethon session setup as the rest of this repo
+    c = None
+    try:
+        c = await tg_client()
+        ent = await _fp_entity(c, chat_id)
+        bio = io.BytesIO(data); bio.name = fname
+        await c.send_file(ent, bio, caption=caption, reply_to=topic_id, force_document=True)
+        return True
+    finally:
+        if c is not None:
+            try: await c.disconnect()
+            except Exception: pass
+
+def upload_failed_plan(name, raw_bytes, status, reason, attempts):
+    """Post the failed plan file to the failed-plans forum topic with this repo's own Telegram session.
+    Missing config -> False (nothing sent, no crash). Logs coded tags only."""
+    if not fp_configured():
+        log("FP:off"); return False
+    try:
+        chat_id = int(os.environ["FAILED_PLANS_CHAT_ID"].strip())
+        topic_id = fp_topic_id()
+        data = raw_bytes.encode("utf-8") if isinstance(raw_bytes, str) else (bytes(raw_bytes) if raw_bytes else b"")
+        fname = _safe_name(name or "plan.json")
+        if not data:
+            base = fname.rsplit(".", 1)[0] if "." in fname else fname
+            fname = base + "_failed.txt"
+            data = failed_caption(name, status, reason, attempts).encode("utf-8")
+        ok = bool(asyncio.run(asyncio.wait_for(
+            _fp_send(chat_id, topic_id, fname, data, failed_caption(name, status, reason, attempts)), 180)))
+        log("FP:ok" if ok else "FP:x"); return ok
+    except Exception:
+        log("FP:x"); return False
+
+def mark_final_failure(fid, name, raw, status, reason, attempts=None):
+    """Record a final failure (+fingerprint) and try the one-time upload; fp_sent only when Telegram accepted it."""
+    kw = {"status": status, "reason": reason, "name": name}
+    sha = sha_of(raw)
+    if sha: kw["sha256"] = sha
+    if attempts is not None: kw["attempts"] = attempts
+    prev = failed_entry(fid)
+    if prev.get("fp_sent"):
+        kw.update(fp_pending=False)                  # already posted once (manual retry failed again) -> never post twice
+    else:
+        kw.update(fp_pending=True, fp_v=int(prev.get("fp_v", 0)) + 1)
+    mark(fid, **kw)
+    try_failed_upload(fid, raw)
+
+def failed_entry(fid):
+    from common import load_enc
+    return dict(load_enc("data/state.enc", {}).get("plans", {}).get(fid, {}))
+
+def try_failed_upload(fid, raw=None, d=None, f=None):
+    from common import load_enc
+    e = load_enc("data/state.enc", {}).get("plans", {}).get(fid, {})
+    if e.get("fp_sent") or not e.get("fp_pending"): return
+    if not fp_configured(): log("FP:off"); return
+    if raw is None and d is not None and f is not None:
+        try: raw = read_text(d, f)
+        except Exception: raw = None
+    if upload_failed_plan(e.get("name") or (f or {}).get("name") or "plan.json", raw,
+                          e.get("status"), e.get("reason"), e.get("attempts", 0)):
+        cur = failed_entry(fid)
+        if cur.get("fp_v") == e.get("fp_v"):
+            mark(fid, fp_sent=True, fp_pending=False)
+        else:
+            log("FP:stale")                          # a newer failure was recorded meanwhile -> post that one next run
+
+def sweep_failed_uploads(d, files):
+    """Flip 'running' entries that used all attempts to failed; retry ONLY the upload for final failures not yet posted."""
+    from common import load_enc
+    plans = load_enc("data/state.enc", {}).get("plans", {})
+    byid = {f["id"]: f for f in (files or [])}
+    for fid, e in list(plans.items()):
+        if e.get("status") == "running" and e.get("attempts", 0) >= MAX_ATTEMPTS:
+            kw = {"status": "failed", "reason": e.get("reason") or "interrupted"}
+            if fid in byid: kw.setdefault("name", byid[fid]["name"])
+            if not e.get("fp_sent"): kw["fp_pending"] = True
+            mark(fid, **kw); log("Q:stuck->failed")
+    plans = load_enc("data/state.enc", {}).get("plans", {})
+    todo = [fid for fid, e in plans.items() if e.get("fp_pending") and not e.get("fp_sent")]
+    if not todo: return
+    if not fp_configured(): log("FP:off"); return
+    for fid in todo:
+        try_failed_upload(fid, None, d, byid.get(fid))
+    push_state()
+
+def pending_failed_uploads(state):
+    plans = state.get("plans", {})
+    if any(e.get("fp_pending") and not e.get("fp_sent") for e in plans.values()): return True
+    return any(e.get("status") == "running" and e.get("attempts", 0) >= MAX_ATTEMPTS for e in plans.values())
+
 # ---------------- Drive ----------------
 PLANS_FOLDER = "1asRucwDJkolxRsDtSevEZZZi5Zq3c_8V"     # Drive EditPlans/skywalker_plans (Skywalker only)
 
@@ -74,7 +226,7 @@ def _get(url, t=40):
 
 def list_drive():
     """Public folder listing (no API key): newest Drive state of skywalker_plans."""
-    import re, html as H
+    import html as H
     try: page = _get(f"https://drive.google.com/embeddedfolderview?id={PLANS_FOLDER}")
     except Exception: log("Q:nodrive"); return None, None
     files = []
@@ -89,7 +241,23 @@ def read_text(d, f):
         return _get(f"https://docs.google.com/document/d/{f['id']}/export?format=txt")
     return _get(f"https://drive.google.com/uc?export=download&id={f['id']}")
 
-# ---------------- check ----------------
+QUEUED_STALE_SEC = 2 * 3600    # a run still 'queued' after 2 h never got a runner (zombie) -> does not count as busy
+
+def _run_age_sec(x, now=None):
+    try:
+        t = datetime.datetime.fromisoformat(str(x.get("created_at", "")).replace("Z", "+00:00"))
+        return (now if now is not None else time.time()) - t.timestamp()
+    except Exception:
+        return 0.0                                     # unknown age -> treat as recent (busy)
+
+def run_counts_busy(x, me, status, now=None):
+    if str(x.get("id")) == str(me): return False
+    if status == "queued" and _run_age_sec(x, now) > QUEUED_STALE_SEC: return False
+    return True
+
+# Skywalker workflows that use Skywalker's Telegram session (pages/box clip commits never count as busy)
+TG_WORKFLOWS = ("plan-edit", "tpl-demo", "tg-source", "tg-songs-add", "tg-songs-setup")
+
 def other_active_runs():
     repo, tok, me = os.environ["GITHUB_REPOSITORY"], os.environ.get("GH_TOKEN", ""), str(os.environ.get("GITHUB_RUN_ID", ""))
     n = 0
@@ -97,7 +265,7 @@ def other_active_runs():
         req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/runs?status={st}&per_page=50",
                                      headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "tgef"})
         with urllib.request.urlopen(req, timeout=20) as r:
-            n += sum(1 for x in json.load(r).get("workflow_runs", []) if str(x["id"]) != me and x.get("name") == "plan-edit")
+            n += sum(1 for x in json.load(r).get("workflow_runs", []) if x.get("name") in TG_WORKFLOWS and run_counts_busy(x, me, st))
     return n
 
 def set_output(v):
@@ -122,14 +290,17 @@ def check():
     if files is None: return set_output(0)
     state = migrate(state, files)
     todo = unprocessed(state, files, retry_failed=retry_failed)
+    pend = pending_failed_uploads(state)
+    if pend: log("Q:fp_pending")
     log(f"Q:todo={len(todo)}")
-    set_output(1 if todo else 0)
+    set_output(1 if (todo or pend) else 0)
 
 # ---------------- run ----------------
 def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 def push_state():
+    """Commit only planedit/data (encrypted state). Never rewrites other commits on main (the box pushes clips too)."""
     git("config", "user.name", "tgef-bot"); git("config", "user.email", "tgef-bot@users.noreply.github.com")
     git("add", "-A", "data")
     if git("diff", "--cached", "--quiet").returncode != 0:
@@ -137,8 +308,13 @@ def push_state():
         for _ in range(3):
             if git("pull", "-q", "--rebase", "origin", "main").returncode != 0:
                 git("rebase", "--abort")
+                dd = os.path.join(ROOT, "data")
+                keep = {n: open(os.path.join(dd, n), "rb").read() for n in os.listdir(dd) if os.path.isfile(os.path.join(dd, n))}
                 git("fetch", "-q", "origin", "main")
-                git("reset", "--soft", "origin/main")
+                git("reset", "-q", "--hard", "origin/main")       # take remote main as-is, then re-apply only our data files
+                for n, b in keep.items(): open(os.path.join(dd, n), "wb").write(b)
+                git("add", "-A", "data")
+                if git("diff", "--cached", "--quiet").returncode == 0: return
                 git("commit", "-qm", "state")
             if git("push", "-q", "origin", "HEAD:main").returncode == 0: return
         log("Q:pushfail")
@@ -154,50 +330,145 @@ def step(script, extra_env, n):
     """Run a repo script as a child process (fixed path, no shell); echo its coded output; report whether auth failed."""
     env = {**os.environ, **extra_env}
     p = subprocess.Popen([sys.executable, "-u", os.path.join(ROOT, script)], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    auth = False; cap = False
+    auth = False; cap = False; global LAST_E
     for line in p.stdout:
         print(line, end="", flush=True)
         ls = line.strip()
         if ls == "E:auth": auth = True
         elif ls == "E:cap": cap = True
+        if ls.startswith("E:"): LAST_E = ls[2:]
     rc = p.wait()
     for src in ("report_fetch.enc", "report_render.enc", "final.enc", "contact.enc"):
         if os.path.exists(os.path.join(ROOT, src)):
             os.replace(os.path.join(ROOT, src), os.path.join(ROOT, src.replace(".enc", f"_{n}.enc")))
     return rc, auth, cap
 
+LAST_E = ""
+# BiBi Dec 18: a failed job is skipped, he gets a short Hinglish note in Saved Messages, and the batch goes on.
+WHY_MSG = {"nomedia": "teeno bots pe file nahi mili (ya English audio wali file nahi mili)",
+           "nomedia_any": "teeno bots pe file nahi mili",
+           "noeng": "file mein asli English audio nahi mila (sirf Hindi/Japanese tha)",
+           "qa": "final video auto-check pass nahi kar paya, isliye galat video upload nahi kiya",
+           "fetch": "file laate waqt error aaya", "dlg": "dialogue match nahi hua, isliye galat scene upload nahi kiya",
+           "lowres": "file ki quality kam thi", "song": "song Skywalker Songs group mein nahi mila",
+           "render": "edit banate waqt error aaya", "auth": "Telegram login issue", "cap": "aaj ki bot search limit khatam"}
+
+MAX_FILE_RETRIES = 2   # on noeng/dlg/lowres, skip the bad file and try up to 2 alternate files/bots
+
+def _lang_free(plan):
+    try:
+        from common import is_language_free
+        return is_language_free(plan)
+    except Exception:
+        return (plan or {}).get("mode") == "music_only"
+
+def tell_fail(plan, why):
+    """Private note to the owner's own Saved Messages (never in public logs)."""
+    if why == "nomedia" and _lang_free(plan): why = "nomedia_any"
+    t = plan.get("title") or "Edit"
+    eps = plan.get("episodes") or []
+    if eps: t += f" S{int(plan.get('season') or 1):02d}E{int(eps[0]):02d}"
+    msg = f"❌ Skip: {t} — {WHY_MSG.get(why, WHY_MSG['render'])}. Agla edit chal raha hai."
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts/notify.py"), msg], cwd=ROOT)
+
 def cleanup():
-    subprocess.run(["rm", "-rf", "work", "final.mp4", "plan.json", "render_blob.txt", "dl_tmp.bin", "contact.png"], cwd=ROOT)
+    subprocess.run(["rm", "-rf", "work", "final.mp4", "plan.json", "render_blob.txt", "dl_tmp.bin", "contact.png", "fail_code.txt", "fail_src_ids.json", "last_pick.json"], cwd=ROOT)
+
+def _blacklist_vault_ids(key, bad_ids):
+    if not bad_ids: return
+    try:
+        from common import load_enc, save_enc
+        st = load_enc("data/state.enc", {})
+        cur = set(st.get(key) or [])
+        cur.update(int(x) for x in bad_ids)
+        st[key] = sorted(cur)[-500:]
+        save_enc("data/state.enc", st)
+    except Exception:
+        pass
 
 def process(plan, fid, n, state_marks=True):
-    """fetch -> render for one validated plan. returns (ok, reason, auth_failed, cap_hit)."""
+    """fetch -> render for one validated plan, with automatic alternate-file retry on noeng/dlg/lowres.
+    returns (ok, reason, auth_failed, cap_hit)."""
+    global LAST_E
+    skip_vault_ids = set()
+    skip_pick_hashes = set()
+    last_code = "render"
+    for try_idx in range(MAX_FILE_RETRIES + 1):
+        cleanup()
+        json.dump(plan, open(os.path.join(ROOT, "plan.json"), "w"))
+        LAST_E = ""
+        fetch_env = {"INLINE_RENDER": "1"}
+        if skip_vault_ids:
+            fetch_env["SKIP_VAULT_IDS"] = ",".join(str(x) for x in sorted(skip_vault_ids))
+        if skip_pick_hashes:
+            fetch_env["SKIP_PICK_HASHES"] = ",".join(sorted(skip_pick_hashes))
+        rc, auth, cap = step("userbot/fetch.py", fetch_env, n)
+        if rc != 0 or not os.path.exists(os.path.join(ROOT, "render_blob.txt")):
+            cleanup()
+            if try_idx > 0 and LAST_E == "nomedia" and last_code in WHY_MSG:
+                return False, last_code, auth, cap
+            return False, ("auth" if auth else "cap" if cap else "nomedia" if LAST_E == "nomedia" else "fetch"), auth, cap
+        blob = open(os.path.join(ROOT, "render_blob.txt")).read(); os.remove(os.path.join(ROOT, "render_blob.txt"))
+        rc, auth, cap = step("scripts/render.py", {"RENDER_BLOB": blob}, n)
+        if rc == 0:
+            cleanup()
+            return True, "", auth, False
+        fc = os.path.join(ROOT, "fail_code.txt")
+        code = open(fc).read().strip() if os.path.exists(fc) else ""
+        last_code = code if code in WHY_MSG else "render"
+        bad_ids = []
+        try:
+            fids_p = os.path.join(ROOT, "fail_src_ids.json")
+            if os.path.exists(fids_p):
+                bad_ids = [int(x) for x in json.load(open(fids_p))]
+        except Exception:
+            bad_ids = []
+        if code == "lowres":
+            _blacklist_vault_ids("vault_lowres", bad_ids)
+        elif code == "noeng":
+            _blacklist_vault_ids("vault_noeng", bad_ids)
+        # On file-specific failure (noeng/dlg/lowres), skip this file and retry with the next candidate/bot
+        if not auth and code in ("noeng", "dlg", "lowres") and try_idx < MAX_FILE_RETRIES:
+            skip_vault_ids.update(bad_ids)
+            try:
+                lp = os.path.join(ROOT, "last_pick.json")
+                if os.path.exists(lp):
+                    ph = json.load(open(lp)).get("pick_hash")
+                    if ph: skip_pick_hashes.add(str(ph))
+            except Exception:
+                pass
+            log(f"Q:retry:{code}:{try_idx + 1}")
+            continue
+        cleanup()
+        return False, ("auth" if auth else last_code), auth, False
     cleanup()
-    json.dump(plan, open(os.path.join(ROOT, "plan.json"), "w"))
-    rc, auth, cap = step("userbot/fetch.py", {"INLINE_RENDER": "1"}, n)
-    if rc != 0 or not os.path.exists(os.path.join(ROOT, "render_blob.txt")):
-        cleanup(); return False, ("auth" if auth else "cap" if cap else "fetch"), auth, cap
-    blob = open(os.path.join(ROOT, "render_blob.txt")).read(); os.remove(os.path.join(ROOT, "render_blob.txt"))
-    rc, auth, cap = step("scripts/render.py", {"RENDER_BLOB": blob}, n)
-    cleanup()
-    return rc == 0, ("auth" if auth else "render"), auth, False
+    return False, last_code, False, False
 
 def run():
     from common import load_enc, save_enc, note, write_report, dec_bytes
     from plan_tools import extract_json, validate, is_duplicate
     summary = {"done": 0, "failed": 0, "dup": 0, "invalid": 0}
-    n = 0; halted = False
+    n = 0; halted = False; fail_notes = []   # blob batches never filled this -> UnboundLocalError turned the run red
     blob = os.environ.get("PLAN_BLOB", "").strip()
     if blob:                                           # manual: one encrypted plan, no Drive
-        n += 1
-        ok, why, auth, cap = process(validate(json.loads(dec_bytes(blob.encode()))), None, n)
-        log(f"Q:{n}:{'done' if ok else 'fail:' + why}"); summary["done" if ok else "failed"] += 1
-        halted = auth or cap
+        data = json.loads(dec_bytes(blob.encode()))
+        batch = data if isinstance(data, list) else [data]       # several plans in one blob -> strictly one after another
+        for pl in batch[:8]:
+            n += 1
+            try: plan = validate(pl)
+            except Exception as e:
+                note(stage="queue", invalid=str(e)[:300]); summary["invalid"] += 1; log(f"Q:{n}:invalid"); continue
+            ok, why, auth, cap = process(plan, None, n)
+            log(f"Q:{n}:{'done' if ok else 'fail:' + why}"); summary["done" if ok else "failed"] += 1
+            if not ok: tell_fail(plan, why)
+            if auth or cap: halted = True; break
     else:
         retry_failed = os.environ.get("RETRY_FAILED") == "1"
         d, files = list_drive()
         if files is None: return 0
         st = load_enc("data/state.enc", {}); st = migrate(st, files); save_enc("data/state.enc", st)
         tried = set(); t_start = time.time(); fail_notes = []
+        sweep_failed_uploads(d, files)
         while not halted:
             if n and int(os.environ.get("MAX_ITEMS") or 0) and n >= int(os.environ.get("MAX_ITEMS")):
                 log("Q:max"); break
@@ -213,28 +484,32 @@ def run():
                 if not todo: break
             f = todo[0]; tried.add((f["id"], f["mt"])); n += 1
             att = attempts_for(st, f, retry_failed=retry_failed) + 1
-            mark(f["id"], mt=f["mt"], status="running", attempts=att); push_state()
+            mark(f["id"], mt=f["mt"], status="running", attempts=att, name=f["name"]); push_state()
             log(f"Q:{n}:start a{att}")
             raw, rerr = None, None
             for _try in range(4):                      # network hiccup (broken pipe / SSL EOF) is not a bad plan
                 try: raw = read_text(d, f); break
                 except Exception as e: rerr = e; time.sleep(5 * (_try + 1))
             if raw is None:
-                mark(f["id"], status="failed", reason="fetch"); note(stage="queue", file=f["name"], read_error=str(rerr)[:300])
+                mark_final_failure(f["id"], f["name"], None, "failed", "fetch"); note(stage="queue", file=f["name"], read_error=str(rerr)[:300])
                 summary["failed"] += 1; fail_notes.append(f"{f['name']} (Drive read)"); log(f"Q:{n}:readfail"); push_state(); continue
             try:
                 plan = extract_json(raw)
                 plan = validate(plan)
             except Exception as e:
-                mark(f["id"], status="invalid", reason="schema"); note(stage="queue", file=f["name"], invalid=str(e)[:300])
+                mark_final_failure(f["id"], f["name"], raw, "invalid", "schema"); note(stage="queue", file=f["name"], invalid=str(e)[:300])
                 summary["invalid"] += 1; fail_notes.append(f"{f['name']} (bad JSON)"); log(f"Q:{n}:invalid"); push_state(); continue
+            sha = sha_of(raw)
+            mark(f["id"], sha256=sha, name=f["name"])
+            if not os.environ.get("ONLY_NAME") and content_dup(load_enc("data/state.enc", {}), f, sha):
+                mark(f["id"], status="dup", reason="same_content"); summary["dup"] += 1; log(f"Q:{n}:dup:content"); push_state(); continue
             if not os.environ.get("ONLY_NAME") and is_duplicate(plan, load_enc("data/history.enc", {})):
                 mark(f["id"], status="dup", reason="history"); summary["dup"] += 1; log(f"Q:{n}:dup"); push_state(); continue
             plan.setdefault("date", datetime.date.today().isoformat())
             note(stage="queue", n=n, title=plan["title"])
             ok, why, auth, cap = process(plan, f["id"], n)
             if ok:
-                mark(f["id"], status="done", reason=""); summary["done"] += 1; log(f"Q:{n}:done")
+                mark(f["id"], status="done", reason="", sha256=sha, name=f["name"], fp_pending=False); summary["done"] += 1; log(f"Q:{n}:done")
             elif auth:                                 # not the plan's fault: don't burn an attempt, stop, back off
                 mark(f["id"], status="retry", attempts=att - 1, reason="auth")
                 st = load_enc("data/state.enc", {}); st["auth_fail"] = int(time.time()); save_enc("data/state.enc", st)
@@ -245,8 +520,10 @@ def run():
                 log(f"Q:{n}:cap"); halted = True
             else:
                 final = att >= MAX_ATTEMPTS
-                mark(f["id"], status="failed" if final else "retry", reason=why)
+                if final: mark_final_failure(f["id"], f["name"], raw, "failed", why)
+                else: mark(f["id"], status="retry", reason=why)
                 summary["failed"] += final; log(f"Q:{n}:fail:{why}:a{att}")
+                tell_fail(plan, why)
                 if final: fail_notes.append(f"{f['name']} ({why})")
             push_state()
     if not halted and (summary["failed"] or summary["dup"] or summary["invalid"]):
@@ -254,7 +531,7 @@ def run():
         step_msg = f"EditFactory: done {summary['done']}, failed {summary['failed']}, dup {summary['dup']}, bad {summary['invalid']}{extra}"
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts/notify.py"), step_msg], cwd=ROOT)
     log("Q:end " + json.dumps(summary))
-    write_report("report_intake.enc")
+    write_report("report_plan_edit.enc")
     return 1 if halted else 0
 
 if __name__ == "__main__":

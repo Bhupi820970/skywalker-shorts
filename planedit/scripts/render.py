@@ -1,7 +1,9 @@
 """Render the daily vertical 4K short. Never crops the movie frame (fit + blurred background)."""
 import os, sys, re, json, math, glob, asyncio, random, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
-from common import log, note, run, norm, load_enc, save_enc, enc_bytes, dec_bytes, write_report, ROOT
+from common import log, note, run, norm, load_enc, save_enc, enc_bytes, dec_bytes, write_report, ROOT, is_language_free
+
+any_lang = is_language_free
 
 W, H, FPS = 1080, 1920, 60          # work canvas; final = 2x
 FG = 0.94                           # movie width share (zoom max 1.06 -> never cut)
@@ -12,23 +14,171 @@ def probe(p):
     v = next(s for s in j["streams"] if s["codec_type"] == "video")
     return j, int(v["width"]), int(v["height"])
 
+class NoEnglishAudioError(RuntimeError):
+    """Raised when no audio track in a dialogue-edit source has verified spoken English."""
+
+class FinalQAFailError(RuntimeError):
+    """Raised when the final rendered MP4 fails pre-Telegram auto-QA."""
+
 _AMAP_CACHE = {}
-def eng_audio_map(p):
-    """Pick English audio stream if present (avoids Hindi/Japanese track 0 on dual-audio files), else 0:a:0."""
+_AMAP_VERIFIED_CACHE = {}
+_LANG_WM = None
+
+def audio_sample_spots(duration, sample_sec=14.0):
+    """Pick 2-3 timestamps safely past the intro (never in the first 10 s).
+    Episodes/anime (< 45 min): ~3 min, ~40%, ~65%. Movies/long series (>= 45 min): ~8 min, ~35%, ~60%."""
+    dur = float(duration or 0.0)
+    if dur <= 26.0:
+        t0 = max(11.0, min(max(11.0, dur - 5.0), dur * 0.45)) if dur > 15.0 else max(11.0, dur * 0.5)
+        return [round(t0, 1)]
+    hi = max(11.0, dur - float(sample_sec) - 2.0)
+    if dur < 2700.0:
+        raw = [180.0, dur * 0.40, dur * 0.65]
+    else:
+        raw = [480.0, dur * 0.35, dur * 0.60]
+    spots = []
+    for t in raw:
+        tc = round(min(max(11.0, t), hi), 1)
+        if all(abs(tc - s) >= 15.0 for s in spots):
+            spots.append(tc)
+    if not spots:
+        spots = [round(min(max(11.0, dur * 0.4), hi), 1)]
+    return sorted(spots)
+
+def _audio_stream_rank(st):
+    """Order candidate audio tracks: clean tagged English -> untagged -> English commentary -> other."""
+    tags = {k.lower(): str(v).lower() for k, v in (st.get("tags") or {}).items()}
+    lang = tags.get("language", "").strip()
+    title = tags.get("title", "").strip()
+    disp = st.get("disposition") or {}
+    is_eng = lang in ("eng", "en", "english") or bool(re.search(r"\beng(?:lish)?\b", title, re.I))
+    is_untagged = (lang in ("", "und")) and not is_eng
+    bad_t = any(w in title for w in ("commentary", "descriptive", "director", "audio description")) or bool(disp.get("comment") or disp.get("descriptions"))
+    if is_eng and not bad_t:
+        tier = 3
+    elif is_untagged and not bad_t:
+        tier = 2
+    elif is_eng:
+        tier = 1
+    else:
+        tier = 0
+    return (tier, -int(st.get("index", 0)))
+
+def _default_lang_detector(arr):
+    """Lightweight language detector on 16 kHz mono float32 audio via faster-whisper tiny."""
+    global _LANG_WM
+    from faster_whisper import WhisperModel
+    if _LANG_WM is None:
+        _LANG_WM = WhisperModel("tiny", device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
+    segs, info = _LANG_WM.transcribe(arr, language=None, vad_filter=True, beam_size=1)
+    # Consume at most 2 segments to confirm speech exists without wasting CPU
+    has_speech = False
+    for i, s in enumerate(segs):
+        if (s.text or "").strip():
+            has_speech = True
+        if i >= 1:
+            break
+    lang = (getattr(info, "language", None) or "").lower()
+    prob = float(getattr(info, "language_probability", 0.0) or 0.0)
+    return lang, prob, has_speech
+
+def _detect_stream_lang(src, stream_map, duration, sample_sec=14.0, detector=None):
+    """Sample 2-3 mid-file spots (skipping intro) on one audio stream; early-exit once spoken English is confirmed."""
+    import numpy as np
+    detect_fn = detector or _default_lang_detector
+    spots = audio_sample_spots(duration, sample_sec=sample_sec)
+    best = (None, 0.0, None)
+    for t in spots:
+        r = subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", f"{t:.1f}", "-i", src, "-map", stream_map,
+             "-t", f"{sample_sec:.1f}", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+            capture_output=True, timeout=60
+        )
+        raw = r.stdout or b""
+        if len(raw) < 16000 * 4:
+            continue
+        arr = np.frombuffer(raw[: (len(raw) // 4) * 4], np.float32)
+        rms = float(np.sqrt(np.mean(arr * arr))) if len(arr) else 0.0
+        if rms < 0.003:
+            continue
+        lang, prob, has_speech = detect_fn(arr)
+        if lang == "en" and prob >= 0.60 and (has_speech or prob >= 0.75):
+            return ("en", prob, t)
+        if lang and prob > best[1]:
+            best = (lang, prob, t)
+    return best
+
+def verify_english_audio(p, require_english=True, info=None, detector=None):
+    """Verify & select the spoken-English audio track (skipping intro via multi-spot check).
+    Caches per file. Raises NoEnglishAudioError if require_english=True and no track speaks English."""
+    cache_key = (p, bool(require_english))
+    if detector is None and cache_key in _AMAP_VERIFIED_CACHE:
+        res = _AMAP_VERIFIED_CACHE[cache_key]
+        if res is None:
+            raise NoEnglishAudioError("no English audio detected")
+        return res
+    try:
+        j = info if (isinstance(info, dict) and info.get("streams")) else json.loads(
+            run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", p])
+        )
+        ast = [s for s in (j.get("streams") or []) if s.get("codec_type") == "audio"]
+        dur = float((j.get("format") or {}).get("duration") or 0.0)
+    except Exception:
+        ast, dur = [], 0.0
+    if not ast:
+        if require_english:
+            log("A:noeng")
+            raise NoEnglishAudioError("no audio streams")
+        _AMAP_CACHE[p] = "0:a:0"
+        return "0:a:0"
+    ranked = sorted(ast, key=_audio_stream_rank, reverse=True)
+    if not require_english:
+        best_map = f"0:{ranked[0]['index']}"
+        _AMAP_CACHE[p] = best_map
+        if detector is None:
+            _AMAP_VERIFIED_CACHE[cache_key] = best_map
+        return best_map
+    probe_failed = False
+    for st in ranked[:4]:
+        smap = f"0:{st['index']}"
+        try:
+            lang, prob, spot = _detect_stream_lang(p, smap, dur, detector=detector)
+        except Exception as e:
+            probe_failed = True
+            note(stage="audio_verify", err=f"{type(e).__name__}: {str(e)[:160]}")
+            continue
+        if lang == "en" and prob >= 0.60:
+            _AMAP_CACHE[p] = smap
+            if detector is None:
+                _AMAP_VERIFIED_CACHE[cache_key] = smap
+            log("A:eng")
+            note(stage="audio_verify", ok=True, track=st["index"], lang=lang, prob=round(prob, 2), spot=spot)
+            return smap
+    # If Whisper itself errored out, trust an explicit non-commentary English tag rather than crashing
+    if probe_failed and _audio_stream_rank(ranked[0])[0] == 3:
+        smap = f"0:{ranked[0]['index']}"
+        _AMAP_CACHE[p] = smap
+        if detector is None:
+            _AMAP_VERIFIED_CACHE[cache_key] = smap
+        log("A:tag")
+        return smap
+    if detector is None:
+        _AMAP_VERIFIED_CACHE[cache_key] = None
+    log("A:noeng")
+    note(stage="audio_verify", ok=False, tracks=len(ast))
+    raise NoEnglishAudioError("no English audio detected")
+
+def eng_audio_map(p, require_english=False):
+    """Pick English audio stream (returns verified spoken-English track when cached), else best tagged or 0:a:0."""
+    if require_english:
+        return verify_english_audio(p, require_english=True)
     if p in _AMAP_CACHE: return _AMAP_CACHE[p]
     try:
         j = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-select_streams", "a", "-of", "json", p]))
         ast = j.get("streams") or []
-        def score(st):
-            tags = {k.lower(): str(v).lower() for k, v in (st.get("tags") or {}).items()}
-            lang = tags.get("language", "")
-            title = tags.get("title", "")
-            is_eng = lang in ("eng", "en", "english") or ("eng" in title)
-            bad_t = any(w in title for w in ("commentary", "descriptive", "director", "audio description"))
-            return (1 if (is_eng and not bad_t) else 0, 1 if is_eng else 0, -int(st.get("index", 0)))
         if ast:
-            best = max(ast, key=score)
-            if score(best)[1] == 1:
+            best = max(ast, key=_audio_stream_rank)
+            if _audio_stream_rank(best)[0] >= 1:
                 _AMAP_CACHE[p] = f"0:{best['index']}"
                 return _AMAP_CACHE[p]
     except Exception:
@@ -43,23 +193,95 @@ def ts(s):
     return int(h or 0) * 3600 + int(mi) * 60 + int(se) + (float("0." + fr) if fr else 0)
 
 # ---------- subtitles ----------
-def get_subs(src, info, plan):
-    if str(src).startswith("http"):   # streaming: embedded subs would need the whole file -> scenes are found by whisper on the plan windows
-        log("S:stream"); return []
-    import pysubs2
-    text_codecs = {"subrip", "ass", "ssa", "mov_text", "webvtt", "text"}
-    subs = [s for s in info["streams"] if s["codec_type"] == "subtitle" and s.get("codec_name") in text_codecs]
-    subs.sort(key=lambda s: (0 if (s.get("tags", {}).get("language", "") in ("eng", "en")) else 1,
-                             1 if "forced" in json.dumps(s.get("tags", {})).lower() else 0))
+TEXT_SUB_CODECS = {"subrip", "ass", "ssa", "mov_text", "webvtt", "text"}
+SUB_SIGNS_RE = re.compile(r"\b(signs?|songs?|forced|commentary|lyrics?|titles?)\b", re.I)
+SUB_SDH_RE = re.compile(r"\b(sdh|hearing|cc|closed\s*captions?)\b", re.I)
+
+def rank_sub_streams(streams):
+    """Rank embedded text subtitle tracks: clean full English dialogue first, SDH second, signs/songs/forced last."""
+    subs = [s for s in (streams or []) if s.get("codec_type") == "subtitle" and s.get("codec_name") in TEXT_SUB_CODECS]
+    subs = [s for s in subs if ((s.get("tags") or {}).get("language", "").lower() in ("eng", "en", "english", "", "und"))]
+    def _key(s):
+        tags = s.get("tags") or {}
+        lang = str(tags.get("language", "")).lower()
+        title = str(tags.get("title", "")).lower()
+        disp = s.get("disposition") or {}
+        is_signs = bool(SUB_SIGNS_RE.search(title)) or bool(disp.get("forced")) or bool(disp.get("comment"))
+        is_sdh = bool(SUB_SDH_RE.search(title)) or bool(disp.get("hearing_impaired"))
+        cat = 2 if is_signs else (1 if is_sdh else 0)
+        lang_r = 0 if lang in ("eng", "en", "english") else 1
+        return (cat, lang_r, int(s.get("index", 0)))
+    subs.sort(key=_key)
+    return subs
+
+def _parse_srt_file(path):
+    """Pure-Python SRT parser fallback when pysubs2 is not installed."""
+    raw = open(path, "r", encoding="utf-8", errors="ignore").read()
+    lines = []
+    for blk in re.split(r"\r?\n\s*\r?\n", raw.strip()):
+        ls = [x.strip() for x in blk.splitlines() if x.strip()]
+        if len(ls) < 2: continue
+        tm = next((x for x in ls if "-->" in x), None)
+        if not tm: continue
+        parts = tm.split("-->")
+        a, b = ts(parts[0].strip()), ts(parts[1].strip().split()[0])
+        if a is None or b is None: continue
+        idx_t = ls.index(tm)
+        txt = " ".join(ls[idx_t + 1:])
+        txt = re.sub(r"\{[^}]*\}|<[^>]+>", "", txt).replace("\\N", " ").strip()
+        if txt: lines.append((a, b, txt))
+    return lines
+
+def _extract_sub_lines(src, track_idx, out):
+    run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", f"0:{track_idx}", out])
+    try:
+        import pysubs2
+        ev = pysubs2.load(out)
+        lines = []
+        for e in ev:
+            t = re.sub(r"\{[^}]*\}|<[^>]+>", "", e.text).replace("\\N", " ").strip()
+            if t: lines.append((e.start / 1000, e.end / 1000, t))
+        return lines
+    except ModuleNotFoundError:
+        return _parse_srt_file(out)
+
+def get_subs(src, info, plan, k=None):
+    """priority: full-dialogue embedded text track (skipping signs/songs/forced) -> OpenSubtitles -> whisper (full files only)."""
+    stream = str(src).startswith("http")
+    subs = rank_sub_streams(info.get("streams") or [])
+    dur = float((info.get("format") or {}).get("duration") or 0.0)
+    min_cues = 30 if (dur == 0.0 or dur >= 600.0) else 5
     out = os.path.join(WORK, "subs.srt")
-    if subs:
-        idx = [s["index"] for s in info["streams"]].index(subs[0]["index"])
-        run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", f"0:{subs[0]['index']}", out])
+    best_fallback = []
+    if subs and not stream:
+        for i, st in enumerate(subs):
+            try:
+                lines = _extract_sub_lines(src, st["index"], out)
+            except Exception as e:
+                log(f"S:emb:w:{type(e).__name__}")
+                continue
+            if len(lines) >= min_cues:
+                log("S:emb")
+                note(stage="subs", n=len(lines), src="embedded", track=st["index"])
+                return lines
+            if len(lines) > len(best_fallback):
+                best_fallback = lines
+            if i + 1 < len(subs):
+                log("S:skip_signs")
+    try:
+        import opensubtitles as OS
+        L = OS.fetch_subs(plan, k)
+        if L: return L
+    except Exception as e:
+        log(f"OS:w:{type(e).__name__}")
+    if stream:   # streaming: embedded subs would need the whole file -> scenes are found by whisper on the plan windows
+        log("S:stream"); return []
+    if best_fallback:
         log("S:emb")
-    elif os.environ.get("OPENSUBTITLES_API_KEY") and opensubs(plan, out):
-        log("S:os")
-    else:
-        whisper(src, out); log("S:wh")
+        note(stage="subs", n=len(best_fallback), src="embedded_fb")
+        return best_fallback
+    import pysubs2
+    whisper(src, out); log("S:wh")
     ev = pysubs2.load(out)
     lines = []
     for e in ev:
@@ -294,7 +516,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     scenes = []; notes = []; modes = []; zc = []
     for s in sorted(plan["scenes"], key=lambda s: s["order"]):
         k = key(s.get("episode"))
-        if k not in subs: subs[k] = get_subs(srcs[k], infos[k][0], plan)
+        if k not in subs: subs[k] = get_subs(srcs[k], infos[k][0], plan, k)
         L = subs[k]
         ap = ts(s["approx_time"]) if s.get("approx_time") else None
         sc1, r1 = find_line(L, s["dialogue_start_text"])
@@ -340,12 +562,12 @@ def build(srcs, song, plan, cat_entry, out_path):
     for mm in (fb.get("moments") or plan.get("montage_moments") or []):
         k = key(mm.get("episode")); t = ts(mm["timestamp_or_dialogue"])
         if t is None or mm.get("dialogue"):
-            if k not in subs: subs[k] = get_subs(srcs[k], infos[k][0], plan)
+            if k not in subs: subs[k] = get_subs(srcs[k], infos[k][0], plan, k)
             ap = t
             _, r = find_line(subs[k], mm.get("dialogue") or mm["timestamp_or_dialogue"], *( (ap - 180, ap + 180) if ap is not None else (0.0, 1e9)))
             if r: t = subs[k][r[0]][0]
         if t is None:
-            if k not in subs: subs[k] = get_subs(srcs[k], infos[k][0], plan)
+            if k not in subs: subs[k] = get_subs(srcs[k], infos[k][0], plan, k)
             _, r = find_line(subs[k], mm["timestamp_or_dialogue"])
             if r: t = subs[k][r[0]][0]
         if t is not None: moments.append((k, t))
@@ -473,24 +695,104 @@ def build(srcs, song, plan, cat_entry, out_path):
     note(stage="render", total=round(total, 2), scenes=len(scenes), montage_cuts=len(grid) - 1, tempo=tempo)
     return total
 
+def final_qa_check(out_path, plan, qa_dict=None, info=None):
+    """Pre-Telegram final auto-QA gate: valid streams, sane resolution/duration, non-silent audio, caption/dialogue integrity."""
+    def _fail(reason):
+        log(f"QA:fail:{reason}")
+        note(stage="final_qa", ok=False, reason=reason)
+        raise FinalQAFailError(f"final qa failed: {reason}")
+
+    if not os.path.exists(out_path) or os.path.getsize(out_path) < 100 * 1024:
+        _fail("corrupt")
+    try:
+        j = info if (isinstance(info, dict) and info.get("streams")) else json.loads(
+            run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", out_path])
+        )
+    except Exception:
+        _fail("corrupt")
+    streams = j.get("streams") or []
+    v = next((s for s in streams if s.get("codec_type") == "video"), None)
+    a = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    if not v or not a:
+        _fail("nostream")
+    w, h = int(v.get("width") or 0), int(v.get("height") or 0)
+    if w < 720 or h < 1280:
+        _fail("res")
+    dur = float((j.get("format") or {}).get("duration") or 0.0)
+    if dur < 12.0 or dur > 95.0:
+        _fail("dur")
+    if dur < 15.0 or dur > 75.0:
+        log("QA:warn:dur")
+    # Check audio is not silent via ffmpeg volumedetect
+    try:
+        vd = subprocess.run(
+            ["ffmpeg", "-v", "info", "-i", out_path, "-af", "volumedetect", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=120
+        )
+        txt = (vd.stderr or "") + "\n" + (vd.stdout or "")
+        m_mean = re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?)\s*dB", txt)
+        m_max = re.search(r"max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB", txt)
+        mean_db = float(m_mean.group(1)) if m_mean else None
+        max_db = float(m_max.group(1)) if m_max else None
+        if (mean_db is not None and mean_db < -45.0) or (max_db is not None and max_db < -30.0):
+            _fail("silent")
+    except FinalQAFailError:
+        raise
+    except Exception as e:
+        note(stage="final_qa", vol_err=type(e).__name__)
+    # Dialogue & caption integrity checks for dialogue edits
+    music_only = is_language_free(plan or {})
+    if not music_only and isinstance(qa_dict, dict):
+        blocks = qa_dict.get("blocks") or []
+        if blocks and not any(b.get("status") != "FAILED" for b in blocks):
+            _fail("nodlg")
+        if int(qa_dict.get("caption_repeat_count") or 0) > 0:
+            _fail("caprep")
+        if qa_dict.get("caption_missing"):
+            _fail("capmissing")
+        # Dialogue voice must be audible: per-block source voice level and the mixed dialogue level
+        aud = qa_dict.get("audio") or {}
+        for key_ in ("vox_dialogue_rms_db", "dialogue_rms_db"):
+            v_ = aud.get(key_)
+            if v_ is not None and float(v_) < -45.0:
+                _fail("voxmute")
+        for r_ in aud.get("vox_blocks") or []:
+            if r_.get("vox_rms_db") is not None and float(r_["vox_rms_db"]) < -45.0:
+                _fail("voxmute")
+    log("QA:ok")
+    note(stage="final_qa", ok=True, dur=round(dur, 2), w=w, h=h)
+    return True
+
 async def tg_part(blob):
     from common import tg_client, channels
     from plan_tools import validate, add_history
     data = json.loads(dec_bytes(blob.encode()))
     plan = validate(data["plan"]); ids = data["vault_ids"]
-    entry = {"beat_drop_sec": (plan.get("song") or {}).get("beat_drop_sec") or 0}
-    song = os.path.join(WORK, "song.mp3")
+    try: json.dump(list(ids.values()), open("fail_src_ids.json", "w"))
+    except Exception: pass
+    # Skywalker: the song comes from Skywalker's own "Skywalker Songs" Telegram group (exact title first, then genre)
     sp = plan.get("song") or {}
+    entry = {"beat_drop_sec": sp.get("beat_drop_sec") or 0}
+    song = os.path.join(WORK, "song.mp3")
+    os.makedirs(WORK, exist_ok=True)
     env = {**os.environ, "PREFIX": "Skywalker"}
     sg = os.path.join(os.path.dirname(ROOT), "scripts", "tg_songs.py")
-    r = subprocess.run([sys.executable, sg, "pick", song, str(sp.get("genre") or sp.get("mood") or ""), str(sp.get("name") or "")], env=env)
-    if r.returncode != 0 or not os.path.exists(song):
-        r = subprocess.run([sys.executable, sg, "pick", song, "", ""], env=env)
-    if not os.path.exists(song): log("E:nosong"); raise RuntimeError("no song")
+    rq = subprocess.run([sys.executable, sg, "pick", song, str(sp.get("genre") or sp.get("mood") or ""), str(sp.get("name") or "")], env=env)
+    if rq.returncode != 0 or not os.path.exists(song):
+        if sp.get("name"): log("E:song"); raise RuntimeError("song not found")
+        subprocess.run([sys.executable, sg, "pick", song, "", ""], env=env)
+    if not os.path.exists(song): log("E:song"); raise RuntimeError("song not found")
+    log("P:s")
     c = await tg_client(); ch = await channels(c)
-    srcs = {}; servers = []
+    srcs = {}; servers = []; src_fps = {}
     for k, mid in ids.items():
         m = await c.get_messages(ch["Raw_Media_Vault"], ids=int(mid))
+        try:
+            import hashlib
+            doc_id = getattr(getattr(m, "document", None), "id", "") or ""
+            src_fps[k] = hashlib.sha1(f"{int(mid)}|{m.file.size}|{doc_id}|{getattr(m.file, 'name', '') or ''}".encode()).hexdigest()[:20]
+        except Exception:
+            pass
         if os.environ.get("FULL_DL") == "1":
             p = os.path.join(WORK, f"src_{k}.bin"); import fastdl; await fastdl.fast_download(c, m, p); srcs[k] = p
         else:   # stream: only the seconds the plan needs are pulled from Telegram (no full movie download)
@@ -499,8 +801,16 @@ async def tg_part(blob):
             ext = os.path.splitext(getattr(m.file, "name", None) or "x.mkv")[1] or ".mkv"
             srcs[k] = f"http://127.0.0.1:{port}/src_{k}{ext}"
     log("P:v" if os.environ.get("FULL_DL") == "1" else "P:stream")
+    import build2, vault_cache as VC
+    build2.CACHE_IN.clear(); build2.CACHE_OUT.clear()
+    build2.SRC_FP.clear()
+    for k, p_ in srcs.items():
+        if k in src_fps: build2.SRC_FP[p_] = src_fps[k]
+    try:
+        build2.CACHE_IN.update(await asyncio.wait_for(VC.load(c, plan, list(ids.keys())), 90))
+    except Exception as e:
+        log(f"VC:w:load:{type(e).__name__}")
     out = "final.mp4"
-    import build2
     try:   # build runs in a worker thread so this loop keeps serving Telegram byte ranges to ffmpeg
         total = await asyncio.to_thread(build2.build, srcs, song, plan, entry, out)
     finally:
@@ -514,6 +824,7 @@ async def tg_part(blob):
     info, w, h = probe(out)
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     note(stage="final", w=w, h=h, fps=v.get("r_frame_rate"), size=os.path.getsize(out), dur=info["format"].get("duration"))
+    final_qa_check(out, plan, getattr(build2, "QA", None), info=info)
     c = await tg_client(); ch = await channels(c)
     from telethon import types
     tag = "#" + os.urandom(4).hex()
@@ -527,9 +838,19 @@ async def tg_part(blob):
         cap_txt = "\n\n".join(x.strip() for x in parts if x and x.strip())
         if len(cap_txt) > 1024:
             cut_at = cap_txt.rfind(" ", 0, 1021); cap_txt = cap_txt[:cut_at if cut_at > 800 else 1021].rstrip() + "…"
-    await c.send_file(ch["Final_4K_Outputs"], out, caption=cap_txt, supports_streaming=True,
-                      attributes=[types.DocumentAttributeVideo(duration=int(total), w=w, h=h, supports_streaming=True)])
-    await c.disconnect(); log("U:ok")
+    if "Final_4K_Outputs" not in ch:
+        log("E:nochan"); raise RuntimeError("output channel missing")
+    vm = await c.send_file(ch["Final_4K_Outputs"], out, caption=cap_txt, supports_streaming=True,
+                           attributes=[types.DocumentAttributeVideo(duration=int(total), w=w, h=h, supports_streaming=True)])
+    log("U:ok")
+    # BiBi Dec 18: no custom thumbnail and no separate cover message -> only the video (with its caption) goes to Final_4K_Outputs
+    try:
+        saves = {k: VC.merge(build2.CACHE_IN.get(k), v) for k, v in build2.CACHE_OUT.items()}
+        for k, v in saves.items(): v["duration"] = None
+        await asyncio.wait_for(VC.save(c, plan, saves), 120)
+    except Exception as e:
+        log(f"VC:w:save:{type(e).__name__}")
+    await c.disconnect()
     hist = load_enc("data/history.enc", {})
     save_enc("data/history.enc", add_history(plan, hist))
     if data.get("artifact"):
@@ -542,6 +863,12 @@ if __name__ == "__main__":
     try:
         rc = asyncio.run(tg_part(os.environ["RENDER_BLOB"]))
     except Exception as e:
-        note(stage="render", error=f"{type(e).__name__}: {str(e)[:400]}"); log(f"E:render:{type(e).__name__}"); rc = 1
-        import traceback; tb = traceback.extract_tb(e.__traceback__); log("E:at:" + ",".join(f"{os.path.basename(f.filename)}:{f.lineno}" for f in tb[-4:]))
+        note(stage="render", error=f"{type(e).__name__}: {str(e)[:400]}"); log("E:render"); rc = 1
+        em = str(e).lower()
+        code = ("noeng" if (isinstance(e, NoEnglishAudioError) or "no english audio" in em) else
+                "qa" if (isinstance(e, FinalQAFailError) or "final qa failed" in em) else
+                "dlg" if ("planned dialogue not found" in em or "no block verified" in em or "planned dialogue voice muted" in em) else
+                "lowres" if "low res" in em else "song" if "song not found" in em else "render")
+        try: open("fail_code.txt", "w").write(code)        # local only: plan_queue turns it into a private note
+        except OSError: pass
     write_report("report_render.enc"); sys.exit(rc)

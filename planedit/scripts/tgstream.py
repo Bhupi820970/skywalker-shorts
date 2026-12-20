@@ -7,6 +7,38 @@ CH = 1024 * 1024
 STATS = {"bytes": 0}
 
 async def _serve(c, msg, size):
+    """BiBi Dec 18: every 1 MB piece downloaded from Telegram is kept on local disk for this run.
+    Later reads of the same piece (repeated seeks, audio checks, montage probes) come from disk,
+    so the same data is not downloaded from Telegram again."""
+    import tempfile, hashlib
+    doc = getattr(getattr(msg, "document", None), "id", "") or getattr(msg, "id", "")
+    cdir = os.path.join(tempfile.gettempdir(), "tgs_" + hashlib.sha1(f"{doc}|{size}".encode()).hexdigest()[:16])
+    os.makedirs(cdir, exist_ok=True)
+    locks = {}
+
+    async def get_chunk(ci):
+        fp = os.path.join(cdir, f"{ci}.bin")
+        off = ci * CH
+        want = min(CH, size - off)
+        if want <= 0: return b""
+        if os.path.exists(fp) and os.path.getsize(fp) == want:
+            with open(fp, "rb") as f: return f.read()
+        lk = locks.setdefault(ci, asyncio.Lock())
+        async with lk:
+            if os.path.exists(fp) and os.path.getsize(fp) == want:
+                with open(fp, "rb") as f: return f.read()
+            buf = bytearray()
+            async for chunk in c.iter_download(msg.media, offset=off, limit=(want + CH - 1) // CH, request_size=CH, file_size=size):
+                buf += bytes(chunk)
+                if len(buf) >= want: break
+            data = bytes(buf[:want])
+            STATS["bytes"] += len(data)
+            if len(data) == want:
+                tmp = fp + f".{id(asyncio.current_task())}.tmp"
+                with open(tmp, "wb") as f: f.write(data)
+                os.replace(tmp, fp)
+            return data
+
     async def handle(r, w):
         try:
             head = (await r.readuntil(b"\r\n\r\n")).decode("latin1")
@@ -22,12 +54,16 @@ async def _serve(c, msg, size):
                   (f"Content-Range: bytes {a}-{b}/{size}\r\n" if ranged else "") + "Connection: close\r\n\r\n"
             w.write(hdr.encode()); await w.drain()
             if meth == "HEAD" or n == 0: return
-            start = a - a % CH; skip = a - start; left = n
-            async for chunk in c.iter_download(msg.media, offset=start, request_size=CH, file_size=size):
-                chunk = bytes(chunk)[skip:]; skip = 0
-                if len(chunk) > left: chunk = chunk[:left]
-                w.write(chunk); await w.drain(); left -= len(chunk); STATS["bytes"] += len(chunk)
-                if left <= 0: break
+            pos = a; end = a + n
+            while pos < end:
+                ci = pos // CH
+                data = await get_chunk(ci)
+                base = ci * CH
+                if not data: break
+                part = data[pos - base: min(len(data), end - base)]
+                if not part: break
+                w.write(part); await w.drain()
+                pos += len(part)
         except (ConnectionError, asyncio.IncompleteReadError, BrokenPipeError):
             pass
         finally:

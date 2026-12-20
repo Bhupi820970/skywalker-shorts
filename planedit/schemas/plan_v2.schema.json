@@ -128,12 +128,17 @@
    "properties": {
     "lut_preset": {
      "enum": [
+      "punchy_cinematic",
+      "cool_steel_cinema",
       "anime_vibrant_sharp",
       "dark_teal_gold",
       "icy_blue_dark",
       "muted_minimal",
       "hdr_gaming",
-      "natural_clean"
+      "natural_clean",
+      "weathering_teal_glow",
+      "night_blue_crimson",
+      "none"
      ]
     },
     "sharpen_strength": {
@@ -236,6 +241,14 @@
       "null"
      ],
      "maxLength": 150
+    },
+    "beat_drop_sec": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 900
     }
    }
   },
@@ -244,6 +257,7 @@
    "properties": {
     "style": {
      "enum": [
+      "serif_keyword_glow",
       "multicolor_glow_pill",
       "minimal_white_center",
       "one_word_stroke",
@@ -296,6 +310,16 @@
         "maxLength": 20
        }
       }
+     ]
+    },
+    "caption_fx": {
+     "enum": [
+      "current",
+      "soft_glow",
+      "clean_shadow",
+      "thin_outline",
+      "minimal_pro",
+      "cinematic_box"
      ]
     }
    }
@@ -395,7 +419,7 @@
        "null"
       ],
       "minimum": 3,
-      "maximum": 40
+      "maximum": 60
      },
      "cut_on_beats": {
       "type": [
@@ -474,7 +498,7 @@
      },
      "shot_list": {
       "type": "array",
-      "maxItems": 16,
+      "maxItems": 40,
       "items": {
        "type": "object",
        "properties": {
@@ -487,6 +511,48 @@
         "approx_time": {
          "type": "string",
          "pattern": "^\\d{1,2}:\\d{2}:\\d{2}$"
+        },
+        "hold_sec": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 8
+        },
+        "slow_mo": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.4,
+         "maximum": 1.0,
+         "description": "playback speed (<1 = slow motion, smooth motion-interpolated)"
+        },
+        "zoom": {
+         "enum": [
+          "in",
+          "out",
+          "none",
+          null
+         ]
+        },
+        "transition": {
+         "enum": [
+          "cut",
+          "flash",
+          "crossfade",
+          null
+         ],
+         "description": "how this shot enters from the previous one"
+        },
+        "fx": {
+         "enum": [
+          "none",
+          "strobe",
+          "chroma",
+          null
+         ]
         }
        }
       }
@@ -496,6 +562,14 @@
        "boolean",
        "null"
       ]
+     },
+     "post_dialogue_hold_sec": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
      }
     }
    }
@@ -548,6 +622,38 @@
      "maxLength": 60
     }
    }
+  },
+  "mode": {
+   "enum": [
+    "standard",
+    "music_only"
+   ],
+   "description": "music_only = no dialogue: scene/montage shots cut on the song beats (YT anime edit style)"
+  },
+  "drop_grade": {
+   "enum": [
+    "punchy_cinematic",
+    "cool_steel_cinema",
+    "anime_vibrant_sharp",
+    "dark_teal_gold",
+    "icy_blue_dark",
+    "muted_minimal",
+    "hdr_gaming",
+    "natural_clean",
+    "weathering_teal_glow",
+    "night_blue_crimson",
+    "none"
+   ],
+   "description": "music_only: grade used from the beat drop to the end (intro keeps color_grade)"
+  },
+  "drop_grade_at_sec": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "maximum": 90,
+   "description": "optional video time of the grade shift; default = beat drop position in the edit"
   }
  }
 }

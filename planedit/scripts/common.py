@@ -74,6 +74,22 @@ async def tg_client():
         raise RuntimeError("tg not authorized")
     return c
 
+def is_language_free(plan):
+    """BiBi Dec 18: edits that need NO particular audio language (Firefly-style music edits): mode music_only, an explicit
+    language_free flag, or a plan with no dialogue lines at all. Accepts raw v2 plans (timeline) and normalized plans (scenes)."""
+    if not isinstance(plan, dict):
+        return False
+    if (plan.get("mode") or "") == "music_only" or plan.get("language_free") is True:
+        return True
+    if isinstance(plan.get("timeline"), list):      # raw v2 plan
+        return not any(isinstance(b, dict) and b.get("type") == "dialogue_clip" and str(b.get("dialogue_start") or "").strip()
+                       for b in plan["timeline"])
+    if isinstance(plan.get("scenes"), list):        # normalized plan
+        return not any(isinstance(s_, dict) and str(s_.get("dialogue_start_text") or "").strip() for s_ in plan["scenes"])
+    return False
+
+any_lang = is_language_free
+
 ALIAS = {"Raw_Media_Vault": "Skywalker_Vault", "Final_4K_Outputs": "Skywalker Final 4K"}   # Skywalker's own channels only
 
 async def channels(c, names=("Raw_Media_Vault", "Final_4K_Outputs")):
