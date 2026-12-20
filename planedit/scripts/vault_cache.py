@@ -123,6 +123,8 @@ def merge(old, new):
         voice = {**(o.get("voice") or {}), **(n.get("voice") or {})}
         fp = fp_n or fp_o
     if fp: out["src_fp"] = fp
+    so_ = n.get("subs_origin") if n.get("subs") else o.get("subs_origin")
+    if so_: out["subs_origin"] = so_
     if voice:
         keys = list(voice)[-1500:]
         out["voice"] = {kk: voice[kk] for kk in keys}

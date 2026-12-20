@@ -245,7 +245,9 @@ def _extract_sub_lines(src, track_idx, out):
     except ModuleNotFoundError:
         return _parse_srt_file(out)
 
-def get_subs(src, info, plan, k=None):
+SUB_ORIGIN = {}   # BiBi Dec 20: src -> embedded | opensubtitles | whisper | none (only real subtitles give caption words)
+
+def get_subs(src, info, plan, k=None, allow_whisper=True):
     """priority: full-dialogue embedded text track (skipping signs/songs/forced) -> OpenSubtitles -> whisper (full files only)."""
     stream = str(src).startswith("http")
     subs = rank_sub_streams(info.get("streams") or [])
@@ -263,6 +265,7 @@ def get_subs(src, info, plan, k=None):
             if len(lines) >= min_cues:
                 log("S:emb")
                 note(stage="subs", n=len(lines), src="embedded", track=st["index"])
+                SUB_ORIGIN[src] = "embedded"
                 return lines
             if len(lines) > len(best_fallback):
                 best_fallback = lines
@@ -271,15 +274,21 @@ def get_subs(src, info, plan, k=None):
     try:
         import opensubtitles as OS
         L = OS.fetch_subs(plan, k)
-        if L: return L
+        if L:
+            SUB_ORIGIN[src] = "opensubtitles"
+            return L
     except Exception as e:
         log(f"OS:w:{type(e).__name__}")
     if stream:   # streaming: embedded subs would need the whole file -> scenes are found by whisper on the plan windows
-        log("S:stream"); return []
+        SUB_ORIGIN[src] = "none"; log("S:stream"); return []
     if best_fallback:
         log("S:emb")
         note(stage="subs", n=len(best_fallback), src="embedded_fb")
+        SUB_ORIGIN[src] = "embedded"
         return best_fallback
+    if not allow_whisper:
+        SUB_ORIGIN[src] = "none"; return []
+    SUB_ORIGIN[src] = "whisper"
     import pysubs2
     whisper(src, out); log("S:wh")
     ev = pysubs2.load(out)

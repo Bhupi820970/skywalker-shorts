@@ -66,14 +66,14 @@ def colours(chunk, hl, pi):
     return [c or "#FFFFFF" for c in cols]
 
 def place(faces, bx, p0, p1, bw, tw, th, M=60):
-    """bottom of the picture first, then top, then sides; whole text inside the picture; least face overlap."""
+    """BiBi Dec 20: captions live ONLY in the bottom band of the picture, centred: never mid-frame or at the top
+    (moving them up to dodge a face put them right on faces). Returns (x, y, face_overlap)."""
     # BiBi Dec 17 fix: th is the FULL drawn height (glyph asc+desc, 112% pop, glow border, blur, shadow) -> keep a
     # generous safe pad so no letter can ever touch/cross the bottom (or top) border of the picture
     sp = max(36, int(round(bw * 0.022)))
     lo, hi = p1 - sp - th / 2, p0 + sp + th / 2
     cx = bx + bw / 2
-    cands = [(cx, lo), (cx, hi), (bx + bw * 0.27, lo), (bx + bw * 0.73, lo), (bx + bw * 0.27, hi), (bx + bw * 0.73, hi),
-             (cx, p0 + (p1 - p0) * 0.62)]
+    cands = [(cx, lo)]
     best, bo = None, 1e18
     for x, y in cands:
         x = min(max(x, bx + M + tw / 2), bx + bw - M - tw / 2)
@@ -111,12 +111,17 @@ def _layers(fx, body, pos, sc):
     return [f"{pos}{{\\bord11\\blur16\\shad0}}{body}",
             f"{pos}{{\\bord3\\shad5\\4c&H000000&\\3c&H101010&}}{legacy}"]
 
-def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, fx="minimal_pro"):
+BOTTOM_BAND_MIN = 0.80   # detected picture bottom above this share of the box = a dark scene, not a letterbox bar
+
+def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, fx="minimal_pro", side_clear=0):
     """words: [{'t0','t1','word'}] on the final timeline. box=(bx,by,bw,bh) canvas px, pic_rows=(r0,r1) inside the box.
     faces_at(t) -> [(x,y,w,h)] canvas px. highlight: {word: '#RRGGBB'}. Returns QA rows."""
     bx, by, bw, bh = box
     fx = fx if fx in FX else "minimal_pro"
     p0, p1 = by + pic_rows[0], by + pic_rows[1]
+    if p1 < by + bh * BOTTOM_BAND_MIN: p1 = by + bh        # dark lower frame rows are still picture
+    if p0 > by + bh * (1 - BOTTOM_BAND_MIN): p0 = by
+    M = max(60, int(side_clear or 0))                       # keeps centred captions clear of the corner logo
     fs = max(64, min(118, int(round(bw * 0.05)), int((p1 - p0) * 0.14)))
     # real rendered extent: line box ~1.25*fs (ascenders+descenders) scaled by the 112% pop, + 2*(bord11+blur16) glow + shad5
     th = fs * 1.25 * 1.12 + 2 * (11 + 16) + 5
@@ -125,7 +130,7 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
     for w in words:
         if not str(w.get("word", "")).strip(): continue
         a = max(float(w["t0"]), prev + 0.06); ws.append((w["word"], a, max(float(w["t1"]), a + 0.12))); prev = a
-    ch = chunks_of(ws, fs, bw - 2 * 60)
+    ch = chunks_of(ws, fs, bw - 2 * M)
     ev, rows, pi = [], [], [0]
     # BiBi Dec 18: captions must not jump up and down. Choose one position for the whole edit,
     # using all faces seen while captions are shown, and keep every caption at that same spot.
@@ -134,8 +139,8 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
         a0 = c[0][1]; e = c[-1][2] + 0.15
         for q in (0.0, 0.5, 1.0): all_faces += faces_at(a0 + (e - a0) * q) or []
     fixed_tw = max([text_w(" ".join(w[0] for w in c), fs) for c in ch] or [tw_default := 100])
-    fixed_x, fixed_y, fixed_ov = place(all_faces, bx, p0, p1, bw, min(fixed_tw, bw - 2 * 60), th)
-    safe_max_w = max(120, bw - 2 * 60)
+    fixed_x, fixed_y, fixed_ov = place(all_faces, bx, p0, p1, bw, min(fixed_tw, bw - 2 * M), th, M)
+    safe_max_w = max(120, bw - 2 * M)
     clipped_fixes = 0
     for n, c in enumerate(ch):
         a0 = c[0][1]; e = c[-1][2] + 0.15
