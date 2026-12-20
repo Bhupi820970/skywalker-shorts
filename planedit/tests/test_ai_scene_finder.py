@@ -218,7 +218,7 @@ class BuildWiring(unittest.TestCase):
 
     def test_rescue_wired_before_a_block_fails(self):
         src = open(B.__file__).read()
-        i = src.index("m_r = ai_rescue(srcs[k], Ls, s, cap, plan, used_cues_)")
+        i = src.index("m_r = ai_rescue(srcs[k], Ls, s, cap, plan, used_cues_ if Ls else [], ap=ap)")
         self.assertLess(i, src.index('q.update({"status": "FAILED", "why": "planned_lines_not_found",'))
         A.find_span = lambda *a, **k: None
         hit = {"a1": T0, "b2": T0 + 2, "st": 0, "en": 0, "provider": "gemini", "rescue": True}

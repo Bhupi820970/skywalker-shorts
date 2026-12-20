@@ -267,6 +267,9 @@ def find_span(start_txt, end_txt, cues, cap, approx=None, env=None, post=None):
     return None
 
 
+find_dialogue_in_subtitles = find_span     # same finder for real subtitle cues and speech-recognition cues
+
+
 def rescue_prompt(cues, idx, mood, hint, avoid):
     lines = "\n".join(f"c{i} [{_hms(cues[i][0])}] {_clean(cues[i][2])}" for i in idx)
     av = ", ".join(f"c{a}-c{b}" for a, b in avoid) or "none"
@@ -326,6 +329,7 @@ def rescue_span(cues, cap, mood="", hint="", avoid=(), env=None, post=None):
 
 
 # ---------------- vision shot check (montage / scene-only shots) ----------------
+WATERMARK_NOTE = ("A small corner watermark or channel logo that sits in the same spot on every frame is part of the file: IGNORE it, it is never a reason to reject. ")
 VISION_MAX = 16             # candidate shots on one contact sheet = ONE vision call per video
 VISION_BUDGET = 150.0       # seconds for the whole vision step; then the local shot picker carries on
 VISION_MAX_ANSWERS = 2
@@ -366,12 +370,13 @@ def make_contact_sheet(frames, out, cell=(320, 180), cols=4, quality=68):
 def vision_prompt(labels, context):
     return ("This image is a contact sheet of candidate shots for a short cinematic film edit. Each tile is ONE "
             "candidate, labelled with a yellow tag #<number> in its top-left corner (the tag itself is not part of the "
-            "shot). REJECT a tile if it shows: end/opening credits, a title card, a studio or channel logo, burned-in "
+            "shot). %s"
+            "REJECT a tile if it shows: end/opening credits, a title card, a studio or channel logo, burned-in "
             "subtitles or any large on-screen text, a black / blank / faded / very blurry frame, or an awkward extreme "
             "close-up (a face or object filling the whole tile). RANK the remaining tiles best first: clean, sharp, "
             "wide or medium cinematic shots that fit the mood. Never list a tile twice. Answer ONLY with JSON: "
             '{"reject": [<numbers>], "ranked": [<numbers>]}. Tiles: %s. Mood / moment: %s'
-            % (", ".join(f"#{x}" for x in labels), context or "intense cinematic montage"))
+            % (WATERMARK_NOTE, ", ".join(f"#{x}" for x in labels), context or "intense cinematic montage"))
 
 
 def parse_vision(ans, labels):
@@ -442,4 +447,83 @@ def vet_candidate_clips_with_vision(frames, context="", env=None, post=None, she
         wrong += 1; log(f"VV:ge{i}:bad")
         if wrong >= VISION_MAX_ANSWERS: break
     log("VV:none")
+    return None
+
+
+# ---------------- post-cut check of one dialogue clip ----------------
+CUT_TRIM_MAX = 1.5          # seconds Gemini may move either edge of a cut
+CUT_FLAG_CONF = 0.8         # "wrong scene / credits" must be this sure before a retry is tried
+
+
+def cut_prompt(lines, expected, dur):
+    cap = "\n".join(f"[{a:.2f}-{b:.2f}] {t}" for a, b, t in lines) or "(no caption lines)"
+    return WATERMARK_NOTE + ("These 4 frames are the START, 33%%, 66%% and END of ONE dialogue clip (%.2f s long) cut for a short film "
+            "edit. Below are the caption lines that will be shown, timed in seconds from the clip start, and the planned "
+            "moment. Check: (1) the picture is a clean film scene that fits the planned moment / character (no credits, "
+            "title cards, logos, black screen, burned-in subtitles); (2) every caption line sits inside 0..%.2f and reads "
+            "like real, sensible dialogue; (3) whether the clip should start or end slightly earlier/later so it begins "
+            "on the first planned line and ends right after the last one (negative = earlier, at most 1.5 s). Answer ONLY "
+            'with JSON: {"ok": true|false, "confidence": <0..1>, "reason": "<short>", "trim_start_delta": <sec>, '
+            '"trim_end_delta": <sec>}\nPLANNED: %s\nCAPTIONS:\n%s' % (dur, dur, expected or "-", cap))
+
+
+def parse_cut(ans):
+    if not isinstance(ans, dict) or not isinstance(ans.get("ok"), bool):
+        return None
+    def num(x):
+        try:
+            v = float(x or 0)
+        except Exception:
+            return 0.0
+        return max(-CUT_TRIM_MAX, min(CUT_TRIM_MAX, v)) if v == v else 0.0
+    try:
+        conf = max(0.0, min(1.0, float(ans.get("confidence") or 0)))
+    except Exception:
+        conf = 0.0
+    return {"ok": ans["ok"], "confidence": conf, "reason": str(ans.get("reason") or "")[:80],
+            "trim_start_delta": num(ans.get("trim_start_delta")), "trim_end_delta": num(ans.get("trim_end_delta"))}
+
+
+def verify_dialogue_cut_with_gemini(frames, lines, expected, dur, env=None, post=None, sheet_path=None):
+    """ONE small vision call per dialogue clip (4 frames in one strip + the timed caption lines). Same key x model
+    rotation as everything else. -> {"ok", "confidence", "reason", "trim_start_delta", "trim_end_delta"} (deltas
+    clamped to +-1.5 s) or None (no keys / limits / errors / bad answer: the clip is kept as it is)."""
+    import base64, tempfile
+    frames = [(int(l), p) for l, p in frames if p and os.path.exists(p)][:4]
+    if len(frames) < 2 or not keys(env)["gemini"] or str((os.environ if env is None else env).get("CUT_QA", "1")) == "0":
+        return None
+    try:
+        out = sheet_path or os.path.join(tempfile.mkdtemp(), "cut.jpg")
+        make_contact_sheet(frames, out, cell=(320, 180), cols=4)
+        b64 = base64.b64encode(open(out, "rb").read()).decode()
+    except Exception as e:
+        log(f"CQ:sheet:{type(e).__name__}"); return None
+    body = {"contents": [{"role": "user", "parts": [{"text": cut_prompt(lines, expected, float(dur))},
+                                                    {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 300}}
+    post = post or _http
+    wrong, t_end = 0, time.monotonic() + VISION_BUDGET
+    for prov, i, key, mdl in gemini_attempts(env):
+        if time.monotonic() > t_end: break
+        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+            continue
+        try:
+            code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
+            _classify(code, txt)
+            j = json.loads(txt)
+            raw = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
+        except KeyBad:
+            _DEAD.add((prov, i, "*")); continue
+        except ModelGone:
+            _DEAD.add((prov, "*", mdl)); continue
+        except Exception as e:
+            _DEAD.add((prov, i, mdl)); log(f"CQ:ge{i}:x:{type(e).__name__}"); continue
+        res = parse_cut(parse(raw))
+        if res:
+            res["model"] = mdl
+            log(f"CQ:ge{i}:{'ok' if res['ok'] else 'flag'}")
+            return res
+        wrong += 1
+        if wrong >= VISION_MAX_ANSWERS: break
+    log("CQ:none")
     return None

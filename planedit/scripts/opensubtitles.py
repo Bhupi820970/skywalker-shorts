@@ -17,7 +17,8 @@ def _log(code):
 
 def keys():
     out = []
-    for name in ["OPENSUBTITLES_API_KEY"] + [f"OPENSUBTITLES_API_KEY_{i}" for i in range(1, 5)]:
+    # BiBi Dec 21: OPENSUBTITLES_API_KEY, then _2 .. _5 (old _1 name still read)
+    for name in ["OPENSUBTITLES_API_KEY", "OPENSUBTITLES_API_KEY_1"] + [f"OPENSUBTITLES_API_KEY_{i}" for i in range(2, 6)]:
         v = (os.environ.get(name) or "").strip()
         if v and v not in out: out.append(v)
     return out

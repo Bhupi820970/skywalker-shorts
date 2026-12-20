@@ -248,7 +248,8 @@ def _extract_sub_lines(src, track_idx, out):
     except ModuleNotFoundError:
         return _parse_srt_file(out)
 
-SUB_ORIGIN = {}   # BiBi Dec 20: src -> embedded | opensubtitles | whisper | none (only real subtitles give caption words)
+SUB_ORIGIN = {}   # BiBi Dec 20: src -> embedded | opensubtitles | public_srt | whisper | none (only real subtitles give caption words)
+REAL_SUB_ORIGINS = ("embedded", "opensubtitles", "public_srt")
 
 def get_subs(src, info, plan, k=None, allow_whisper=True):
     """priority: full-dialogue embedded text track (skipping signs/songs/forced) -> OpenSubtitles -> whisper (full files only)."""
@@ -282,6 +283,15 @@ def get_subs(src, info, plan, k=None, allow_whisper=True):
             return L
     except Exception as e:
         log(f"OS:w:{type(e).__name__}")
+    try:     # BiBi Dec 21 layer 3: free public English .srt (no key) when the file has none and the API keys gave nothing
+        import public_subs as PS
+        L = PS.fetch_public(plan, k)
+        if L:
+            note(stage="subs", n=len(L), src="public_srt")
+            SUB_ORIGIN[src] = "public_srt"
+            return L
+    except Exception as e:
+        log(f"PS:w:{type(e).__name__}")
     if stream:   # streaming: embedded subs would need the whole file -> scenes are found by whisper on the plan windows
         SUB_ORIGIN[src] = "none"; log("S:stream"); return []
     if best_fallback:
