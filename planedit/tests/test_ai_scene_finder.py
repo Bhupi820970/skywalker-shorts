@@ -24,8 +24,8 @@ ENV = {"GEMINI_API_KEY": "g1", "GEMINI_API_KEY_2": "g2", "GEMINI_API_KEY_3": "",
        "GROQ_API_KEY": "q1", "GROQ_API_KEY_2": "q2", "OPENROUTER_API_KEY": "o1"}
 
 
-def gem_ok(a1, b2):
-    txt = json.dumps({"start_cue": a1, "end_cue": b2, "confidence": 0.9, "montage_sec": [100.0, T0 * 5.0 + 2, 5000.0]})
+def gem_ok(a1, b2, conf=0.9):
+    txt = json.dumps({"start_cue": a1, "end_cue": b2, "confidence": conf, "montage_sec": [100.0, T0 * 5.0 + 2, 5000.0]})
     return 200, json.dumps({"candidates": [{"content": {"parts": [{"text": txt}]}}]})
 
 
@@ -119,10 +119,11 @@ class Finder(unittest.TestCase):
         self.assertIsNone(A.validate({"start_cue": T0 + 2, "end_cue": T0}, CUES, blk, 24))   # backwards
         self.assertIsNone(A.validate({"start_cue": T0, "end_cue": T0}, CUES, blk, 24))       # < 4 s
         self.assertIsNone(A.validate({"start_cue": T0, "end_cue": T0 + 30}, CUES, blk, 24))  # far too long
-        self.assertIsNone(A.validate({"start_cue": 10, "end_cue": 12}, CUES, blk, 24))       # other words
+        self.assertIsNone(A.validate({"start_cue": 10, "end_cue": 12}, CUES, blk, 24))       # other words, low confidence
+        self.assertIsNone(A.validate({"start_cue": 10, "end_cue": 12, "confidence": 0.5}, CUES, blk, 24))
         self.assertIsNone(A.validate({"start_cue": "x"}, CUES, {"start": START}, 24))
         self.assertEqual(A.validate({"start_cue": T0, "end_cue": T0 + 2}, CUES, blk, 24), (T0, T0 + 2))
-        answers = [gem_ok(5000, 5002), gem_ok(T0 + 2, T0), gem_ok(10, 12),
+        answers = [gem_ok(5000, 5002), gem_ok(T0 + 2, T0), gem_ok(10, 12, conf=0.4),
                    (200, json.dumps({"candidates": [{"content": {"parts": [{"text": "sorry, no idea"}]}}]}))]
         rec = Recorder(lambda prov, url, body, h, n: answers[n - 1] if n <= 3 else gem_ok(T0, T0 + 2))
         hit = A.find_span(START, END, CUES, 24, env=ENV, post=rec)
@@ -131,6 +132,35 @@ class Finder(unittest.TestCase):
         rec = Recorder(lambda prov, url, body, h, n: answers[(n - 1) % len(answers)])
         self.assertIsNone(A.find_span(START, END, CUES, 24, env=ENV, post=rec))
         self.assertEqual(len(rec.calls), A.MAX_ANSWERS)
+
+    def test_confident_match_trusted_when_plan_misquotes_the_line(self):
+        wrong_plan = {"start": "Scribble your title on this paper", "end": "Right, the entire secret pal"}
+        self.assertIsNone(A.validate({"start_cue": T0, "end_cue": T0 + 2, "confidence": 0.3}, CUES, wrong_plan, 24))
+        self.assertEqual(A.validate({"start_cue": T0, "end_cue": T0 + 2, "confidence": 0.9}, CUES, wrong_plan, 24), (T0, T0 + 2))
+        self.assertIsNone(A.validate({"start_cue": T0, "end_cue": T0 + 40, "confidence": 1}, CUES, wrong_plan, 24))  # sanity stays
+        rec = Recorder(lambda prov, url, body, h, n: gem_ok(T0, T0 + 2, conf=0.95))
+        hit = A.find_span(wrong_plan["start"], wrong_plan["end"], CUES, 24, env=ENV, post=rec)
+        self.assertEqual((hit["a1"], hit["b2"]), (T0, T0 + 2))
+        self.assertEqual(hit["start_text"], CUES[T0][2])
+
+    def test_rescue_picks_one_strong_scene_when_quote_is_not_in_the_film(self):
+        R0 = 500
+        cues = list(CUES)
+        rec = Recorder(lambda prov, url, body, h, n: gem_ok(5, 8) if n == 1 else (gem_ok(T0, T0 + 3) if n == 2 else gem_ok(R0, R0 + 3)))
+        hit = A.rescue_span(cues, 24, mood="dark", hint="a line that does not exist", avoid=[(T0, T0 + 3)], env=ENV, post=rec)
+        self.assertEqual((hit["a1"], hit["b2"], hit["rescue"]), (R0, R0 + 3, True))      # opening cues + used scene refused
+        self.assertTrue(A.RESCUE_MIN <= hit["en"] - hit["st"] <= A.RESCUE_MAX)
+        self.assertEqual({c[0] for c in rec.calls}, {"gemini"})
+        A.reset()
+        too_long = Recorder(lambda prov, url, body, h, n: gem_ok(R0, R0 + 9))          # 48 s pick -> trimmed at a cue end
+        cut = A.rescue_span(cues, 24, env=ENV, post=too_long)
+        self.assertEqual((cut["a1"], cut["b2"]), (R0, R0 + 4))
+        self.assertLessEqual(cut["en"] - cut["st"], A.RESCUE_MAX)
+        A.reset()
+        too_short = Recorder(lambda prov, url, body, h, n: gem_ok(R0, R0 + 1))
+        self.assertIsNone(A.rescue_span(cues, 24, env=ENV, post=too_short))
+        self.assertIsNone(A.rescue_span([], 24, env=ENV, post=too_long))
+        self.assertIsNone(A.rescue_span(cues, 24, env={"GROQ_API_KEY": "q"}, post=too_long))
 
     def test_small_providers_get_a_shortlist_holding_the_scene(self):
         idx = A.shortlist(CUES, START, END)
@@ -186,6 +216,24 @@ class BuildWiring(unittest.TestCase):
         self.assertIsNone(B.ai_block("x.mp4", CUES, DLG_PLAN["scenes"][0], 600.0, 24, DLG_PLAN))
         self.assertIsNone(B.ai_block("x.mp4", [], DLG_PLAN["scenes"][0], 600.0, 24, DLG_PLAN))
 
+    def test_rescue_wired_before_a_block_fails(self):
+        src = open(B.__file__).read()
+        i = src.index("m_r = ai_rescue(srcs[k], Ls, s, cap, plan, used_cues_)")
+        self.assertLess(i, src.index('q.update({"status": "FAILED", "why": "planned_lines_not_found",'))
+        A.find_span = lambda *a, **k: None
+        hit = {"a1": T0, "b2": T0 + 2, "st": 0, "en": 0, "provider": "gemini", "rescue": True}
+        old = A.rescue_span
+        A.rescue_span = lambda *a, **k: hit
+        B.match_block = lambda src, L, a, b, ap, pad, cap: {"st": ap, "en": ap + 16, "verified": True, "method": "subtitle+vocals",
+                                                             "ws": [], "caption": [], "matched": "", "heard": ""}
+        try:
+            m = B.ai_rescue("x.mp4", CUES, DLG_PLAN["scenes"][0], 24, DLG_PLAN, [])
+            self.assertTrue(m["ai"]["rescue"])
+            self.assertEqual(m["ai"]["start_text"], CUES[T0][2])
+            self.assertIsNone(B.ai_rescue("x.mp4", CUES, DLG_PLAN["scenes"][0], 24, {"exact_cuts": [1], "scenes": []}, []))
+        finally:
+            A.rescue_span = old
+
     def test_build_tries_ai_first_then_local_matcher(self):
         src = open(B.__file__).read()
         self.assertIn("m = ai_block(srcs[k], Ls, s, ap, cap, plan) or \\", src)
@@ -195,6 +243,147 @@ class BuildWiring(unittest.TestCase):
         for n in ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(2, 16)] + \
                  ["GROQ_API_KEY", "GROQ_API_KEY_2", "OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2", "OPENROUTER_API_KEY_3"]:
             self.assertIn(n + ": " + chr(36) + "{{ secrets." + n + " }}", y)
+
+
+# ---------------- vision shot check ----------------
+import tempfile  # noqa: E402
+
+
+def jpgs(d, n, size=(640, 360)):
+    from PIL import Image
+    out = []
+    for i in range(n):
+        p = os.path.join(d, f"f{i}.jpg")
+        Image.new("RGB", size, (20 * i % 255, 90, 160)).save(p, "JPEG")
+        out.append((i, p))
+    return out
+
+
+def vis_ok(reject, ranked):
+    txt = json.dumps({"reject": reject, "ranked": ranked})
+    return 200, json.dumps({"candidates": [{"content": {"parts": [{"text": txt}]}}]})
+
+
+class HeaderRecorder:
+    def __init__(self, answer):
+        self.answer, self.calls = answer, []
+
+    def __call__(self, url, body, headers):
+        self.calls.append((headers.get("x-goog-api-key"), url.split("/models/")[1].split(":")[0], body))
+        return self.answer(len(self.calls), url, body)
+
+
+class Vision(unittest.TestCase):
+    def setUp(self):
+        A.reset()
+        self.d = tempfile.mkdtemp()
+
+    def test_contact_sheet_is_one_small_labelled_jpeg(self):
+        out = A.make_contact_sheet(jpgs(self.d, 16), os.path.join(self.d, "s.jpg"))
+        from PIL import Image
+        im = Image.open(out)
+        self.assertEqual(im.format, "JPEG")
+        self.assertEqual(im.size, (4 * 320, 4 * 180))
+        self.assertLess(os.path.getsize(out), 250 * 1024)
+        r_, g_, b_ = im.getpixel((10, 10))
+        self.assertTrue(r_ > 220 and g_ > 180 and b_ < 80)                  # yellow #n tag drawn on the tile
+
+    def test_one_call_rejects_credits_text_closeups_and_keeps_ranked_clean_picks(self):
+        rec = HeaderRecorder(lambda n, url, body: vis_ok(["#1", 3, 3, 42], [5, 1, 0, "x", 5]))
+        res = A.vet_candidate_clips_with_vision(jpgs(self.d, 6), "dark heist montage", env=ENV, post=rec)
+        self.assertEqual(len(rec.calls), 1)                                  # ONE vision call for the whole video
+        self.assertEqual(res["reject"], [1, 3])
+        self.assertEqual(res["ranked"], [5, 0, 2, 4])                        # rejected never ranked, no repeats
+        parts = rec.calls[0][2]["contents"][0]["parts"]
+        self.assertEqual(parts[1]["inline_data"]["mime_type"], "image/jpeg")
+        self.assertIn("credits", parts[0]["text"]); self.assertIn("close-up", parts[0]["text"])
+        self.assertIsNone(A.parse_vision({"reject": "all"}, [0, 1]))
+        self.assertIsNone(A.parse_vision({"reject": [], "ranked": []}, [0, 1]))
+
+    def test_key_then_model_rotation_order_for_text_and_vision(self):
+        env = {"GEMINI_API_KEY": "g1", "GEMINI_API_KEY_2": "g2", "GEMINI_API_KEY_15": "g15"}
+        want = [(k, m) for k in ("g1", "g2", "g15") for m in A.GEMINI_MODELS]
+        rec = HeaderRecorder(lambda n, url, body: (429, '{"error": {"status": "RESOURCE_EXHAUSTED"}}'))
+        self.assertIsNone(A.vet_candidate_clips_with_vision(jpgs(self.d, 4), "", env=env, post=rec))
+        self.assertEqual([(k, m) for k, m, _ in rec.calls], want)
+        A.reset()
+        rec = HeaderRecorder(lambda n, url, body: (429, "quota exceeded"))
+        self.assertIsNone(A.find_span(START, END, CUES, 24, env=env, post=rec))
+        self.assertEqual([(k, m) for k, m, _ in rec.calls], want)
+        # model 1 out on key 1 -> model 2 on key 1 answers (no jump to key 2)
+        A.reset()
+        rec = HeaderRecorder(lambda n, url, body: (429, "quota") if n == 1 else vis_ok([0], [1]))
+        res = A.vet_candidate_clips_with_vision(jpgs(self.d, 3), "", env=env, post=rec)
+        self.assertEqual([(k, m) for k, m, _ in rec.calls], want[:2])
+        self.assertEqual((res["key"], res["model"]), (1, A.GEMINI_MODELS[1]))
+
+    def test_all_keys_down_falls_back_quietly(self):
+        rec = HeaderRecorder(lambda n, url, body: (503, "overloaded"))
+        self.assertIsNone(A.vet_candidate_clips_with_vision(jpgs(self.d, 4), "", env=ENV, post=rec))
+        self.assertIsNone(A.vet_candidate_clips_with_vision(jpgs(self.d, 4), "", env={}, post=rec))
+        self.assertIsNone(A.vet_candidate_clips_with_vision(jpgs(self.d, 1), "", env=ENV, post=rec))   # nothing to compare
+
+
+class MontageWiring(unittest.TestCase):
+    def setUp(self):
+        A.reset()
+        self.d = tempfile.mkdtemp()
+        self._work, B.WORK = B.WORK, self.d
+        self._env = {k: os.environ.get(k) for k in ENV}
+        os.environ.update(ENV)
+        self.safe = lambda k: (90.0, 6000.0)
+        self.free = lambda k, t, d: True
+        self.moments = [(0, 1000.0), (0, 2000.0), (0, 3000.0), (0, 4000.0)]
+
+    def tearDown(self):
+        B.WORK = self._work
+        for k, v in self._env.items():
+            if v is None: os.environ.pop(k, None)
+            else: os.environ[k] = v
+
+    def extract(self, src, t, out):
+        from PIL import Image
+        Image.new("RGB", (320, 180), (90, 90, 90)).save(out, "JPEG"); return out
+
+    def test_rejected_planned_shots_dropped_and_best_extras_fill_in(self):
+        seen = {}
+        def vet(frames, ctx, sheet_path=None):
+            seen["n"] = len(frames)
+            return {"reject": [1, 5], "ranked": [7, 4, 0, 2, 3, 6], "model": "m"}
+        out = B.vision_vet_moments({}, {0: "x.mp4"}, self.moments, 6, self.safe, self.free, extract=self.extract, vet=vet)
+        self.assertEqual(seen["n"], 10)                                       # 6 needed x 1.6 -> 10 candidates (<= 16)
+        self.assertEqual(out[:3], [(0, 1000.0), (0, 3000.0), (0, 4000.0)])    # planned order kept, rejected one gone
+        self.assertEqual(len(out), 6)
+        self.assertEqual(len(set(out)), len(out))                             # never repeats a shot
+        self.assertNotIn((0, 2000.0), out)
+
+    def test_explicit_scene_only_plan_swaps_only_rejected_shot(self):
+        vet = lambda frames, ctx, sheet_path=None: {"reject": [2], "ranked": [5, 0, 1, 3, 4], "model": "m"}
+        out = B.vision_vet_moments({}, {0: "x.mp4"}, self.moments, 4, self.safe, self.free, explicit=True,
+                                   extract=self.extract, vet=vet)
+        self.assertEqual(len(out), 4)
+        self.assertEqual([out[0], out[1], out[3]], [self.moments[0], self.moments[1], self.moments[3]])
+        self.assertNotEqual(out[2], self.moments[2])
+
+    def test_exact_copy_no_keys_or_failure_keep_plan_untouched(self):
+        boom = lambda *a, **k: self.fail("vision must not run")
+        self.assertEqual(B.vision_vet_moments({"exact_cuts": [{"t": 1}]}, {0: "x"}, self.moments, 6, self.safe, self.free,
+                                              extract=boom, vet=boom), self.moments)
+        out = B.vision_vet_moments({}, {0: "x.mp4"}, self.moments, 6, self.safe, self.free, extract=self.extract,
+                                   vet=lambda *a, **k: None)
+        self.assertEqual(out, self.moments)
+        saved = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GEMINI_API_KEY")}
+        try:
+            self.assertEqual(B.vision_vet_moments({}, {0: "x"}, self.moments, 6, self.safe, self.free, extract=boom, vet=boom),
+                             self.moments)
+        finally:
+            os.environ.update(saved)
+
+    def test_build_calls_vision_before_montage_shots(self):
+        src = open(B.__file__).read()
+        i = src.index("moments = vision_vet_moments(plan, srcs, moments,")
+        self.assertLess(src.index('if not moments: moments = [(c[0], c[2]["st"]) for c in clips]'), i)
+        self.assertLess(i, src.index("for j in range(len(grid) - 1):"))
 
 
 if __name__ == "__main__":

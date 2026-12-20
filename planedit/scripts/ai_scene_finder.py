@@ -25,7 +25,9 @@ SMALL_CUES_MAX = 260        # Groq / OpenRouter get the best candidate windows o
 MAX_ANSWERS = 4             # wrong answers tolerated before giving up to the local matcher
 TIME_BUDGET = 420.0         # seconds per planned block; then the local matcher takes over
 MIN_SPAN, PAD_SPAN = 4.0, 4.0
-TEXT_MIN = 0.5              # share of the planned start / end words that must be in the chosen cues
+TEXT_MIN = 0.5              # low-confidence answers only: share of the planned start / end words in the chosen cues
+TRUST_CONF = 0.75           # BiBi Dec 21: a confident semantic match is trusted even if the plan misquoted the line
+RESCUE_MIN, RESCUE_MAX = 12.0, 24.0   # rescue scene length (asked for 15-22 s of natural dialogue)
 
 _DEAD = set()               # (provider, key index, model) out of quota for this run (in memory = auto-recovery next run)
 
@@ -191,6 +193,13 @@ def validate(ans, cues, block, cap, idx=None):
     if idx is not None and (a1 not in idx or b2 not in idx): return None    # only cues it was shown
     st, en = float(cues[a1][0]), float(cues[b2][1])
     if not (st < en) or en - st < MIN_SPAN or en - st > float(cap) + PAD_SPAN: return None
+    if not any(_toks(c[2]) for c in cues[a1:b2 + 1]): return None           # real spoken text in the span
+    try:
+        conf = float(ans.get("confidence") or 0)
+    except Exception:
+        conf = 0.0
+    if conf >= TRUST_CONF:
+        return a1, b2       # BiBi Dec 21: semantic match trusted (plan file may have wrong words); audio still checks the cut
     head = " ".join(_clean(c[2]) for c in cues[a1:min(b2 + 1, a1 + 3)])
     tail = " ".join(_clean(c[2]) for c in cues[max(a1, b2 - 2):b2 + 1])
     if _cover(block.get("start", ""), head) < TEXT_MIN: return None
@@ -201,9 +210,7 @@ def validate(ans, cues, block, cap, idx=None):
 # ---------------- main ----------------
 def _attempts(env):
     k = keys(env)
-    for i, key in k["gemini"]:
-        for mdl in GEMINI_MODELS:
-            yield "gemini", i, key, mdl
+    yield from gemini_attempts(env)       # key 1 x all models, key 2 x all models, ...
     for prov, models in (("groq", GROQ_MODELS), ("openrouter", OPENROUTER_MODELS)):
         for i, key in k[prov]:
             for mdl in models:
@@ -252,9 +259,187 @@ def find_span(start_txt, end_txt, cues, cap, approx=None, env=None, post=None):
                     pass
             log(f"AI:{prov[:2]}{i}:ok")
             return {"a1": a1, "b2": b2, "st": float(cues[a1][0]), "en": float(cues[b2][1]), "provider": prov,
-                    "model": mdl, "montage_sec": mon}
+                    "model": mdl, "montage_sec": mon, "start_text": _clean(cues[a1][2]), "end_text": _clean(cues[b2][2])}
         wrong += 1; log(f"AI:{prov[:2]}{i}:bad")
         if wrong >= MAX_ANSWERS:
             break
     log("AI:none")
+    return None
+
+
+def rescue_prompt(cues, idx, mood, hint, avoid):
+    lines = "\n".join(f"c{i} [{_hms(cues[i][0])}] {_clean(cues[i][2])}" for i in idx)
+    av = ", ".join(f"c{a}-c{b}" for a, b in avoid) or "none"
+    return ("You get English subtitle cues of one film, one per line as 'c<cue number> [HH:MM:SS] text'. The planned "
+            "quote could not be found, so pick the SINGLE strongest, most iconic, cohesive dialogue moment of this film "
+            "instead: one continuous exchange of 15 to 22 seconds (usually 5 to 9 cues), mostly one main character speaking, that works on its "
+            "own as a short edit with a strong opening line. Prefer something that fits this mood / moment: %s. Planned "
+            "(possibly wrong) line: %s. Do NOT use these cue ranges: %s. Never pick opening or end credits, songs or "
+            "signs. start_cue / end_cue are the cue NUMBERS after 'c'. Answer ONLY with JSON: "
+            '{"start_cue": <int>, "end_cue": <int>, "confidence": <0..1>}\n\nCUES:\n%s' % (mood or "intense", hint or "-", av, lines))
+
+
+def rescue_span(cues, cap, mood="", hint="", avoid=(), env=None, post=None):
+    """BiBi Dec 21 rescue: the planned quote is not in the film (wrong word / wrong scene in the plan file). Ask Gemini
+    for the film's strongest cohesive 15-22 s dialogue moment so the edit still renders. Real cues only, sane length,
+    not overlapping 'avoid' cue ranges; the cut is still checked by the clip's own audio in build2. -> dict or None."""
+    if not cues or not keys(env)["gemini"] or str((os.environ if env is None else env).get("AI_RESCUE", "1")) == "0":
+        return None
+    avoid = [(int(a), int(b)) for a, b in avoid]
+    lo_t, hi_t = float(cues[0][0]) + 120.0, float(cues[-1][1]) - 240.0      # keep out of the opening and the credits
+    idx = [i for i in range(len(cues)) if lo_t <= cues[i][0] <= hi_t] or list(range(len(cues)))
+    idx = idx[:FULL_CUES_MAX]
+    text = rescue_prompt(cues, idx, mood, hint, avoid)
+    post = post or _http
+    wrong, t_end, ok_idx = 0, time.monotonic() + TIME_BUDGET, set(idx)
+    for prov, i, key, mdl in gemini_attempts(env):
+        if time.monotonic() > t_end: break
+        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+            continue
+        try:
+            out = call_gemini(key, mdl, text, post)
+        except KeyBad:
+            _DEAD.add((prov, i, "*")); log(f"AI:rescue:ge{i}:key"); continue
+        except ModelGone:
+            _DEAD.add((prov, "*", mdl)); continue
+        except Exception as e:
+            _DEAD.add((prov, i, mdl)); log(f"AI:rescue:ge{i}:x:{type(e).__name__}"); continue
+        ans = parse(out)
+        try:
+            a1, b2 = int(ans.get("start_cue")), int(ans.get("end_cue"))
+            st = float(cues[a1][0])
+            # models like longer scenes: keep the opening of their pick, cut at the last cue that ends within the limit
+            while b2 > a1 and float(cues[b2][1]) - st > min(RESCUE_MAX, float(cap) + PAD_SPAN): b2 -= 1
+            en = float(cues[b2][1])
+            good = (a1 in ok_idx and b2 in ok_idx and a1 <= b2 and RESCUE_MIN <= en - st <= min(RESCUE_MAX, float(cap) + PAD_SPAN)
+                    and any(_toks(c[2]) for c in cues[a1:b2 + 1]) and not any(a1 <= b and b2 >= a for a, b in avoid))
+        except Exception:
+            good = False
+        if good:
+            log(f"AI:rescue:ge{i}:ok")
+            return {"a1": a1, "b2": b2, "st": st, "en": en, "provider": "gemini", "model": mdl, "rescue": True,
+                    "montage_sec": [], "start_text": _clean(cues[a1][2]), "end_text": _clean(cues[b2][2])}
+        wrong += 1; log(f"AI:rescue:ge{i}:bad")
+        if wrong >= MAX_ANSWERS: break
+    log("AI:rescue:none")
+    return None
+
+
+# ---------------- vision shot check (montage / scene-only shots) ----------------
+VISION_MAX = 16             # candidate shots on one contact sheet = ONE vision call per video
+VISION_BUDGET = 150.0       # seconds for the whole vision step; then the local shot picker carries on
+VISION_MAX_ANSWERS = 2
+
+
+def gemini_attempts(env=None):
+    """Gemini (key, model) order used by BOTH the subtitle finder and the vision check:
+    key 1 x every model in GEMINI_MODELS order, then key 2 x every model, ... up to key 15."""
+    for i, key in keys(env)["gemini"]:
+        for mdl in GEMINI_MODELS:
+            yield "gemini", i, key, mdl
+
+
+def make_contact_sheet(frames, out, cell=(320, 180), cols=4, quality=68):
+    """frames: [(label, jpeg path)] -> one labelled JPEG grid ('#0', '#1', ...) at out. Returns out."""
+    from PIL import Image, ImageDraw, ImageFont
+    n = len(frames); cols = max(1, min(cols, n)); rows = (n + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cell[0], rows * cell[1]), (30, 30, 30))
+    try:
+        font = ImageFont.load_default(size=26)
+    except TypeError:
+        font = ImageFont.load_default()
+    d = ImageDraw.Draw(sheet)
+    for pos, (label, path) in enumerate(frames):
+        x0, y0 = (pos % cols) * cell[0], (pos // cols) * cell[1]
+        try:
+            im = Image.open(path).convert("RGB"); im.thumbnail(cell)
+            sheet.paste(im, (x0 + (cell[0] - im.width) // 2, y0 + (cell[1] - im.height) // 2))
+        except Exception:
+            pass
+        tag = f"#{label}"
+        d.rectangle((x0 + 4, y0 + 4, x0 + 14 + 17 * len(tag), y0 + 38), fill=(255, 214, 0))
+        d.text((x0 + 9, y0 + 7), tag, fill=(0, 0, 0), font=font)
+    sheet.save(out, "JPEG", quality=quality, optimize=True)
+    return out
+
+
+def vision_prompt(labels, context):
+    return ("This image is a contact sheet of candidate shots for a short cinematic film edit. Each tile is ONE "
+            "candidate, labelled with a yellow tag #<number> in its top-left corner (the tag itself is not part of the "
+            "shot). REJECT a tile if it shows: end/opening credits, a title card, a studio or channel logo, burned-in "
+            "subtitles or any large on-screen text, a black / blank / faded / very blurry frame, or an awkward extreme "
+            "close-up (a face or object filling the whole tile). RANK the remaining tiles best first: clean, sharp, "
+            "wide or medium cinematic shots that fit the mood. Never list a tile twice. Answer ONLY with JSON: "
+            '{"reject": [<numbers>], "ranked": [<numbers>]}. Tiles: %s. Mood / moment: %s'
+            % (", ".join(f"#{x}" for x in labels), context or "intense cinematic montage"))
+
+
+def parse_vision(ans, labels):
+    """-> {"reject": [...], "ranked": [...]} with only real labels, no repeats, rejected never ranked; or None."""
+    if not isinstance(ans, dict) or not isinstance(ans.get("reject", []), list) or not isinstance(ans.get("ranked", []), list):
+        return None
+    ok = set(labels)
+    def ints(xs):
+        out = []
+        for x in xs:
+            try:
+                v = int(str(x).lstrip("#"))
+            except Exception:
+                continue
+            if v in ok and v not in out: out.append(v)
+        return out
+    rej = ints(ans.get("reject") or [])
+    ranked = [x for x in ints(ans.get("ranked") or []) if x not in rej]
+    if not rej and not ranked:
+        return None
+    ranked += [x for x in labels if x not in rej and x not in ranked]     # unlisted clean tiles keep their order at the end
+    return {"reject": rej, "ranked": ranked}
+
+
+def vet_candidate_clips_with_vision(frames, context="", env=None, post=None, sheet_path=None):
+    """frames: [(label, jpeg path)] of candidate shots (one small frame each, never video). Builds ONE contact sheet
+    and asks Gemini vision once (rotating key 1 model 1..N, key 2 model 1..N, ...). -> {"reject", "ranked", "model"}
+    or None (no keys, all limits hit, bad answers, any error) so the local shot picker is used unchanged."""
+    import base64, tempfile
+    frames = [(int(l), p) for l, p in frames if p and os.path.exists(p)][:VISION_MAX]
+    if len(frames) < 2 or not keys(env)["gemini"] or str((os.environ if env is None else env).get("VISION_VET", "1")) == "0":
+        return None
+    try:
+        out = sheet_path or os.path.join(tempfile.mkdtemp(), "sheet.jpg")
+        make_contact_sheet(frames, out)
+        b64 = base64.b64encode(open(out, "rb").read()).decode()
+    except Exception as e:
+        log(f"VV:sheet:{type(e).__name__}"); return None
+    labels = [l for l, _ in frames]
+    body = {"contents": [{"role": "user", "parts": [{"text": vision_prompt(labels, context)},
+                                                    {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 400}}
+    post = post or _http
+    wrong, t_end = 0, time.monotonic() + VISION_BUDGET
+    for prov, i, key, mdl in gemini_attempts(env):
+        if time.monotonic() > t_end:
+            log("VV:time"); break
+        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+            continue
+        try:
+            code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
+            _classify(code, txt)
+            j = json.loads(txt)
+            raw = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
+        except KeyBad:
+            _DEAD.add((prov, i, "*")); log(f"VV:ge{i}:key"); continue
+        except ModelGone:
+            _DEAD.add((prov, "*", mdl)); log(f"VV:ge:gone:{GEMINI_MODELS.index(mdl)}"); continue
+        except LimitHit as e:
+            _DEAD.add((prov, i, mdl)); log(f"VV:ge{i}:lim:{e}"); continue
+        except Exception as e:
+            _DEAD.add((prov, i, mdl)); log(f"VV:ge{i}:err:{type(e).__name__}"); continue
+        res = parse_vision(parse(raw), labels)
+        if res:
+            res["model"] = mdl; res["key"] = i
+            log(f"VV:ge{i}:ok:{len(res['reject'])}")
+            return res
+        wrong += 1; log(f"VV:ge{i}:bad")
+        if wrong >= VISION_MAX_ANSWERS: break
+    log("VV:none")
     return None

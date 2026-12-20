@@ -663,6 +663,37 @@ def match_block(src, L, start_txt, end_txt, ap, pad, cap):
             fb_.update(extra); return fb_
     return {"verified": False, "npairs": len(pairs), **extra}
 
+def ai_verify(src, L, s, hit, cap):
+    """cut the AI-named real cue span and let the clip's own audio confirm the cue words (captions + timing come from
+    that check). -> match dict (with m["ai"]) or None."""
+    a1, b2 = int(hit["a1"]), int(hit["b2"])
+    sub = L[a1:b2 + 1]
+    try:
+        m = match_block(src, sub, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35], cap)
+    except Exception as e:
+        log(f"AI:v:{type(e).__name__}"); return None
+    if m.get("verified") and m.get("method") in ("subtitle+vocals", "vocals_transcript") and m.get("st") is not None:
+        m["ai"] = {"provider": hit["provider"], "cues": [a1, b2], "montage_sec": hit.get("montage_sec") or [],
+                   "rescue": bool(hit.get("rescue")), "start_text": sub[0][2], "end_text": sub[-1][2]}
+        return m
+    log("AI:noaudio"); return None
+
+def ai_rescue(src, L, s, cap, plan, avoid):
+    """BiBi Dec 21: the planned quote is nowhere in the film -> the film's strongest 15-22 s dialogue moment instead
+    of failing the edit (still audio-confirmed, still exact lip-synced captions)."""
+    try:
+        import ai_scene_finder as AISF
+        if not L or AISF.bypass(plan):
+            return None
+        mood = " ".join(str(x) for x in ((plan.get("top_hook") or {}).get("text"), (plan.get("song") or {}).get("name")) if x)
+        hit = AISF.rescue_span(L, max(cap, 24.0), mood=mood[:200],
+                               hint=(s["dialogue_start_text"] + " ... " + (s.get("dialogue_end_text") or ""))[:200], avoid=avoid)
+    except Exception as e:
+        log(f"AI:r:{type(e).__name__}"); return None
+    m = ai_verify(src, L, s, hit, max(cap, 24.0)) if hit else None
+    if m: log("AI:rescue:use")
+    return m
+
 def ai_block(src, L, s, ap, cap, plan):
     """BiBi Dec 21: the AI scene finder names the planned passage in the REAL subtitle cues (whole film, any wording
     drift). That cue span is then cut and checked exactly like a subtitle match: the clip's own audio must say the
@@ -679,16 +710,68 @@ def ai_block(src, L, s, ap, cap, plan):
         log(f"AI:x:{type(e).__name__}"); return None
     if not hit:
         return None
-    a1, b2 = int(hit["a1"]), int(hit["b2"])
-    sub = L[a1:b2 + 1]
+    m = ai_verify(src, L, s, hit, cap)
+    if m: log("AI:use")
+    return m
+
+def frame_jpg(src, t, out, w=320):
+    """one small JPEG frame of the source at t (never the video itself) -> out, or None."""
     try:
-        m = match_block(src, sub, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35], cap)
-    except Exception as e:
-        log(f"AI:v:{type(e).__name__}"); return None
-    if m.get("verified") and m.get("method") in ("subtitle+vocals", "vocals_transcript") and m.get("st") is not None:
-        m["ai"] = {"provider": hit["provider"], "cues": [a1, b2], "montage_sec": hit.get("montage_sec") or []}
-        log("AI:use"); return m
-    log("AI:noaudio"); return None
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, float(t)):.2f}", "-i", src, "-frames:v", "1",
+                        "-vf", f"scale={w}:-2", "-q:v", "6", out], capture_output=True, timeout=45)
+        return out if os.path.exists(out) and os.path.getsize(out) > 500 else None
+    except Exception:
+        return None
+
+def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, extract=frame_jpg, vet=None, mid=1.2):
+    """BiBi Dec 21: montage / scene-only shots are checked by Gemini vision on ONE contact sheet of small frames
+    (credits, title cards, logos, burned-in text, black / blurry frames and extreme close-ups are dropped; clean
+    wide / medium shots ranked). More candidates than needed (planned shots first, then nearby spots), at most 16.
+    Planned shots that pass keep their plan order; dropped ones are replaced by the best ranked extra shots.
+    Exact reference copies never get here. Any problem -> the planned moments are returned unchanged."""
+    import ai_scene_finder as AISF
+    if not moments or (plan or {}).get("exact_cuts") or not AISF.keys()["gemini"] or os.environ.get("VISION_VET", "1") == "0":
+        return moments
+    vet = vet or AISF.vet_candidate_clips_with_vision
+    want = min(AISF.VISION_MAX, max(len(moments) + 2, int(round(max(needed, len(moments)) * 1.6))))
+    cands = [(k, float(t), n) for n, (k, t) in enumerate(moments)][:AISF.VISION_MAX]
+    for off in (28.0, -28.0, 55.0, -55.0, 90.0, -90.0):
+        for k, t in moments:
+            if len(cands) >= want: break
+            lo, hi = safe(k); t2 = float(t) + off
+            if not (lo <= t2 <= hi - 3.0) or not free(k, t2, 2.5): continue
+            if any(kk == k and abs(t2 - tt) < 12.0 for kk, tt, _ in cands): continue
+            cands.append((k, t2, None))
+    from concurrent.futures import ThreadPoolExecutor
+    def grab(i):
+        k, t, _ = cands[i]
+        return extract(srcs[k], t + mid, os.path.join(WORK, f"vv{i}.jpg"))
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        paths = list(ex.map(grab, range(len(cands))))
+    frames = [(i, p) for i, p in enumerate(paths) if p]
+    ctx = " ".join(str(x) for x in ((plan.get("top_hook") or {}).get("text"), (plan.get("song") or {}).get("name")) if x)[:200]
+    res = vet(frames, ctx, sheet_path=os.path.join(WORK, "vv_sheet.jpg"))
+    for p in paths:
+        try:
+            if p: os.remove(p)
+        except Exception:
+            pass
+    if not res:
+        log("VV:keep"); return moments
+    rej = set(res["reject"])
+    extras = [cands[i] for i in res["ranked"] if cands[i][2] is None and i not in rej]
+    QA["vision"] = {"cands": len(cands), "sheet": len(frames), "reject": len(rej), "model": res.get("model")}
+    if explicit:        # planned shot list with planned lengths: swap only the rejected shots, keep the order
+        out = list(moments)
+        for n in range(len(moments)):
+            if n in rej and extras:
+                k, t, _ = extras.pop(0); out[n] = (k, t)
+        log(f"VV:swap:{sum(1 for n in range(len(moments)) if n in rej)}")
+        return out
+    keep = [(k, t) for k, t, n in cands if n is not None and n not in rej]
+    keep += [(k, t) for k, t, _ in extras][:max(0, max(needed, len(moments)) - len(keep))]
+    log(f"VV:use:{len(keep)}")
+    return keep or moments
 
 def relaxed_or_fallback(src, start_txt, end_txt, ap, pad, cap):
     """relaxed in-order fuzzy match of the planned line in the demucs-vocals transcript of ap+-120 s (cached chunks).
@@ -1639,6 +1722,12 @@ def build(srcs, song, plan, cat_entry, out_path):
                 else:
                     log("M:align:x")
         if not ok_:
+            # BiBi Dec 21 rescue: never drop the edit because the plan file quoted a wrong line / wrong scene
+            used_cues_ = [tuple(c_[2]["ai"]["cues"]) for c_ in clips if c_[0] == k and c_[2].get("ai")]
+            m_r = ai_rescue(srcs[k], Ls, s, cap, plan, used_cues_)
+            if m_r is not None:
+                m = m_r; ok_ = True; q["rescue"] = True
+        if not ok_:
             q.update({"status": "FAILED", "why": "planned_lines_not_found", "method_seen": m.get("method"),
                       "fail_note": "planned dialogue not found in subtitles/audio with high confidence -> edit not made (no random scene)",
                       "closest_start": m.get("closest_start")})
@@ -1656,6 +1745,9 @@ def build(srcs, song, plan, cat_entry, out_path):
         # BiBi Dec 18: remember the clip start that the matched words in m["ws"] are measured from,
         # because later trims can move m["st"].
         m.setdefault("ws_st", float(m["st"]))
+        if m.get("ai") and (m["ai"].get("rescue") or m["ai"].get("start_text")):
+            # the real spoken cue lines (not the plan's possibly wrong quote) drive the lead / tail trims below
+            s = dict(s, dialogue_start_text=m["ai"]["start_text"], dialogue_end_text=m["ai"]["end_text"])
         clips.append((k, s, m, q))
     log(f"M:{len(clips)}:{sum(1 for c in clips if c[2].get('unverified'))}")
     n_req = len(plan["scenes"]); QA["preflight"] = {"requested": n_req, "resolved": len(clips),
@@ -1840,6 +1932,11 @@ def build(srcs, song, plan, cat_entry, out_path):
     else: drop_at = (drop - offset) if music_only else None
     shot_meta = []   # per rendered montage shot: transition in, output start/length
     if not moments: moments = [(c[0], c[2]["st"]) for c in clips]
+    try:     # BiBi Dec 21: one Gemini vision look at all candidate shots (no credits / text / black / extreme close-ups)
+        moments = vision_vet_moments(plan, srcs, moments, (len(grid) - 1) if mon_it and len(grid) > 1 else len(moments),
+                                     _safe, _free, explicit)
+    except Exception as e:
+        log(f"VV:x:{type(e).__name__}")
     for kind, ordv, t0_, dur_, idx in plan_items:
         if kind == "d":
             i = idx; k, s, m = clips[i]
