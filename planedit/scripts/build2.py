@@ -1096,7 +1096,18 @@ def speech_only(caps, ws, tol=0.3):
 
 def drop_repeated_phrases(words):
     """BiBi Dec 18: a caption phrase that comes again right after itself is shown only once (even 3x+ repeats).
-    Only runs of 3 or more words are checked, so short natural repeats such as "no, no" stay."""
+    Only runs of 3 or more words are checked, so short natural repeats such as "no, no" stay.
+    BiBi Dec 21: one pass could leave a NEW repeat where the words around a removed copy met, and the final
+    check then threw the finished edit away. Passes repeat until nothing changes."""
+    out = list(words)
+    for _ in range(len(out) // 3 + 2):
+        nxt = _drop_repeated_once(out)
+        if len(nxt) == len(out):
+            break
+        out = nxt
+    return out
+
+def _drop_repeated_once(words):
     keys = [norm(str(w.get("word", ""))) for w in words]
     out, i, n = [], 0, len(words)
     while i < n:
