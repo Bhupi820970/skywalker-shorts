@@ -851,6 +851,81 @@ def gemini_cut_qa(src, m, s, plan, extract=frame_jpg, check=None):
         out["trim"] = [round(ns - st, 2), round(ne - en, 2)]; log("CQ:trim")
     return out
 
+# BiBi Dec 21: montage lock. When the plan's montage shots sit together in ONE scene, every montage shot (planned or
+# filler) must come from that scene: planned shots stay unless they are truly unusable (black / blank / credits) or
+# repeat footage already used; extra shots needed for the beat grid are picked inside the same scene window only.
+LOCK_SPAN = 900.0        # planned montage shots spread over at most this many seconds = one scene (locked)
+LOCK_BEFORE = 45.0       # scene window: seconds before the scene start
+LOCK_AFTER = 60.0        # scene window: seconds after the scene end
+LOCK_EXPAND = 120.0      # modest expansion (each side) only if the tight window has no usable spot left
+LOCK_GAP = 0.3           # locked montage shots only need to not overlap / touch used footage (no repeats)
+
+
+def montage_lock_window(planned, dlg_iv=(), safe=None):
+    """planned: [(src key, sec)] montage shots written in the plan. dlg_iv: [(src key, start, end)] dialogue clips.
+    -> (src key, lo, hi, wide_lo, wide_hi) when the planned shots form one scene, else None (spread montage: unchanged)."""
+    pts = [(k, float(t)) for k, t in planned or []]
+    if not pts:
+        return None
+    keys_ = {k for k, _ in pts}
+    if len(keys_) != 1:
+        return None
+    k0 = pts[0][0]
+    ts = [t for _, t in pts]
+    if max(ts) - min(ts) > LOCK_SPAN:
+        return None
+    lo, hi = min(ts), max(ts)
+    for kk, a, b in dlg_iv or ():
+        if kk == k0 and float(b) >= lo - LOCK_EXPAND and float(a) <= hi + LOCK_EXPAND:   # dialogue of the same scene
+            lo, hi = min(lo, float(a)), max(hi, float(b))
+    w = (k0, lo - LOCK_BEFORE, hi + LOCK_AFTER, lo - LOCK_EXPAND, hi + LOCK_EXPAND)
+    if safe:
+        s_lo, s_hi = safe
+        w = (k0, max(w[1], s_lo), min(w[2], s_hi), max(w[3], s_lo), min(w[4], s_hi))
+    return w
+
+
+def montage_relock(planned, vetted, win):
+    """Locked scene: the plan's own shots (plan order) first, then vision extras that lie inside the wide scene
+    window (vision ranking kept). Distant extras are dropped."""
+    if not win:
+        return vetted
+    k0, _lo, _hi, wlo, whi = win
+    pk = {(k, round(float(t), 2)) for k, t in planned}
+    out = [(k, float(t)) for k, t in planned]
+    for k, t in vetted or []:
+        if (k, round(float(t), 2)) in pk:
+            continue
+        if k == k0 and wlo <= float(t) <= whi and all(not (kk == k and abs(float(t) - tt) < 1.0) for kk, tt in out):
+            out.append((k, float(t)))
+    return out
+
+
+def montage_local_pick(k, d, win, used, anchor=None, ok=None, gap=LOCK_GAP, step=1.5):
+    """Next usable montage spot inside the locked scene window, closest to `anchor` (a planned shot / the scene)
+    first; the tight window is tried before the modestly expanded one. used: [(src key, start, end)].
+    ok(t) -> False for a truly unusable spot (black / blank / credits). -> second or None."""
+    if not win:
+        return None
+    k0, lo, hi, wlo, whi = win
+    if k != k0:
+        return None
+    if anchor is None:
+        anchor = (lo + hi) / 2.0
+    for a_, b_ in ((lo, hi), (wlo, whi)):
+        cands, t = [], a_
+        while t <= b_ - d + 1e-6:
+            cands.append(round(t, 2)); t += step
+        cands.sort(key=lambda x: abs(x - anchor))
+        for c in cands:
+            if any(kk == k and c < b + gap and c + d > a - gap for kk, a, b in used):
+                continue
+            if ok is not None and not ok(c):
+                continue
+            return c
+    return None
+
+
 def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, extract=frame_jpg, vet=None, mid=1.2,
                        ref=None):
     """BiBi Dec 21: montage / scene-only shots are checked by Gemini vision on ONE contact sheet of small frames
@@ -2173,6 +2248,8 @@ def build(srcs, song, plan, cat_entry, out_path):
     else: drop_at = (drop - offset) if music_only else None
     shot_meta = []   # per rendered montage shot: transition in, output start/length
     if not moments: moments = [(c[0], c[2]["st"]) for c in clips]
+    planned_moments = list(moments)      # the plan's own montage shots (before any vision change)
+    lock_win = None
     try:     # BiBi Dec 21: one Gemini vision look at all candidate shots (no credits / text / black / extreme close-ups)
         _ref = None      # main speaking character: middle of the edit's first dialogue clip (none on scene-only edits)
         if clips and not music_only:
@@ -2181,6 +2258,17 @@ def build(srcs, song, plan, cat_entry, out_path):
                                      _safe, _free, explicit, ref=_ref)
     except Exception as e:
         log(f"VV:x:{type(e).__name__}")
+    if mon_it and not music_only and not explicit and not plan.get("exact_cuts"):
+        try:     # BiBi Dec 21: montage of one planned scene stays locked to that scene
+            _dl = [(kk, a + 1.0, b - 1.0) for kk, a, b in used_iv]
+            lock_win = montage_lock_window(planned_moments, _dl)
+            if lock_win:
+                moments = montage_relock(planned_moments, moments, lock_win)
+                QA["montage_lock"] = {"window": [round(lock_win[1], 1), round(lock_win[2], 1)],
+                                      "wide": [round(lock_win[3], 1), round(lock_win[4], 1)], "planned": len(planned_moments)}
+                log("MN:lock")
+        except Exception as e:
+            lock_win = None; log(f"MN:lockx:{type(e).__name__}")
     for kind, ordv, t0_, dur_, idx in plan_items:
         if kind == "d":
             i = idx; k, s, m = clips[i]
@@ -2420,6 +2508,28 @@ def build(srcs, song, plan, cat_entry, out_path):
                     return best_t if best_sc >= 0 else None      # every probe was black/credits -> caller picks elsewhere
                 except Exception:
                     return max(0.0, t_hint)
+            def _locked_montage_t(j, k, d, t_hint):
+                """BiBi Dec 21: locked scene montage. A planned shot keeps its own time unless it is truly unusable
+                (black / blank / credits) or repeats used footage; otherwise, and for every extra beat-grid shot, the
+                replacement comes from the same scene window (never from distant parts of the film)."""
+                _safe_l = _safe_cur
+                ok_ = lambda c: _best_action_ts(srcs[k], c, d, only_hint=True) is not None
+                free_l = lambda c: not any(kk == k and c < b + LOCK_GAP and c + d > a - LOCK_GAP for kk, a, b in used_iv)
+                n_pl = len(planned_moments)
+                if j < len(moments):
+                    c = float(t_hint)
+                    if lock_win[3] <= c <= lock_win[4] - d and _safe_l[0] <= c <= _safe_l[1] - d and free_l(c) and ok_(c):
+                        log("MN:plantime" if j < n_pl else "MN:locklocal"); return c
+                    anchor = c if lock_win[3] <= c <= lock_win[4] else float(planned_moments[min(j, n_pl - 1)][1])
+                else:
+                    anchor = float(planned_moments[j % n_pl][1]) if n_pl else None
+                t_ = montage_local_pick(k, d, lock_win, used_iv, anchor=anchor, ok=ok_)
+                if t_ is None:      # every spot in the scene unusable: nearest free spot in the scene, never distant
+                    t_ = montage_local_pick(k, d, lock_win, used_iv, anchor=anchor, ok=None)
+                if t_ is None:
+                    t_ = min(max(float(anchor if anchor is not None else lock_win[1]), lock_win[1]), lock_win[2] - d)
+                log("MN:lockfill")
+                return t_
             if mon_t0 is None: mon_t0 = tpos
             if explicit and mon_it:
                 tot_h = sum(holds); sc_h = (mon_it[3] / tot_h) if tot_h > mon_it[3] + 0.05 else 1.0
@@ -2474,6 +2584,16 @@ def build(srcs, song, plan, cat_entry, out_path):
                     shot_meta.append({"path": p, "t0": tpos, "dur": d_j, "transition": sp_.get("transition") or "cut", "tail": tail_,
                                       "grade_drop": g_ is not grade})
                     tpos += d_j
+                    continue
+                if lock_win and lock_win[0] == k:
+                    t = _locked_montage_t(j, k, d, t)
+                    QA.setdefault("montage_src_t", []).append(round(t, 1))
+                    used_iv.append((k, t, t + d)); _co(k)["shots"].append(round(float(t), 2))
+                    p = os.path.join(WORK, f"m{j}.mp4")
+                    info = box_segment(srcs[k], t, d, infos[k][1], infos[k][2], mode, "auto_face", L, grade, sharp, p, f"m{j}", ramp=False)
+                    segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
+                    QA["faces"].setdefault("montage", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
+                    tpos += real_dur(p, d)
                     continue
                 if j >= len(moments):   # moments used up: spread fresh unique picks over the whole safe range (no +2.5 s loop)
                     lo_g, hi_g = _safe_cur
