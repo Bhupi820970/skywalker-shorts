@@ -14,6 +14,10 @@ def probe(p):
     v = next(s for s in j["streams"] if s["codec_type"] == "video")
     return j, int(v["width"]), int(v["height"])
 
+class HardsubSourceError(RuntimeError):
+    """Raised when a source file carries burned-in (hardcoded) subtitles."""
+
+
 class NoEnglishAudioError(RuntimeError):
     """Raised when no audio track in a dialogue-edit source has verified spoken English."""
 
@@ -837,9 +841,11 @@ async def tg_part(blob):
         entry["beat_drop_sec"] = 0; sp["beat_drop_sec"] = None     # the plan's drop second belongs to the missing song
     log("P:s")
     c = await tg_client(); ch = await channels(c)
-    srcs = {}; servers = []; src_fps = {}
+    srcs = {}; servers = []; src_fps = {}; src_names = {}
     for k, mid in ids.items():
         m = await c.get_messages(ch["Raw_Media_Vault"], ids=int(mid))
+        try: src_names[k] = (getattr(m.file, "name", "") or "") + " " + ((m.message or "")[:200])
+        except Exception: src_names[k] = ""
         try:
             import hashlib
             doc_id = getattr(getattr(m, "document", None), "id", "") or ""
@@ -854,6 +860,25 @@ async def tg_part(blob):
             ext = os.path.splitext(getattr(m.file, "name", None) or "x.mkv")[1] or ".mkv"
             srcs[k] = f"http://127.0.0.1:{port}/src_{k}{ext}"
     log("P:v" if os.environ.get("FULL_DL") == "1" else "P:stream")
+    # BiBi Dec 21: never render a source with burned-in (hardcoded) subtitles. Name / caption, container metadata and
+    # (vision) the real bottom of the frames are checked BEFORE the build; a hit fails with code 'hsub' so the queue
+    # skips this file and fetches the next candidate. Any check error never blocks the render.
+    import hardsub as HS
+    for k, mid in ids.items():
+        why = None
+        try:
+            nm = src_names.get(k) or ""
+        except Exception:
+            nm = ""
+        try:
+            if HS.filename_has_hardsub(nm): why = "name"
+            elif HS.metadata_has_hardsub(srcs[k]): why = "meta"
+            elif HS.has_burned_in_subtitles(srcs[k]): why = "vision"
+        except Exception as e:
+            log(f"HSUB:x:{type(e).__name__}"); why = None
+        if why:
+            log(f"HSUB:reject:{why}"); note(stage="source", hardsub=why)
+            raise HardsubSourceError("hardsub source")
     import build2, vault_cache as VC
     build2.CACHE_IN.clear(); build2.CACHE_OUT.clear()
     build2.SRC_FP.clear()
@@ -921,6 +946,7 @@ if __name__ == "__main__":
         code = ("noeng" if (isinstance(e, NoEnglishAudioError) or "no english audio" in em) else
                 "qa" if (isinstance(e, FinalQAFailError) or "final qa failed" in em) else
                 "dlg" if ("planned dialogue not found" in em or "no block verified" in em or "planned dialogue voice muted" in em) else
+                "hsub" if (isinstance(e, HardsubSourceError) or "hardsub source" in em) else
                 "lowres" if "low res" in em else "song" if "song not found" in em else "render")
         try: open("fail_code.txt", "w").write(code)        # local only: plan_queue turns it into a private note
         except OSError: pass

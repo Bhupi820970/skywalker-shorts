@@ -390,7 +390,7 @@ WHY_MSG = {"nomedia": "teeno bots pe file nahi mili (ya English audio wali file 
            "lowres": "file ki quality kam thi", "song": "song Skywalker Songs group mein nahi mila",
            "render": "edit banate waqt error aaya", "auth": "Telegram login issue", "cap": "aaj ki bot search limit khatam"}
 
-MAX_FILE_RETRIES = 2   # on noeng/dlg/lowres, skip the bad file and try up to 2 alternate files/bots
+MAX_FILE_RETRIES = 2   # on noeng/dlg/lowres/hsub, skip the bad file and try up to 2 alternate files/bots
 
 def _lang_free(plan):
     try:
@@ -464,8 +464,10 @@ def process(plan, fid, n, state_marks=True):
             _blacklist_vault_ids("vault_lowres", bad_ids)
         elif code == "noeng":
             _blacklist_vault_ids("vault_noeng", bad_ids)
+        elif code == "hsub":
+            _blacklist_vault_ids("vault_hsub", bad_ids)   # burned-in subtitles: never picked again
         # On file-specific failure (noeng/dlg/lowres), skip this file and retry with the next candidate/bot
-        if not auth and code in ("noeng", "dlg", "lowres") and try_idx < MAX_FILE_RETRIES:
+        if not auth and code in ("noeng", "dlg", "lowres", "hsub") and try_idx < MAX_FILE_RETRIES:
             skip_vault_ids.update(bad_ids)
             try:
                 lp = os.path.join(ROOT, "last_pick.json")

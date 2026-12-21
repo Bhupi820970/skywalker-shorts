@@ -13,6 +13,7 @@ BOT = os.environ.get("FILTER_BOT", "")                  # old bot username (secr
 FALLBACK_BOTS = os.environ.get("FALLBACK_FILTER_BOTS", "")
 
 from common import is_language_free
+import hardsub as HS   # BiBi Dec 21: burned-in / hardcoded subtitle files are never used
 
 def any_lang(plan):
     """BiBi Dec 18: music_only / language_free / dialogue-free edits accept any audio language (Firefly-style);
@@ -278,6 +279,7 @@ def vault_candidate_ok(i, ep, al, title=""):
     lbl_s = lbl.replace(".", " ").replace("_", " ")
     own = set(norm(title).split())
     if BAD_VAULT.search(" ".join(w for w in norm(lbl_s).split() if w not in own)): return False
+    if HS.filename_has_hardsub(lbl): return False
     if (i.get("size") or 0) < (MIN_EP if ep is not None else MIN_MOVIE): return False
     if i.get("dur") and i["dur"] < (1200 if ep is not None else 3600): return False
     # "Org Hindi" releases carry the original audio too, so do not skip them just because Hindi is in the name.
@@ -311,6 +313,7 @@ async def from_vault(c, vault, plan, ep, state):
     bad = set() if al else set(state.get("vault_noeng") or [])
     bad |= set(state.get("vault_lowres") or [])
     bad |= _skip_vault_ids()
+    bad |= set(state.get("vault_hsub") or [])       # files render found burned-in subtitles in
     # 1) the saved vault reference of this movie (an earlier plan of the same title): no scan, no bot
     for kk in (key, lk):
         mid = idx.get(kk)
@@ -421,6 +424,7 @@ def _parse_candidates(reply, plan, ep, loose, skip_hashes=None):
             rej.append(("skip", "")); continue
         qt = (re.search(r"2160p|4k|uhd|1080p|720p|480p", line, re.I) or [""])[0].lower()
         if BAD.search(line): rej.append(("bad", qt, BAD.search(line).group(0).lower())); continue
+        if HS.filename_has_hardsub(line): rej.append(("hsub", qt)); log("HSUB:reject"); continue
         # "Org Hindi" releases carry the original audio too, so keep them when the bot lists them.
         org_dual = bool(re.search(r"\b(org|original)\b", line, re.I)) and not bool(re.search(r"\b(japanese|jap|jpn)\b", line, re.I))
         if not al and _is_hindi_only(line) and not org_dual: rej.append(("hin", qt)); continue
@@ -576,6 +580,8 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
                 if not m.out and vinfo(m): got = m; break
         if got is None: log("B:nofile"); continue
         vi = vinfo(got)
+        if HS.filename_has_hardsub((vi.get("name") or "") + " " + (vi.get("caption") or "")):
+            log("HSUB:reject"); continue          # burned-in subtitles: never stored in the vault, try the next file
         if _is_1080_ok(vi):
             if any_lang(plan):                   # music_only: any audio language is fine
                 msg = got; break
