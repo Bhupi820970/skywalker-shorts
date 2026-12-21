@@ -90,6 +90,82 @@ def is_language_free(plan):
 
 any_lang = is_language_free
 
+
+# ---------------- BiBi Dec 21: anime = Japanese audio + English soft subtitles (ESUB) allowed ----------------
+# Anime plans STILL prefer an English-audio file. When none exists, a file with a Japanese audio track AND an English
+# soft (container) text subtitle track is accepted: the Japanese track is used, the English subtitle gives the words.
+# Hindi-only audio is never accepted (even with ESUB). Live-action plans are unchanged: English audio required.
+# Burned-in (hardcoded) subtitles stay rejected by hardsub.py; only soft subtitle STREAMS count here.
+ANIME_KINDS = ("anime",)
+_EN_CODES = ("eng", "en", "english")
+_JA_CODES = ("jpn", "ja", "japanese", "jap")
+_TEXT_SUBS = ("subrip", "ass", "ssa", "mov_text", "webvtt", "text")
+_SIGNS_ONLY = re.compile(r"\b(signs?|songs?|forced|commentary|lyrics?)\b", re.I)
+
+
+def is_anime(plan):
+    """anime plan: kind / content_type / category == anime, or an explicit allow_jpn_esub flag from the plan / queue."""
+    if not isinstance(plan, dict):
+        return False
+    if plan.get("allow_jpn_esub") is True:
+        return True
+    return any(str(plan.get(f) or "").strip().lower() in ANIME_KINDS for f in ("kind", "content_type", "category"))
+
+
+def _stream_lang(s):
+    t = {str(k).lower(): str(v) for k, v in ((s or {}).get("tags") or {}).items()}
+    return t.get("language", "").strip().lower(), t.get("title", "").strip().lower()
+
+
+def audio_is_english(s):
+    lang, title = _stream_lang(s)
+    return lang in _EN_CODES or bool(re.search(r"\beng(?:lish)?\b", title))
+
+
+def audio_is_japanese(s):
+    lang, title = _stream_lang(s)
+    return lang in _JA_CODES or bool(re.search(r"\b(japanese|jpn|jap)\b", title))
+
+
+def english_soft_sub_streams(streams):
+    """English TEXT subtitle streams inside the container (soft subs), full-dialogue tracks first (signs/songs last)."""
+    out = []
+    for s in streams or []:
+        if (s or {}).get("codec_type") != "subtitle" or str(s.get("codec_name") or "").lower() not in _TEXT_SUBS:
+            continue
+        lang, title = _stream_lang(s)
+        if not (lang in _EN_CODES or (lang in ("", "und") and re.search(r"\beng(?:lish)?\b", title))):
+            continue
+        disp = s.get("disposition") or {}
+        signs = bool(_SIGNS_ONLY.search(title)) or bool(disp.get("forced"))
+        out.append((1 if signs else 0, int(s.get("index") or 0), s))
+    return [s for _sg, _i, s in sorted(out, key=lambda x: (x[0], x[1]))]
+
+
+def jpn_esub_tracks(streams):
+    """(japanese_audio_stream_index, english_soft_sub_stream_index) when the file has NO English audio but a Japanese
+    audio track plus an English soft subtitle track (full dialogue, not signs-only). Else None. Hindi is never picked."""
+    auds = [s for s in streams or [] if (s or {}).get("codec_type") == "audio"]
+    if not auds or any(audio_is_english(s) for s in auds):
+        return None
+    ja = [s for s in auds if audio_is_japanese(s)]
+    subs = [s for s in english_soft_sub_streams(streams) if not _SIGNS_ONLY.search(_stream_lang(s)[1])
+            and not (s.get("disposition") or {}).get("forced")]
+    if not ja or not subs:
+        return None
+    ja.sort(key=lambda s: (bool(re.search(r"commentary", _stream_lang(s)[1])), int(s.get("index") or 0)))
+    return int(ja[0].get("index") or 0), int(subs[0].get("index") or 0)
+
+
+def source_lang_mode(streams, plan):
+    """'eng' (English audio inside), 'jpn_esub' (anime plan: Japanese audio + English soft subtitles) or 'no'."""
+    auds = [s for s in streams or [] if (s or {}).get("codec_type") == "audio"]
+    if any(audio_is_english(s) for s in auds):
+        return "eng"
+    if is_anime(plan) and jpn_esub_tracks(streams):
+        return "jpn_esub"
+    return "no"
+
 ALIAS = {"Raw_Media_Vault": "Skywalker_Vault", "Final_4K_Outputs": "Skywalker Final 4K"}   # Skywalker's own channels only
 
 async def channels(c, names=("Raw_Media_Vault", "Final_4K_Outputs")):

@@ -56,6 +56,10 @@ def layout_for(mode, aspect=16 / 9, bar=0):
 # ---------------- audio / whisper ----------------
 VOX_RAW = set()          # sources whose vocals stem came out muted while the raw track has speech -> use raw audio
 _VOX_MAP = {}            # src -> alternate audio map chosen by the per-block voice check
+SUB_MODE = {}            # BiBi Dec 21: src -> 'jpn_esub' (anime: Japanese audio + English soft subtitles)
+
+def _esub_src(src):
+    return SUB_MODE.get(src) == "jpn_esub"
 
 def pcm(src, start, dur, sr=16000, ch=1, af=None):
     amap = _VOX_MAP.get(src) or R.eng_audio_map(src)
@@ -668,6 +672,15 @@ def ai_verify(src, L, s, hit, cap):
     that check). -> match dict (with m["ai"]) or None."""
     a1, b2 = int(hit["a1"]), int(hit["b2"])
     sub = L[a1:b2 + 1]
+    if _esub_src(src) and sub:
+        # BiBi Dec 21: Japanese audio + English soft subtitles -> the AI-named cue span of the file's OWN embedded
+        # English track is used as it is (English whisper cannot confirm Japanese speech).
+        m = esub_match_block(sub, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35], cap)
+        if m.get("verified") and m.get("st") is not None:
+            m["ai"] = {"provider": hit["provider"], "cues": [a1, b2], "montage_sec": hit.get("montage_sec") or [],
+                       "rescue": bool(hit.get("rescue")), "start_text": sub[0][2], "end_text": sub[-1][2]}
+            return m
+        log("AI:esub:x"); return None
     try:
         m = match_block(src, sub, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35], cap)
     except Exception as e:
@@ -910,6 +923,55 @@ def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, 
     log(f"VV:use:{len(keep)}")
     return keep or moments
 
+ESUB_MIN = 80     # planned line vs the file's own English subtitle cue (fuzzy score) for Japanese-audio anime
+
+def esub_match_block(L, start_txt, end_txt, ap, pad, cap):
+    """BiBi Dec 21 (anime, Japanese audio + English soft subtitles): the planned English lines are matched against the
+    file's OWN embedded English subtitle cues (same file, so no release offset). No English speech recognition here:
+    the audio is Japanese, so English whisper would reject every correct match. -> match dict like match_block."""
+    S = [c for c in sub_cands(L, start_txt, ap) if c[0] >= ESUB_MIN] if L else []
+    E = ([c for c in sub_cands(L, end_txt, ap) if c[0] >= ESUB_MIN] if end_txt else S) if L else []
+    pairs = []
+    for s1, a1, _b1 in S:
+        for s2, _a2, b2 in E:
+            if b2 < a1: continue
+            span_lim = max(cap + 4, 48.0) if (s1 >= 90 and s2 >= 90) else cap + 4
+            if L[b2][1] - L[a1][0] > span_lim: continue
+            dist = abs(L[a1][0] - ap) if ap is not None else 0
+            pairs.append((-(s1 + s2), dist, a1, b2, s1, s2))
+    if not pairs:
+        log("M:esub:x")
+        return {"verified": False, "method": "esub_not_found", "closest_start": closest_lines(L, start_txt, ap) if L else [],
+                "closest_end": (closest_lines(L, end_txt, ap) if (L and end_txt) else None)}
+    pairs.sort()
+    _, _, a1, b2, s1, s2 = pairs[0]
+    st = max(0.0, L[a1][0] - float(pad[0])); en = L[b2][1] + float(pad[-1])
+    if en - st > cap and not (s1 >= 90 and s2 >= 90 and en - st <= 48.0): en = st + cap
+    log("M:esub")
+    return {"st": st, "en": en, "ws": [], "caption": sub_caption(L, a1, b2), "cues": cue_times(L, a1, b2, st), "cue_st": st,
+            "verified": True, "unverified": False, "method": "esub_subtitle", "score": [round(s1), round(s2)],
+            "matched": " / ".join(x[2] for x in L[a1:b2 + 1])[:300], "heard": "",
+            "tried": [{"s1": round(s1), "s2": round(s2), "t": round(L[a1][0], 1), "esub": True}]}
+
+def esub_caps(L, st, d):
+    """BiBi Dec 21: clip-relative caption words straight from the file's own English subtitle cues inside [st, st+d]
+    (words spread inside each cue, clamped to the clip). Japanese audio: no English word timing exists, the cue
+    times of the embedded track are this file's own speech times; snap_onsets later moves words onto voice onsets."""
+    out, prev = [], None
+    st, d = float(st), float(d)
+    for a, b, t in L or []:
+        if b <= st + 0.05 or a >= st + d - 0.05: continue
+        if prev is not None and norm(t) == norm(prev[2]) and a < prev[1]: continue
+        prev = (a, b, t)
+        ww = [w for w in re.sub(r"^\s*-\s*|\s-\s", " ", t).split() if norm(w)]
+        if not ww: continue
+        step = max(0.05, (b - a) / len(ww))
+        for q, w in enumerate(ww):
+            a_, b_ = a - st + q * step, a - st + (q + 1) * step
+            if a_ < -0.05 or a_ >= d - 0.05: continue
+            out.append((max(0.0, a_), min(d, max(b_, a_ + 0.08)), w))
+    return mono(out, d) if out else []
+
 def relaxed_or_fallback(src, start_txt, end_txt, ap, pad, cap):
     """relaxed in-order fuzzy match of the planned line in the demucs-vocals transcript of ap+-120 s (cached chunks).
     BiBi Dec 21: no blind fallback any more. If the planned words are not heard, the block fails (empty result)
@@ -1047,6 +1109,9 @@ def _alt_audio_maps(src, cur):
         j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-select_streams", "a", "-of", "json", src],
                                       capture_output=True, text=True, timeout=60).stdout or "{}")
         ast = sorted(j.get("streams") or [], key=R._audio_stream_rank, reverse=True)
+        if _esub_src(src):        # BiBi Dec 21: Japanese + ESUB source -> only other Japanese tracks, never Hindi
+            from common import audio_is_japanese
+            ast = [st for st in ast if audio_is_japanese(st)]
         return [f"0:{st['index']}" for st in ast if f"0:{st['index']}" != cur][:3]
     except Exception:
         return []
@@ -1702,7 +1767,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     lang_free = R.is_language_free(plan)          # music_only / language_free / no dialogue lines -> any audio language
     has_dlg = any(str((s_ or {}).get("dialogue_start_text") or "").strip() for s_ in (plan.get("scenes") or []) if isinstance(s_, dict))
     music_only = lang_free and not has_dlg         # dialogue-free edit: cut planned scenes + song, no dialogue checks
-    VOX_RAW.clear(); _VOX_MAP.clear()
+    VOX_RAW.clear(); _VOX_MAP.clear(); SUB_MODE.clear()
     effects = set(plan.get("effects") or [])
     mode = "zoom_crop" if plan.get("frame_mode") == "zoom_crop" else "letterbox"
     L = layout_for(mode)
@@ -1714,16 +1779,33 @@ def build(srcs, song, plan, cat_entry, out_path):
         if not (h >= 700 or w >= 1200): log("Q:low"); raise RuntimeError("low res")
         infos[k] = (info, w, h)
         if not lang_free:
-            audio_tracks[k] = R.verify_english_audio(p, require_english=True, info=info)
+            try:
+                audio_tracks[k] = R.verify_english_audio(p, require_english=True, info=info)
+            except R.NoEnglishAudioError:
+                # BiBi Dec 21: anime may use the Japanese track + the file's English soft subtitles (never Hindi)
+                jm_ = R.jpn_esub_audio_map(p, info, plan)
+                if not jm_: raise
+                audio_tracks[k] = jm_; SUB_MODE[p] = "jpn_esub"
         else:
             audio_tracks[k] = R.eng_audio_map(p)          # any language is fine: no spoken-language probe
-    QA["checks"]["audio"] = {"ok": True, "language_free": lang_free, "tracks": audio_tracks}
+    QA["checks"]["audio"] = {"ok": True, "language_free": lang_free, "tracks": audio_tracks,
+                             "jpn_esub": sorted(k_ for k_, p_ in srcs.items() if _esub_src(p_))}
     if lang_free: log("A:free")
     log("Q:ok")
     def key(ep): return str(ep) if (ep is not None and str(ep) in srcs) else ("main" if "main" in srcs else next(iter(srcs)))
     SRC_KEY_OF.clear()
     for _k0, _p0 in srcs.items(): SRC_KEY_OF[_p0] = _k0
     def subs_of(k):
+        if k not in subs and _esub_src(srcs[k]):
+            cin_ = CACHE_IN.get(k) or {}
+            if cin_.get("subs") and cin_.get("subs_origin") == "embedded" and cin_.get("src_fp") and cin_.get("src_fp") == SRC_FP.get(srcs[k]):
+                subs[k] = [(float(a), float(b), str(t)) for a, b, t in cin_["subs"]]; log("VC:subs")
+            else:
+                subs[k] = R.get_subs(srcs[k], infos[k][0], plan, k, allow_whisper=False, embedded_stream=True, embedded_only=True)
+            sub_origin[k] = "embedded" if subs[k] else "none"
+            if not subs[k]:
+                raise R.NoEnglishAudioError("no english audio and no embedded english subtitles")
+            _co(k)["subs"] = [[round(a, 3), round(b, 3), t] for a, b, t in subs[k]]; _co(k)["subs_origin"] = "embedded"
         if k not in subs:
             cs = (CACHE_IN.get(k) or {}).get("subs") or []
             emb = []
@@ -1781,8 +1863,12 @@ def build(srcs, song, plan, cat_entry, out_path):
         except Exception:
             hit_blk = None
         cap = float(s.get("max_clip_sec") or 30)
-        m = cached_block(srcs[k], Ls, s, hit_blk, cap)
-        if m is not None:
+        m = None if _esub_src(srcs[k]) else cached_block(srcs[k], Ls, s, hit_blk, cap)
+        if _esub_src(srcs[k]):
+            m = esub_match_block(Ls, s["dialogue_start_text"], s.get("dialogue_end_text"), ap, s.get("pad") or [0.2, 0.35], cap)
+            if not m.get("verified"):     # wording drift: the AI scene finder names the span in the same embedded cues
+                m = ai_block(srcs[k], Ls, s, ap, cap, plan) or m
+        elif m is not None:
             log("VC:blkok")
         else:
             m = ai_block(srcs[k], Ls, s, ap, cap, plan) or \
@@ -1799,7 +1885,7 @@ def build(srcs, song, plan, cat_entry, out_path):
             if not want_ or not got_: return 0.0
             sm_ = difflib.SequenceMatcher(None, want_, got_, autojunk=False)
             return sum(b_.size for b_ in sm_.get_matching_blocks()) / len(want_)
-        ok_ = bool(m.get("verified")) and m.get("method") in ("subtitle+vocals", "vocals_transcript", "forced_alignment")
+        ok_ = bool(m.get("verified")) and m.get("method") in ("subtitle+vocals", "vocals_transcript", "forced_alignment", "esub_subtitle")
         if not ok_ and m.get("method") in ("subtitle_only", "subtitle_start_only") and m.get("st") is not None:
             hw_ = src_words(srcs[k], m["st"], m["en"] - m["st"])
             ht_ = " ".join(str(w[2]) for w in hw_)
@@ -1818,7 +1904,7 @@ def build(srcs, song, plan, cat_entry, out_path):
             # release then cut a different scene, and the captions showed over other shots.
             # Dialogue edits use English audio, so the cut must be confirmed by the audio. If the audio search
             # above did not find the planned lines, the block fails instead of cutting an unconfirmed scene.
-        if not ok_:
+        if not ok_ and not _esub_src(srcs[k]):     # Japanese audio: no English alignment (it would reject correct lines)
             # BiBi Dec 19: some planned lines were found in the subtitles,
             # but transcription did not confirm them, so the whole edit failed. Check those places again by
             # lining the planned words up with the clip's audio. Only a place where the audio supports the
@@ -1894,7 +1980,7 @@ def build(srcs, song, plan, cat_entry, out_path):
         QA["fail_note"] = "planned dialogue line(s) not found with high confidence: " + ", ".join(str(b.get("order")) for b in QA["blocks"] if b.get("status") == "FAILED")
         log("PF:x"); raise RuntimeError("planned dialogue not found")
     for _k, s, m, _q in clips:      # no dead footage: start ~0.7 s before the FIRST PLANNED word, end 1-2 s after the LAST one
-        if m.get("method") == "forced_alignment":
+        if m.get("method") in ("forced_alignment", "esub_subtitle"):
             continue    # BiBi Dec 19: these clip edges already come from the audio alignment of the planned words
         try:
             d0 = float(m["en"]) - float(m["st"])
@@ -2101,7 +2187,8 @@ def build(srcs, song, plan, cat_entry, out_path):
             if m["en"] - m["st"] > dur_ + 0.01: m["en"] = m["st"] + dur_
             d = m["en"] - m["st"]
             # captions strictly from whisper word times of the actual cut clip audio (vocals stem) -> no dub/subtitle offset
-            ws_clip = src_words(srcs[k], m["st"], d)
+            _es = _esub_src(srcs[k])     # BiBi Dec 21: Japanese audio + English soft subtitles -> captions from the cues
+            ws_clip = [] if _es else src_words(srcs[k], m["st"], d)
             tsrc = "vocals"
             caps, n_interp = [], 0
             meth_ = str(m.get("method"))
@@ -2129,7 +2216,7 @@ def build(srcs, song, plan, cat_entry, out_path):
             # BiBi Dec 18: never place captions at the subtitle file's own cue times. If the first
             # speech-recognition pass heard no words, listen again without the voice-activity filter,
             # and then on the raw audio track. Only words actually heard in this clip can time captions.
-            if not ws_clip:
+            if not ws_clip and not _es:
                 try:
                     retry_ = src_words(srcs[k], m["st"], d, vad=False)
                 except Exception as e:
@@ -2155,7 +2242,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                     if not caps:
                         caps = [(a, b, getattr(w, "raw", "") or str(w)) for a, b, w in ws_clip if -0.05 <= a < d - 0.05]
                         n_interp = 0; tsrc = "whisper_words"; log("CAP:heard")
-            if not caps:
+            if not caps and not _es:
                 # BiBi Dec 18: the caption pass heard nothing, so use the words that speech recognition heard
                 # in this same clip while the dialogue was being matched. Those times come from the clip's audio,
                 # never from the subtitle file's cue times.
@@ -2192,7 +2279,10 @@ def build(srcs, song, plan, cat_entry, out_path):
                     caps = al_caps; n_interp = 0; tsrc = "forced_alignment"
                     ws_clip = [(a_, b_, w_) for a_, b_, w_ in al_caps]
                     log("CAP:align")
-            if meth_ != "forced_alignment" and cap_txt and d <= 90.0:
+            if _es:
+                caps = esub_caps(real_subs(k)[0], m["st"], d); n_interp = 0; tsrc = "esub_cues"
+                if caps: log("CAP:esub")
+            if meth_ != "forced_alignment" and cap_txt and d <= 90.0 and not _es:
                 # BiBi Dec 19: for every dialogue clip, line the caption words up with this clip's own audio.
                 # BiBi Dec 19 (sync fix): only a clearly supported alignment (0.7 frac / 0.5 median, see
                 # ALIGN_FRAC_OVERRIDE) may replace the caption times found above from words heard in the
@@ -2229,17 +2319,20 @@ def build(srcs, song, plan, cat_entry, out_path):
             # BiBi Dec 19/20 (sync fix): every clip's caption times go through the second transcription pass as a
             # cross-check. resync only moves a word that is clearly misplaced (more than RESYNC_MAX_DEV from the
             # bias-free heard time); realign_if_drift only shifts a whole clip that is off by BLOCK_DRIFT_MIN+.
-            caps = resync(srcs[k], m["st"], d, caps)
+            if not _es: caps = resync(srcs[k], m["st"], d, caps)
             caps = dedupe_consecutive_caps(caps)
             caps = mono(caps, d)
             qb[s["order"]]["caption_timing"] = tsrc
-            caps, med, nm, sync_fixed, ref_bias = realign_if_drift(srcs[k], m["st"], d, caps)
+            if _es:      # English whisper cannot measure drift on Japanese speech: the cues are this file's own times
+                med, nm, sync_fixed, ref_bias = None, len(caps), False, None
+            else:
+                caps, med, nm, sync_fixed, ref_bias = realign_if_drift(srcs[k], m["st"], d, caps)
             QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc,
                                "fixed": sync_fixed, "ref_bias_ms": ref_bias})
             # BiBi Dec 20: the words on screen are the subtitle's exact words (never misheard ones), timed by the
             # synced captions / heard words above; subtitle lines nobody heard still get their caption.
             _Lr, _or = real_subs(k)
-            _sc = srt_caps_for_cut(_Lr, m["st"], d, caps if caps else ws_clip, s["order"], _or)
+            _sc = None if _es else srt_caps_for_cut(_Lr, m["st"], d, caps if caps else ws_clip, s["order"], _or)
             if _sc:
                 caps = _sc; qb[s["order"]]["caption_text"] = "subtitle"
             # tighten dead gaps (> GAP_MAX s) between two lines: the clip is cut into speech runs played back to back
@@ -2424,14 +2517,15 @@ def build(srcs, song, plan, cat_entry, out_path):
     for c in [mm for mm in (fb.get("moments") or []) if mm.get("dialogue") and mon_it]:
         k = key(c.get("episode")); Ls = subs_of(k)
         ap = R.ts(c.get("timestamp_or_dialogue") or "") if c.get("timestamp_or_dialogue") else None
-        m = match_block(srcs[k], Ls, c["dialogue"], None, ap, [0.08, 0.15], 6)
+        m = (esub_match_block(Ls, c["dialogue"], None, ap, [0.08, 0.15], 6) if _esub_src(srcs[k]) else
+             match_block(srcs[k], Ls, c["dialogue"], None, ap, [0.08, 0.15], 6))
         q = {"cue": c["dialogue"][:80], "tried": m.get("tried"), "status": "verified" if m["verified"] else ("unverified" if m.get("unverified") else "FAILED"),
              "method": m.get("method"), "closest_start": m.get("closest_start")}
         if m.get("st") is not None and (m["verified"] or m.get("unverified")):
             d = m["en"] - m["st"]
             at = min(max(mon_start + 0.5, (tl_beats[1] if len(tl_beats) > 1 else mon_start + 1.0)), max(mon_start, total - d - 0.3))
             put_audio(srcs[k], m["st"], d, at)
-            caps, ni = align(m["caption"], m["ws"], d)
+            caps, ni = ([(a, b, w) for a, b, w in (m.get("cues") or []) if a < d - 0.05], 0) if _esub_src(srcs[k]) else align(m["caption"], m["ws"], d)
             if m.get("unverified") and m.get("cues") and (not caps or ni / max(1, len(m["caption"])) > 0.4):
                 caps = [(a, b, w) for a, b, w in m["cues"] if a < d - 0.05]
             dlg_windows.append((at, at + d, 0.6))     # VO over montage: audio only, no captions (lips don't match); q.update({"heard": m["heard"], "at": round(at, 2)})
@@ -2641,6 +2735,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     Song plays from 0 s at low background level and rises only for a planned montage."""
     import kw_caps as KW
     QA.clear(); QA.update({"blocks": [], "sync": [], "faces": {}, "layout": {}, "audio": {}, "checks": {}, "exact": True})
+    SUB_MODE.clear()
     mode = "zoom_crop" if plan.get("frame_mode") == "zoom_crop" else "letterbox"
     hook_png, hh = make_hook(plan)      # BiBi Dec 20: top hook bar + savage hook on exact-copy edits too
     L = layout_for(mode, bar=hh); bx, by, bw, bh = L["bx"], L["by"], L["bw"], L["bh"]
@@ -2651,8 +2746,13 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         info, w, h = R.probe(p)
         if not (h >= 700 or w >= 1200): log("Q:low"); raise RuntimeError("low res")
         infos[k] = (info, w, h)
-        if not lang_free: R.verify_english_audio(p, require_english=True, info=info)
-    QA["checks"]["audio"] = {"ok": True, "language_free": lang_free}
+        if not lang_free:
+            try:
+                R.verify_english_audio(p, require_english=True, info=info)
+            except R.NoEnglishAudioError:
+                if not R.jpn_esub_audio_map(p, info, plan): raise     # BiBi Dec 21: anime Japanese audio + ESUB
+                SUB_MODE[p] = "jpn_esub"
+    QA["checks"]["audio"] = {"ok": True, "language_free": lang_free, "jpn_esub": sorted(k_ for k_, p_ in srcs.items() if _esub_src(p_))}
     grade = grade_of(plan.get("grade")); sharp = float(plan.get("sharpen") if plan.get("sharpen") is not None else 0.6)
 
     def key_of(c):
@@ -2665,7 +2765,13 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         """(cues, origin) of a real English subtitle for this source (embedded, saved, or downloaded)."""
         if k not in xsubs:
             cin = CACHE_IN.get(k) or {}
-            if cin.get("subs") and cin.get("subs_origin") in R.REAL_SUB_ORIGINS:
+            if _esub_src(srcs[k]) and not (cin.get("subs_origin") == "embedded" and cin.get("src_fp") and cin.get("src_fp") == SRC_FP.get(srcs[k])):
+                cin = {}      # Japanese audio: only this exact file's own embedded English track
+            if _esub_src(srcs[k]) and not cin.get("subs"):
+                L_ = R.get_subs(srcs[k], infos[k][0], plan, k, allow_whisper=False, embedded_stream=True, embedded_only=True)
+                if not L_: raise R.NoEnglishAudioError("no english audio and no embedded english subtitles")
+                xsubs[k] = (L_, "embedded"); _co(k)["subs"] = [[round(a, 3), round(b, 3), t_] for a, b, t_ in L_]; _co(k)["subs_origin"] = "embedded"
+            elif cin.get("subs") and cin.get("subs_origin") in R.REAL_SUB_ORIGINS:
                 xsubs[k] = ([(float(a), float(b), str(t_)) for a, b, t_ in cin["subs"]], cin["subs_origin"])
             else:
                 try:
@@ -2692,7 +2798,9 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             for t, ff in sh_["samples"]:
                 faces_tl.append((tpos + t, [((bx + ox + (f[0] - x) * sc) / 2, (by + oy + f[1] * sc) / 2, f[2] * sc / 2, f[3] * sc / 2) for f in ff]))
         caps = []
-        if c["kind"] == "dialogue":
+        if c["kind"] == "dialogue" and _esub_src(src):
+            caps = esub_caps(real_subs_x(k)[0], c["st"], d)      # BiBi Dec 21: Japanese audio -> embedded English cues
+        elif c["kind"] == "dialogue":
             try: caps = [(a, b, getattr(w_, "raw", "") or str(w_)) for a, b, w_ in src_words(src, c["st"], d) if -0.05 <= a < d - 0.05]
             except Exception as e: note(stage="exact_caps", err=type(e).__name__)
             if not caps:     # quiet voice: listen again without the voice-activity filter

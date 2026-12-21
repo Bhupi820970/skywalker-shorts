@@ -175,6 +175,42 @@ def verify_english_audio(p, require_english=True, info=None, detector=None):
     note(stage="audio_verify", ok=False, tracks=len(ast))
     raise NoEnglishAudioError("no English audio detected")
 
+def jpn_esub_audio_map(p, info=None, plan=None, detector=None):
+    """BiBi Dec 21: anime source with NO English audio -> '0:<idx>' of its Japanese audio track when the file also
+    carries an English soft (text) subtitle track; else None. Hindi or any other track is never returned.
+    Untagged tracks are identified by spoken-language detection ('ja')."""
+    from common import is_anime, jpn_esub_tracks, english_soft_sub_streams, audio_is_english
+    if plan is not None and not is_anime(plan):
+        return None
+    try:
+        j = info if (isinstance(info, dict) and info.get("streams")) else json.loads(
+            run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", p]))
+    except Exception:
+        return None
+    ss = j.get("streams") or []
+    hit = jpn_esub_tracks(ss)
+    if hit is None and english_soft_sub_streams(ss):
+        auds = [s for s in ss if s.get("codec_type") == "audio"]
+        if auds and not any(audio_is_english(s) for s in auds):
+            dur = float((j.get("format") or {}).get("duration") or 0.0)
+            for st in auds:
+                lang_t = str((st.get("tags") or {}).get("language", "")).strip().lower()
+                if lang_t not in ("", "und"):
+                    continue                     # tagged Hindi / other language: never used
+                try:
+                    lang, prob, _spot = _detect_stream_lang(p, f"0:{st['index']}", dur, detector=detector)
+                except Exception:
+                    continue
+                if lang == "ja" and prob >= 0.60:
+                    hit = (int(st["index"]), -1); break
+    if hit is None:
+        return None
+    smap = f"0:{hit[0]}"
+    _AMAP_CACHE[p] = smap                        # every later cut / pcm / vocals uses the Japanese track
+    log("A:jpnesub")
+    note(stage="audio_verify", ok=True, track=hit[0], lang="ja", esub=True)
+    return smap
+
 def eng_audio_map(p, require_english=False):
     """Pick English audio stream (returns verified spoken-English track when cached), else best tagged or 0:a:0."""
     if require_english:
@@ -255,15 +291,17 @@ def _extract_sub_lines(src, track_idx, out):
 SUB_ORIGIN = {}   # BiBi Dec 20: src -> embedded | opensubtitles | public_srt | whisper | none (only real subtitles give caption words)
 REAL_SUB_ORIGINS = ("embedded", "opensubtitles", "public_srt")
 
-def get_subs(src, info, plan, k=None, allow_whisper=True):
-    """priority: full-dialogue embedded text track (skipping signs/songs/forced) -> OpenSubtitles -> whisper (full files only)."""
+def get_subs(src, info, plan, k=None, allow_whisper=True, embedded_stream=False, embedded_only=False):
+    """priority: full-dialogue embedded text track (skipping signs/songs/forced) -> OpenSubtitles -> whisper (full files only).
+    BiBi Dec 21: embedded_stream reads the embedded English track also from a streamed source, embedded_only returns
+    only the file's own embedded subtitle (anime with Japanese audio: the subtitle must belong to this exact file)."""
     stream = str(src).startswith("http")
     subs = rank_sub_streams(info.get("streams") or [])
     dur = float((info.get("format") or {}).get("duration") or 0.0)
     min_cues = 30 if (dur == 0.0 or dur >= 600.0) else 5
     out = os.path.join(WORK, "subs.srt")
     best_fallback = []
-    if subs and not stream:
+    if subs and (not stream or embedded_stream):
         for i, st in enumerate(subs):
             try:
                 lines = _extract_sub_lines(src, st["index"], out)
@@ -279,6 +317,10 @@ def get_subs(src, info, plan, k=None, allow_whisper=True):
                 best_fallback = lines
             if i + 1 < len(subs):
                 log("S:skip_signs")
+    if embedded_only:
+        SUB_ORIGIN[src] = "embedded" if best_fallback else "none"
+        if best_fallback: log("S:emb")
+        return best_fallback
     try:
         import opensubtitles as OS
         L = OS.fetch_subs(plan, k)

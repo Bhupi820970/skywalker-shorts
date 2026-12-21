@@ -81,7 +81,9 @@ def normalize_v2(p):
         "language_free": p.get("language_free") is True,
         "v": 2, "job_id": p["job_id"], "history_key": p["history_key"],
         "date": p["job_id"][-10:] if re.search(r"\d{4}-\d{2}-\d{2}$", p["job_id"]) else __import__("datetime").date.today().isoformat(),
-        "content_type": ct, "kind": p["content_type"], "title": p["title"], "year": p.get("year"), "season": sea,
+        "content_type": ct, "kind": p["content_type"], "category": p.get("category"),
+        # BiBi Dec 21: anime may use Japanese audio + English soft subtitles (ESUB) when no English-audio file exists
+        "allow_jpn_esub": str(p.get("content_type") or "").lower() == "anime" or str(p.get("category") or "").lower() == "anime" or p.get("allow_jpn_esub") is True, "title": p["title"], "year": p.get("year"), "season": sea,
         "search_queries": [x.get("search_query") for x in p["sources"] if x.get("search_query")],
         "episodes": sorted({s["episode"] for s in p["sources"] if s.get("episode") is not None}) if ct == "series" else [],
         "scenes": scenes, "mode": mode,
