@@ -1145,6 +1145,23 @@ def count_repeated_phrases(words):
             i += 1
     return cnt
 
+def drop_dangling_tail(caps, d, tail=0.45):
+    """Drop a 1-2 word incomplete fragment that starts in the last ~0.45 s of a dialogue clip right after a
+    sentence end or comma (e.g. '... funny.' + 'THAT'S'), so the clip never ends on a dangling half line.
+    Never drops when fewer than 3 words would remain."""
+    caps = list(caps or [])
+    if len(caps) < 4: return caps
+    d = float(d)
+    for n_ in (1, 2):
+        if len(caps) - n_ < 3: continue
+        frag, prev = caps[-n_:], caps[-n_ - 1]
+        if float(frag[0][0]) < d - tail: continue
+        if not re.search(r'[,.?!]["\')\]]*\s*$', str(prev[2]).strip()): continue
+        if re.search(r'[.?!]["\')\]]*\s*$', str(frag[-1][2]).strip()): continue
+        return caps[:-n_]
+    return caps
+
+
 def dedupe_consecutive_caps(caps):
     """Remove consecutive identical (word, near-identical time) cues before building final caption words."""
     out = []
@@ -2419,8 +2436,14 @@ def build(srcs, song, plan, cat_entry, out_path):
             # cross-check. resync only moves a word that is clearly misplaced (more than RESYNC_MAX_DEV from the
             # bias-free heard time); realign_if_drift only shifts a whole clip that is off by BLOCK_DRIFT_MIN+.
             if not _es: caps = resync(srcs[k], m["st"], d, caps)
+            # subtitle words replace the heard words BEFORE the sync check, so QA measures the captions that render
+            _Lr, _or = real_subs(k)
+            _sc = None if _es else srt_caps_for_cut(_Lr, m["st"], d, caps if caps else ws_clip, s["order"], _or)
+            if _sc:
+                caps = _sc; qb[s["order"]]["caption_text"] = "subtitle"
             caps = dedupe_consecutive_caps(caps)
             caps = mono(caps, d)
+            caps = drop_dangling_tail(caps, d)
             qb[s["order"]]["caption_timing"] = tsrc
             if _es:      # English whisper cannot measure drift on Japanese speech: the cues are this file's own times
                 med, nm, sync_fixed, ref_bias = None, len(caps), False, None
@@ -2428,12 +2451,6 @@ def build(srcs, song, plan, cat_entry, out_path):
                 caps, med, nm, sync_fixed, ref_bias = realign_if_drift(srcs[k], m["st"], d, caps)
             QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc,
                                "fixed": sync_fixed, "ref_bias_ms": ref_bias})
-            # BiBi Dec 20: the words on screen are the subtitle's exact words (never misheard ones), timed by the
-            # synced captions / heard words above; subtitle lines nobody heard still get their caption.
-            _Lr, _or = real_subs(k)
-            _sc = None if _es else srt_caps_for_cut(_Lr, m["st"], d, caps if caps else ws_clip, s["order"], _or)
-            if _sc:
-                caps = _sc; qb[s["order"]]["caption_text"] = "subtitle"
             # tighten dead gaps (> GAP_MAX s) between two lines: the clip is cut into speech runs played back to back
             runs_, cur_ = [], None
             for a, b, _w in sorted(caps):
@@ -2784,7 +2801,8 @@ def build(srcs, song, plan, cat_entry, out_path):
             def faces_px(tt):
                 return [(f[0] * 2, f[1] * 2, f[2] * 2, f[3] * 2) for f in faces_at(tt)]
             QA["captions"] = KW.build(words, ass, (bx, by, bw, bh), pr, faces_px, hl, CW, CH, fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro",
-                                     side_clear=(lg or {}).get("clear", 0))
+                                     side_clear=(lg or {}).get("clear", 0),
+                                     phrase_mode=any(_esub_src(p_) for p_ in srcs.values()))
             QA["checks"]["captions"] = (QA["captions"] or {}).get("layout_qa") or {"ok": True}
             sky = True; log("CAP:kw")
         except Exception as e:
@@ -2942,6 +2960,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             _Lx, _ox = real_subs_x(k)
             _sc = srt_caps_for_cut(_Lx, c["st"], d, caps, i + 1, _ox)
             if _sc: caps = _sc
+        if c["kind"] == "dialogue": caps = drop_dangling_tail(caps, d)
         words += [{"t0": tpos + a, "t1": tpos + b, "word": str(w).upper()} for a, b, w in caps]
         spans.append((k, c["st"], d, d_real, tpos, c["kind"], caps))
         QA["blocks"].append({"cut": i + 1, "kind": c["kind"], "src_start": round(c["st"], 2), "src_end": round(c["en"], 2),
@@ -3026,7 +3045,8 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             def faces_px(tt):
                 return [(f[0] * 2, f[1] * 2, f[2] * 2, f[3] * 2) for f in faces_at(tt)]
             QA["captions"] = KW.build(words, ass, (bx, by, bw, bh), pr_rows(tl, bh), faces_px, hl, CW, CH, fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro",
-                                     side_clear=(lg or {}).get("clear", 0))
+                                     side_clear=(lg or {}).get("clear", 0),
+                                     phrase_mode=any(_esub_src(p_) for p_ in srcs.values()))
             sky = True; log("CAP:kw")
         except Exception as e:
             note(stage="kwcaps", err=f"{type(e).__name__}: {str(e)[:300]}")

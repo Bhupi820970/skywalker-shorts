@@ -56,15 +56,8 @@ def chunks_of(words, fs, maxw):
     return fin
 
 def colours(chunk, hl, pi):
-    """plan highlight words keep their colour; a chunk with none gets its strongest word coloured (rotating palette)."""
-    cols = []
-    for w in chunk:
-        cols.append(hl.get(_key(w[0])))
-    if not any(cols):
-        cand = [(len(_key(w[0])), i) for i, w in enumerate(chunk) if _key(w[0]) not in STOP and len(_key(w[0])) >= 4]
-        if cand:
-            cols[max(cand)[1]] = PALETTE[pi[0] % len(PALETTE)]; pi[0] += 1
-    return [c or "#FFFFFF" for c in cols]
+    """only the planned highlight words are coloured; a chunk without one stays fully white (no automatic colour)."""
+    return [hl.get(_key(w[0])) or "#FFFFFF" for w in chunk]
 
 def place(faces, bx, p0, p1, bw, tw, th, M=60):
     """BiBi Dec 20: captions live ONLY in the bottom band of the picture, centred: never mid-frame or at the top
@@ -114,7 +107,7 @@ def _layers(fx, body, pos, sc):
 
 BOTTOM_BAND_MIN = 0.80   # detected picture bottom above this share of the box = a dark scene, not a letterbox bar
 
-def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, fx="minimal_pro", side_clear=0):
+def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, fx="minimal_pro", side_clear=0, phrase_mode=False):
     """words: [{'t0','t1','word'}] on the final timeline. box=(bx,by,bw,bh) canvas px, pic_rows=(r0,r1) inside the box.
     faces_at(t) -> [(x,y,w,h)] canvas px. highlight: {word: '#RRGGBB'}. Returns QA rows."""
     bx, by, bw, bh = box
@@ -145,8 +138,11 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
     clipped_fixes = 0
     for n, c in enumerate(ch):
         a0 = c[0][1]; e = c[-1][2] + 0.15
-        if n + 1 < len(ch): e = min(e, ch[n + 1][0][1] - 0.02)
         e = max(e, a0 + 0.1, c[-1][1] + 0.12)       # last word of a chunk always gets a visible slot
+        if n + 1 < len(ch):                          # hard clamp AFTER the minimum: never overlap the next chunk
+            ns_ = ch[n + 1][0][1]
+            e = min(e, ns_ - 0.02)
+            if e <= a0: e = min(max(a0 + 0.02, ns_ - 0.01), max(a0 + 0.005, ns_ - 0.005))
         txt = " ".join(w[0] for w in c)
         fs_c = fs
         tw = text_w(txt, fs_c)
@@ -161,8 +157,10 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
         cols = colours(c, hl, pi)
         rows.append({"t0": round(a0, 2), "t1": round(e, 2), "x": round(x), "y": round(y), "w": round(tw), "face_ov": round(ov),
                      "in_pic": bool(in_x and in_y), "kw": sum(1 for k in cols if k != "#FFFFFF")})
-        for k in range(len(c)):
+        for k in ([len(c) - 1] if phrase_mode else range(len(c))):
             a = c[k][1]; b = c[k + 1][1] if k + 1 < len(c) else e
+            if phrase_mode: a, b = a0, e            # phrase captions: the whole chunk shows at once
+            b = min(b, e); a = max(a, a0)
             if b <= a: continue
             parts = []
             for j, w in enumerate(c):

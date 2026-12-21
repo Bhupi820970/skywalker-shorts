@@ -98,7 +98,7 @@ def align_words(sub, heard, offset=0.0, tol=2.5, min_sim=0.6):
     return pairs[::-1]
 
 
-def srt_caption(cues, st, d, heard, margin=8.0, min_fit=0.25):
+def srt_caption(cues, st, d, heard, margin=8.0, min_fit=0.50):
     """Caption words for the cut source[st, st+d] from the subtitle cues, timed by heard words.
 
     heard: [(t0, t1, word)] clip-relative (speech recognition on this clip's audio, may be wrong or empty).
