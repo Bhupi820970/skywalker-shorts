@@ -851,6 +851,96 @@ def gemini_cut_qa(src, m, s, plan, extract=frame_jpg, check=None):
         out["trim"] = [round(ns - st, 2), round(ne - en, 2)]; log("CQ:trim")
     return out
 
+def credit_card_frame(rgb):
+    """True for end-credit drawings, title cards and credit transitions: an almost colourless picture whose
+    colour never rises above a faint tint (flat drawn backgrounds with thin credit text, silhouettes fading to
+    credits). Real footage keeps coloured pixels even when it is dark or muted. rgb: HxWx3 array."""
+    try:
+        a = np.asarray(rgb, dtype=np.float32)
+        if a.ndim != 3 or a.shape[2] < 3 or a.size == 0:
+            return False
+        sat = a[..., :3].max(axis=2) - a[..., :3].min(axis=2)
+        if float(sat.mean()) >= 9.5:
+            return False
+        if float((sat > 35.0).mean()) < 0.01:
+            return True
+        # credit text adds a few tinted pixels: still a credit drawing when one flat background colour dominates
+        med = np.median(a[..., :3].reshape(-1, 3), axis=0)
+        near = float((np.abs(a[..., :3] - med).max(axis=2) < 28.0).mean())
+        return bool(near >= 0.5 and float((sat > 35.0).mean()) < 0.06)
+    except Exception:
+        return False
+
+
+def shot_credit_card(src_p, t, d, extract=None):
+    """Check frames across the shot [t, t + d] of a source file for credit drawings / title cards."""
+    try:
+        d = max(0.2, float(d))
+        n_ = 4
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, float(t)):.2f}", "-i", src_p, "-t", f"{d:.2f}",
+                              "-vf", f"fps={n_ / d:.3f},scale=160:90", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True, timeout=30).stdout
+        nf = len(raw) // (160 * 90 * 3)
+        if nf < 1:
+            return False
+        arr = np.frombuffer(raw[:nf * 160 * 90 * 3], np.uint8).reshape(nf, 90, 160, 3)
+        rect = _flat_bar_rows(arr)
+        if rect:
+            arr = arr[:, rect[0]:rect[1], :, :]
+        return any(credit_card_frame(arr[i]) for i in range(nf))
+    except Exception:
+        return False
+
+
+def _flat_bar_rows(arr):
+    """Rows of the picture inside letterbox bars of a source file (bars are flat across the sampled frames).
+    -> (first row, last row + 1) or None when there are no bars."""
+    try:
+        g = np.asarray(arr, dtype=np.float32).mean(axis=3)
+        rs = g.std(axis=2).max(axis=0)            # per row: highest variation across the sampled frames
+        live = np.where(rs > 6.0)[0]
+        if not len(live):
+            return None
+        y0, y1 = int(live[0]), int(live[-1]) + 1
+        h = g.shape[1]
+        if y1 - y0 < h * 0.5 or y1 - y0 >= h - 3:
+            return None
+        return y0, y1
+    except Exception:
+        return None
+
+
+def montage_credits_in_render(path, t0, t1, box=None, canvas=(2160, 3840), samples_per_sec=3.0):
+    """Final check: frames of the rendered montage [t0, t1] (seconds in the output). box = [bx, by, bw, bh] of the
+    picture on the canvas (landscape box); only the picture area is checked, never the blurred bars or the hook.
+    -> number of sampled frames that are credit drawings / title cards, or None when frames cannot be read."""
+    try:
+        if t0 is None or t1 is None or float(t1) - float(t0) < 0.3:
+            return 0
+        pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                                 "stream=width,height", "-of", "json", path], text=True, timeout=30))
+        W, H = int(pr["streams"][0]["width"]), int(pr["streams"][0]["height"])
+        vf = ""
+        if box:
+            sx, sy = W / float(canvas[0]), H / float(canvas[1])
+            bx, by, bw, bh = [int(round(v * s)) for v, s in zip(box, (sx, sy, sx, sy))]
+            bx, by = max(0, bx), max(0, by); bw, bh = min(bw, W - bx), min(bh, H - by)
+            if bw >= 16 and bh >= 16:
+                # inner 90% of the picture: keeps the corner logo out
+                iw, ih = int(bw * 0.9) // 2 * 2, int(bh * 0.9) // 2 * 2
+                vf = f"crop={iw}:{ih}:{bx + (bw - iw) // 2}:{by + (bh - ih) // 2},"
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{float(t0) + 0.1:.2f}", "-i", path, "-t", f"{float(t1) - float(t0) - 0.15:.2f}",
+                              "-vf", vf + f"fps={samples_per_sec},scale=160:90", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True, timeout=120).stdout
+        nf = len(raw) // (160 * 90 * 3)
+        if nf < 1:
+            return None
+        arr = np.frombuffer(raw[:nf * 160 * 90 * 3], np.uint8).reshape(nf, 90, 160, 3)
+        return sum(1 for i in range(nf) if credit_card_frame(arr[i]))
+    except Exception:
+        return None
+
+
 # BiBi Dec 21: montage lock. When the plan's montage shots sit together in ONE scene, every montage shot (planned or
 # filler) must come from that scene: planned shots stay unless they are truly unusable (black / blank / credits) or
 # repeat footage already used; extra shots needed for the beat grid are picked inside the same scene window only.
@@ -2513,6 +2603,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                     if float(mid.mean()) < 18.0 or float(mid.std()) < 6.0: return None          # black / flat
                     if blk > 0.75 and 0 < int((bright > 0.02).sum()) < 40: return None         # white text rows on black = credits
                     if _credit_text(arr, tc): return None                                       # OP/ED credits text over picture
+                    if shot_credit_card(src_p, tc, d_clip): return None                         # credit drawings / title cards
                     df = np.abs(np.diff(arr, axis=0)).mean(axis=(1, 2))
                     cut = [i for i, v in enumerate(df) if v > max(28.0, 3.5 * float(np.median(df)))]
                     calm = [v for i, v in enumerate(df) if i not in cut]
@@ -2552,10 +2643,8 @@ def build(srcs, song, plan, cat_entry, out_path):
                 else:
                     anchor = float(planned_moments[j % n_pl][1]) if n_pl else None
                 t_ = montage_local_pick(k, d, lock_win, used_iv, anchor=anchor, ok=ok_)
-                if t_ is None:      # every spot in the scene unusable: nearest free spot in the scene, never distant
-                    t_ = montage_local_pick(k, d, lock_win, used_iv, anchor=anchor, ok=None)
-                if t_ is None:
-                    t_ = min(max(float(anchor if anchor is not None else lock_win[1]), lock_win[1]), lock_win[2] - d)
+                if t_ is None:      # no clean spot left in the scene: skip this beat (shorter montage), never credits
+                    log("MN:noclean"); return None
                 log("MN:lockfill")
                 return t_
             if mon_t0 is None: mon_t0 = tpos
@@ -2602,6 +2691,8 @@ def build(srcs, song, plan, cat_entry, out_path):
                                 alt_ = _best_action_ts(srcs[k], cand_, d_j); break
                         if alt_ is not None:
                             t = alt_; log("MN:nointro")
+                    if shot_credit_card(srcs[k], t, d_j):
+                        log("MN:noclean"); continue          # never render credit drawings / title cards
                     g_ = grade
                     if drop_grade and drop_at is not None and grid[j] >= drop_at - 0.05: g_ = grade_of(drop_grade)
                     QA.setdefault("montage_src_t", []).append(round(t, 1))
@@ -2615,6 +2706,8 @@ def build(srcs, song, plan, cat_entry, out_path):
                     continue
                 if lock_win and lock_win[0] == k:
                     t = _locked_montage_t(j, k, d, t)
+                    if t is None:
+                        continue
                     QA.setdefault("montage_src_t", []).append(round(t, 1))
                     used_iv.append((k, t, t + d)); _co(k)["shots"].append(round(float(t), 2))
                     p = os.path.join(WORK, f"m{j}.mp4")
@@ -2649,8 +2742,12 @@ def build(srcs, song, plan, cat_entry, out_path):
                         for q2 in range(200):
                             tt = lo_ + ((q2 * 0.381966 + j * 0.7548) % 1.0) * max(1.0, hi_ - lo_ - d)
                             if _free(k, tt, d) and _best_action_ts(srcs[k], tt, d) is not None: break
+                    if tt is None and shot_credit_card(srcs[k], _clamp(k, t, d), d):
+                        log("MN:noclean"); continue
                     t = tt if tt is not None else _clamp(k, t, d)
                     log("MN:fresh")
+                if shot_credit_card(srcs[k], t, d):
+                    log("MN:noclean"); continue              # never render credit drawings / title cards
                 QA.setdefault("montage_src_t", []).append(round(t, 1))
                 used_iv.append((k, t, t + d)); _co(k)["shots"].append(round(float(t), 2))
                 p = os.path.join(WORK, f"m{j}.mp4")
@@ -2659,6 +2756,8 @@ def build(srcs, song, plan, cat_entry, out_path):
                 QA["faces"].setdefault("montage", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
                 tpos += real_dur(p, d)
             mon_t1 = tpos
+            if mon_t0 is not None:
+                QA["montage_span"] = [round(mon_t0, 2), round(mon_t1, 2)]
     total = tpos
     # ---- voiceover cues over the montage
     cue_q = []
