@@ -1,7 +1,12 @@
 name: plan-edit
 on:
   schedule:
-    - cron: "5,25,45 * * * *"  # every 20 min Drive auto-pickup (concurrency prevents overlap)
+    - cron: "13,33,53 * * * *"  # every 20 min Drive auto-pickup, off the busy :00/:30 minutes (concurrency prevents overlap)
+  workflow_run:
+    # Backup trigger: GitHub may drop frequent schedules for hours. publish runs several times a day on its own
+    # login, so each finished publish run also starts a cheap Drive check (the check exits in seconds when idle).
+    workflows: ["publish"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       plan_blob:
