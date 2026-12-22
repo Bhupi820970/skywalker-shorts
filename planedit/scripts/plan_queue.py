@@ -319,7 +319,9 @@ def check():
     today = datetime.date.today().isoformat()
     if not manual:
         if time.time() - state.get("auth_fail", 0) < AUTH_BACKOFF: log("Q:halt"); return set_output(0)
-        if state.get("cap_day") == today: log("Q:capday"); return set_output(0)
+        # The daily bot-search cap only limits asking the bots. Files already in the vault need no bot search,
+        # so a capped day never skips the run: the worker tries the vault first for every plan.
+        if state.get("cap_day") == today: log("Q:capday:vaultonly")
         try:
             if other_active_runs(): log("Q:busy"); return set_output(0)
         except Exception: log("Q:busy?")        # can't tell -> the shared concurrency group still keeps it serial
@@ -521,7 +523,8 @@ def run():
             ok, why, auth, cap = process(plan, None, n)
             log(f"Q:{n}:{'done' if ok else 'fail:' + why}"); summary["done" if ok else "failed"] += 1
             if not ok: tell_fail(plan, why)
-            if auth or cap: halted = True; break
+            if auth: halted = True; break
+            if cap: summary["cap"] = summary.get("cap", 0) + 1   # bot-search cap: next plan may still be in the vault
     else:
         retry_failed = os.environ.get("RETRY_FAILED") == "1"
         d, files = list_drive()
@@ -584,10 +587,10 @@ def run():
                 mark(f["id"], status="retry", attempts=att - 1, reason="auth")
                 st = load_enc("data/state.enc", {}); st["auth_fail"] = int(time.time()); save_enc("data/state.enc", st)
                 log(f"Q:{n}:auth"); halted = True
-            elif cap:                                  # daily DM cap hit: don't burn attempt, wait for next UTC day
+            elif cap:                                  # daily bot-search cap: don't burn attempt; later plans may be in the vault
                 mark(f["id"], status="retry", attempts=att - 1, reason="cap")
                 st = load_enc("data/state.enc", {}); st["cap_day"] = datetime.date.today().isoformat(); save_enc("data/state.enc", st)
-                log(f"Q:{n}:cap"); halted = True
+                log(f"Q:{n}:cap"); summary["cap"] = summary.get("cap", 0) + 1
             else:
                 final = att >= MAX_ATTEMPTS
                 if final: mark_final_failure(f["id"], f["name"], raw, "failed", why)
