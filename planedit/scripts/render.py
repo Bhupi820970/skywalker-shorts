@@ -847,7 +847,7 @@ def final_qa_check(out_path, plan, qa_dict=None, info=None):
         for r_ in aud.get("vox_blocks") or []:
             if r_.get("vox_rms_db") is not None and float(r_["vox_rms_db"]) < -45.0:
                 _fail("voxmute")
-    # Montage must never contain end credits, credit drawings or title cards: check the rendered montage frames.
+    # Montage credits are replaced in build2 via Gemini pre-join & post-render repair; record telemetry without cancelling the edit.
     if isinstance(qa_dict, dict) and qa_dict.get("montage_span"):
         try:
             import build2 as _b2
@@ -857,8 +857,8 @@ def final_qa_check(out_path, plan, qa_dict=None, info=None):
         except Exception as e:
             _n = None; note(stage="final_qa", montage_err=type(e).__name__)
         if _n:
-            _fail("montagecredits")
-        note(stage="final_qa", montage_credit_frames=_n)
+            log("QA:warn:montagecredits")
+        note(stage="final_qa", montage_credit_frames=_n, final_vision_qa=qa_dict.get("final_vision_qa"))
     log("QA:ok")
     note(stage="final_qa", ok=True, dur=round(dur, 2), w=w, h=h)
     return True

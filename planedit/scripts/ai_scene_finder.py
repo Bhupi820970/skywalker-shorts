@@ -378,6 +378,12 @@ def make_contact_sheet(frames, out, cell=(320, 180), cols=4, quality=68, ref_fra
     return out
 
 
+CREDITS_RULE = ("ANY form of end or opening credits — plain white-on-black or black-on-white scrolling/static credits, "
+                "colourful / stylized / illustrated / drawn / animated credit sequences, OR cast/crew credits and names "
+                "overlaid directly on live-action footage (e.g. 'Directed by', 'Starring', 'Produced by', actor/crew "
+                "text over moving scenes), as well as any title card, studio or channel logo, burned-in subtitles, or "
+                "large on-screen credit text")
+
 MUNDANE_BROLL = ("boring filler / empty B-roll with no compelling person or action in it: running water, a tap / faucet / "
                  "sink, empty rain, sky, clouds or streets, plain walls, doors, ceilings, floors, empty rooms or corridors, "
                  "or a mundane object / furniture on its own")
@@ -392,13 +398,12 @@ def vision_prompt(labels, context, has_ref=False):
             "candidate tile is labelled with a yellow tag #<number> in its top-left corner (the tag itself is not part "
             "of the shot). The tiles are mostly the edit plan's OWN chosen shots: keep every tile that is a decent "
             "cinematic shot and reject ONLY genuinely bad / junk ones. %s%s"
-            "REJECT a tile if it shows: end/opening credits, a title card, a studio or channel logo, burned-in "
-            "subtitles or any large on-screen text, a black / blank / faded / very blurry frame, an awkward extreme "
+            "REJECT a tile if it shows: %s, a black / blank / faded / very blurry frame, an awkward extreme "
             "close-up (a face or object filling the whole tile), or %s. RANK the remaining tiles best first: clean, "
             "sharp, wide or medium cinematic shots of people in action or emotion that fit the mood. Never list a tile "
             "twice. Answer ONLY with JSON: "
             '{"reject": [<numbers>], "ranked": [<numbers>]}. Candidate tiles: %s. Mood / moment: %s'
-            % (WATERMARK_NOTE, ref, MUNDANE_BROLL, ", ".join(f"#{x}" for x in labels),
+            % (WATERMARK_NOTE, ref, CREDITS_RULE, MUNDANE_BROLL, ", ".join(f"#{x}" for x in labels),
                context or "intense cinematic montage"))
 
 
@@ -551,4 +556,287 @@ def verify_dialogue_cut_with_gemini(frames, lines, expected, dur, env=None, post
         wrong += 1
         if wrong >= VISION_MAX_ANSWERS: break
     log("CQ:none")
+    return None
+
+
+# ---------------- whole-edit pre-join & post-render Gemini vision review ----------------
+REVIEW_MAX_TILES = 28       # dialogue + montage + replacement tiles on one contact sheet
+
+
+def make_shot_strip(paths, out, cell=(360, 180), quality=75):
+    """Combine 1..3 frames (start / mid / end of one shot) side-by-side into one JPEG so vision sees the full shot."""
+    from PIL import Image
+    valid = [p for p in (paths or []) if p and os.path.exists(p)]
+    if not valid:
+        return None
+    if len(valid) == 1:
+        im = Image.open(valid[0]).convert("RGB")
+        im.thumbnail(cell)
+        im.save(out, "JPEG", quality=quality, optimize=True)
+        return out
+    w, h = cell
+    n = min(3, len(valid))
+    pw = max(1, (w - 2 * (n - 1)) // n)
+    strip = Image.new("RGB", (w, h), (20, 20, 20))
+    for i, p in enumerate(valid[:n]):
+        try:
+            im = Image.open(p).convert("RGB")
+            im = im.resize((pw, h))
+            strip.paste(im, (i * (pw + 2), 0))
+        except Exception:
+            pass
+    strip.save(out, "JPEG", quality=quality, optimize=True)
+    return out
+
+
+def make_tagged_sheet(items, out, cell=(360, 180), cols=4, quality=68):
+    """items: [(tag_str, jpeg_path)] where tag_str starts with D (blue dialogue), M (yellow montage),
+    or R (green replacement). Builds one labelled contact sheet JPEG at out."""
+    from PIL import Image, ImageDraw, ImageFont
+    items = [(str(tag), p) for tag, p in (items or []) if p and os.path.exists(p)][:REVIEW_MAX_TILES]
+    if not items:
+        return None
+    n = len(items); cols = max(1, min(cols, n)); rows = (n + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cell[0], rows * cell[1]), (28, 28, 28))
+    try:
+        font = ImageFont.load_default(size=24)
+    except TypeError:
+        font = ImageFont.load_default()
+    d = ImageDraw.Draw(sheet)
+    for pos, (tag, path) in enumerate(items):
+        x0, y0 = (pos % cols) * cell[0], (pos // cols) * cell[1]
+        try:
+            im = Image.open(path).convert("RGB"); im.thumbnail(cell)
+            sheet.paste(im, (x0 + (cell[0] - im.width) // 2, y0 + (cell[1] - im.height) // 2))
+        except Exception:
+            pass
+        if tag.startswith("D") or tag == REF_TAG:
+            bg, fg = (30, 120, 255), (255, 255, 255)
+        elif tag.startswith("R"):
+            bg, fg = (45, 195, 95), (0, 0, 0)
+        else:
+            bg, fg = (255, 214, 0), (0, 0, 0)
+        d.rectangle((x0 + 3, y0 + 3, x0 + 13 + 15 * len(tag), y0 + 34), fill=bg)
+        d.text((x0 + 8, y0 + 6), tag, fill=fg, font=font)
+    sheet.save(out, "JPEG", quality=quality, optimize=True)
+    return out
+
+
+def _parse_int_tag(val, prefixes=("#", "M", "m", "R", "r", "D", "d")):
+    s = str(val).strip()
+    for pr in prefixes:
+        if s.startswith(pr):
+            s = s[len(pr):].strip()
+    try:
+        return int(s)
+    except Exception:
+        return None
+
+
+def review_edit_prompt(d_ids, m_ids, r_ids, plan_summary):
+    return (
+        "This contact sheet shows a short film edit right after all clips are cut and BEFORE they are joined. "
+        "Each tile has a coloured tag in its top-left corner (the tag is not part of the video):\n"
+        "- BLUE tags D0, D1, ... are the cut DIALOGUE scenes showing the story and main character.\n"
+        "- YELLOW tags M0, M1, ... are the cut MONTAGE shots (each tile shows start/mid/end frames of that shot side by side).\n"
+        "- GREEN tags R0, R1, ... are candidate REPLACEMENT shots from the same scene / source.\n"
+        "%s"
+        "TASK:\n"
+        "1. Check whether the dialogue + montage overall follow the plan (follows_plan: true/false).\n"
+        "2. Inspect EVERY part of EVERY montage tile M# (start, middle AND end sub-frames). Flag an M# in bad_montage if ANY "
+        "sub-frame shows: %s, a black / blank / faded / very blurry frame, a visual glitch, an awkward extreme close-up, "
+        "or %s.\n"
+        "3. Inspect EVERY replacement tile R# with the SAME strict rule. List ALL clean, non-credit, sharp R# tiles that match "
+        "the edit's character / scene in clean_replacements (best first). NEVER include an R# that shows credits of any kind "
+        "(including colourful/stylized credits or credits over live footage), text, logos, or blank/blurry frames.\n"
+        "4. For each M# in bad_montage, assign a distinct clean R# in replacements (mapping M number string -> R number int).\n"
+        "Answer ONLY with JSON: "
+        '{"follows_plan": true|false, "bad_montage": [<M ints>], "replacements": {"<M int>": <R int>}, '
+        '"clean_replacements": [<R ints best first>]}\n'
+        "Dialogue tiles: %s. Montage tiles: %s. Replacement tiles: %s. Plan summary: %s"
+        % (WATERMARK_NOTE, CREDITS_RULE, MUNDANE_BROLL,
+           ", ".join(f"D{x}" for x in d_ids) or "none",
+           ", ".join(f"M{x}" for x in m_ids),
+           ", ".join(f"R{x}" for x in r_ids) or "none",
+           plan_summary or "cinematic edit")
+    )
+
+
+def parse_edit_review(ans, m_ids, r_ids):
+    """-> {"follows_plan", "bad_montage", "replacements", "clean_replacements"} or None."""
+    if not isinstance(ans, dict):
+        return None
+    if not isinstance(ans.get("bad_montage", []), list):
+        return None
+    ok_m, ok_r = set(m_ids), set(r_ids)
+    bad = []
+    for x in ans.get("bad_montage") or []:
+        v = _parse_int_tag(x)
+        if v in ok_m and v not in bad:
+            bad.append(v)
+    clean_r = []
+    raw_clean = ans.get("clean_replacements")
+    if isinstance(raw_clean, list):
+        for x in raw_clean:
+            v = _parse_int_tag(x)
+            if v in ok_r and v not in clean_r:
+                clean_r.append(v)
+    reps = {}
+    raw_reps = ans.get("replacements")
+    if isinstance(raw_reps, dict):
+        for k, val in raw_reps.items():
+            mi = _parse_int_tag(k)
+            ri = _parse_int_tag(val)
+            if mi in bad and ri in ok_r and (not clean_r or ri in clean_r):
+                reps[mi] = ri
+                if ri not in clean_r:
+                    clean_r.append(ri)
+    follows = bool(ans.get("follows_plan", True))
+    return {"follows_plan": follows, "bad_montage": bad, "replacements": reps, "clean_replacements": clean_r}
+
+
+def review_edit_with_vision(dialogue_frames, montage_frames, replacement_frames, plan_summary="",
+                            env=None, post=None, sheet_path=None):
+    """Pre-join Gemini vision check of all cut dialogue + montage shots plus replacement candidates.
+    -> {"follows_plan", "bad_montage", "replacements", "clean_replacements", "model", "key"} or None."""
+    import base64, tempfile
+    d_fr = [(int(i), p) for i, p in (dialogue_frames or []) if p and os.path.exists(p)]
+    m_fr = [(int(i), p) for i, p in (montage_frames or []) if p and os.path.exists(p)]
+    r_fr = [(int(i), p) for i, p in (replacement_frames or []) if p and os.path.exists(p)]
+    if not m_fr or not keys(env)["gemini"] or str((os.environ if env is None else env).get("VISION_VET", "1")) == "0":
+        return None
+    items = ([(f"D{i}", p) for i, p in d_fr]
+             + [(f"M{i}", p) for i, p in m_fr]
+             + [(f"R{i}", p) for i, p in r_fr])[:REVIEW_MAX_TILES]
+    d_ids = [int(t[1:]) for t, _ in items if t.startswith("D")]
+    m_ids = [int(t[1:]) for t, _ in items if t.startswith("M")]
+    r_ids = [int(t[1:]) for t, _ in items if t.startswith("R")]
+    if not m_ids:
+        return None
+    try:
+        out = sheet_path or os.path.join(tempfile.mkdtemp(), "review_sheet.jpg")
+        make_tagged_sheet(items, out, cell=(360, 180), cols=4)
+        b64 = base64.b64encode(open(out, "rb").read()).decode()
+    except Exception as e:
+        log(f"ER:sheet:{type(e).__name__}"); return None
+    body = {"contents": [{"role": "user", "parts": [{"text": review_edit_prompt(d_ids, m_ids, r_ids, plan_summary)},
+                                                    {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 500}}
+    post = post or _http
+    wrong, t_end = 0, time.monotonic() + VISION_BUDGET
+    for prov, i, key, mdl in gemini_attempts(env):
+        if time.monotonic() > t_end:
+            log("ER:time"); break
+        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+            continue
+        try:
+            code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
+            _classify(code, txt)
+            j = json.loads(txt)
+            raw = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
+        except KeyBad:
+            _DEAD.add((prov, i, "*")); log(f"ER:ge{i}:key"); continue
+        except ModelGone:
+            _DEAD.add((prov, "*", mdl)); log(f"ER:ge:gone:{GEMINI_MODELS.index(mdl)}"); continue
+        except LimitHit as e:
+            _DEAD.add((prov, i, mdl)); log(f"ER:ge{i}:lim:{e}"); continue
+        except Exception as e:
+            _DEAD.add((prov, i, mdl)); log(f"ER:ge{i}:err:{type(e).__name__}"); continue
+        res = parse_edit_review(parse(raw), m_ids, r_ids)
+        if res is not None:
+            res["model"] = mdl; res["key"] = i
+            log(f"ER:ge{i}:ok:{len(res['bad_montage'])}")
+            return res
+        wrong += 1; log(f"ER:ge{i}:bad")
+        if wrong >= VISION_MAX_ANSWERS: break
+    log("ER:none")
+    return None
+
+
+def final_video_prompt(d_ids, m_ids, plan_summary):
+    return (
+        "This contact sheet shows frames sampled from the FINAL RENDERED short film edit video.\n"
+        "- BLUE tags D0, D1, ... are frames from the DIALOGUE section.\n"
+        "- YELLOW tags M0, M1, ... are the rendered MONTAGE beats (each tile shows start/mid/end frames of that beat side by side).\n"
+        "%s"
+        "TASK:\n"
+        "1. Check whether the rendered edit follows the plan (follows_plan: true/false).\n"
+        "2. Inspect EVERY sub-frame of EVERY rendered montage tile M# (start, middle AND end). Flag an M# in bad_montage if "
+        "ANY sub-frame shows: %s, a black / blank / faded / very blurry frame, a visual glitch, or a broken frame.\n"
+        "Set ok=true ONLY when bad_montage is empty.\n"
+        'Answer ONLY with JSON: {"ok": true|false, "follows_plan": true|false, "bad_montage": [<M ints>]}\n'
+        "Dialogue tiles: %s. Montage tiles: %s. Plan summary: %s"
+        % (WATERMARK_NOTE, CREDITS_RULE,
+           ", ".join(f"D{x}" for x in d_ids) or "none",
+           ", ".join(f"M{x}" for x in m_ids),
+           plan_summary or "cinematic edit")
+    )
+
+
+def parse_final_video(ans, m_ids):
+    """-> {"ok", "follows_plan", "bad_montage"} or None."""
+    if not isinstance(ans, dict) or not isinstance(ans.get("bad_montage", []), list):
+        return None
+    ok_m = set(m_ids)
+    bad = []
+    for x in ans.get("bad_montage") or []:
+        v = _parse_int_tag(x)
+        if v in ok_m and v not in bad:
+            bad.append(v)
+    follows = bool(ans.get("follows_plan", True))
+    ok = bool(ans.get("ok", not bad)) and not bad
+    return {"ok": ok, "follows_plan": follows, "bad_montage": bad}
+
+
+def verify_final_video_with_vision(dialogue_frames, montage_frames, plan_summary="",
+                                   env=None, post=None, sheet_path=None):
+    """Post-render Gemini vision verification of the rendered final MP4 (dialogue + every montage beat).
+    -> {"ok", "follows_plan", "bad_montage", "model", "key"} or None."""
+    import base64, tempfile
+    d_fr = [(int(i), p) for i, p in (dialogue_frames or []) if p and os.path.exists(p)]
+    m_fr = [(int(i), p) for i, p in (montage_frames or []) if p and os.path.exists(p)]
+    if not m_fr or not keys(env)["gemini"] or str((os.environ if env is None else env).get("VISION_VET", "1")) == "0":
+        return None
+    items = ([(f"D{i}", p) for i, p in d_fr] + [(f"M{i}", p) for i, p in m_fr])[:REVIEW_MAX_TILES]
+    d_ids = [int(t[1:]) for t, _ in items if t.startswith("D")]
+    m_ids = [int(t[1:]) for t, _ in items if t.startswith("M")]
+    if not m_ids:
+        return None
+    try:
+        out = sheet_path or os.path.join(tempfile.mkdtemp(), "final_sheet.jpg")
+        make_tagged_sheet(items, out, cell=(360, 180), cols=4)
+        b64 = base64.b64encode(open(out, "rb").read()).decode()
+    except Exception as e:
+        log(f"FV:sheet:{type(e).__name__}"); return None
+    body = {"contents": [{"role": "user", "parts": [{"text": final_video_prompt(d_ids, m_ids, plan_summary)},
+                                                    {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 300}}
+    post = post or _http
+    wrong, t_end = 0, time.monotonic() + VISION_BUDGET
+    for prov, i, key, mdl in gemini_attempts(env):
+        if time.monotonic() > t_end:
+            log("FV:time"); break
+        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+            continue
+        try:
+            code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
+            _classify(code, txt)
+            j = json.loads(txt)
+            raw = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
+        except KeyBad:
+            _DEAD.add((prov, i, "*")); log(f"FV:ge{i}:key"); continue
+        except ModelGone:
+            _DEAD.add((prov, "*", mdl)); log(f"FV:ge:gone:{GEMINI_MODELS.index(mdl)}"); continue
+        except LimitHit as e:
+            _DEAD.add((prov, i, mdl)); log(f"FV:ge{i}:lim:{e}"); continue
+        except Exception as e:
+            _DEAD.add((prov, i, mdl)); log(f"FV:ge{i}:err:{type(e).__name__}"); continue
+        res = parse_final_video(parse(raw), m_ids)
+        if res is not None:
+            res["model"] = mdl; res["key"] = i
+            log(f"FV:ge{i}:{'ok' if res['ok'] else 'bad:' + str(len(res['bad_montage']))}")
+            return res
+        wrong += 1; log(f"FV:ge{i}:bad")
+        if wrong >= VISION_MAX_ANSWERS: break
+    log("FV:none")
     return None

@@ -1017,7 +1017,7 @@ def montage_local_pick(k, d, win, used, anchor=None, ok=None, gap=LOCK_GAP, step
 
 
 def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, extract=frame_jpg, vet=None, mid=1.2,
-                       ref=None):
+                       ref=None, lock_win=None):
     """BiBi Dec 21: montage / scene-only shots are checked by Gemini vision on ONE contact sheet of small frames
     (credits, title cards, logos, burned-in text, black / blurry frames and extreme close-ups are dropped; clean
     wide / medium shots ranked). More candidates than needed (planned shots first, then nearby spots), at most 16.
@@ -1032,6 +1032,19 @@ def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, 
     vet = vet or AISF.vet_candidate_clips_with_vision
     want = min(AISF.VISION_MAX, max(len(moments) + 2, int(round(max(needed, len(moments)) * 1.6))))
     cands = [(k, float(t), n) for n, (k, t) in enumerate(moments)][:AISF.VISION_MAX]
+    if lock_win is None and not explicit:
+        _ref_iv = [(ref[0], max(0.0, float(ref[1]) - 15.0), float(ref[1]) + 15.0)] if ref else ()
+        lock_win = montage_lock_window(moments, _ref_iv)
+    if lock_win:
+        lk, l_lo, l_hi, lw_lo, lw_hi = lock_win
+        anchor_lo = min([float(t) for kk, t in moments if kk == lk] or [l_lo])
+        for off in (-12.0, -24.0, -38.0, -55.0, -75.0, -100.0, -130.0, 12.0, 26.0, 42.0):
+            if len(cands) >= want: break
+            t2 = max(0.0, anchor_lo + off)
+            if not (max(0.0, lw_lo) <= t2 <= lw_hi - 2.0): continue
+            if not free(lk, t2, 2.0): continue
+            if any(kk == lk and abs(t2 - tt) < 6.0 for kk, tt, _ in cands): continue
+            cands.append((lk, t2, None))
     for off in (28.0, -28.0, 55.0, -55.0, 90.0, -90.0):
         for k, t in moments:
             if len(cands) >= want: break
@@ -1087,6 +1100,351 @@ def vision_vet_moments(plan, srcs, moments, needed, safe, free, explicit=False, 
     QA["vision"]["rejected"] = len(rejected)
     log(f"VV:use:{len(keep)}")
     return keep or moments
+
+
+def extract_shot_strip(src, t, d, out, w=320, crop_box=None, canvas=(2160, 3840), extract=None):
+    """Extract 3 frames (start / mid / end) of [t, t + d] and combine them into one strip JPEG at out.
+    When crop_box=[bx, by, bw, bh] is given (canvas pixels), only the picture box is extracted."""
+    import ai_scene_finder as AISF
+    d = max(0.2, float(d))
+    ts_ = [max(0.0, float(t) + d * f) for f in (0.15, 0.50, 0.85)]
+    if extract is not None:
+        pts = []
+        for idx, ti in enumerate(ts_):
+            p = f"{out}.{idx}.jpg"
+            r = extract(src, ti, p)
+            if r and os.path.exists(r):
+                pts.append(r)
+        res = AISF.make_shot_strip(pts, out) if pts else None
+        for p in pts:
+            try: os.remove(p)
+            except Exception: pass
+        return res
+    vf = f"scale={w}:-2"
+    if crop_box and len(crop_box) == 4:
+        try:
+            pr = json.loads(subprocess.check_output(
+                ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "json", src],
+                text=True, timeout=15))
+            vw = int(pr["streams"][0]["width"]); vh = int(pr["streams"][0]["height"])
+            sx, sy = vw / float(canvas[0]), vh / float(canvas[1])
+            cx = max(0, int(round(crop_box[0] * sx))); cy = max(0, int(round(crop_box[1] * sy)))
+            cw = max(16, min(vw - cx, int(round(crop_box[2] * sx))))
+            ch = max(16, min(vh - cy, int(round(crop_box[3] * sy))))
+            vf = f"crop={cw}:{ch}:{cx}:{cy},scale={w}:-2"
+        except Exception:
+            pass
+    pts = []
+    for idx, ti in enumerate(ts_):
+        p = f"{out}.{idx}.jpg"
+        try:
+            r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ti:.2f}", "-i", src,
+                                "-frames:v", "1", "-vf", vf, "-q:v", "5", p],
+                               capture_output=True, timeout=20)
+            if r.returncode == 0 and os.path.exists(p) and os.path.getsize(p) > 200:
+                pts.append(p)
+        except Exception:
+            pass
+    res = AISF.make_shot_strip(pts, out) if pts else None
+    for p in pts:
+        try: os.remove(p)
+        except Exception: pass
+    return res
+
+
+def plan_summary_for_vision(plan):
+    """Short plan intent string for Gemini vision checks (never printed to public logs)."""
+    plan = plan or {}
+    parts = []
+    hk = (plan.get("top_hook") or {}).get("text") or (plan.get("layout") or {}).get("top_bar_text")
+    if hk: parts.append(str(hk))
+    mood = (plan.get("audio") or {}).get("song_mood") or (plan.get("song") or {}).get("name")
+    if mood: parts.append(str(mood))
+    tl = plan.get("timeline") or []
+    n_dlg = sum(1 for b in tl if isinstance(b, dict) and b.get("type") == "dialogue_clip")
+    n_mon = sum(1 for b in tl if isinstance(b, dict) and b.get("type") == "beat_montage")
+    if n_dlg or n_mon:
+        parts.append(f"{n_dlg} dialogue, {n_mon} montage")
+    return " | ".join(parts)[:220] or "cinematic edit"
+
+
+def collect_montage_replacements(k, d, lock_win, used_iv, safe_fn, src_len_fn, srcs,
+                                 avoid_ts=(), limit=10, round_idx=0, credit_check=shot_credit_card):
+    """Gather clean candidate replacement timestamps for montage shots.
+    Round 0 prioritizes unused footage inside the same scene (stepping backward BEFORE credits/dialogue first,
+    then other unused spots in the scene window). Round 1+ widens backward further and into the source safe range."""
+    d = max(0.3, float(d))
+    dur_k = float(src_len_fn(srcs[k]))
+    lo_s, hi_s = safe_fn(k)
+    avoid = [float(x) for x in (avoid_ts or ())]
+
+    def _ok_spot(c, gap):
+        if c < 1.0 or c + d > dur_k - 1.0:
+            return False
+        if any(abs(c - x) < max(2.5, d) for x in avoid):
+            return False
+        if any(kk == k and c < b + gap and c + d > a - gap for kk, a, b in used_iv):
+            return False
+        return True
+
+    raw_cands = []
+    if lock_win and lock_win[0] == k:
+        _, lo, hi, wlo, whi = lock_win
+        if round_idx == 0:
+            # Prefer earlier beats of the SAME scene (before dialogue/credits) first, then the rest of the scene window
+            step_b = max(2.0, d + 0.6)
+            t = max(1.0, min(lo + 30.0, dur_k - d - 1.0))
+            while t >= max(1.0, wlo - 120.0):
+                raw_cands.append(round(t, 2)); t -= step_b
+            t = max(1.0, lo)
+            while t <= min(whi - d, dur_k - d - 1.0):
+                raw_cands.append(round(t, 2)); t += max(2.5, d + 0.8)
+        else:
+            # Wider backward search into the preceding scene before falling back to safe range
+            t = max(1.0, wlo - 10.0)
+            while t >= max(1.0, wlo - 420.0):
+                raw_cands.append(round(t, 2)); t -= max(4.0, d + 1.5)
+    # Also include safe-range spread candidates (either as round 1+ primary or when no lock_win)
+    if (not lock_win) or round_idx >= 1 or len(raw_cands) < limit * 2:
+        span = max(1.0, hi_s - lo_s - d)
+        for q in range(1, 36):
+            c = round(lo_s + (((q + round_idx * 17) * 0.6180339887) % 1.0) * span, 2)
+            raw_cands.append(c)
+
+    picked = []
+    min_sep = max(2.0, d + 0.5)
+    gap = LOCK_GAP if (lock_win and lock_win[0] == k and round_idx == 0) else 2.0
+    for c in raw_cands:
+        if len(picked) >= limit:
+            break
+        if not _ok_spot(c, gap):
+            continue
+        if any(abs(c - p) < min_sep for p in picked):
+            continue
+        if credit_check is not None:
+            try:
+                if credit_check(srcs[k], c, d):
+                    continue
+            except Exception:
+                pass
+        picked.append(c)
+    return [(k, c) for c in picked]
+
+
+def gemini_review_and_repair_montage(plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
+                                     safe_fn, src_len_fn, recut_fn, target_indices=None, avoid_ts=None,
+                                     review=None, extract_strip=None, credit_check=shot_credit_card,
+                                     max_rounds=2, force_replace=False):
+    """Pre-join Gemini whole-edit review & montage replacement.
+    Inspects cut dialogue clips + every cut montage clip (start/mid/end strip) + clean replacement candidates.
+    Any montage clip flagged as credits (including colourful credits or credits over live footage) or bad is
+    replaced in place with a Gemini-approved clean shot from the same scene. Never skips a beat or cancels the edit."""
+    import ai_scene_finder as AISF
+    if not montage_beats or (plan or {}).get("exact_cuts"):
+        return {"checked": False, "replaced": 0, "bad": 0}
+    if review is None and (not AISF.keys()["gemini"] or os.environ.get("VISION_VET", "1") == "0"):
+        return {"checked": False, "replaced": 0, "bad": 0}
+    review = review or AISF.review_edit_with_vision
+    extract_strip = extract_strip or extract_shot_strip
+    avoid = set(float(x) for x in (avoid_ts or ()))
+    summary = plan_summary_for_vision(plan)
+    total_replaced = 0
+    last_bad = 0
+    last_follows = True
+    last_model = None
+    tmp_files = []
+
+    def _mk_tmp(name):
+        p = os.path.join(WORK, name)
+        tmp_files.append(p)
+        return p
+
+    try:
+        d_frames = []
+        for idx, db in enumerate((dialogue_beats or [])[:4]):
+            p = _mk_tmp(f"er_d{idx}.jpg")
+            r = extract_strip(db["path"], 0.0, max(0.3, float(db.get("dur") or 2.0)), p)
+            if r: d_frames.append((idx, r))
+
+        active_targets = list(target_indices) if target_indices is not None else list(range(len(montage_beats)))
+        for rnd in range(max_rounds):
+            if not active_targets:
+                break
+            m_frames = []
+            for idx in active_targets:
+                mb = montage_beats[idx]
+                p = _mk_tmp(f"er_r{rnd}_m{idx}.jpg")
+                r = extract_strip(mb["path"], 0.0, max(0.3, float(mb["d"])), p)
+                if r: m_frames.append((idx, r))
+            if not m_frames:
+                break
+            ref_mb = montage_beats[active_targets[0]]
+            d_ref = max(float(montage_beats[i]["d"]) for i in active_targets)
+            rep_cands = collect_montage_replacements(
+                ref_mb["k"], d_ref, lock_win, used_iv, safe_fn, src_len_fn, srcs,
+                avoid_ts=avoid, limit=min(10, max(6, len(active_targets) + 2)),
+                round_idx=rnd, credit_check=credit_check
+            )
+            r_frames = []
+            for r_idx, (rk, rt) in enumerate(rep_cands):
+                p = _mk_tmp(f"er_r{rnd}_c{r_idx}.jpg")
+                r = extract_strip(srcs[rk], rt, d_ref, p)
+                if r: r_frames.append((r_idx, r))
+
+            res = review(d_frames, m_frames, r_frames, summary,
+                         sheet_path=_mk_tmp(f"er_sheet_{rnd}.jpg"))
+            if not res:
+                break
+            last_follows = bool(res.get("follows_plan", True))
+            last_model = res.get("model")
+            bad = [i for i in (res.get("bad_montage") or []) if i in active_targets]
+            if force_replace:
+                for i in active_targets:
+                    if i not in bad:
+                        bad.append(i)
+            last_bad = len(bad)
+            if not bad:
+                break
+
+            clean_r = list(res.get("clean_replacements") or [])
+            reps_map = dict(res.get("replacements") or {})
+            used_r = set()
+            unresolved = []
+            for mi in bad:
+                mb = montage_beats[mi]
+                avoid.add(round(float(mb["t"]), 2))
+                chosen_r = reps_map.get(mi)
+                if chosen_r is None or chosen_r in used_r or chosen_r >= len(rep_cands):
+                    chosen_r = next((ri for ri in clean_r if ri not in used_r and ri < len(rep_cands)), None)
+                if chosen_r is None:
+                    unresolved.append(mi)
+                    continue
+                used_r.add(chosen_r)
+                nk, nt = rep_cands[chosen_r]
+                recut_fn(mb, nk, nt)
+                total_replaced += 1
+            log(f"ER:fix:{total_replaced}")
+            if not unresolved:
+                # Re-check only the newly replaced shots if we still have a round, otherwise done
+                break
+            # Ban rejected candidate timestamps so next round fetches fresh ones
+            for r_idx, (_, rt) in enumerate(rep_cands):
+                if r_idx not in clean_r:
+                    avoid.add(round(float(rt), 2))
+            active_targets = unresolved
+    finally:
+        for p in tmp_files:
+            try:
+                if os.path.exists(p): os.remove(p)
+            except Exception:
+                pass
+    out = {"checked": True, "replaced": total_replaced, "bad": last_bad,
+           "follows_plan": last_follows, "model": last_model}
+    QA["prejoin_vision"] = out
+    return out
+
+
+def verify_and_repair_final_video(out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
+                                  safe_fn, src_len_fn, box, recut_fn, rerender_fn,
+                                  verify_final=None, review=None, extract_strip=None,
+                                  credit_check=shot_credit_card, render_credit_check=montage_credits_in_render,
+                                  max_repairs=2):
+    """Post-render full-video Gemini vision verification (plus local credit-card safety net).
+    If ANY rendered montage beat shows credits (plain, colourful/stylized, or overlaid on live footage) or other mess,
+    replaces ONLY those beat(s) with Gemini-approved clean shots from the same scene and re-renders. Never cancels."""
+    import ai_scene_finder as AISF
+    if not montage_beats or (plan or {}).get("exact_cuts"):
+        return {"checked": False, "ok": True, "repairs": 0}
+    use_gemini = (verify_final is not None) or (bool(AISF.keys()["gemini"]) and os.environ.get("VISION_VET", "1") != "0")
+    verify_final = verify_final or AISF.verify_final_video_with_vision
+    extract_strip = extract_strip or extract_shot_strip
+    summary = plan_summary_for_vision(plan)
+    avoid = set()
+    repairs = 0
+    last_ok = True
+    last_follows = True
+    last_bad = []
+    last_model = None
+
+    for attempt in range(max_repairs + 1):
+        tmp_files = []
+        try:
+            bad_set = set()
+            # 1. Gemini vision check on the actual rendered MP4 (dialogue + every montage beat)
+            if use_gemini:
+                d_frames = []
+                for idx, db in enumerate((dialogue_beats or [])[:4]):
+                    p = os.path.join(WORK, f"fv_a{attempt}_d{idx}.jpg"); tmp_files.append(p)
+                    r = extract_strip(out_path, float(db["t0"]), max(0.3, float(db["t1"]) - float(db["t0"])), p, crop_box=box)
+                    if r: d_frames.append((idx, r))
+                m_frames = []
+                for idx, mb in enumerate(montage_beats):
+                    p = os.path.join(WORK, f"fv_a{attempt}_m{idx}.jpg"); tmp_files.append(p)
+                    r = extract_strip(out_path, float(mb["t0"]), max(0.3, float(mb["t1"]) - float(mb["t0"])), p, crop_box=box)
+                    if r: m_frames.append((idx, r))
+                if m_frames:
+                    res = verify_final(d_frames, m_frames, summary,
+                                       sheet_path=os.path.join(WORK, f"fv_sheet_{attempt}.jpg"))
+                    if res is not None:
+                        last_follows = bool(res.get("follows_plan", True))
+                        last_model = res.get("model")
+                        for bi in (res.get("bad_montage") or []):
+                            if 0 <= bi < len(montage_beats):
+                                bad_set.add(bi)
+
+            # 2. Local pixel safety net per beat (zero-cost backup if Gemini was unavailable)
+            if render_credit_check is not None:
+                for idx, mb in enumerate(montage_beats):
+                    try:
+                        n_cr = render_credit_check(out_path, float(mb["t0"]), float(mb["t1"]), box)
+                        if n_cr:
+                            bad_set.add(idx)
+                    except Exception:
+                        pass
+
+            last_bad = sorted(bad_set)
+            last_ok = len(last_bad) == 0
+            if last_ok or attempt >= max_repairs:
+                break
+
+            # Repair ONLY the flagged montage beats and re-render
+            for bi in last_bad:
+                avoid.add(round(float(montage_beats[bi]["t"]), 2))
+            rep_info = gemini_review_and_repair_montage(
+                plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
+                safe_fn, src_len_fn, recut_fn, target_indices=last_bad, avoid_ts=avoid,
+                review=review, extract_strip=extract_strip, credit_check=credit_check, max_rounds=2,
+                force_replace=True
+            )
+            # If Gemini was unavailable or left any beat still unreplaced, fall back to clean local replacement
+            replaced_any = int(rep_info.get("replaced") or 0) > 0
+            for bi in last_bad:
+                mb = montage_beats[bi]
+                if round(float(mb["t"]), 2) in avoid:
+                    cands = collect_montage_replacements(
+                        mb["k"], mb["d"], lock_win, used_iv, safe_fn, src_len_fn, srcs,
+                        avoid_ts=avoid, limit=6, round_idx=attempt + 1, credit_check=credit_check
+                    )
+                    if cands:
+                        nk, nt = cands[0]
+                        recut_fn(mb, nk, nt)
+                        replaced_any = True
+            if not replaced_any:
+                break
+            rerender_fn()
+            repairs += 1
+            log(f"FV:repair:{repairs}")
+        finally:
+            for p in tmp_files:
+                try:
+                    if os.path.exists(p): os.remove(p)
+                except Exception:
+                    pass
+
+    out = {"checked": True, "ok": last_ok, "follows_plan": last_follows,
+           "bad_beats": last_bad, "repairs": repairs, "model": last_model}
+    QA["final_vision_qa"] = out
+    return out
 
 ESUB_MIN = 80     # planned line vs the file's own English subtitle cue (fuzzy score) for Japanese-audio anime
 
@@ -2376,17 +2734,23 @@ def build(srcs, song, plan, cat_entry, out_path):
                                      _safe, _free, explicit, ref=_ref)
     except Exception as e:
         log(f"VV:x:{type(e).__name__}")
+    vision_rejected_ts = [float(r["sec"]) for r in (QA.get("vision_rejected") or []) if r.get("sec") is not None]
     if mon_it and not music_only and not explicit and not plan.get("exact_cuts"):
         try:     # BiBi Dec 21: montage of one planned scene stays locked to that scene
             _dl = [(kk, a + 1.0, b - 1.0) for kk, a, b in used_iv]
             lock_win = montage_lock_window(planned_moments, _dl)
             if lock_win:
                 moments = montage_relock(planned_moments, moments, lock_win)
+                if vision_rejected_ts:
+                    _kept_m = [(kk, tt) for kk, tt in moments if all(abs(float(tt) - rx) >= 1.0 for rx in vision_rejected_ts)]
+                    if _kept_m:
+                        moments = _kept_m
                 QA["montage_lock"] = {"window": [round(lock_win[1], 1), round(lock_win[2], 1)],
                                       "wide": [round(lock_win[3], 1), round(lock_win[4], 1)], "planned": len(planned_moments)}
                 log("MN:lock")
         except Exception as e:
             lock_win = None; log(f"MN:lockx:{type(e).__name__}")
+    dialogue_beats, montage_beats = [], []
     for kind, ordv, t0_, dur_, idx in plan_items:
         if kind == "d":
             i = idx; k, s, m = clips[i]
@@ -2559,6 +2923,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                 segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
                 QA["faces"].setdefault(f"block{s['order']}", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
                 d_real = real_dur(p, x1 - x0)
+                dialogue_beats.append({"path": p, "t0": tpos, "t1": tpos + d_real, "dur": d_real})
                 words += [{"t0": tpos + a - x0, "t1": tpos + min(b, x1) - x0, "word": w.upper()} for a, b, w in caps if x0 <= a < x1]
                 put_audio(srcs[k], m["st"] + x0, x1 - x0, tpos)
                 for a_, b_ in speech_spans([(a - x0, min(b, x1) - x0, w) for a, b, w in caps if x0 <= a < x1], d_real): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
@@ -2628,22 +2993,34 @@ def build(srcs, song, plan, cat_entry, out_path):
                 except Exception:
                     return max(0.0, t_hint)
             def _locked_montage_t(j, k, d, t_hint):
-                """BiBi Dec 21: locked scene montage. A planned shot keeps its own time unless it is truly unusable
-                (black / blank / credits) or repeats used footage; otherwise, and for every extra beat-grid shot, the
-                replacement comes from the same scene window (never from distant parts of the film)."""
-                _safe_l = _safe_cur
-                ok_ = lambda c: _best_action_ts(srcs[k], c, d, only_hint=True) is not None
+                """Locked scene montage: planned shots keep their time unless unusable (black / blank / credits /
+                vision-rejected) or repeating used footage. Replacements come from earlier in the same scene first,
+                widening backward / into clean safe footage if needed so no beat is skipped and no credits are used."""
+                dur_k = _src_len(srcs[k])
+                ok_ = lambda c: (all(abs(float(c) - rx) >= 1.5 for rx in vision_rejected_ts)
+                                 and _best_action_ts(srcs[k], c, d, only_hint=True) is not None)
                 free_l = lambda c: not any(kk == k and c < b + LOCK_GAP and c + d > a - LOCK_GAP for kk, a, b in used_iv)
                 n_pl = len(planned_moments)
                 if j < len(moments):
                     c = float(t_hint)
-                    if lock_win[3] <= c <= lock_win[4] - d and _safe_l[0] <= c <= _safe_l[1] - d and free_l(c) and ok_(c):
+                    if lock_win[3] <= c <= min(lock_win[4], dur_k - 1.0) - d and free_l(c) and ok_(c):
                         log("MN:plantime" if j < n_pl else "MN:locklocal"); return c
                     anchor = c if lock_win[3] <= c <= lock_win[4] else float(planned_moments[min(j, n_pl - 1)][1])
                 else:
                     anchor = float(planned_moments[j % n_pl][1]) if n_pl else None
                 t_ = montage_local_pick(k, d, lock_win, used_iv, anchor=anchor, ok=ok_)
-                if t_ is None:      # no clean spot left in the scene: skip this beat (shorter montage), never credits
+                if t_ is None:
+                    # Widen backward in the same scene before credits, then clean safe footage (never skip beat)
+                    back_win = (k, max(1.0, lock_win[3] - 180.0), max(1.0, lock_win[3]),
+                                max(1.0, lock_win[3] - 360.0), max(1.0, lock_win[3]))
+                    t_ = montage_local_pick(k, d, back_win, used_iv, anchor=lock_win[3], ok=ok_)
+                if t_ is None:
+                    cands = collect_montage_replacements(k, d, lock_win, used_iv, _safe, _src_len, srcs,
+                                                         avoid_ts=vision_rejected_ts, limit=4, round_idx=1)
+                    for _, cand_t in cands:
+                        if ok_(cand_t):
+                            t_ = cand_t; break
+                if t_ is None:
                     log("MN:noclean"); return None
                 log("MN:lockfill")
                 return t_
@@ -2692,7 +3069,10 @@ def build(srcs, song, plan, cat_entry, out_path):
                         if alt_ is not None:
                             t = alt_; log("MN:nointro")
                     if shot_credit_card(srcs[k], t, d_j):
-                        log("MN:noclean"); continue          # never render credit drawings / title cards
+                        cands_e = collect_montage_replacements(k, d_j, lock_win, used_iv, _safe, _src_len, srcs,
+                                                               avoid_ts=vision_rejected_ts + [t], limit=6, round_idx=0)
+                        if cands_e:
+                            t = cands_e[0][1]; log("MN:swap")
                     g_ = grade
                     if drop_grade and drop_at is not None and grid[j] >= drop_at - 0.05: g_ = grade_of(drop_grade)
                     QA.setdefault("montage_src_t", []).append(round(t, 1))
@@ -2702,6 +3082,10 @@ def build(srcs, song, plan, cat_entry, out_path):
                     segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
                     shot_meta.append({"path": p, "t0": tpos, "dur": d_j, "transition": sp_.get("transition") or "cut", "tail": tail_,
                                       "grade_drop": g_ is not grade})
+                    montage_beats.append({"seg_idx": len(segs) - 1, "j": j, "k": k, "t": t, "d": d_j,
+                                          "t0": tpos, "t1": tpos + d_j, "path": p, "explicit": True,
+                                          "sp": sp_, "grade": g_, "slow": slow_, "tail": tail_,
+                                          "src_t_idx": len(QA["montage_src_t"]) - 1})
                     tpos += d_j
                     continue
                 if lock_win and lock_win[0] == k:
@@ -2714,7 +3098,12 @@ def build(srcs, song, plan, cat_entry, out_path):
                     info = box_segment(srcs[k], t, d, infos[k][1], infos[k][2], mode, "auto_face", L, grade, sharp, p, f"m{j}", ramp=False)
                     segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
                     QA["faces"].setdefault("montage", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
-                    tpos += real_dur(p, d)
+                    d_real_m = real_dur(p, d)
+                    montage_beats.append({"seg_idx": len(segs) - 1, "j": j, "k": k, "t": t, "d": d,
+                                          "t0": tpos, "t1": tpos + d_real_m, "path": p, "explicit": False,
+                                          "sp": {}, "grade": grade, "slow": 1.0, "tail": 0.0,
+                                          "src_t_idx": len(QA["montage_src_t"]) - 1})
+                    tpos += d_real_m
                     continue
                 if j >= len(moments):   # moments used up: spread fresh unique picks over the whole safe range (no +2.5 s loop)
                     lo_g, hi_g = _safe_cur
@@ -2742,19 +3131,25 @@ def build(srcs, song, plan, cat_entry, out_path):
                         for q2 in range(200):
                             tt = lo_ + ((q2 * 0.381966 + j * 0.7548) % 1.0) * max(1.0, hi_ - lo_ - d)
                             if _free(k, tt, d) and _best_action_ts(srcs[k], tt, d) is not None: break
-                    if tt is None and shot_credit_card(srcs[k], _clamp(k, t, d), d):
-                        log("MN:noclean"); continue
                     t = tt if tt is not None else _clamp(k, t, d)
                     log("MN:fresh")
                 if shot_credit_card(srcs[k], t, d):
-                    log("MN:noclean"); continue              # never render credit drawings / title cards
+                    cands_s = collect_montage_replacements(k, d, lock_win, used_iv, _safe, _src_len, srcs,
+                                                           avoid_ts=vision_rejected_ts + [t], limit=6, round_idx=1)
+                    if cands_s:
+                        t = cands_s[0][1]; log("MN:swap")
                 QA.setdefault("montage_src_t", []).append(round(t, 1))
                 used_iv.append((k, t, t + d)); _co(k)["shots"].append(round(float(t), 2))
                 p = os.path.join(WORK, f"m{j}.mp4")
                 info = box_segment(srcs[k], t, d, infos[k][1], infos[k][2], mode, "auto_face", L, grade, sharp, p, f"m{j}", ramp=False)
                 segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
                 QA["faces"].setdefault("montage", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
-                tpos += real_dur(p, d)
+                d_real_m = real_dur(p, d)
+                montage_beats.append({"seg_idx": len(segs) - 1, "j": j, "k": k, "t": t, "d": d,
+                                      "t0": tpos, "t1": tpos + d_real_m, "path": p, "explicit": False,
+                                      "sp": {}, "grade": grade, "slow": 1.0, "tail": 0.0,
+                                      "src_t_idx": len(QA["montage_src_t"]) - 1})
+                tpos += d_real_m
             mon_t1 = tpos
             if mon_t0 is not None:
                 QA["montage_span"] = [round(mon_t0, 2), round(mon_t1, 2)]
@@ -2781,12 +3176,36 @@ def build(srcs, song, plan, cat_entry, out_path):
             log("VO:x")
         cue_q.append(q)
     QA["voiceover"] = cue_q
+    def _recut_montage_beat(mb, nk, nt):
+        j_ = mb["j"]; p_ = mb["path"]; d_ = mb["d"]; g_ = mb["grade"]
+        if mb.get("explicit"):
+            sp_ = mb.get("sp") or {}
+            box_segment(srcs[nk], nt, d_, infos[nk][1], infos[nk][2], mode, "auto_face", L, g_, sharp, p_, f"m{j_}",
+                        slow=mb.get("slow") or 1.0, zoom=sp_.get("zoom"), fx=sp_.get("fx"), tail=mb.get("tail") or 0.0)
+        else:
+            box_segment(srcs[nk], nt, d_, infos[nk][1], infos[nk][2], mode, "auto_face", L, g_, sharp, p_, f"m{j_}", ramp=False)
+        mb["k"] = nk; mb["t"] = float(nt)
+        used_iv.append((nk, float(nt), float(nt) + float(d_)))
+        si = mb.get("src_t_idx")
+        if si is not None and si < len(QA.get("montage_src_t") or []):
+            QA["montage_src_t"][si] = round(float(nt), 1)
+
+    if montage_beats and not plan.get("exact_cuts"):
+        try:
+            gemini_review_and_repair_montage(
+                plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
+                _safe, _src_len, _recut_montage_beat, avoid_ts=vision_rejected_ts
+            )
+        except Exception as e:
+            log(f"ER:x:{type(e).__name__}")
+
     tl = os.path.join(WORK, "box_tl.mp4")
-    if shot_meta and len(shot_meta) == len(segs) and any(m_["transition"] in ("flash", "crossfade") for m_ in shot_meta):
-        _join_fx(shot_meta, tl); log("C:fx")
-    else:
-        R.assemble(segs, tl); log("C:ok")
-    for p in segs: os.remove(p)
+    def _join_tl():
+        if shot_meta and len(shot_meta) == len(segs) and any(m_["transition"] in ("flash", "crossfade") for m_ in shot_meta):
+            _join_fx(shot_meta, tl); log("C:fx")
+        else:
+            R.assemble(segs, tl); log("C:ok")
+    _join_tl()
     try:
         tl_dur = float(subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", tl],
@@ -2949,11 +3368,29 @@ def build(srcs, song, plan, cat_entry, out_path):
     fc = (boxfx + bg + f"[bg][box]overlay={bx}:{by}[c2];" + (hook_f if hook_f else "[c2]null[c3];") + logo_f +
           f"[{wm_out}]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
           f"[1:a]{afin}[aout]")
-    run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, *hook_in, *logo_in,
-         "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-aspect", "9:16", "-shortest", "-t", f"{total:.3f}",
-         "-c:v", "libx264", "-preset", "faster", "-threads", "0", "-profile:v", "high", "-level", "5.2", "-b:v", "35M", "-maxrate", "40M", "-bufsize", "70M",
-         "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
-    log("X:ok"); os.remove(tl); os.remove(wav)
+    def _render_final():
+        run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, *hook_in, *logo_in,
+             "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-aspect", "9:16", "-shortest", "-t", f"{total:.3f}",
+             "-c:v", "libx264", "-preset", "faster", "-threads", "0", "-profile:v", "high", "-level", "5.2", "-b:v", "35M", "-maxrate", "40M", "-bufsize", "70M",
+             "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
+    try:
+        _render_final()
+        log("X:ok")
+        if montage_beats and not plan.get("exact_cuts"):
+            try:
+                verify_and_repair_final_video(
+                    out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
+                    _safe, _src_len, L.get("box"), _recut_montage_beat,
+                    lambda: (_join_tl(), _render_final())
+                )
+            except Exception as e:
+                log(f"FV:x:{type(e).__name__}")
+    finally:
+        for p in segs + [tl, wav]:
+            try:
+                if os.path.exists(p): os.remove(p)
+            except Exception:
+                pass
     qa_frames(out_path, total, L)
     if plan.get("_song_fallback"): QA["song"] = "fallback"
     note(stage="qa", **QA)
