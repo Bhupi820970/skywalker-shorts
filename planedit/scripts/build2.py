@@ -991,6 +991,96 @@ def montage_relock(planned, vetted, win):
     return out
 
 
+def spot_is_black(src_p, t, d):
+    """True only when the spot [t, t + d] is black / blank footage. Credit text is deliberately NOT judged here:
+    this is the last-resort check for a montage beat that has no clean replacement, so the beat is still cut and
+    the later Gemini pre-join and post-render reviews decide whether it needs replacing."""
+    try:
+        d = max(0.2, float(d))
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, float(t)):.2f}", "-i", src_p, "-t", f"{d:.2f}",
+                              "-vf", "fps=3,scale=160:90,format=gray", "-f", "rawvideo", "-"],
+                             capture_output=True, timeout=20).stdout
+        nf = len(raw) // (160 * 90)
+        if nf < 1:
+            return True
+        arr = np.frombuffer(raw[:nf * 160 * 90], np.uint8).reshape(nf, 90, 160).astype(np.float32)
+        # any black / blank frame inside the spot makes it unusable (a beat must not run into a black gap)
+        fm = arr.mean(axis=(1, 2)); fs = arr.std(axis=(1, 2))
+        return bool(((fm < 18.0) | (fs < 6.0)).any())
+    except Exception:
+        return False
+
+
+def nearest_nonblack_before(k, d, ref_t, lock_win, used_iv, safe_fn, src_len_fn, srcs,
+                           black_check=None, step=1.0, lookback=420.0, gap=LOCK_GAP):
+    """Last resort for a montage beat whose credit shot has no clean replacement: the nearest unused, non-black
+    footage from the same scene BEFORE `ref_t` (the credit spot), even if the local credit detector is unsure about it.
+    Never returns None while the source has any room, so the beat is always cut (never skipped, edit never cancelled).
+    Order: unused + non-black before ref -> unused + non-black anywhere in the scene -> non-black before ref (may touch
+    used footage) -> ref itself clamped inside the source."""
+    black_check = black_check or spot_is_black
+    d = max(0.2, float(d))
+    try:
+        dur_k = float(src_len_fn(srcs[k]))
+    except Exception:
+        dur_k = 3600.0
+    ref = float(ref_t) if ref_t is not None else 0.0
+    hi_lim = max(0.0, dur_k - d - 0.1)
+    ref = min(max(0.0, ref), hi_lim)
+    if lock_win and lock_win[0] == k:
+        lo_scene = max(0.0, float(lock_win[3]))
+        hi_scene = min(hi_lim, float(lock_win[4]) - d)
+    else:
+        try:
+            s_lo, s_hi = safe_fn(k)
+        except Exception:
+            s_lo, s_hi = 0.0, dur_k
+        lo_scene = max(0.0, float(s_lo))
+        hi_scene = min(hi_lim, float(s_hi) - d)
+    lo_scene = min(lo_scene, max(0.0, ref - lookback))
+    lo_back = max(lo_scene, ref - lookback)
+
+    def _unused(c, g):
+        return not any(kk == k and c < b + g and c + d > a - g for kk, a, b in used_iv)
+
+    def _scan(cands, need_unused, g):
+        for c in cands:
+            c = round(float(c), 2)
+            if c < 0.0 or c > hi_lim:
+                continue
+            if need_unused and not _unused(c, g):
+                continue
+            try:
+                if black_check(srcs[k], c, d):
+                    continue
+            except Exception:
+                pass
+            return c
+        return None
+
+    back = []
+    t = ref - max(step, 0.5)
+    while t >= lo_back - 1e-6:
+        back.append(t); t -= step
+    got = _scan(back, True, gap)
+    if got is None:
+        # anywhere else in the same scene, closest to ref first (still prefer before the credits)
+        rest = []
+        t = lo_scene
+        while t <= hi_scene + 1e-6:
+            rest.append(t); t += step
+        rest = [c for c in rest if all(abs(c - b) > 1e-6 for b in back)]
+        rest.sort(key=lambda c: (abs(c - ref), c > ref))
+        got = _scan(rest, True, gap)
+    if got is None:
+        got = _scan(back, True, 0.0)          # allow touching used footage, still no overlap-free requirement beyond it
+    if got is None:
+        got = _scan(back, False, 0.0)         # non-black footage before the credits even if already used
+    if got is None:
+        got = round(ref, 2)                   # nothing better: keep the beat, later Gemini review may replace it
+    return got
+
+
 def montage_local_pick(k, d, win, used, anchor=None, ok=None, gap=LOCK_GAP, step=1.5):
     """Next usable montage spot inside the locked scene window, closest to `anchor` (a planned shot / the scene)
     first; the tight window is tried before the modestly expanded one. used: [(src key, start, end)].
@@ -3021,7 +3111,11 @@ def build(srcs, song, plan, cat_entry, out_path):
                         if ok_(cand_t):
                             t_ = cand_t; break
                 if t_ is None:
-                    log("MN:noclean"); return None
+                    # No clean replacement found: still cut this beat from the nearest unused non-black footage of the
+                    # same scene before the credits; the Gemini pre-join / post-render reviews replace it if needed.
+                    ref_ = anchor if anchor is not None else float(t_hint)
+                    t_ = nearest_nonblack_before(k, d, ref_, lock_win, used_iv, _safe, _src_len, srcs)
+                    log("MN:nearfill")
                 log("MN:lockfill")
                 return t_
             if mon_t0 is None: mon_t0 = tpos
@@ -3073,6 +3167,9 @@ def build(srcs, song, plan, cat_entry, out_path):
                                                                avoid_ts=vision_rejected_ts + [t], limit=6, round_idx=0)
                         if cands_e:
                             t = cands_e[0][1]; log("MN:swap")
+                        else:
+                            t = nearest_nonblack_before(k, d_j, t, lock_win, used_iv, _safe, _src_len, srcs)
+                            log("MN:nearfill")
                     g_ = grade
                     if drop_grade and drop_at is not None and grid[j] >= drop_at - 0.05: g_ = grade_of(drop_grade)
                     QA.setdefault("montage_src_t", []).append(round(t, 1))
@@ -3086,12 +3183,15 @@ def build(srcs, song, plan, cat_entry, out_path):
                                           "t0": tpos, "t1": tpos + d_j, "path": p, "explicit": True,
                                           "sp": sp_, "grade": g_, "slow": slow_, "tail": tail_,
                                           "src_t_idx": len(QA["montage_src_t"]) - 1})
+                    used_iv.append((k, float(t), float(t) + float(d_j)))
                     tpos += d_j
                     continue
                 if lock_win and lock_win[0] == k:
+                    t_hint_l = t
                     t = _locked_montage_t(j, k, d, t)
-                    if t is None:
-                        continue
+                    if t is None:      # never skip a montage beat
+                        t = nearest_nonblack_before(k, d, t_hint_l, lock_win, used_iv, _safe, _src_len, srcs)
+                        log("MN:nearfill")
                     QA.setdefault("montage_src_t", []).append(round(t, 1))
                     used_iv.append((k, t, t + d)); _co(k)["shots"].append(round(float(t), 2))
                     p = os.path.join(WORK, f"m{j}.mp4")
@@ -3138,6 +3238,9 @@ def build(srcs, song, plan, cat_entry, out_path):
                                                            avoid_ts=vision_rejected_ts + [t], limit=6, round_idx=1)
                     if cands_s:
                         t = cands_s[0][1]; log("MN:swap")
+                    else:
+                        t = nearest_nonblack_before(k, d, t, lock_win, used_iv, _safe, _src_len, srcs)
+                        log("MN:nearfill")
                 QA.setdefault("montage_src_t", []).append(round(t, 1))
                 used_iv.append((k, t, t + d)); _co(k)["shots"].append(round(float(t), 2))
                 p = os.path.join(WORK, f"m{j}.mp4")

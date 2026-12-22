@@ -349,3 +349,56 @@ class Wiring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoCleanReplacementStillCutsBeat(unittest.TestCase):
+    """When no clean replacement exists, a montage beat is still cut from the nearest unused non-black footage
+    of the same scene before the credits (never skipped, edit never cancelled)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tempfile.mkdtemp()
+        cls.src = os.path.join(cls.d, "src.mp4")
+        # 0-20 s scene footage, 20-22 s black, 22-30 s credits
+        write_video(cls.src, [(scene_frame(1), 10), (scene_frame(2), 10), (np.zeros((90, 160, 3), np.uint8), 2),
+                              (credit_drawing(1), 8)])
+
+    def _pick(self, ref, used, lock_win=(0, 2.0, 29.0, 1.0, 29.5)):
+        return B.nearest_nonblack_before(0, 1.3, ref, lock_win, used, lambda k: (0.0, 29.0), lambda p: 30.0, {0: self.src})
+
+    def test_nearest_unused_nonblack_before_credits(self):
+        used = [(0, 0.0, 12.0)]
+        t = self._pick(25.0, used)
+        self.assertIsNotNone(t)
+        self.assertLess(t + 1.3, 20.0 + 0.01)          # before the black gap / credits
+        self.assertGreaterEqual(t, 12.0)                 # unused
+        self.assertFalse(B.spot_is_black(self.src, t, 1.3))
+        self.assertGreater(t, 16.0)                      # nearest to the credit spot
+
+    def test_black_gap_is_not_used(self):
+        t = self._pick(21.5, [])
+        self.assertFalse(B.spot_is_black(self.src, t, 1.3))
+        self.assertLessEqual(t + 1.3, 20.05)
+
+    def test_credit_detector_unsure_does_not_block_beat(self):
+        # even if every spot were judged credits by the local detector, the fallback ignores that detector
+        old = B.shot_credit_card
+        try:
+            B.shot_credit_card = lambda *a, **k: True
+            t = self._pick(26.0, [(0, 0.0, 5.0)])
+        finally:
+            B.shot_credit_card = old
+        self.assertIsNotNone(t)
+        self.assertLess(t, 20.0)
+
+    def test_all_footage_used_still_returns_a_beat(self):
+        t = self._pick(26.0, [(0, 0.0, 30.0)])
+        self.assertIsNotNone(t)
+        self.assertFalse(B.spot_is_black(self.src, t, 1.3))
+
+    def test_locked_path_never_returns_none_or_skips(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", "scripts", "build2.py")).read()
+        self.assertNotIn("MN:noclean", src)
+        self.assertNotIn("_locked_montage_t(j, k, d, t)\n                    if t is None:\n                        continue", src)
+        # explicit and spread credit swaps fall back instead of keeping the credit shot when no candidate exists
+        self.assertIn("if cands_e:", src)
+        self.assertEqual(src.count('log("MN:nearfill")'), 4)
