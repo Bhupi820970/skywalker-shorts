@@ -310,6 +310,26 @@ def set_output(v):
     if p: open(p, "a").write(f"work={v}\n")
     log(f"Q:work={v}")
 
+def set_more_work(v):
+    val = 1 if v else 0
+    p = os.environ.get("GITHUB_OUTPUT")
+    if p: open(p, "a").write(f"more_work={val}\n")
+    log(f"Q:more={val}")
+
+def should_continue(state, files, tried, *, budget_hit=False, halted=False,
+                    retry_failed=False, only_name="", max_items=0, has_blob=False):
+    """True when another plan-edit run should be dispatched after this run releases Telegram."""
+    if has_blob or halted or only_name or int(max_items or 0) > 0:
+        return False
+    rem = unprocessed(state, files or [], retry_failed=retry_failed)
+    if not rem:
+        return False
+    untried = [f for f in rem if (f["id"], f["mt"]) not in tried]
+    if untried:
+        return True
+    plans = state.get("plans", {})
+    return any((plans.get(f["id"]) or {}).get("reason") != "cap" for f in rem)
+
 def check():
     from common import load_enc
     manual = os.environ.get("EVENT_NAME") == "workflow_dispatch"
@@ -507,7 +527,7 @@ def run():
     from common import load_enc, save_enc, note, write_report, dec_bytes
     from plan_tools import extract_json, validate, is_duplicate
     summary = {"done": 0, "failed": 0, "dup": 0, "invalid": 0}
-    n = 0; halted = False; fail_notes = []   # blob batches never filled this -> UnboundLocalError turned the run red
+    n = 0; halted = False; budget_hit = False; more_work = False; fail_notes = []   # blob batches never filled this -> UnboundLocalError turned the run red
     blob = os.environ.get("PLAN_BLOB", "").strip()
     if blob:                                           # manual: one encrypted plan, no Drive
         data = json.loads(dec_bytes(blob.encode()))
@@ -536,7 +556,7 @@ def run():
             if n and int(os.environ.get("MAX_ITEMS") or 0) and n >= int(os.environ.get("MAX_ITEMS")):
                 log("Q:max"); break
             if n and (time.time() - t_start) > JOB_BUDGET:
-                log("Q:budget"); break
+                log("Q:budget"); budget_hit = True; break
             st = load_enc("data/state.enc", {})
             todo = [f for f in unprocessed(st, files, retry_failed=retry_failed) if (f["id"], f["mt"]) not in tried
                     and (not os.environ.get("ONLY_NAME") or os.environ["ONLY_NAME"].lower() in f["name"].lower())]
@@ -599,11 +619,21 @@ def run():
                 tell_fail(plan, why)
                 if final: fail_notes.append(f"{f['name']} ({why})")
             push_state()
+        st = load_enc("data/state.enc", {})
+        _, fresh = list_drive()
+        more_work = should_continue(
+            st, fresh if fresh is not None else files, tried,
+            budget_hit=budget_hit, halted=halted, retry_failed=retry_failed,
+            only_name=os.environ.get("ONLY_NAME", ""),
+            max_items=int(os.environ.get("MAX_ITEMS") or 0),
+            has_blob=False,
+        )
     if not halted and (summary["failed"] or summary["dup"] or summary["invalid"]):
         extra = (" | " + ", ".join(fail_notes[:4])) if fail_notes else ""
         step_msg = f"EditFactory: done {summary['done']}, failed {summary['failed']}, dup {summary['dup']}, bad {summary['invalid']}{extra}"
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts/notify.py"), step_msg], cwd=ROOT)
     log("Q:end " + json.dumps(summary))
+    set_more_work(more_work)
     write_report("report_plan_edit.enc")
     return 1 if halted else 0
 

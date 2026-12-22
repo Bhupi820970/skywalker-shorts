@@ -54,5 +54,54 @@ class AutoPickupTriggers(unittest.TestCase):
         self.assertIn("group: skywalker-telegram", wf)   # still one Telegram worker at a time
 
 
+class AutoContinueLogic(unittest.TestCase):
+    def _f(self, fid, mt="2026-12-22T00:00:00Z"):
+        return {"id": fid, "name": f"plan_{fid}.json", "mt": mt, "ct": mt}
+
+    def test_continues_after_budget_with_untried_plans(self):
+        st = {"plans": {"a": {"mt": "m1", "status": "done", "attempts": 1}}}
+        files = [self._f("a", "m1"), self._f("b", "m2")]
+        self.assertTrue(PQ.should_continue(st, files, {("a", "m1")}, budget_hit=True))
+
+    def test_continues_when_new_plan_arrives_before_exit(self):
+        st = {"plans": {"a": {"mt": "m1", "status": "done", "attempts": 1}}}
+        files = [self._f("a", "m1"), self._f("c", "m3")]
+        self.assertTrue(PQ.should_continue(st, files, {("a", "m1")}, budget_hit=False))
+
+    def test_stops_when_queue_empty(self):
+        st = {"plans": {"a": {"mt": "m1", "status": "done", "attempts": 1}}}
+        files = [self._f("a", "m1")]
+        self.assertFalse(PQ.should_continue(st, files, {("a", "m1")}, budget_hit=True))
+
+    def test_stops_on_cap_only_remaining_plans_no_loop(self):
+        st = {"plans": {"a": {"mt": "m1", "status": "retry", "attempts": 0, "reason": "cap"}}}
+        files = [self._f("a", "m1")]
+        self.assertFalse(PQ.should_continue(st, files, {("a", "m1")}, budget_hit=False))
+
+    def test_continues_for_bounded_transient_retry(self):
+        st = {"plans": {"a": {"mt": "m1", "status": "retry", "attempts": 1, "reason": "fetch"}}}
+        files = [self._f("a", "m1")]
+        self.assertTrue(PQ.should_continue(st, files, {("a", "m1")}, budget_hit=False))
+
+    def test_stops_on_auth_halt_or_targeted_manual_runs(self):
+        st = {"plans": {}}
+        files = [self._f("b", "m2")]
+        self.assertFalse(PQ.should_continue(st, files, set(), budget_hit=True, halted=True))
+        self.assertFalse(PQ.should_continue(st, files, set(), budget_hit=True, has_blob=True))
+        self.assertFalse(PQ.should_continue(st, files, set(), budget_hit=True, only_name="b"))
+        self.assertFalse(PQ.should_continue(st, files, set(), budget_hit=True, max_items=1))
+
+    def test_workflow_chains_next_run_after_releasing_telegram_lock(self):
+        wf = open(os.path.join(os.path.dirname(ROOT), ".github", "workflows", "plan-edit.yml")).read()
+        self.assertIn("more_work: ${{ steps.run.outputs.more_work }}", wf)
+        cont_idx = wf.index("\n  continue:\n")
+        cont = wf[cont_idx:]
+        self.assertIn("needs: process", cont)
+        self.assertIn("needs.process.outputs.more_work == '1'", cont)
+        self.assertIn("actions: write", cont)
+        self.assertIn("gh workflow run plan-edit.yml", cont)
+        self.assertNotIn("skywalker-telegram", cont)   # runs only after process releases Telegram lock
+
+
 if __name__ == "__main__":
     unittest.main()

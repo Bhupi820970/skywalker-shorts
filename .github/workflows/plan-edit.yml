@@ -74,6 +74,8 @@ jobs:
     concurrency: { group: skywalker-telegram, cancel-in-progress: false }
     permissions:
       contents: write
+    outputs:
+      more_work: ${{ steps.run.outputs.more_work }}
     steps:
       - name: Free disk
         run: sudo fallocate -l 8G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx >/dev/null && sudo swapon /swapx || true; free -g | awk 'NR==2{print "RAM:"$2}'; sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h / | tail -1 | awk '{print "DISK:"$4}'
@@ -96,6 +98,7 @@ jobs:
           pip install -q --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1" "torchaudio==2.5.1"
           pip install -q "numpy<2" "demucs==4.0.1" "scipy==1.17.1" telethon cryptg pynacl jsonschema google-api-python-client google-auth rapidfuzz librosa soundfile pysubs2 "faster-whisper==1.2.1" pillow "opencv-python-headless==4.11.0.86"
       - name: Process queue
+        id: run
         env:
           DATA_KEY: ${{ secrets.PLAN_DATA_KEY }}
           PLAN_BLOB: ${{ inputs.plan_blob }}
@@ -156,3 +159,20 @@ jobs:
             planedit/contact_*.enc
           retention-days: 2
           if-no-files-found: ignore
+
+  # Stage 3: runs ONLY after 'process' completes and releases the 'skywalker-telegram' concurrency lock.
+  # Chains the next batch immediately when unprocessed Drive plans remain (e.g. after JOB_BUDGET), without waiting for cron.
+  continue:
+    needs: process
+    if: ${{ always() && needs.process.result == 'success' && needs.process.outputs.more_work == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch next batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run plan-edit.yml -R "${{ github.repository }}" --ref main
+          echo "Q:dispatched_next"
