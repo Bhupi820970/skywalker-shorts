@@ -1,6 +1,6 @@
 """v3 render core: fixed video box + hook box on top, face-safe moderate crop, whisper-verified clips,
 subtitle-text captions timed by whisper words, ducked music, QA. Plans are data only."""
-import os, re, json, subprocess, statistics, difflib
+import os, re, json, glob, subprocess, statistics, difflib
 import numpy as np
 from common import log, note, run, norm, ROOT
 import render as R
@@ -68,6 +68,47 @@ def pcm(src, start, dur, sr=16000, ch=1, af=None):
     cmd += ["-ac", str(ch), "-ar", str(sr), "-f", "f32le", "-"]
     a = np.frombuffer(subprocess.run(cmd, capture_output=True, timeout=300).stdout, np.float32)
     return a.reshape(-1, ch) if ch > 1 else a
+
+SONG_MIN_FULL_SEC = 70.0   # edits are <= 60 s (exact copies aside): a song shorter than this is treated as a short clip
+
+def _song_file_dur(path):
+    try:
+        return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                              "default=nk=1:nw=1", path], text=True, timeout=30).strip())
+    except Exception:
+        return 0.0
+
+def longer_local_song(need_sec, avoid=None):
+    """Longest track of the repo's own music/ folder that is at least need_sec long, or None."""
+    md = os.path.join(os.path.dirname(R.ROOT), "music")
+    best = None
+    for f in sorted(glob.glob(os.path.join(md, "*.mp3")) + glob.glob(os.path.join(md, "lib", "*.mp3"))):
+        if avoid and os.path.abspath(f) == os.path.abspath(avoid): continue
+        d = _song_file_dur(f)
+        if d >= need_sec and (best is None or d > best[0]): best = (d, f)
+    return None if best is None else best[1]
+
+def song_bed(song, start, n, sr=SR, ch=2):
+    """Music bed of exactly n samples: the song played straight through from start.
+    Never tiles an intro to chase a beat drop, never restarts, never loops a short song (a short song is
+    replaced by a full-length local track when one exists; otherwise no loop seam is added)."""
+    start = max(0.0, float(start or 0))
+    need = n / float(sr)
+    mus = pcm(song, start, need + 2.0, sr, ch)
+    if len(mus) < n:
+        alt = longer_local_song(start + need + 1.0, avoid=song)
+        if alt:
+            m2 = pcm(alt, start, need + 2.0, sr, ch)
+            if len(m2) >= n:
+                log("SONG:short->full"); note(stage="song", short_song_replaced=True)
+                mus = m2
+        if len(mus) < n:
+            log("SONG:short"); note(stage="song", short_song=True, song_sec=round(len(mus) / float(sr), 2))
+    mus = np.array(mus[:n], np.float32).reshape(-1, ch)
+    if len(mus) < n:
+        mus = np.concatenate([mus, np.zeros((n - len(mus), ch), np.float32)])
+    return mus
+
 
 _M = {}
 class W(str):
@@ -3321,29 +3362,9 @@ def build(srcs, song, plan, cat_entry, out_path):
     n = int(total * SR); dlg_ = dlg[:n]
     if len(dlg_) < n:
         dlg_ = np.concatenate([dlg_, np.zeros((n - len(dlg_), 2), np.float32)])
-    mus_main = pcm(song, max(0, offset), total + 2, SR, 2)
-    if offset < 0:
-        need = int(-offset * SR)
-        intro_dur = max(4.0, min(float(drop) if drop > 3.0 else 20.0, float(song_len or 30.0)))
-        intro = pcm(song, 0.0, intro_dur, SR, 2)
-        if len(intro) < SR:
-            intro = mus_main if len(mus_main) >= SR else np.zeros((SR, 2), np.float32)
-        reps = (need // max(1, len(intro))) + 2
-        pre = np.tile(intro, (reps, 1))[:need].astype(np.float32)
-        xf = min(int(0.15 * SR), len(pre), len(mus_main))
-        if xf > 0:
-            fade = np.linspace(0.0, 1.0, xf, dtype=np.float32)[:, None]
-            pre[-xf:] = pre[-xf:] * (1.0 - fade) + mus_main[:xf] * fade
-            mus = np.concatenate([pre, mus_main[xf:]])
-        else:
-            mus = np.concatenate([pre, mus_main])
-    else:
-        mus = mus_main
-    if len(mus) < n and len(mus) > SR:
-        reps = (n // len(mus)) + 2
-        mus = np.tile(mus, (reps, 1))
-    mus = np.array(mus[:n], np.float32)
-    if len(mus) < n: mus = np.concatenate([mus, np.zeros((n - len(mus), 2), np.float32)])
+    # Song plays straight through from the plan's start second (0 = song start): no intro tiling to chase the
+    # beat drop, no restart at the montage, no loop of a short song.
+    mus = song_bed(song, float(song_p.get("start_sec") or 0), n, SR, 2)
     t = np.arange(n) / SR; wgt = np.zeros(n, np.float32)
     att, rel = 0.30, 0.65            # BiBi Dec 17: music glides down before a line and eases back after it (no jumps)
     def _ss(x): x = np.clip(x, 0, 1); return (x * x * (3 - 2 * x)).astype(np.float32)
@@ -3635,11 +3656,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     audio = plan.get("audio") or {}
     song_p = plan.get("song") or {}
     s0 = float(song_p.get("start_sec") or 0)
-    mus = pcm(song, max(0.0, s0), total + 2, SR, 2)
-    if len(mus) < n and len(mus) > SR:
-        mus = np.tile(mus, ((n // len(mus)) + 2, 1))
-    mus = np.array(mus[:n], np.float32)
-    if len(mus) < n: mus = np.concatenate([mus, np.zeros((n - len(mus), 2), np.float32)])
+    mus = song_bed(song, s0, n, SR, 2)   # straight through from the start; never looped
     def _rms(x):
         return float(np.sqrt((x ** 2).mean())) if len(x) else 0.0
     mus_r = _rms(mus) or 1e-6

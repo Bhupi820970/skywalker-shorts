@@ -79,6 +79,34 @@ def fallback_index(captions, mood, avoid=""):
         if best is None or sc > best[0]: best = (sc, i)
     return None if best is None else best[1]
 
+MIN_FULL_SEC = 70.0   # a song shorter than this cannot cover a full edit (<= 60 s) -> treated as a short clip
+
+def song_dur(m):
+    """duration in seconds from the Telegram audio attributes, 0 when unknown."""
+    try:
+        d = getattr(getattr(m, "file", None), "duration", None)
+        if d: return float(d)
+    except Exception:
+        pass
+    try:
+        for a in (getattr(getattr(m, "document", None), "attributes", None) or []):
+            d = getattr(a, "duration", None)
+            if d: return float(d)
+    except Exception:
+        pass
+    return 0.0
+
+def is_short(m, min_sec=MIN_FULL_SEC):
+    d = song_dur(m)
+    return 0 < d < min_sec          # unknown duration is not treated as short
+
+def full_only(msgs):
+    """drop short clips; if every candidate is short keep the longest ones (never fail the render)."""
+    full = [m for m in msgs if not is_short(m)]
+    if full or not msgs: return full
+    best = max(song_dur(m) for m in msgs)
+    return [m for m in msgs if song_dur(m) >= best]
+
 async def pick(c, out, genre="", words=""):
     pools = []
     for name in (f"{P} Songs", "Common Songs"):
@@ -90,17 +118,25 @@ async def pick(c, out, genre="", words=""):
             if t == genre.lower(): gm += ms
         pools.append((allm, gm))
     w = norm(words)
+    short_exact = []
     if w:                                                   # the exact song the plan asked for, anywhere
         for allm, _ in pools:
             hit = [m for m in allm if w in norm(m.message)]
-            if hit: await c.download_media(hit[0], out); print("SG:pickx"); return 0
+            full = [m for m in hit if not is_short(m)]
+            if full: await c.download_media(full[0], out); print("SG:pickx"); return 0
+            short_exact += hit
+        if short_exact: print("SG:short")                    # only a short clip of the asked song -> full-length song instead
     for allm, _ in pools:                                   # asked song missing -> best hard-beat song for the mood
-        i = fallback_index([m.message or "" for m in allm], genre)
+        cand = full_only(allm)
+        i = fallback_index([m.message or "" for m in cand], genre)
         if i is not None:
-            await c.download_media(allm[i], out); print("SG:fallback"); return 0
+            await c.download_media(cand[i], out); print("SG:fallback"); return 0
     for allm, gm in pools:                                  # else a song of that mood
         pool = gm or ([] if genre else allm)
+        pool = full_only(pool)
         if pool: await c.download_media(random.choice(pool), out); print("SG:pickr"); return 0
+    if short_exact:                                         # nothing full-length anywhere -> the short clip as last resort
+        await c.download_media(short_exact[0], out); print("SG:pickx"); return 0
     print("SG:none"); return 2
 
 async def main():

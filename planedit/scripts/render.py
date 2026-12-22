@@ -568,6 +568,20 @@ def text_behind(canvas_in, canvas_out, hook, secs=3.0):
     if enc.returncode != 0: raise RuntimeError("tbh enc")
 
 # ---------- main build ----------
+def build2_longer_local_song(need_sec, avoid=None):
+    """longest track in the repo music/ folder that lasts at least need_sec, or None."""
+    md = os.path.join(os.path.dirname(ROOT), "music")
+    best = None
+    for f in sorted(glob.glob(os.path.join(md, "*.mp3")) + glob.glob(os.path.join(md, "lib", "*.mp3"))):
+        if avoid and os.path.abspath(f) == os.path.abspath(avoid): continue
+        try:
+            d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                               "default=nk=1:nw=1", f], text=True, timeout=30).strip())
+        except Exception:
+            continue
+        if d >= need_sec and (best is None or d > best[0]): best = (d, f)
+    return None if best is None else best[1]
+
 def local_fallback_song(mood, out):
     """last resort when Telegram has no usable song: best hard-beat track of the repo's own music/ folder."""
     try:
@@ -889,6 +903,16 @@ async def tg_part(blob):
             lp = local_fallback_song(sp.get("mood") or "", song)
             if lp: song_fb = True
     if not os.path.exists(song): log("E:song"); raise RuntimeError("song not found")
+    try:   # a short clip cannot cover the edit -> use a full-length local track instead of looping the short one
+        _sd = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                             "default=nk=1:nw=1", song], text=True, timeout=30).strip())
+    except Exception:
+        _sd = 0.0
+    if 0 < _sd < 70.0:
+        _lp = build2_longer_local_song(70.0, song)
+        if _lp:
+            import shutil; shutil.copyfile(_lp, song); song_fb = True
+            log("SONG:short->full"); note(stage="song", short_song_replaced=True)
     if song_fb:
         log("SONG:fallback"); note(stage="song", fallback=True)
         plan["_song_fallback"] = True
