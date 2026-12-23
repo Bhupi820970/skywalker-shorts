@@ -1790,6 +1790,175 @@ def _src_spot_bad(src, t, d):
         return False
 
 
+def _scene_line_groups(db, srcs, subs_fn):
+    """Occurrences of the planned scene of a dialogue beat in the sources' subtitles.
+    -> (tracks, [(k, a, e)]) with cue index ranges from the opening line to the planned end line."""
+    text = str(db.get("text") or "").strip()
+    end_t = str(db.get("end_text") or "").strip()
+    tracks, occ = {}, []
+    if not text:
+        return tracks, occ
+    for k in srcs:
+        try:
+            tracks[k] = subs_fn(k) or []
+        except Exception:
+            tracks[k] = []
+    for k, L in tracks.items():
+        try:
+            hits = [a_ for sc_, a_, _b in sub_cands(L, text, None) if sc_ >= 85]
+        except Exception:
+            hits = []
+        for a_ in hits:
+            e_ = None
+            if end_t and norm(end_t) != norm(text):
+                try:
+                    eh = sorted(b_ for sc_, _a2, b_ in sub_cands(L, end_t, None) if sc_ >= 80 and b_ >= a_
+                                and 0 <= float(L[b_][0]) - float(L[a_][0]) < 240.0)
+                except Exception:
+                    eh = []
+                if eh:
+                    e_ = eh[0]
+            if e_ is None:
+                e_ = a_
+                while e_ + 1 < len(L) and float(L[e_ + 1][0]) - float(L[e_][1]) <= 8.0 and float(L[e_ + 1][0]) - float(L[a_][0]) < 240.0:
+                    e_ += 1
+            occ.append((k, a_, e_))
+    return tracks, occ
+
+
+def _distinct_lines(items):
+    uniq = []
+    for h in items:
+        h = re.sub(r"\s+", " ", str(h or "")).strip()
+        if h and not any(_line_sim(h, u) >= 85 for u in uniq):
+            uniq.append(h)
+    return uniq
+
+
+def _scene_line_of_words(words, tracks, occ):
+    """The planned-scene subtitle line these caption words are, only when exactly one distinct line fits."""
+    txt = " ".join(str(w) for w in words).strip()
+    if len(txt.split()) < 2 or _CREDITISH.search(txt):
+        return ""
+    hits = []
+    for k, a_, e_ in occ:
+        L = tracks[k]
+        for x in range(a_, e_ + 1):
+            lt = str(L[x][2])
+            if _CREDITISH.search(lt) or len(toks(lt)) < 2:
+                continue
+            if _line_sim(txt, lt) >= 85:
+                hits.append(lt)
+    uniq = _distinct_lines(hits)
+    return uniq[0] if len(uniq) == 1 else ""
+
+
+def _line_at_rows(L, rows, t):
+    """Line spoken at source time t among cue indexes rows (covering cue, or the next cue within a 1 s lead)."""
+    cov = [x for x in rows if float(L[x][0]) - 0.15 <= t <= float(L[x][1])]
+    if len(cov) == 1:
+        return str(L[cov[0]][2])
+    if len(cov) > 1:
+        return ""
+    nxt = [x for x in rows if float(L[x][0]) > t]
+    if nxt:
+        x = min(nxt, key=lambda y: float(L[y][0]))
+        if float(L[x][0]) - t <= 1.0:
+            return str(L[x][2])
+    return ""
+
+
+def _piece_caps_are_dialogue(b_, tracks, occ):
+    t = str(b_.get("beat_caps") or "").strip()
+    if not t or _CREDITISH.search(t):
+        return False
+    for k, a_, e_ in occ:
+        for x in range(a_, e_ + 1):
+            if _line_sim(t, str(tracks[k][x][2])) >= 75:
+                return True
+    return False
+
+
+def piece_line_from_clip_caps(db, srcs, subs_fn, beats=None):
+    """Later piece of a tightened dialogue clip whose own captions and audio are unusable (credits / intro).
+    The clip is one continuous stretch of the source and its caption words carry clip times, so:
+    - caption words inside this piece that are a planned-scene line name the line;
+    - else the latest earlier caption words of the same clip that are a planned-scene line anchor the clip: the
+      piece starts (piece_off + LEAD_PAD - anchor word clip time) after that line's start, read on every
+      occurrence of that line; used only when all occurrences give the same line;
+    - else the planned opening anchors the clip start, only when the clip's first piece is not bad footage
+      itself and every occurrence of the opening gives the same line.
+    -> line text or ""."""
+    off = max(0.0, float(db.get("piece_off") or 0.0))
+    if off <= 0.2 or subs_fn is None:
+        return ""
+    caps = sorted((float(a), float(b), str(w)) for a, b, w in (db.get("clip_caps") or []))
+    tracks, occ = _scene_line_groups(db, srcs, subs_fn)
+    if not occ:
+        return ""
+    dur = float(db.get("dur") or 0.0) or 4.0
+
+    def clean(ln):
+        return ln if ln and not _CREDITISH.search(ln) else ""
+
+    # 1. words inside the piece
+    inside = [w for a, b, w in caps if off - 0.3 <= a < off + dur]
+    if inside:
+        ln = clean(_scene_line_of_words(inside[:16], tracks, occ))
+        if ln:
+            return ln
+
+    # 2. earlier caption words of the same clip that are a scene line
+    earlier = [(a, w) for a, b, w in caps if a < off - 0.3]
+    best = None
+    for s_ in range(len(earlier)):
+        for e_ in range(s_ + 1, min(len(earlier), s_ + 18)):   # exclusive end
+            phrase = [w for _t, w in earlier[s_:e_ + 1]]
+            ln = _scene_line_of_words(phrase, tracks, occ)
+            if not ln:
+                continue
+            lw, pw = toks(ln), toks(" ".join(phrase))
+            if len(pw) < len(lw) - 1 or len(pw) > len(lw) + 1:
+                continue                         # only the whole line anchors its start
+            first_t = earlier[s_][0]
+            if best is None or first_t >= best[0]:
+                best = (first_t, ln)
+    if best is not None:
+        t_anc, ln_anc = best
+        delta = off + LEAD_PAD - t_anc
+        found = []
+        for k, a_, e_ in occ:
+            L = tracks[k]
+            for x in range(a_, e_ + 1):
+                if _line_sim(str(L[x][2]), ln_anc) >= 85:
+                    rows = list(range(x, e_ + 1)) + [y for y in range(e_ + 1, min(len(L), e_ + 4))]
+                    ln = _line_at_rows(L, rows, float(L[x][0]) + delta)
+                    if ln:
+                        found.append(ln)
+        uniq = _distinct_lines(found)
+        return clean(uniq[0]) if len(uniq) == 1 else ""
+
+    # 3. opening anchor: only when the clip's first piece is not itself bad footage
+    if beats:
+        first = None
+        for b_ in beats:
+            if b_ is db or b_.get("k") != db.get("k") or str(b_.get("text") or "") != str(db.get("text") or ""):
+                continue
+            if float(b_.get("piece_off") or 0.0) <= 0.2 and b_.get("src_t") is not None and db.get("src_t") is not None:
+                if abs((float(db["src_t"]) - float(b_["src_t"])) - off) <= 0.3:
+                    first = b_
+        if first is not None and _piece_caps_are_dialogue(first, tracks, occ):
+            found = []
+            for k, a_, e_ in occ:
+                L = tracks[k]
+                ln = _line_at_rows(L, list(range(a_, min(len(L), e_ + 4))), float(L[a_][0]) - LEAD_PAD + off)
+                if ln:
+                    found.append(ln)
+            uniq = _distinct_lines(found)
+            return clean(uniq[0]) if len(uniq) == 1 else ""
+    return ""
+
+
 def piece_line_from_offset(db, srcs, subs_fn):
     """Later piece of a tightened clip whose own captions are unusable (credits / intro text): the planned line
     spoken at that piece's start is the source subtitle line that sits `piece_off` seconds after the scene's
@@ -1862,7 +2031,7 @@ def _piece_line_confirmed(db, srcs, subs_fn, line):
 
 
 def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=None, vision_ok=None, piece_line_fn=None,
-                               many=False):
+                               many=False, beats=None):
     """The SAME planned dialogue somewhere else with clean footage: every subtitle occurrence of the planned
     start line (whole track, every source), best text match first; each must pass the local card/black check,
     the audio check (the file's own audio / subtitles confirm the planned line there) and, when Gemini answers,
@@ -1883,6 +2052,13 @@ def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=Non
         if not pl_:
             # piece captions unusable: read the piece's planned line from the source subtitles at opening + offset
             pl_ = piece_line_from_offset(db, srcs, subs_fn)
+        if not pl_:
+            # still unknown: the clip's own caption timeline (earlier dialogue words of the same clip, or the
+            # opening when the clip's first piece is clean dialogue) names the line when it is unique
+            try:
+                pl_ = piece_line_from_clip_caps(db, srcs, subs_fn, beats)
+            except Exception:
+                pl_ = ""
         if pl_:
             text, off, back = pl_, 0.0, 0.15
         else:
@@ -3893,7 +4069,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     def _find_dialogue_footage(db, dur_):
         return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs(k_)[0], used_iv, dur_,
                                            audio_check=_dialogue_audio_ok, vision_ok=_spot_vision_ok,
-                                           piece_line_fn=piece_line_of, many=True)
+                                           piece_line_fn=piece_line_of, many=True, beats=dialogue_beats)
 
     def _recut_montage_beat(mb, nk, nt):
         j_ = mb["j"]; p_ = mb["path"]; d_ = mb["d"]; g_ = mb["grade"]
@@ -4213,6 +4389,8 @@ def _scene_of_cut(cuts, i, scenes, subs_text=None):
     nearest neighbouring cut that could be placed, else by edit order."""
     if not scenes:
         return None
+    if isinstance(cuts, list) and isinstance(getattr(cuts, "scene_fix", None), dict) and i in cuts.scene_fix:
+        return cuts.scene_fix[i]
     placed = {}
     for j, c in enumerate(cuts):
         if c["kind"] != "dialogue":
@@ -4410,6 +4588,123 @@ def _bracket_lines(cuts, spans, i, si, scenes, lines, caps_txt, good):
     return [re.sub(r"\s+", " ", str(lines[x][2])).strip() for x in range(lo, hi + 1)]
 
 
+def _cut_dur(c):
+    return float(c["en"]) - float(c["st"])
+
+
+def _line_index_at_start(lines, t, lead=1.0):
+    """Index of the scene subtitle line spoken at source time t, or None in a long pause or an overlap.
+    A cut that starts in a short pause just before a line (lead-in) speaks that next line."""
+    cov = [x for x, r_ in enumerate(lines) if float(r_[0]) - 0.15 <= t <= float(r_[1])]
+    if len(cov) == 1:
+        return cov[0]
+    if len(cov) > 1:
+        strict = [x for x in cov if float(lines[x][0]) <= t <= float(lines[x][1])]
+        if len(strict) == 1:
+            return strict[0]
+        if not strict:
+            return min(cov, key=lambda y: float(lines[y][0]))     # lead-in just before the next line
+        return None
+    nxt = [x for x, r_ in enumerate(lines) if float(r_[0]) > t]
+    if nxt:
+        x = min(nxt, key=lambda y: float(lines[y][0]))
+        if float(lines[x][0]) - t <= lead:
+            return x
+    return None
+
+
+
+def _possible_start_window(cuts, spans, i, si, scenes, lines, good):
+    """Earliest and latest source time (scene timeline) at which bad dialogue cut i can start, bounded by the
+    neighbouring good cuts of the same scene (or the scene opening on the left). Between the anchors the
+    reference keeps the source order and never goes back, and skipped footage only moves a cut later, so the
+    cut starts between: left anchor end + the durations of the cuts in between, and right anchor start - the
+    durations of the cuts from this one up to the right anchor. -> (lo, hi) or None."""
+    if not lines:
+        return None
+
+    def src_of(j):
+        try:
+            return spans[j][0]
+        except Exception:
+            return None
+
+    same = [j for j in range(len(cuts)) if cuts[j]["kind"] == "dialogue" and _scene_of_cut(cuts, j, scenes) == si]
+    if i not in same:
+        return None
+    pos = same.index(i)
+
+    def run_ok(a_j, b_j, ref):
+        # between two anchors only dialogue cuts of this scene, all from the anchor's source
+        for x in range(a_j + 1, b_j):
+            if cuts[x]["kind"] != "dialogue" or x not in same:
+                return False
+        return all(src_of(x) == ref for x in range(a_j, b_j + 1))
+
+    prev = [p_ for p_ in range(pos - 1, -1, -1) if good[same[p_]]]
+    nxt = [q_ for q_ in range(pos + 1, len(same)) if good[same[q_]]]
+    lo = hi = None
+    if prev:
+        jp = same[prev[0]]
+        if run_ok(jp, i, src_of(jp)):
+            lo = float(cuts[jp]["en"]) + sum(_cut_dur(cuts[x]) for x in same[prev[0] + 1:pos])
+    if nxt:
+        jq = same[nxt[0]]
+        if run_ok(i, jq, src_of(jq)):
+            hi = float(cuts[jq]["st"]) - sum(_cut_dur(cuts[x]) for x in same[pos:nxt[0]])
+    if lo is None and nxt and not prev:
+        # left side is the scene start: the scene's first dialogue cut begins on the planned opening line
+        # (a little lead-in allowed), unless an earlier cut of the scene could have skipped footage
+        jq = same[nxt[0]]
+        first = same[0]
+        if run_ok(first, jq, src_of(jq)):
+            t_open = float(lines[0][0])
+            # latest start of the first cut: right before the next good cut, minus the cuts in between
+            latest_first = float(cuts[jq]["st"]) - sum(_cut_dur(cuts[x]) for x in same[:nxt[0]])
+            if latest_first >= t_open - 1.2 - 0.01:
+                lo = t_open - 1.2 + sum(_cut_dur(cuts[x]) for x in same[:pos])
+                hi_open = latest_first + sum(_cut_dur(cuts[x]) for x in same[:pos])
+                hi = hi_open if hi is None else min(hi, hi_open)
+    if hi is None and lo is not None and prev and not nxt and len(lines) >= 2 and str((scenes[si] if si is not None and si < len(scenes) else {}).get("end") or "").strip():
+        # right side is the planned end of the scene: usable only when the scene's last dialogue cut ends on the
+        # planned ending line (then the tail runs on without skipped footage)
+        last = same[-1]
+        tail = same[prev[0]:]
+        after_last = [x for x in range(last + 1, len(cuts)) if cuts[x]["kind"] == "dialogue"
+                      and _scene_of_cut(cuts, x, scenes) == si]
+        if not after_last and run_ok(same[prev[0]], last, src_of(same[prev[0]])) and pos <= len(same) - 1:
+            e_end = float(lines[-1][1])
+            end_est = float(cuts[same[prev[0]]]["en"]) + sum(_cut_dur(cuts[x]) for x in tail[1:])
+            if abs(end_est - e_end) <= 0.6:
+                hi = end_est - sum(_cut_dur(cuts[x]) for x in same[pos:])
+    if lo is None or hi is None:
+        return None
+    if hi < lo - 0.12:
+        return None                      # anchors disagree with the cut durations: planned times inconsistent
+    return lo, max(lo, hi)
+
+
+def _same_line_over_window(lines, lo, hi):
+    """The one scene line spoken at every source time in [lo, hi], or "" when the window touches a pause or
+    more than one line."""
+    if hi < lo:
+        hi = lo
+    pts = [lo + (hi - lo) * k / 20.0 for k in range(21)]
+    idx = [_line_index_at_start(lines, t) for t in pts]
+    if any(x is None for x in idx) or len(set(idx)) != 1:
+        return ""
+    # a cue boundary strictly inside the window that sampling could miss
+    a_, b_ = float(lines[idx[0]][0]), float(lines[idx[0]][1])
+    if lo < a_ - 1.0 or hi > b_:
+        return ""
+    return re.sub(r"\s+", " ", str(lines[idx[0]][2])).strip()
+
+
+def _is_scene_first_cut(cuts, i, si, scenes):
+    same = [j for j in range(len(cuts)) if cuts[j]["kind"] == "dialogue" and _scene_of_cut(cuts, j, scenes) == si]
+    return bool(same) and same[0] == i
+
+
 def _resolve_uncertain_lines(cuts, spans, scenes, subs_fn, good, caps_txt, out, pend, heard_fn, ai_fn):
     """BiBi Dec 24: an exact-copy cut on credits / intro whose planned line is not certain is settled only by the
     file itself: the cut's own audio (speech recognition) when it still carries the dialogue, else the one scene
@@ -4446,6 +4741,28 @@ def _resolve_uncertain_lines(cuts, spans, scenes, subs_fn, good, caps_txt, out, 
             out[i].update(text=cands[0], end_text="", off=0.0, src="neighbours", uncertain=False)
             log("PL:nb")
             continue
+        wl = ""
+        try:
+            win = _possible_start_window(cuts, spans, i, meta["si"], scenes, lines, good)
+            if win and lines:
+                wl = _same_line_over_window(lines, *win)
+        except Exception:
+            wl = ""
+        if meta.get("first"):
+            wl = ""
+        elif lines and not meta.get("first") and _is_scene_first_cut(cuts, i, meta["si"], scenes) and \
+                (len(scenes) == 1 or any(cuts[j]["kind"] == "dialogue" and good[j]
+                                         and _scene_of_cut(cuts, j, scenes) == meta["si"] for j in range(len(cuts)))):
+            # the scene's first dialogue cut begins the planned scene: its planned line is the opening line
+            op = re.sub(r"\s+", " ", str(lines[0][2])).strip()
+            if _line_sim(op, scenes[meta["si"]]["start"]) >= 70 and not _CREDITISH.search(op):
+                out[i].update(text=op, end_text="", off=0.0, src="scene_start", uncertain=False)
+                log("PL:open")
+                continue
+        if wl and not _CREDITISH.search(wl) and (not cands or any(_line_sim(c_, wl) >= 85 for c_ in cands)):
+            out[i].update(text=wl, end_text="", off=0.0, src="order", uncertain=False)
+            log("PL:ord")
+            continue
         meta["cands"] = cands
         meta["lines"] = lines
         need_ai.append(i)
@@ -4474,6 +4791,66 @@ def _resolve_uncertain_lines(cuts, spans, scenes, subs_fn, good, caps_txt, out, 
             log("PL:unconfirmed")
 
 
+class _CutList(list):
+    pass
+
+
+def _placed_by_time(cuts, j, scenes):
+    for s_ in scenes:
+        if s_.get("approx") is not None and abs(float(cuts[j]["st"]) - float(s_["approx"])) <= 240.0:
+            return True
+    return False
+
+
+def _fix_scenes_after_scene_end(cuts, spans, scenes, subs_fn, good, caps_txt):
+    """A credits / intro cut cannot be placed by its source time, so it takes the scene of the nearest placed cut
+    before it. When that previous scene's planned ending line was already spoken by its last good cut, the bad cut
+    belongs to the next planned scene instead (scenes follow each other in edit order). -> dict cut -> scene."""
+    fix = {}
+    if len(scenes) < 2:
+        return fix
+    base = [_scene_of_cut(cuts, j, scenes) if c["kind"] == "dialogue" else None for j, c in enumerate(cuts)]
+    cur = list(base)
+    for i, c in enumerate(cuts):
+        if c["kind"] != "dialogue" or good[i] or _placed_by_time(cuts, i, scenes) or _cut_own_line(c):
+            continue
+        prev_d = [j for j in range(i - 1, -1, -1) if cuts[j]["kind"] == "dialogue"]
+        if not prev_d:
+            continue
+        si = cur[prev_d[0]]
+        if prev_d[0] in fix and not good[prev_d[0]] and base[i] == base[prev_d[0]]:
+            fix[i] = si
+            cur[i] = si
+            continue
+        if si is None or base[i] != si:
+            continue
+        if si + 1 >= len(scenes):
+            continue
+        end_t = str(scenes[si].get("end") or "").strip()
+        if not end_t:
+            continue
+        lg = [j for j in range(i) if cuts[j]["kind"] == "dialogue" and good[j] and cur[j] == si]
+        if not lg:
+            continue
+        g = lg[-1]
+        try:
+            L = subs_fn(spans[g][0]) or []
+        except Exception:
+            L = []
+        a_, b_ = float(cuts[g]["st"]), float(cuts[g]["en"])
+        ended = False
+        try:
+            for sc_, _x, b2 in sub_cands(L, end_t, None):
+                if sc_ >= 80 and _line_sim(str(L[b2][2]), end_t) >= 75 and abs(float(L[b2][1]) - b_) <= 0.6 and float(L[b2][1]) >= a_ - 0.5:
+                    ended = True
+        except Exception:
+            ended = False
+        if ended:
+            cur[i] = si + 1
+            fix[i] = si + 1
+    return fix
+
+
 def exact_cut_planned_lines(cuts, spans, plan, subs_fn, gemini_fn=None, heard_fn=None):
     """For every exact-copy dialogue cut: the planned dialogue spoken at its start, taken from the plan (the cut's
     own dialogue/lines field, else the planned scene lines) -- never from the cut's own captions when those are not
@@ -4492,6 +4869,12 @@ def exact_cut_planned_lines(cuts, spans, plan, subs_fn, gemini_fn=None, heard_fn
             if any(_line_sim(caps_txt[j], str(r_[2])) >= 80
                    for r_ in _scene_lines_for(cuts, spans, j, sj, scenes, subs_fn, good)[1]):
                 good[j] = True
+    try:
+        _cl = _CutList(cuts)
+        _cl.scene_fix = _fix_scenes_after_scene_end(_cl, spans, scenes, subs_fn, good, caps_txt)
+        cuts = _cl
+    except Exception:
+        pass
     out, ask, pend = [], [], []
     for i, c in enumerate(cuts):
         if c["kind"] != "dialogue":
@@ -5132,7 +5515,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     def _xfind_dialogue(db, dur_):
         return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs_x(k_)[0], xused, dur_,
                                            audio_check=_xaudio_ok, vision_ok=_xvision_ok, piece_line_fn=_xpiece_line,
-                                           many=True)
+                                           many=True, beats=xd_beats)
 
     try:
         guard_final_footage(out_path, plan, srcs, xd_beats, xm_beats, None, xused, _xsafe, _xsrc_len, L.get("box"),
