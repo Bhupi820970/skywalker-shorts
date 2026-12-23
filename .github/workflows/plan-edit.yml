@@ -134,6 +134,9 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_API_KEY_2: ${{ secrets.OPENROUTER_API_KEY_2 }}
           OPENROUTER_API_KEY_3: ${{ secrets.OPENROUTER_API_KEY_3 }}
+          FAILED_PLANS_CHAT_ID: ${{ secrets.FAILED_PLANS_CHAT_ID }}
+          FAILED_PLANS_TOPIC_TGEF: ${{ secrets.FAILED_PLANS_TOPIC_TGEF }}
+          SKY_EDIT_DATA_VAULT: ${{ secrets.SKY_EDIT_DATA_VAULT || vars.SKY_EDIT_DATA_VAULT }}
           WANT_ARTIFACT: ${{ inputs.want_artifact }}
           GH_TOKEN: ${{ github.token }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
