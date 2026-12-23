@@ -992,6 +992,8 @@ def planned_line_prompt(items, scenes):
     it = "\n".join(
         f"{t}: edit position {p.get('pos', '?')}; neighbouring subtitle lines before: \"{p.get('before', '')}\"; "
         f"after: \"{p.get('after', '')}\"; words shown/heard in this cut: \"{p.get('caps', '')}\""
+        + (f"; position guess (may be off by a line): \"{p.get('guess')}\"" if p.get("guess") else "")
+        + (f"; source subtitles at this cut's own source time: \"{p.get('src_near')}\"" if p.get("src_near") else "")
         for t, p in items)
     return ("An edit is copied from a reference. Each listed cut should show one planned dialogue, but the cut landed on "
             "credits / an intro / a logo, so its own captions are not the dialogue. Using the planned dialogue scenes and the "

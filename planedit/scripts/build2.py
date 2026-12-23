@@ -1790,7 +1790,45 @@ def _src_spot_bad(src, t, d):
         return False
 
 
-def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=None, vision_ok=None, piece_line_fn=None):
+def piece_line_from_offset(db, srcs, subs_fn):
+    """Later piece of a tightened clip whose own captions are unusable (credits / intro text): the planned line
+    spoken at that piece's start is the source subtitle line that sits `piece_off` seconds after the scene's
+    opening line, read at another (clean) occurrence of the opening line in the file's subtitles."""
+    off = max(0.0, float(db.get("piece_off") or 0.0))
+    text = str(db.get("text") or "").strip()
+    if off <= 0.2 or not text or subs_fn is None:
+        return ""
+    votes = {}
+    for k in srcs:
+        try:
+            L = subs_fn(k) or []
+        except Exception:
+            L = []
+        try:
+            occ = [c_ for c_ in sub_cands(L, text, None) if c_[0] >= 85]
+        except Exception:
+            occ = []
+        for _sc, a, _b in occ:
+            t_open = float(L[a][0])
+            if k == db.get("k") and db.get("src_t") is not None and abs(t_open + off - float(db["src_t"])) < 3.0:
+                continue                                   # the bad spot itself
+            want = t_open + off
+            row = next((r_ for r_ in L[a:] if float(r_[0]) - 0.3 <= want <= float(r_[1]) + 0.3), None)
+            if row is None:
+                nxt = [r_ for r_ in L[a:] if float(r_[0]) >= want - 0.3]
+                row = nxt[0] if nxt and float(nxt[0][0]) - want <= 2.0 else None
+            if row is None:
+                continue
+            ln = re.sub(r"\s+", " ", str(row[2])).strip()
+            if ln and not _CREDITISH.search(ln):
+                votes[ln] = votes.get(ln, 0) + 1
+    if not votes:
+        return ""
+    return max(votes.items(), key=lambda kv: kv[1])[0]
+
+
+def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=None, vision_ok=None, piece_line_fn=None,
+                               many=False):
     """The SAME planned dialogue somewhere else with clean footage: every subtitle occurrence of the planned
     start line (whole track, every source), best text match first; each must pass the local card/black check,
     the audio check (the file's own audio / subtitles confirm the planned line there) and, when Gemini answers,
@@ -1808,8 +1846,14 @@ def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=Non
             pl_ = str(piece_line_fn(db) or "").strip()
         except Exception:
             pl_ = ""
+        if not pl_:
+            # piece captions unusable: read the piece's planned line from the source subtitles at opening + offset
+            pl_ = piece_line_from_offset(db, srcs, subs_fn)
         if pl_:
             text, off, back = pl_, 0.0, 0.15
+        else:
+            return [] if many else None      # planned line of this piece unknown: never place it unchecked
+    db["_probe_text"] = text
     tw = text.split()
     probes = [text] if len(tw) <= 12 else [text, " ".join(tw[:10])]   # a long cut: its opening line finds the same dialogue
     cands = []
@@ -1834,6 +1878,7 @@ def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=Non
                 continue                                   # footage already used in the edit (no repeats)
             cands.append((-int(sc), abs(t - float(db.get("src_t") or t)), k, t))
     cands.sort()
+    good_ = []
     for _sc, _dist, k, t in cands[:8]:
         if _src_spot_bad(srcs[k], t, dur):
             continue
@@ -1849,13 +1894,21 @@ def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=Non
                     continue
             except Exception:
                 pass
-        return k, t
+        good_.append((k, t))
+        if not many:
+            return k, t
+    if many:
+        return good_
     return None
+
+
+class _RepairCapsFailed(Exception):
+    """A repaired dialogue beat could not get captions timed to its new speech."""
 
 
 def guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv, safe_fn, src_len_fn,
                         box, recut_fn, rerender_fn, max_rounds=3, classify=None, extract_strip=None,
-                        dlg_recut_fn=None, dlg_find_fn=None, spot_vision_ok=None):
+                        dlg_recut_fn=None, dlg_find_fn=None, spot_vision_ok=None, dlg_caps_fn=None):
     """Check the final render for credits / trailer / intro / logo / title-card footage in the dialogue part and the
     montage, for normal plans AND exact reference-copy plans. Gemini vision labels sampled frames of every beat
     (colourful logos, opening / OP sequences, trailers, colourful credits); the pixel heuristics are the backup when
@@ -1899,18 +1952,38 @@ def guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, loc
         for i in bad_d:
             db = dialogue_beats[i]
             dur = max(0.3, float(db.get("t1") or 0) - float(db.get("t0") or 0))
-            pick = None
+            picks = None
             if dlg_recut_fn is not None and dlg_find_fn is not None:
                 try:
-                    pick = dlg_find_fn(db, dur)
+                    picks = dlg_find_fn(db, dur)
                 except Exception as e:
-                    log(f"CG:dx:{type(e).__name__}"); pick = None
-            if pick is None:
+                    log(f"CG:dx:{type(e).__name__}"); picks = None
+            if picks is None:
+                picks = []
+            elif isinstance(picks, tuple):
+                picks = [picks]
+            done_ = False
+            for pick in picks:
+                if dlg_caps_fn is not None:
+                    try:
+                        ok_c, caps_c = dlg_caps_fn(db, pick[0], pick[1], dur)
+                    except Exception as e:
+                        note(stage="guard_caption_retime", err=type(e).__name__); ok_c, caps_c = False, None
+                    if not ok_c:
+                        # captions cannot be timed to this candidate's speech: never keep out-of-sync captions
+                        log("CG:dcapx"); continue
+                    db["_repair_caps"] = caps_c
+                try:
+                    dlg_recut_fn(db, pick[0], pick[1])
+                except _RepairCapsFailed:
+                    db.pop("_repair_caps", None)
+                    log("CG:dcapx"); continue
+                used_iv.append((pick[0], float(pick[1]), float(pick[1]) + dur))
+                changed = True; replaced += 1; done_ = True
+                log("CG:dfix")
+                break
+            if not done_:
                 still_d.append(i); continue
-            dlg_recut_fn(db, pick[0], pick[1])
-            used_iv.append((pick[0], float(pick[1]), float(pick[1]) + dur))
-            changed = True; replaced += 1
-            log("CG:dfix")
         bad_d = still_d
         for i in bad_m:
             mb = montage_beats[i]
@@ -3731,9 +3804,13 @@ def build(srcs, song, plan, cat_entry, out_path):
     def _retime_repaired_beat(db, nk, nt, dur_):
         """Captions of a repaired dialogue beat come from the NEW footage's own audio / subtitles, so they sit on
         the words actually spoken there (the old beat's caption times belonged to the old footage)."""
-        try:
+        caps_ = db.pop("_repair_caps", None)
+        if caps_ is None:
             Ls_, o_ = real_subs(nk)
-            caps_ = retime_captions_for_span(srcs[nk], nt, dur_, Ls_, o_, esub=_esub_src(srcs[nk]))
+            ok_, caps_ = repair_captions_for_candidate(srcs[nk], nt, dur_, Ls_, o_, esub=_esub_src(srcs[nk]))
+            if not ok_:
+                raise _RepairCapsFailed()
+        try:
             swap_beat_words(words, db["t0"], db["t1"], caps_, phrase=_esub_src(srcs[nk]))
             db["beat_caps"] = " ".join(str(w) for _a, _b, w in caps_)
             if _CAP_REBUILD.get("fn"):
@@ -3742,14 +3819,13 @@ def build(srcs, song, plan, cat_entry, out_path):
             log("CG:dcap")
         except Exception as e:
             note(stage="guard_caption_retime", err=type(e).__name__)
+            raise _RepairCapsFailed() from e
 
     _CAP_REBUILD = {}
 
     def _dialogue_audio_ok(k, t, db):
         """The file's own subtitles / audio confirm the planned line at t."""
         text = str(db.get("_probe_text") or db.get("text") or "").strip()
-        if float(db.get("piece_off") or 0.0) > 0.2 and text == str(db.get("text") or "").strip():
-            return True     # later piece placed by offset from the scene opening: the opening line is not inside it
         if not text:
             return False
         Ls_, _o = real_subs(k)
@@ -3776,10 +3852,14 @@ def build(srcs, song, plan, cat_entry, out_path):
             try: os.remove(p_)
             except Exception: pass
 
+    def _dialogue_caps_for(db, nk, nt, dur_):
+        Ls_, o_ = real_subs(nk)
+        return repair_captions_for_candidate(srcs[nk], nt, dur_, Ls_, o_, esub=_esub_src(srcs[nk]))
+
     def _find_dialogue_footage(db, dur_):
         return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs(k_)[0], used_iv, dur_,
                                            audio_check=_dialogue_audio_ok, vision_ok=_spot_vision_ok,
-                                           piece_line_fn=piece_line_of)
+                                           piece_line_fn=piece_line_of, many=True)
 
     def _recut_montage_beat(mb, nk, nt):
         j_ = mb["j"]; p_ = mb["path"]; d_ = mb["d"]; g_ = mb["grade"]
@@ -4002,7 +4082,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                                 _safe, _src_len, L.get("box"), _recut_montage_beat,
                                 lambda: (_join_tl(), _render_final()),
                                 dlg_recut_fn=_recut_dialogue_beat, dlg_find_fn=_find_dialogue_footage,
-                                spot_vision_ok=_spot_vision_ok)
+                                spot_vision_ok=_spot_vision_ok, dlg_caps_fn=_dialogue_caps_for)
         except RuntimeError:
             raise
         except Exception as e:
@@ -4143,6 +4223,35 @@ def piece_line_of(db, scenes=None):
     return ""
 
 
+def _subs_near(L, a, b, pad=1.0):
+    try:
+        return " / ".join(str(r_[2]).strip() for r_ in (L or []) if float(r_[1]) >= a - pad and float(r_[0]) <= b + pad)[:300]
+    except Exception:
+        return ""
+
+
+def _confirm_pick_by_source(cuts, spans, i, si, L, span_lines, line):
+    """A line picked by the cut's position in the scene is confirmed only when the source file's own subtitles
+    around the cut's source time show that same line (the cut's source time is where the planned moment was
+    meant to be, or the cut itself). Otherwise the position is uncertain."""
+    try:
+        c = cuts[i]
+        a, b = float(c["st"]), float(c["en"])
+        near = [r_ for r_ in (L or []) if float(r_[1]) >= a - 0.6 and float(r_[0]) <= b + 0.3]
+        if not near:
+            return False
+        txt = " ".join(str(r_[2]) for r_ in near)
+        if _CREDITISH.search(txt) and not any(_line_sim(str(r_[2]), line) >= 80 for r_ in near):
+            return False
+        # the line spoken at the cut start: the cue covering the start, else the first cue inside the cut
+        at_start = next((r_ for r_ in near if float(r_[0]) - 0.3 <= a <= float(r_[1]) + 0.3), near[0])
+        if _line_sim(str(at_start[2]), line) >= 80 or _line_sim(txt, line) >= 85:
+            return True
+        return False
+    except Exception:
+        return False
+
+
 def exact_cut_planned_lines(cuts, spans, plan, subs_fn, gemini_fn=None):
     """For every exact-copy dialogue cut: the planned dialogue spoken at its start, taken from the plan (the cut's
     own dialogue/lines field, else the planned scene lines) -- never from the cut's own captions when those are not
@@ -4213,13 +4322,21 @@ def exact_cut_planned_lines(cuts, spans, plan, subs_fn, gemini_fn=None):
             line = re.sub(r"\s+", " ", line).strip()
             if line and not _CREDITISH.search(line):
                 info.update(text=line, src="plan_neighbours")
+                sure = _confirm_pick_by_source(cuts, spans, i, si, L, span_lines, line)
+                if not sure:
+                    # position came from edit time (the reference may have skipped gaps): let Gemini decide
+                    info["uncertain"] = True
+                    ask.append((i, {"pos": i + 1, "before": before[-300:], "after": after[:300],
+                                    "caps": caps_txt[i][:200], "guess": line,
+                                    "src_near": _subs_near(L, float(c["st"]), float(c["en"]))}))
             elif sc:
                 info.update(text=sc["start"], end_text=sc.get("end") or "", src="plan_scene")
                 # later cut of the same scene: offset from the scene's first dialogue cut (edit time)
                 first = next((j for j in range(0, i) if cuts[j]["kind"] == "dialogue" and _scene_of_cut(cuts, j, scenes) == si), None)
                 if first is not None:
                     info["off"] = max(0.0, float(spans[i][4]) - float(spans[first][4]))
-                ask.append((i, {"pos": i + 1, "before": before[-300:], "after": after[:300], "caps": caps_txt[i][:200]}))
+                ask.append((i, {"pos": i + 1, "before": before[-300:], "after": after[:300], "caps": caps_txt[i][:200],
+                                "src_near": _subs_near(L, float(c["st"]), float(c["en"]))}))
             elif caps_txt[i] and not _CREDITISH.search(caps_txt[i]):
                 info.update(text=caps_txt[i], src="caps_noplan")
         out.append(info)
@@ -4294,6 +4411,112 @@ def retime_captions_for_span(src, st, d, subs, origin, esub=False):
     caps = dedupe_consecutive_caps([(max(0.0, float(a)), min(d, float(b)), w) for a, b, w in caps])
     caps = mono(caps, d)
     return drop_dangling_tail(caps, d)
+
+
+def _span_has_speech(src, st, d, subs=None):
+    """True when words are heard in src[st, st+d] (or, failing that, subtitle cues cover it)."""
+    for vad in (True, False):
+        try:
+            if any(-0.05 <= a < float(d) - 0.05 for a, _b, _w in src_words(src, st, d, vad=vad)):
+                return True
+        except Exception:
+            pass
+    try:
+        return any(float(b) > float(st) + 0.1 and float(a) < float(st) + float(d) - 0.1 for a, b, t in (subs or [])
+                   if str(t).strip() and not _CREDITISH.search(str(t)))
+    except Exception:
+        return False
+
+
+def captions_follow_speech(src, st, d, caps):
+    """True when the caption words sit on the words spoken in src[st, st+d] (independent second pass)."""
+    if not caps:
+        return False
+    try:
+        off = _sync_offsets(src, st, d, caps)
+    except Exception:
+        off = []
+    if len(off) >= 2:
+        bias = statistics.median(off)
+        spread = statistics.median([abs(r_ - bias) for r_ in off])
+        return abs(bias) <= 0.35 and spread <= 0.30
+    try:
+        med, n_ = sync_check(src, st, d, caps)
+    except Exception:
+        med, n_ = None, 0
+    if med is not None and n_:
+        return med <= 300
+    return True          # nothing measurable: the audio-timed captions are kept
+
+
+def gemini_retime_captions(src, st, d, caps, subs=None):
+    """Gemini looks at the footage strip plus the timed caption lines; when it says the clip should start or end
+    slightly earlier / later it gives a shift, which is applied and then checked against the audio. -> caps or None"""
+    try:
+        import ai_scene_finder as AISF
+        if not AISF.keys()["gemini"] or os.environ.get("CUT_QA", "1") == "0":
+            return None
+        p_ = os.path.join(WORK, "cg_capstrip.jpg")
+        strip = extract_shot_strip(src, st, d, p_)
+        if not strip:
+            return None
+        lines = []
+        cur = []
+        for a, b, w in caps or []:
+            if cur and float(a) - cur[-1][1] > 0.6:
+                lines.append((cur[0][0], cur[-1][1], " ".join(str(x[2]) for x in cur))); cur = []
+            cur.append((float(a), float(b), w))
+        if cur:
+            lines.append((cur[0][0], cur[-1][1], " ".join(str(x[2]) for x in cur)))
+        res = AISF.verify_dialogue_cut_with_gemini([(0, strip), (1, strip)], lines, "", float(d))
+    except Exception as e:
+        note(stage="repair_caps_gemini", err=type(e).__name__); return None
+    finally:
+        try: os.remove(os.path.join(WORK, "cg_capstrip.jpg"))
+        except Exception: pass
+    if not res or not caps:
+        return None
+    shift = -float(res.get("trim_start_delta") or 0.0)
+    if abs(shift) < 0.05:
+        return None
+    moved = [(max(0.0, float(a) + shift), min(float(d), max(float(b) + shift, float(a) + shift + 0.08)), w) for a, b, w in caps]
+    return moved if captions_follow_speech(src, st, d, moved) else None
+
+
+def repair_captions_for_candidate(src, st, d, subs, origin, esub=False):
+    """Captions for a repaired dialogue beat, timed to the NEW footage's speech.
+    -> (ok, caps). ok False means the captions could not be timed to the new speech: the repair must not be used."""
+    d = float(d)
+    caps, err = None, False
+    for attempt in range(2):
+        try:
+            caps = retime_captions_for_span(src, st, d, subs, origin, esub=esub)
+            err = False
+        except Exception as e:
+            note(stage="guard_caption_retime", err=type(e).__name__); caps, err = None, True
+        if caps and (esub or captions_follow_speech(src, st, d, caps)):
+            return True, caps
+        if caps and not esub:
+            try:
+                fixed = realign_if_drift(src, st, d, caps)[0]
+                if fixed and captions_follow_speech(src, st, d, fixed):
+                    return True, fixed
+            except Exception:
+                pass
+        if not err and attempt == 0 and caps:
+            continue
+        if not err:
+            break
+    if not caps and not err:
+        # nothing timed: fine only when nothing is spoken there
+        if esub:
+            return (not any(float(b) > st + 0.1 and float(a) < st + d - 0.1 for a, b, _t in (subs or []))), []
+        return (not _span_has_speech(src, st, d, subs)), []
+    if caps and not esub:
+        g_ = gemini_retime_captions(src, st, d, caps, subs)
+        if g_:
+            return True, g_
+    return False, None
 
 
 def swap_beat_words(words, t0, t1, caps, phrase=False):
@@ -4613,9 +4836,13 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         (dlg[:n] + mus).astype(np.float32).tofile(wav)
         afin = loud_chain(wav)
         db["k"] = nk; db["src_t"] = float(nt)
-        try:
+        caps_ = db.pop("_repair_caps", None)
+        if caps_ is None:
             Lx_, ox_ = real_subs_x(nk)
-            caps_ = retime_captions_for_span(srcs[nk], nt, dur_, Lx_, ox_, esub=_esub_src(srcs[nk]))
+            ok_, caps_ = repair_captions_for_candidate(srcs[nk], nt, dur_, Lx_, ox_, esub=_esub_src(srcs[nk]))
+            if not ok_:
+                raise _RepairCapsFailed()
+        try:
             swap_beat_words(words, db["t0"], db["t1"], caps_, phrase=_esub_src(srcs[nk]))
             if _XCAP.get("fn"):
                 _XCAP["fn"]()
@@ -4623,11 +4850,10 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             log("CG:xdcap")
         except Exception as e:
             note(stage="guard_caption_retime", err=type(e).__name__)
+            raise _RepairCapsFailed() from e
 
     def _xaudio_ok(k, t, db):
         text = str(db.get("_probe_text") or db.get("text") or "").strip()
-        if float(db.get("piece_off") or 0.0) > 0.2 and text == str(db.get("text") or "").strip():
-            return True     # later cut placed by offset from the scene opening
         if not text:
             return False
         Lx_, _ox = real_subs_x(k)
@@ -4657,14 +4883,20 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             return ""          # text already names the line spoken at this cut's start
         return piece_line_of(db, plan_dialogue_scenes(plan))
 
+    def _xdialogue_caps_for(db, nk, nt, dur_):
+        Lx_, ox_ = real_subs_x(nk)
+        return repair_captions_for_candidate(srcs[nk], nt, dur_, Lx_, ox_, esub=_esub_src(srcs[nk]))
+
     def _xfind_dialogue(db, dur_):
         return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs_x(k_)[0], xused, dur_,
-                                           audio_check=_xaudio_ok, vision_ok=_xvision_ok, piece_line_fn=_xpiece_line)
+                                           audio_check=_xaudio_ok, vision_ok=_xvision_ok, piece_line_fn=_xpiece_line,
+                                           many=True)
 
     try:
         guard_final_footage(out_path, plan, srcs, xd_beats, xm_beats, None, xused, _xsafe, _xsrc_len, L.get("box"),
                             _xrecut_montage, lambda: (R.assemble(xseg, tl), _xrender_final()),
-                            dlg_recut_fn=_xrecut_dialogue, dlg_find_fn=_xfind_dialogue, spot_vision_ok=_xvision_ok)
+                            dlg_recut_fn=_xrecut_dialogue, dlg_find_fn=_xfind_dialogue, spot_vision_ok=_xvision_ok,
+                            dlg_caps_fn=_xdialogue_caps_for)
     except RuntimeError:
         raise
     except Exception as e:

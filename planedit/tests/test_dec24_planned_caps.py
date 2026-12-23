@@ -94,7 +94,8 @@ class PieceOffset(unittest.TestCase):
         db = {"k": 0, "src_t": 105.8, "text": "planned opening line here", "piece_off": 6.0, "beat_caps": "directed by"}
         with mock.patch.object(B, "_src_spot_bad", lambda *a, **k: False):
             got = B.find_clean_dialogue_footage(db, {0: "s"}, lambda k: self.L, [], 3.0, piece_line_fn=B.piece_line_of)
-        self.assertAlmostEqual(got[1], 805.7, places=1)
+        # the piece's planned line is read from the source subtitles (opening + offset) and found directly
+        self.assertAlmostEqual(got[1], 805.85, places=1)
 
     def test_piece_line_rejects_credit_text(self):
         self.assertEqual(B.piece_line_of({"beat_caps": "directed by someone", "text": "planned opening line here"}), "")
