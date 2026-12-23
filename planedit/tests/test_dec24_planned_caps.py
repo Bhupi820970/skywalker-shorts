@@ -47,7 +47,7 @@ class PlannedLines(unittest.TestCase):
         caps = [[(0.1, 0.5, "we"), (0.5, 1.0, "should"), (1.0, 1.5, "leave")], [], []]
         cuts[1]["st"], cuts[1]["en"] = 5400.0, 5402.3      # second cut landed on credits, planned spot ~603.9
         res = B.exact_cut_planned_lines(cuts, _spans(cuts, caps), PLAN, lambda k: SUBS)
-        self.assertEqual(res[1]["src"], "plan_neighbours")
+        self.assertEqual(res[1]["src"], "neighbours")
         self.assertIn("then drive all night", res[1]["text"])
         self.assertIsNone(res[2])
 
@@ -64,9 +64,9 @@ class PlannedLines(unittest.TestCase):
             seen["n"] = len(scenes)
             return {"C0": {"scene": 1, "line": "you never listened to me"}}
         res = B.exact_cut_planned_lines(cuts, _spans(cuts, [[(0, 1, "copyright")]]), PLAN, lambda k: SUBS, gemini_fn=gem)
-        self.assertEqual(res[0]["src"], "gemini")
-        self.assertEqual(res[0]["text"], "you never listened to me")
-        self.assertEqual(seen["n"], 2)
+        # lone credits cut, two planned scenes: the file cannot say which scene, so no guessed line is used
+        self.assertEqual(res[0]["src"], "unconfirmed")
+        self.assertEqual(res[0]["text"], "")
 
     def test_exact_cuts_keep_own_line(self):
         c = B.exact_cuts_of({"exact_cuts": [{"kind": "dialogue", "start_sec": 1, "end_sec": 3, "lines": ["hello", "there"]}]})

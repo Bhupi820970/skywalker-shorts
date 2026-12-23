@@ -40,15 +40,39 @@ class PositionPick(unittest.TestCase):
             seen.extend(items)
             return {"C1": {"scene": 0, "line": "fine, pack the car"}}
         res = B.exact_cut_planned_lines(cuts, spans, PLAN, lambda k: SUBS, gemini_fn=gem)
-        self.assertEqual([t for t, _p in seen], ["C1"])
-        self.assertEqual(res[1]["src"], "gemini")
-        self.assertEqual(res[1]["text"], "fine, pack the car")
+        # two scene lines are possible after the good cut: no AI pick is trusted without the file confirming it
+        self.assertEqual(res[1]["src"], "unconfirmed")
 
-    def test_unconfirmed_pick_kept_when_gemini_silent(self):
+    def test_unconfirmed_pick_not_kept_when_gemini_silent(self):
         cuts, spans = self._case()
         res = B.exact_cut_planned_lines(cuts, spans, PLAN, lambda k: SUBS, gemini_fn=lambda i, s: None)
-        self.assertEqual(res[1]["src"], "plan_neighbours")
-        self.assertNotIn("directed", res[1]["text"])
+        self.assertEqual(res[1]["src"], "unconfirmed")
+        self.assertEqual(res[1]["text"], "")
+
+    def test_ai_pick_among_several_possible_lines_not_used(self):
+        cuts, spans = self._case()
+        res = B.exact_cut_planned_lines(cuts, spans, PLAN, lambda k: SUBS,
+                                        gemini_fn=lambda i, s: {"C1": {"scene": 0, "line": "fine, pack the car"}})
+        self.assertEqual(res[1]["src"], "unconfirmed")
+        self.assertEqual(res[1]["text"], "")
+
+    def test_whisper_of_cut_audio_confirms_line_without_any_ai(self):
+        cuts, spans = self._case()
+        res = B.exact_cut_planned_lines(cuts, spans, PLAN, lambda k: SUBS, gemini_fn=None,
+                                        heard_fn=lambda i: "fine, pack the car" if i == 1 else "")
+        self.assertEqual(res[1]["src"], "whisper")
+        self.assertEqual(res[1]["text"], "fine, pack the car")
+
+    def test_whisper_hearing_credits_does_not_confirm(self):
+        cuts, spans = self._case()
+        res = B.exact_cut_planned_lines(cuts, spans, PLAN, lambda k: SUBS, heard_fn=lambda i: "directed by someone")
+        self.assertEqual(res[1]["text"], "")
+
+    def test_unconfirmed_line_places_nothing(self):
+        db = {"k": 0, "src_t": 5400.0, "text": "", "piece_off": 0.0}
+        with mock.patch.object(B, "_src_spot_bad", lambda *a, **k: False):
+            self.assertIsNone(B.find_clean_dialogue_footage(db, {0: "s"}, lambda k: SUBS, [], 2.0,
+                                                            audio_check=lambda *a: True))
 
     def test_pick_confirmed_by_source_subtitles_not_asked(self):
         cuts, spans = self._case()

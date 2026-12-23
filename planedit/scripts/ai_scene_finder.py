@@ -1007,18 +1007,21 @@ def identify_planned_lines(items, scenes, env=None, post=None):
     """items: [(tag, {"pos", "before", "after", "caps"})]; scenes: [{"start", "end"}].
     Gemini says which planned line each bad exact-copy cut should show. -> {tag: {"scene", "line"}} or None."""
     items = [(str(t).upper(), p) for t, p in (items or [])]
-    if not items or not scenes or not keys(env)["gemini"]:
+    if not items or not scenes or not any(keys(env).values()):
         return None
     post = post or _http
     text = planned_line_prompt(items, scenes)
     t_end = time.monotonic() + 60.0
-    for prov, i, key, mdl in gemini_attempts(env):
+    for prov, i, key, mdl in _attempts(env):      # Gemini, then Groq, then OpenRouter
         if time.monotonic() > t_end:
             break
         if _is_dead(prov, i, mdl):
             continue
         try:
-            raw = call_gemini(key, mdl, text, post=post)
+            if prov == "gemini":
+                raw = call_gemini(key, mdl, text, post=post)
+            else:
+                raw = call_chat(GROQ_URL if prov == "groq" else OPENROUTER_URL, key, mdl, text, post=post)
         except KeyBad:
             _DEAD.add((prov, i, "*")); continue
         except ModelGone:
