@@ -1745,42 +1745,162 @@ def beat_is_bad(path, t0, t1, box, src_t=None, safe=None):
     return False
 
 
+def guard_vision_labels(out_path, dialogue_beats, montage_beats, box, classify=None, extract_strip=None):
+    """Gemini vision label for every beat of the final render (dialogue part + montage), from strips of sampled frames
+    of the picture area. -> {"D<i>": {...}, "M<i>": {...}} or None when Gemini gave no answer."""
+    import ai_scene_finder as AISF
+    if classify is None and (not AISF.keys()["gemini"] or os.environ.get("VISION_VET", "1") == "0"):
+        return None
+    classify = classify or AISF.classify_footage_with_vision
+    extract_strip = extract_strip or extract_shot_strip
+    items, tmp = [], []
+    try:
+        for pre, beats, tk in (("D", dialogue_beats or [], "src_t"), ("M", montage_beats or [], "t")):
+            for i, b in enumerate(beats):
+                try:
+                    t0, t1 = float(b["t0"]), float(b["t1"])
+                except Exception:
+                    continue
+                p = os.path.join(WORK, f"cg_{pre}{i}_{len(tmp)}.jpg"); tmp.append(p)
+                r = extract_strip(out_path, t0, max(0.3, t1 - t0), p, crop_box=box)
+                if r:
+                    items.append((f"{pre}{i}", r))
+        if not items:
+            return None
+        res = classify(items)
+        if isinstance(res, dict):
+            res = {k: v for k, v in res.items() if k != "_model"}
+        return res or None
+    except Exception as e:
+        log(f"CG:vx:{type(e).__name__}")
+        return None
+    finally:
+        for p in tmp:
+            try:
+                if os.path.exists(p): os.remove(p)
+            except Exception:
+                pass
+
+
+def _src_spot_bad(src, t, d):
+    """Local backup check of a source spot: credit / title card or black."""
+    try:
+        return bool(shot_credit_card(src, t, d) or spot_is_black(src, t, d))
+    except Exception:
+        return False
+
+
+def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=None, vision_ok=None):
+    """The SAME planned dialogue somewhere else with clean footage: every subtitle occurrence of the planned
+    start line (whole track, every source), best text match first; each must pass the local card/black check,
+    the audio check (the file's own audio / subtitles confirm the planned line there) and, when Gemini answers,
+    Gemini's look at that spot. Never a random nearby scene: without the planned line text nothing is picked.
+    -> (k, t) or None."""
+    text = str(db.get("text") or "").strip()
+    if not text or subs_fn is None:
+        return None
+    tw = text.split()
+    probes = [text] if len(tw) <= 12 else [text, " ".join(tw[:10])]   # a long cut: its opening line finds the same dialogue
+    cands = []
+    for k in srcs:
+        try:
+            L = subs_fn(k) or []
+        except Exception:
+            L = []
+        if not L:
+            continue
+        try:
+            found = [c_ for pr_ in probes for c_ in sub_cands(L, pr_, None)]
+        except Exception:
+            found = []
+        for sc, a, _b in found:
+            if sc < 85:
+                continue
+            t = max(0.0, float(L[a][0]) - 0.3)
+            if k == db.get("k") and db.get("src_t") is not None and abs(t - float(db["src_t"])) < max(3.0, dur):
+                continue                                   # the bad spot itself
+            if any(kk == k and t < b_ + 0.2 and t + dur > a_ - 0.2 for kk, a_, b_ in used_iv or []):
+                continue                                   # footage already used in the edit (no repeats)
+            cands.append((-int(sc), abs(t - float(db.get("src_t") or t)), k, t))
+    cands.sort()
+    for _sc, _dist, k, t in cands[:8]:
+        if _src_spot_bad(srcs[k], t, dur):
+            continue
+        if audio_check is not None:
+            try:
+                if not audio_check(k, t, db):
+                    continue
+            except Exception:
+                continue
+        if vision_ok is not None:
+            try:
+                if vision_ok(k, t, dur) is False:
+                    continue
+            except Exception:
+                pass
+        return k, t
+    return None
+
+
 def guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv, safe_fn, src_len_fn,
-                        box, recut_fn, rerender_fn, max_rounds=3):
+                        box, recut_fn, rerender_fn, max_rounds=3, classify=None, extract_strip=None,
+                        dlg_recut_fn=None, dlg_find_fn=None, spot_vision_ok=None):
     """Check the final render for credits / trailer / intro / logo / title-card footage in the dialogue part and the
-    montage. Bad montage beats are replaced with clean footage from the same scene (same beat length, so the song
-    and the timeline never move) and the edit is rendered and checked again. A bad dialogue beat keeps its planned
-    dialogue and audio: it cannot be swapped for other footage without breaking the dialogue, so it fails with
-    'credits' only when it really shows such footage. -> dict; raises RuntimeError('credits ...') when unresolved."""
-    if (plan or {}).get("exact_cuts"):
-        return {"checked": False}
+    montage, for normal plans AND exact reference-copy plans. Gemini vision labels sampled frames of every beat
+    (colourful logos, opening / OP sequences, trailers, colourful credits); the pixel heuristics are the backup when
+    Gemini gives no answer. Bad montage beats are replaced with clean footage from the same scene (same beat length,
+    so the song and the timeline never move). A bad dialogue beat is replaced by the SAME planned dialogue's clean
+    footage found again on the file's subtitles/audio (picture + voice together, so lips stay in sync), same length.
+    Only when that cannot be found does the edit fail with 'credits', so the queue tries another source file."""
     rounds = 0
     replaced = 0
+    vision_used = False
     bad_d, bad_m = [], []
+
+    def _safe_of(b, key):
+        try:
+            return safe_fn(b[key]) if b.get(key) is not None else None
+        except Exception:
+            return None
+
     for rnd in range(max_rounds + 1):
+        labels = guard_vision_labels(out_path, dialogue_beats, montage_beats, box, classify, extract_strip)
+        if labels:
+            vision_used = True
         bad_d, bad_m = [], []
         for i, db in enumerate(dialogue_beats or []):
-            safe = None
-            try:
-                safe = safe_fn(db["k"]) if db.get("k") is not None else None
-            except Exception:
-                safe = None
-            if beat_is_bad(out_path, db.get("t0"), db.get("t1"), box, db.get("src_t"), safe):
+            h = beat_is_bad(out_path, db.get("t0"), db.get("t1"), box, db.get("src_t"), _safe_of(db, "k"))
+            v = (labels or {}).get(f"D{i}")
+            if (v["bad"] if v is not None else False) or (h and not (v is not None and v.get("label") == "scene" and v.get("confidence", 0) >= 0.8)):
                 bad_d.append(i)
         for i, mb in enumerate(montage_beats or []):
-            safe = None
-            try:
-                safe = safe_fn(mb["k"])
-            except Exception:
-                safe = None
-            if beat_is_bad(out_path, mb.get("t0"), mb.get("t1"), box, mb.get("t"), safe):
+            h = beat_is_bad(out_path, mb.get("t0"), mb.get("t1"), box, mb.get("t"), _safe_of(mb, "k"))
+            v = (labels or {}).get(f"M{i}")
+            if (v["bad"] if v is not None else False) or (h and not (v is not None and v.get("label") == "scene" and v.get("confidence", 0) >= 0.8)):
                 bad_m.append(i)
         if not bad_d and not bad_m:
             break
-        if bad_d or rnd >= max_rounds:
+        if rnd >= max_rounds:
             break
         rounds += 1
         changed = False
+        still_d = []
+        for i in bad_d:
+            db = dialogue_beats[i]
+            dur = max(0.3, float(db.get("t1") or 0) - float(db.get("t0") or 0))
+            pick = None
+            if dlg_recut_fn is not None and dlg_find_fn is not None:
+                try:
+                    pick = dlg_find_fn(db, dur)
+                except Exception as e:
+                    log(f"CG:dx:{type(e).__name__}"); pick = None
+            if pick is None:
+                still_d.append(i); continue
+            dlg_recut_fn(db, pick[0], pick[1])
+            used_iv.append((pick[0], float(pick[1]), float(pick[1]) + dur))
+            changed = True; replaced += 1
+            log("CG:dfix")
+        bad_d = still_d
         for i in bad_m:
             mb = montage_beats[i]
             avoid = [float(mb["t"])]
@@ -1788,20 +1908,37 @@ def guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, loc
                                                  avoid_ts=avoid, limit=8, round_idx=rnd, credit_check=shot_credit_card)
             pick = None
             for nk, nt in cands or []:
-                if shot_credit_card(srcs[nk], nt, mb["d"]) or spot_is_black(srcs[nk], nt, mb["d"]):
+                if _src_spot_bad(srcs[nk], nt, mb["d"]):
                     continue
                 if float(nt) < LOGO_MAX_SEC:
                     continue
+                try:
+                    s_lo, s_hi = safe_fn(nk)
+                    if float(nt) < float(s_lo) or float(nt) + float(mb["d"]) > float(s_hi):
+                        continue
+                except Exception:
+                    pass
+                if spot_vision_ok is not None:
+                    try:
+                        if spot_vision_ok(nk, nt, mb["d"]) is False:
+                            continue
+                    except Exception:
+                        pass
                 pick = (nk, nt); break
             if pick is None:
                 continue
             recut_fn(mb, pick[0], pick[1])
             changed = True; replaced += 1
+        if bad_d:
+            if changed:
+                rerender_fn()
+            break
         if not changed:
             break
         rerender_fn()
         log(f"CG:repair:{rounds}")
-    out = {"checked": True, "bad_dialogue": bad_d, "bad_montage": bad_m, "replaced": replaced, "rounds": rounds}
+    out = {"checked": True, "bad_dialogue": bad_d, "bad_montage": bad_m, "replaced": replaced, "rounds": rounds,
+           "vision": vision_used, "exact": bool((plan or {}).get("exact_cuts"))}
     QA["credits_guard"] = out
     if bad_d or bad_m:
         log("CG:fail")
@@ -3288,7 +3425,9 @@ def build(srcs, song, plan, cat_entry, out_path):
                 QA["faces"].setdefault(f"block{s['order']}", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
                 d_real = real_dur(p, x1 - x0)
                 dialogue_beats.append({"path": p, "t0": tpos, "t1": tpos + d_real, "dur": d_real,
-                                       "k": k, "src_t": float(m["st"]) + float(x0), "seg_idx": len(segs) - 1})
+                                       "k": k, "src_t": float(m["st"]) + float(x0), "seg_idx": len(segs) - 1,
+                                       "text": s.get("dialogue_start_text") or "", "end_text": s.get("dialogue_end_text") or "",
+                                       "grade": grade, "push": s.get("push_in") is True, "x0": float(x0)})
                 words += [{"t0": tpos + a - x0, "t1": tpos + min(b, x1) - x0, "word": w.upper(), "phrase": bool(_es)} for a, b, w in caps if x0 <= a < x1]
                 put_audio(srcs[k], m["st"] + x0, x1 - x0, tpos)
                 for a_, b_ in speech_spans([(a - x0, min(b, x1) - x0, w) for a, b, w in caps if x0 <= a < x1], d_real): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
@@ -3555,6 +3694,59 @@ def build(srcs, song, plan, cat_entry, out_path):
             log("VO:x")
         cue_q.append(q)
     QA["voiceover"] = cue_q
+    def _recut_dialogue_beat(db, nk, nt):
+        """Guard repair of a dialogue beat: same planned dialogue, clean footage. Picture AND voice come from the
+        new spot together (lips stay in sync); the beat keeps its length, so the timeline and the song never move."""
+        nonlocal afin
+        p_ = db["path"]; dur_ = float(db["dur"])
+        box_segment(srcs[nk], nt, dur_, infos[nk][1], infos[nk][2], mode, "auto_face", L, db.get("grade") or grade, sharp, p_,
+                    "dg%d" % int(db.get("seg_idx") or 0), push=bool(db.get("push")))
+        a = np.array(vocals48(srcs[nk], nt, dur_), np.float32)
+        fr = a[: len(a) // 480 * 480].reshape(-1, 480, 2); e = np.sqrt((fr ** 2).mean(axis=(1, 2)))
+        act = e[e > 10 ** (-45 / 20)]
+        if len(act):
+            g = 10 ** (-18 / 20) / float(np.sqrt((act ** 2).mean()))
+            a *= min(g, 0.98 / max(1e-6, float(np.abs(a).max())))
+        i0 = int(float(db["t0"]) * SR); i1 = min(len(dlg_), i0 + int(round(dur_ * SR)), i0 + len(a))
+        if i1 > i0:
+            dlg_[i0:i1] = a[: i1 - i0]
+        (dlg_ + mus).astype(np.float32).tofile(wav)
+        afin = loud_chain(wav)
+        db["k"] = nk; db["src_t"] = float(nt)
+
+    def _dialogue_audio_ok(k, t, db):
+        """The file's own subtitles / audio confirm the planned line at t."""
+        text = str(db.get("text") or "").strip()
+        if not text:
+            return False
+        Ls_, _o = real_subs(k)
+        if _esub_src(srcs[k]):
+            m_ = esub_match_block(Ls_, text, db.get("end_text") or None, t + 0.3, [0.08, 0.15], 6)
+        else:
+            m_ = match_block(srcs[k], Ls_, text, db.get("end_text") or None, t + 0.3, [0.08, 0.15], 6)
+        return bool(m_.get("st") is not None and (m_.get("verified") or m_.get("unverified")) and abs(float(m_["st"]) - t) < 4.0)
+
+    def _spot_vision_ok(k, t, d):
+        """Gemini looks at a candidate spot; False only when it surely shows logo / intro / trailer / credits."""
+        import ai_scene_finder as AISF
+        if not AISF.keys()["gemini"] or os.environ.get("VISION_VET", "1") == "0":
+            return None
+        p_ = os.path.join(WORK, "cg_cand.jpg")
+        try:
+            r_ = extract_shot_strip(srcs[k], t, d, p_)
+            if not r_:
+                return None
+            res_ = AISF.classify_footage_with_vision([("R0", r_)])
+            v_ = (res_ or {}).get("R0")
+            return None if v_ is None else (not v_["bad"])
+        finally:
+            try: os.remove(p_)
+            except Exception: pass
+
+    def _find_dialogue_footage(db, dur_):
+        return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs(k_)[0], used_iv, dur_,
+                                           audio_check=_dialogue_audio_ok, vision_ok=_spot_vision_ok)
+
     def _recut_montage_beat(mb, nk, nt):
         j_ = mb["j"]; p_ = mb["path"]; d_ = mb["d"]; g_ = mb["grade"]
         if mb.get("explicit"):
@@ -3747,7 +3939,9 @@ def build(srcs, song, plan, cat_entry, out_path):
         try:
             guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
                                 _safe, _src_len, L.get("box"), _recut_montage_beat,
-                                lambda: (_join_tl(), _render_final()))
+                                lambda: (_join_tl(), _render_final()),
+                                dlg_recut_fn=_recut_dialogue_beat, dlg_find_fn=_find_dialogue_footage,
+                                spot_vision_ok=_spot_vision_ok)
         except RuntimeError:
             raise
         except Exception as e:
@@ -3872,6 +4066,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     total = tpos
     tl = os.path.join(WORK, "box_tl.mp4")
     R.assemble(segs, tl); log("C:ok")
+    xseg = list(segs)      # kept until the final footage guard has run (it may recut a beat)
     for p in segs: os.remove(p)
     try:
         tl_dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", tl],
@@ -3971,11 +4166,108 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     fc = ("[0:v]split=2[bx0][v2];[bx0]null[box];" + bg + f"[bg][box]overlay={bx}:{by}[c2];" +
           ov_f + f"[{ov_out}]ass={ass}:fontsdir=skycaps/remotion/public/fonts,setsar=1,setdar=9/16,fps={FPS},format=yuv420p[vout];"
           f"[1:a]{afin}[aout]")
-    run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, *ov_in,
-         "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-aspect", "9:16", "-shortest", "-t", f"{total:.3f}",
-         "-c:v", "libx264", "-preset", "faster", "-threads", "0", "-profile:v", "high", "-level", "5.2", "-b:v", "35M", "-maxrate", "40M", "-bufsize", "70M",
-         "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
-    log("X:exact"); os.remove(tl); os.remove(wav)
+    def _xrender_final():
+        run(["ffmpeg", "-y", "-v", "error", "-i", tl, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, *ov_in,
+             "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-aspect", "9:16", "-shortest", "-t", f"{total:.3f}",
+             "-c:v", "libx264", "-preset", "faster", "-threads", "0", "-profile:v", "high", "-level", "5.2", "-b:v", "35M", "-maxrate", "40M", "-bufsize", "70M",
+             "-g", "120", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out_path])
+    _xrender_final()
+    log("X:exact")
+    # ---- final credits / intro / logo / trailer guard on reference-copy edits too (BiBi Dec 24)
+    xd_beats, xm_beats = [], []
+    for xi_, (k_, st_, d_, dr_, at_, kind_, caps_) in enumerate(spans):
+        b_ = {"path": xseg[xi_], "k": k_, "t0": at_, "t1": at_ + dr_, "dur": dr_, "seg_idx": xi_, "grade": grade}
+        if kind_ == "dialogue":
+            txt_ = " ".join(str(w_) for _a, _b, w_ in (caps_ or [])).strip()
+            b_.update({"src_t": float(st_), "text": txt_, "end_text": ""})
+            xd_beats.append(b_)
+        else:
+            b_.update({"t": float(st_), "d": float(d_), "j": xi_})
+            xm_beats.append(b_)
+
+    def _xsrc_len(src):
+        try: return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", src], text=True, timeout=20).strip())
+        except Exception: return 3600.0
+    xkind = str(plan.get("kind") or plan.get("content_type") or "movie")
+    def _xsafe(k):
+        try: dur_k = float(infos[k][0].get("format", {}).get("duration") or 0) or _xsrc_len(srcs[k])
+        except Exception: dur_k = _xsrc_len(srcs[k])
+        if xkind == "movie" and dur_k > 1800: return 90.0, min(dur_k - 420.0, dur_k * 0.88)
+        if dur_k > 900:
+            if xkind in ("anime", "series", "cartoon"): return min(120.0, dur_k * 0.08), dur_k * 0.84
+            return min(150.0, dur_k * 0.1), dur_k * 0.84
+        return 0.0, dur_k * 0.88
+    xused = [(k_, float(st_), float(st_) + float(d_)) for k_, st_, d_, _dr, _at, _kd, _c in spans]
+
+    def _xgain(a):
+        fr = a[: len(a) // 480 * 480].reshape(-1, 480, 2)
+        if len(fr):
+            e = np.sqrt((fr ** 2).mean(axis=(1, 2))); act = e[e > 10 ** (-45 / 20)]
+            if len(act):
+                g = 10 ** (-18 / 20) / float(np.sqrt((act ** 2).mean()))
+                a = a * min(g, 0.98 / max(1e-6, float(np.abs(a).max())))
+        return a
+
+    def _xrecut_montage(mb, nk, nt):
+        box_segment(srcs[nk], nt, mb["d"], infos[nk][1], infos[nk][2], mode, "auto_face", L, grade, sharp, mb["path"], "xg%d" % mb["j"])
+        mb["k"] = nk; mb["t"] = float(nt)
+
+    def _xrecut_dialogue(db, nk, nt):
+        nonlocal afin
+        dur_ = float(db["dur"])
+        box_segment(srcs[nk], nt, dur_, infos[nk][1], infos[nk][2], mode, "auto_face", L, grade, sharp, db["path"], "xd%d" % db["seg_idx"])
+        a = _xgain(np.array(vocals48(srcs[nk], nt, dur_), np.float32))
+        i0 = int(float(db["t0"]) * SR); i1 = min(len(dlg), i0 + int(round(dur_ * SR)), i0 + len(a))
+        if i1 > i0:
+            dlg[i0:i1] = a[: i1 - i0]
+        (dlg[:n] + mus).astype(np.float32).tofile(wav)
+        afin = loud_chain(wav)
+        db["k"] = nk; db["src_t"] = float(nt)
+
+    def _xaudio_ok(k, t, db):
+        text = str(db.get("text") or "").strip()
+        if not text:
+            return False
+        Lx_, _ox = real_subs_x(k)
+        if _esub_src(srcs[k]):
+            m_ = esub_match_block(Lx_, text, None, t + 0.3, [0.08, 0.15], 6)
+        else:
+            m_ = match_block(srcs[k], Lx_, text, None, t + 0.3, [0.08, 0.15], 6)
+        return bool(m_.get("st") is not None and (m_.get("verified") or m_.get("unverified")) and abs(float(m_["st"]) - t) < 4.0)
+
+    def _xvision_ok(k, t, d):
+        import ai_scene_finder as AISF
+        if not AISF.keys()["gemini"] or os.environ.get("VISION_VET", "1") == "0":
+            return None
+        p_ = os.path.join(WORK, "cg_xcand.jpg")
+        try:
+            r_ = extract_shot_strip(srcs[k], t, d, p_)
+            if not r_:
+                return None
+            v_ = (AISF.classify_footage_with_vision([("R0", r_)]) or {}).get("R0")
+            return None if v_ is None else (not v_["bad"])
+        finally:
+            try: os.remove(p_)
+            except Exception: pass
+
+    def _xfind_dialogue(db, dur_):
+        return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs_x(k_)[0], xused, dur_,
+                                           audio_check=_xaudio_ok, vision_ok=_xvision_ok)
+
+    try:
+        guard_final_footage(out_path, plan, srcs, xd_beats, xm_beats, None, xused, _xsafe, _xsrc_len, L.get("box"),
+                            _xrecut_montage, lambda: (R.assemble(xseg, tl), _xrender_final()),
+                            dlg_recut_fn=_xrecut_dialogue, dlg_find_fn=_xfind_dialogue, spot_vision_ok=_xvision_ok)
+    except RuntimeError:
+        raise
+    except Exception as e:
+        log(f"CG:x:{type(e).__name__}")
+    finally:
+        for p_ in [tl, wav] + xseg:
+            try:
+                if os.path.exists(p_): os.remove(p_)
+            except Exception:
+                pass
     qa_frames(out_path, total, L)
     if plan.get("_song_fallback"): QA["song"] = "fallback"
     note(stage="qa", **QA)

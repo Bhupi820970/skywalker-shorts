@@ -881,3 +881,107 @@ def verify_final_video_with_vision(dialogue_frames, montage_frames, plan_summary
         if wrong >= VISION_MAX_ANSWERS: break
     log("FV:none")
     return None
+
+
+# ---------------- footage guard classification (BiBi Dec 24) ----------------
+FOOTAGE_BAD_LABELS = ("logo", "intro", "trailer", "credits", "title_card")
+FOOTAGE_MIN_CONF = 0.7
+
+
+def footage_guard_prompt(tags):
+    return (
+        "Each tile is a strip of frames (start / middle / end) from ONE beat of a short video edit.\n"
+        "- Tags D0, D1, ... are beats of the DIALOGUE part. Tags M0, M1, ... are MONTAGE beats.\n"
+        + WATERMARK_NOTE +
+        "The edit's own small captions at the bottom of the picture are also part of the edit: IGNORE them.\n"
+        "For EVERY tile decide what the SOURCE FOOTAGE shows and give exactly one label:\n"
+        "- scene: a normal story scene (dark, night, moody, snowy, foggy or quiet scenes are still 'scene'; "
+        "signs, screens or writing that belong inside the story world are still 'scene').\n"
+        "- logo: a studio / production company / distributor logo, ident or logo animation (colourful logos included).\n"
+        "- intro: an opening title sequence, opening credits, title sequence, or an anime / series opening (OP) or ending (ED) sequence.\n"
+        "- trailer: footage or cards from a trailer / teaser / preview ('coming soon', rating cards, 'in cinemas').\n"
+        "- credits: end credits or cast/crew names, plain OR colourful / stylized / illustrated, scrolling or static, "
+        "including credits drawn over live footage.\n"
+        "- title_card: a title card, chapter card, episode title card or text-only card that is not part of a story scene.\n"
+        "Only use a non-scene label when you are sure; if unsure, answer 'scene'.\n"
+        'Answer ONLY with JSON: {"tiles": {"<tag>": {"label": "scene|logo|intro|trailer|credits|title_card", "confidence": 0.0-1.0}}}\n'
+        "Tiles: %s" % (", ".join(tags) or "none")
+    )
+
+
+def parse_footage_guard(ans, tags):
+    """-> {tag: {"label", "confidence", "bad"}} for the tags present in the answer, or None."""
+    if not isinstance(ans, dict):
+        return None
+    tiles = ans.get("tiles")
+    if not isinstance(tiles, dict):
+        return None
+    ok = set(tags)
+    out = {}
+    for k, v in tiles.items():
+        tag = str(k).strip().upper()
+        if tag not in ok or not isinstance(v, dict):
+            continue
+        lab = str(v.get("label") or "scene").strip().lower().replace(" ", "_").replace("-", "_")
+        try:
+            conf = float(v.get("confidence", 1.0))
+        except Exception:
+            conf = 1.0
+        out[tag] = {"label": lab, "confidence": conf,
+                    "bad": lab in FOOTAGE_BAD_LABELS and conf >= FOOTAGE_MIN_CONF}
+    return out or None
+
+
+def classify_footage_with_vision(items, env=None, post=None, sheet_path=None):
+    """items: [(tag, strip_jpeg)]. Gemini vision labels every beat of the final render (dialogue + montage).
+    Keys/models rotate like the other vision checks. -> {tag: {...}} or None when no answer (caller uses heuristics)."""
+    import base64, tempfile
+    items = [(str(t).upper(), p) for t, p in (items or []) if p and os.path.exists(p)]
+    if not items or not keys(env)["gemini"] or str((os.environ if env is None else env).get("VISION_VET", "1")) == "0":
+        return None
+    post = post or _http
+    result, model_used = {}, None
+    for c0 in range(0, len(items), REVIEW_MAX_TILES):
+        chunk = items[c0:c0 + REVIEW_MAX_TILES]
+        tags = [t for t, _ in chunk]
+        try:
+            out = sheet_path or os.path.join(tempfile.mkdtemp(), "guard_sheet.jpg")
+            make_tagged_sheet(chunk, out, cell=(360, 180), cols=4)
+            b64 = base64.b64encode(open(out, "rb").read()).decode()
+        except Exception as e:
+            log(f"CG:sheet:{type(e).__name__}"); return result or None
+        body = {"contents": [{"role": "user", "parts": [{"text": footage_guard_prompt(tags)},
+                                                        {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
+                "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 1200}}
+        got, wrong, t_end = None, 0, time.monotonic() + VISION_BUDGET
+        for prov, i, key, mdl in gemini_attempts(env):
+            if time.monotonic() > t_end:
+                log("CG:time"); break
+            if _is_dead(prov, i, mdl):
+                continue
+            try:
+                code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
+                _classify(code, txt)
+                j = json.loads(txt)
+                raw = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
+            except KeyBad:
+                _DEAD.add((prov, i, "*")); continue
+            except ModelGone:
+                _DEAD.add((prov, "*", mdl)); continue
+            except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError):
+                _mark_transient((prov, i, mdl)); continue
+            except LimitHit:
+                _DEAD.add((prov, i, mdl)); continue
+            except Exception as e:
+                _DEAD.add((prov, i, mdl)); log(f"CG:ge{i}:err:{type(e).__name__}"); continue
+            got = parse_footage_guard(parse(raw), tags)
+            if got is not None:
+                model_used = mdl; break
+            wrong += 1
+            if wrong >= VISION_MAX_ANSWERS: break
+        if got is None:
+            return result or None
+        result.update(got)
+    if result:
+        result["_model"] = model_used
+    return result or None
