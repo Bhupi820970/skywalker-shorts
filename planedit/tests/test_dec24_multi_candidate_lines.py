@@ -61,6 +61,72 @@ class MultiCandidateExactCuts(unittest.TestCase):
         self.assertEqual(res[1]["text"], "then drive all night")
         self.assertEqual(res[2]["text"], "fine, pack the car")
 
+    def test_long_pause_before_only_possible_line_is_placed(self):
+        # 2 s pause between line 1 and line 2, 1.5 s skipped footage: cut 2 still starts on line 2 everywhere in [lo, hi]
+        subs = [(598.0, 600.5, "we should leave before dark"), (601.0, 603.0, "then drive all night"),
+                (605.0, 609.0, "fine, pack the car"), (609.2, 611.0, "and lock the door"),
+                (5400.0, 5404.0, "directed by someone")]
+        cuts = [C(598, 601), C(5400, 5402.5), C(5402.5, 5406.5), C(609, 611.2)]
+        res = self.run_lines(cuts, [G, CR, CR, E], subs=subs)
+        self.assertEqual(res[1]["text"], "then drive all night")
+        self.assertEqual(res[2]["text"], "fine, pack the car")
+
+    def test_whisper_on_one_bad_cut_narrows_adjacent_skipped_cut(self):
+        # skipped footage between good cuts: Whisper hears line 1 on cut 1 -> narrows cut 2 to line 2 without AI
+        cuts = [C(598, 601), C(5400, 5402.5), C(5402.5, 5404.3), C(607, 609.2)]
+        res = self.run_lines(cuts, [G, CR, CR, E],
+                             heard=lambda i: "then drive all night" if i == 1 else "directed by someone")
+        self.assertEqual(res[1]["text"], "then drive all night")
+        self.assertEqual(res[1]["src"], "whisper")
+        self.assertEqual(res[2]["text"], "fine, pack the car")
+        self.assertEqual(res[2]["src"], "neighbours")
+
+    def test_own_line_on_bad_cut_narrows_adjacent_skipped_cut(self):
+        cuts = [C(598, 601), C(5400, 5402.5, own="then drive all night"), C(5402.5, 5404.3), C(607, 609.2)]
+        res = self.run_lines(cuts, [G, CR, CR, E])
+        self.assertEqual(res[1]["src"], "cut")
+        self.assertEqual(res[2]["text"], "fine, pack the car")
+        self.assertEqual(res[2]["src"], "neighbours")
+
+    def test_tail_with_skipped_footage_still_bounds_earlier_bad_cut(self):
+        # tail ends 1.0 s before planned end (skipped footage), yet cut 1 cannot start past line 1 without pushing cut 3 past e_end
+        cuts = [C(598, 601), C(5400, 5403), C(5403, 5406), C(5406, 5407.0)]
+        res = self.run_lines(cuts, [G, CR, CR, CR])
+        self.assertEqual(res[1]["text"], "then drive all night")
+
+    def test_next_scene_lone_credits_cut_after_previous_scene_end_gets_opening(self):
+        # scene 0 finished its planned ending line; scene 1 has no good cut of its own
+        cuts = [C(598, 600.5), C(601, 606), C(5400, 5403)]
+        caps = [G, W("then drive all night fine, pack the car"), CR]
+        res = self.run_lines(cuts, caps, plan=PLAN2, subs=SUBS2)
+        self.assertEqual(res[2]["scene"], 1)
+        self.assertEqual(res[2]["text"], "you never listened to me")
+
+    def test_scene_boundary_without_planned_end_when_subtitle_block_finished(self):
+        plan_no_end = {"timeline": [{"type": "dialogue_clip", "dialogue_start": "we should leave before dark",
+                                     "approx_time": "00:10:00"},
+                                    {"type": "dialogue_clip", "dialogue_start": "you never listened to me",
+                                     "dialogue_end": "that is the problem", "approx_time": "00:30:00"}]}
+        cuts = [C(598, 600.5), C(601, 606), C(5400, 5403), C(1801, 1806)]
+        caps = [G, W("then drive all night fine, pack the car"), CR, W("nobody told me anything that is the problem")]
+        res = self.run_lines(cuts, caps, plan=plan_no_end, subs=SUBS2)
+        self.assertEqual(res[2]["scene"], 1)
+        self.assertEqual(res[2]["text"], "you never listened to me")
+
+    def test_bad_cut_before_second_scene_opening_gets_first_scene_opening(self):
+        # scene 0 has no good cut; the first good cut of scene 1 already starts on scene 1's opening line
+        cuts = [C(5400, 5403), C(1798, 1801), C(1801, 1806)]
+        caps = [CR, W("you never listened to me"), W("nobody told me anything that is the problem")]
+        res = self.run_lines(cuts, caps, plan=PLAN2, subs=SUBS2)
+        self.assertEqual(res[0]["scene"], 0)
+        self.assertEqual(res[0]["text"], "we should leave before dark")
+
+    def test_unconfirmed_exact_cut_never_falls_back_to_credits_captions(self):
+        b_src = open(os.path.join(HERE, "..", "scripts", "build2.py"), encoding="utf-8").read()
+        self.assertIn('pl_.get("src") == "unconfirmed"', b_src)
+        q_src = open(os.path.join(HERE, "..", "scripts", "plan_queue.py"), encoding="utf-8").read()
+        self.assertIn('"credits"', q_src)
+
     def test_credits_cut_starting_in_short_pause(self):
         cuts = [C(598, 600.6), C(5400, 5403.3), C(5403.3, 5406.4), C(607, 609.2)]
         res = self.run_lines(cuts, [W("we should leave"), CR, CR, E])
@@ -150,6 +216,41 @@ class LaterPieceFromClipCaptions(unittest.TestCase):
                              "and the later line spoken")
             bad_first = dict(first, beat_caps="directed by someone")
             self.assertEqual(B.piece_line_from_clip_caps(db, {0: "s"}, lambda k: self.L, [bad_first, db]), "")
+
+    def test_later_clip_words_anchor_bad_piece_when_earlier_missing(self):
+        clip = [(6.7, 7.0, "directed"), (7.0, 7.5, "by")] + self.words(9.7, "closing line of scene")
+        db = self.piece(clip)
+        with mock.patch.object(B, "src_words", side_effect=RuntimeError("no")),              mock.patch.object(B, "_esub_src", lambda s: False), mock.patch.object(B, "_src_spot_bad", lambda *a, **k: False):
+            self.assertEqual(B.piece_line_from_clip_caps(db, {0: "s"}, lambda k: self.L), "and the later line spoken")
+            got = B.find_clean_dialogue_footage(db, {0: "s"}, lambda k: self.L, [], 2.3, audio_check=lambda *a: True,
+                                                piece_line_fn=B.piece_line_of)
+        self.assertAlmostEqual(got[1], 805.85, places=1)
+
+    def test_later_sibling_beat_caps_anchor_bad_piece(self):
+        db = self.piece([(6.7, 7.0, "directed"), (7.0, 7.5, "by")])
+        bad_first = {"k": 0, "src_t": 2994.0, "piece_off": 0.0, "text": "planned opening line here",
+                     "beat_caps": "directed by someone"}
+        later_sib = {"k": 0, "src_t": 3003.0, "piece_off": 9.0, "dur": 2.3, "text": "planned opening line here",
+                     "beat_caps": "closing line of scene"}
+        with mock.patch.object(B, "src_words", side_effect=RuntimeError("no")), mock.patch.object(B, "_esub_src", lambda s: False):
+            self.assertEqual(B.piece_line_from_clip_caps(db, {0: "s"}, lambda k: self.L, [bad_first, db, later_sib]),
+                             "and the later line spoken")
+
+    def test_sibling_piece_whisper_anchors_bad_piece(self):
+        db = self.piece([(6.7, 7.0, "directed"), (7.0, 7.5, "by")])
+        sib = {"k": 0, "src_t": 2997.0, "piece_off": 3.0, "dur": 2.3, "text": "planned opening line here",
+               "beat_caps": "directed by someone"}
+        heard = self.words(0.7, "middle line of the scene")
+        with mock.patch.object(B, "src_words", lambda src, st, d: heard if abs(st - 2997.0) < 0.1 else []),              mock.patch.object(B, "_esub_src", lambda s: False):
+            self.assertEqual(B.piece_line_from_clip_caps(db, {0: "s"}, lambda k: self.L, [sib, db]),
+                             "and the later line spoken")
+
+    def test_later_piece_with_all_siblings_on_credits_stays_unknown(self):
+        db = self.piece([(6.7, 7.0, "directed"), (7.0, 7.5, "by")])
+        bad_sib = {"k": 0, "src_t": 3003.0, "piece_off": 9.0, "dur": 2.3, "text": "planned opening line here",
+                   "beat_caps": "directed by someone"}
+        with mock.patch.object(B, "src_words", side_effect=RuntimeError("no")), mock.patch.object(B, "_esub_src", lambda s: False):
+            self.assertEqual(B.piece_line_from_clip_caps(db, {0: "s"}, lambda k: self.L, [db, bad_sib]), "")
 
 
 if __name__ == "__main__":
