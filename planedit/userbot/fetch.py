@@ -653,7 +653,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
                         await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
             except Exception:
                 log("B:cbx"); continue
-        end = time.time() + (0 if got is not None else 120)
+        end = time.time() + (0 if got is not None else 240)   # BiBi Dec 24: wait up to 4 min for the bot to deliver the file
         while time.time() < end and got is None:
             await asyncio.sleep(5)
             async for m in c.iter_messages(bot, min_id=base2, limit=10):
