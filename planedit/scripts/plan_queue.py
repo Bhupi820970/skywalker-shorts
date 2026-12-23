@@ -121,10 +121,21 @@ def content_dup(state, f, sha):
     return False
 
 FP_ENV = ("FAILED_PLANS_CHAT_ID", "TG_SESSION", "TG_API_ID", "TG_API_HASH")
+FP_SESSION_ENV = ("TG_SESSION", "TG_API_ID", "TG_API_HASH")
+# When FAILED_PLANS_CHAT_ID is not set, the failed-plans forum is found by its dialog title in the logged-in account.
+FP_TITLES = ("failed plans",)
+FP_TOPIC_WORD = "skywalker"      # topic of this repo inside the shared failed-plans forum, matched by title
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 def fp_configured():
-    return all(os.environ.get(k, "").strip() for k in FP_ENV)
+    """Telegram session present. FAILED_PLANS_CHAT_ID is optional: without it the forum is found by title."""
+    return all(os.environ.get(k, "").strip() for k in FP_SESSION_ENV)
+
+def fp_chat_id():
+    raw = os.environ.get("FAILED_PLANS_CHAT_ID", "").strip()
+    if not raw: return None
+    try: return int(raw)
+    except ValueError: return None
 
 def _safe_name(name):
     n = re.sub(r'[\\/\r\n"]+', "_", str(name or "plan")).strip() or "plan"
@@ -163,12 +174,57 @@ async def _fp_entity(c, chat_id):
             continue
     raise ValueError("failed-plans chat not found")
 
+def _fp_norm_title(t):
+    return re.sub(r"\s+", " ", str(t or "")).strip().lower()
+
+async def _fp_find_by_title(c):
+    """Find the existing failed-plans forum by dialog title (case/space-insensitive). Prefers the forum (topics)
+    version over an old basic group with the same title. Never creates or renames anything. -> entity or None."""
+    best = None
+    async for d in c.iter_dialogs():
+        if _fp_norm_title(getattr(d, "name", "")) not in FP_TITLES:
+            continue
+        ent = getattr(d, "entity", d)
+        if getattr(ent, "forum", False):
+            return ent
+        if best is None and getattr(d, "is_group", False):
+            best = ent
+    return best
+
+async def _fp_topics(c, ent):
+    from telethon import functions
+    try:
+        res = await c(functions.messages.GetForumTopicsRequest(peer=ent, offset_date=0, offset_id=0, offset_topic=0, limit=100))
+    except Exception:
+        res = await c(functions.channels.GetForumTopicsRequest(channel=ent, offset_date=0, offset_id=0, offset_topic=0, limit=100))
+    return [(getattr(t, "id", None), getattr(t, "title", "") or "") for t in getattr(res, "topics", []) or [] if getattr(t, "id", None)]
+
+async def _fp_topic_for_repo(c, ent):
+    """Topic named for this repo (title contains the repo word) -> its id; else None (= the forum's General topic)."""
+    if not getattr(ent, "forum", False):
+        return None
+    try:
+        tops = await _fp_topics(c, ent)
+    except Exception:
+        return None
+    for tid, title in tops:
+        if FP_TOPIC_WORD in _fp_norm_title(title):
+            return tid
+    return None
+
 async def _fp_send(chat_id, topic_id, fname, data, caption):
     from common import tg_client                       # same Telethon session setup as the rest of this repo
     c = None
     try:
         c = await tg_client()
-        ent = await _fp_entity(c, chat_id)
+        if chat_id is None:
+            ent = await _fp_find_by_title(c)
+            if ent is None:
+                log("FP:noforum"); return False
+            if topic_id is None:
+                topic_id = await _fp_topic_for_repo(c, ent)
+        else:
+            ent = await _fp_entity(c, chat_id)
         bio = io.BytesIO(data); bio.name = fname
         await c.send_file(ent, bio, caption=caption, reply_to=topic_id, force_document=True)
         return True
@@ -183,7 +239,7 @@ def upload_failed_plan(name, raw_bytes, status, reason, attempts):
     if not fp_configured():
         log("FP:off"); return False
     try:
-        chat_id = int(os.environ["FAILED_PLANS_CHAT_ID"].strip())
+        chat_id = fp_chat_id()          # None -> locate the forum by its title
         topic_id = fp_topic_id()
         data = raw_bytes.encode("utf-8") if isinstance(raw_bytes, str) else (bytes(raw_bytes) if raw_bytes else b"")
         fname = _safe_name(name or "plan.json")
@@ -450,6 +506,7 @@ WHY_MSG = {"nomedia": "teeno bots pe file nahi mili (ya English audio wali file 
            "fetch": "file laate waqt error aaya", "dlg": "dialogue match nahi hua, isliye galat scene upload nahi kiya",
            "lowres": "file ki quality kam thi", "song": "song Skywalker Songs group mein nahi mila",
            "hsub": "file mein burned-in (hardcoded) subtitles the",
+           "credits": "credits / intro / logo / trailer footage hatane ke liye clean replacement nahi mila",
            "timeout": "file bahut slow ya corrupt thi (timeout ho gaya)",
            "render": "edit banate waqt error aaya", "auth": "Telegram login issue", "cap": "aaj ki bot search limit khatam"}
 
@@ -571,7 +628,7 @@ def process(plan, fid, n, state_marks=True, dead_bots=None, vault_only=False):
         elif code == "timeout":
             _blacklist_vault_ids("vault_timeout", bad_ids)   # slow/corrupt stream: skip and try alternate
         # On file-specific failure (noeng/dlg/lowres/hsub/timeout), skip this file and retry with the next candidate/bot
-        if not auth and code in ("noeng", "dlg", "lowres", "timeout", "hsub") and try_idx < MAX_FILE_RETRIES:
+        if not auth and code in ("noeng", "dlg", "lowres", "timeout", "credits", "hsub") and try_idx < MAX_FILE_RETRIES:
             skip_vault_ids.update(bad_ids)
             try:
                 lp = os.path.join(ROOT, "last_pick.json")

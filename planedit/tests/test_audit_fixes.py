@@ -174,7 +174,7 @@ class CaptionsPreflightAndV2(unittest.TestCase):
         self.assertIn("if not _es:\n                try: caps = snap_onsets", src)
         self.assertIn("_best_action_ts(srcs[k], t, d_j, only_hint=True)", src)
         self.assertIn('\n            q.update({"heard": m["heard"], "at": round(at, 2)})', src)
-        self.assertIn("SPEECH_OVER_MUSIC_DB = 5.0", src)
+        self.assertIn("SPEECH_OVER_MUSIC_DB = 3.6", src)
 
 
 if __name__ == "__main__":

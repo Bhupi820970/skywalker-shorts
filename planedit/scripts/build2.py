@@ -1660,6 +1660,159 @@ def verify_and_repair_final_video(out_path, plan, srcs, dialogue_beats, montage_
     QA["final_vision_qa"] = out
     return out
 
+
+# ---------------- final credits / intro / title-card / trailer guard (BiBi Dec 24) ----------------
+# Credits scenes, trailers and the film/episode's own intro-type footage (studio logos, opening titles, title cards)
+# must not appear anywhere in the edit. The final render is checked beat by beat (dialogue part + montage). A bad beat
+# is replaced with clean footage and the edit is rendered and checked again; only when no clean replacement exists
+# does the edit fail, with the clear code "credits".
+LOGO_MAX_SEC = 15.0          # studio logos sit at the very start of a file
+CARD_MIN_FRAMES = 2          # >= 2 sampled frames (3 per second) must look like a card: one odd frame is not enough
+
+
+def _beat_frames(path, t0, t1, box=None, canvas=(2160, 3840), sps=3.0):
+    """Sampled RGB frames of the rendered picture area of [t0, t1] in the output. -> array or None."""
+    try:
+        if t0 is None or t1 is None or float(t1) - float(t0) < 0.25:
+            return None
+        pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                                 "stream=width,height", "-of", "json", path], text=True, timeout=30))
+        W, H = int(pr["streams"][0]["width"]), int(pr["streams"][0]["height"])
+        vf = ""
+        if box:
+            sx, sy = W / float(canvas[0]), H / float(canvas[1])
+            bx, by, bw, bh = [int(round(v * s)) for v, s in zip(box, (sx, sy, sx, sy))]
+            bx, by = max(0, bx), max(0, by); bw, bh = min(bw, W - bx), min(bh, H - by)
+            if bw >= 16 and bh >= 16:
+                iw, ih = int(bw * 0.9) // 2 * 2, int(bh * 0.9) // 2 * 2
+                vf = f"crop={iw}:{ih}:{bx + (bw - iw) // 2}:{by + (bh - ih) // 2},"
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{float(t0) + 0.05:.2f}", "-i", path, "-t", f"{float(t1) - float(t0) - 0.1:.2f}",
+                              "-vf", vf + f"fps={sps},scale=160:90", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True, timeout=120).stdout
+        nf = len(raw) // (160 * 90 * 3)
+        if nf < 1:
+            return None
+        return np.frombuffer(raw[:nf * 160 * 90 * 3], np.uint8).reshape(nf, 90, 160, 3)
+    except Exception:
+        return None
+
+
+def _title_card_frame(rgb):
+    """Flat title card / plain studio-logo card: one flat background colour fills almost the whole picture and the
+    picture has almost no texture. Normal dark scenes keep texture (noise, shapes, faces), so they are not cards."""
+    try:
+        a = np.asarray(rgb, dtype=np.float32)
+        if a.ndim != 3 or a.size == 0:
+            return False
+        g = a[..., :3].mean(axis=2)
+        gx = np.abs(np.diff(g, axis=1)); gy = np.abs(np.diff(g, axis=0))
+        edges = float((gx > 40).mean() + (gy > 40).mean()) / 2.0
+        med = np.median(a[..., :3].reshape(-1, 3), axis=0)
+        near = float((np.abs(a[..., :3] - med).max(axis=2) < 24.0).mean())
+        return bool(near >= 0.82 and edges < 0.035)
+    except Exception:
+        return False
+
+
+def beat_bad_frames(path, t0, t1, box=None):
+    """-> (credit/title-card frames, flat-card frames, sampled frames) for one beat of the final render."""
+    arr = _beat_frames(path, t0, t1, box)
+    if arr is None:
+        return 0, 0, 0
+    cards = sum(1 for i in range(len(arr)) if credit_card_frame(arr[i]))
+    flat = sum(1 for i in range(len(arr)) if _title_card_frame(arr[i]))
+    return cards, flat, len(arr)
+
+
+def beat_is_bad(path, t0, t1, box, src_t=None, safe=None):
+    """True when a beat of the final render shows credits / a title card / a studio logo / intro-type footage.
+    safe = (lo, hi) allowed source range (intro/OP head and credits/ED tail excluded)."""
+    cards, flat, nf = beat_bad_frames(path, t0, t1, box)
+    if nf <= 0:
+        return False
+    if cards >= min(CARD_MIN_FRAMES, nf) and cards >= 0.34 * nf:
+        return True
+    if flat >= min(CARD_MIN_FRAMES, nf) and flat >= 0.5 * nf:
+        return True
+    if src_t is not None:
+        st = float(src_t)
+        if st < LOGO_MAX_SEC and (cards >= 1 or flat >= 1):   # very start of the file: studio logos / distributor cards
+            return True
+        if safe is not None and (st < float(safe[0]) or st >= float(safe[1])):
+            # inside the opening / ending zone only when the picture also looks card-like (dark scenes there are fine)
+            if cards >= 1 or flat >= 1:
+                return True
+    return False
+
+
+def guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv, safe_fn, src_len_fn,
+                        box, recut_fn, rerender_fn, max_rounds=3):
+    """Check the final render for credits / trailer / intro / logo / title-card footage in the dialogue part and the
+    montage. Bad montage beats are replaced with clean footage from the same scene (same beat length, so the song
+    and the timeline never move) and the edit is rendered and checked again. A bad dialogue beat keeps its planned
+    dialogue and audio: it cannot be swapped for other footage without breaking the dialogue, so it fails with
+    'credits' only when it really shows such footage. -> dict; raises RuntimeError('credits ...') when unresolved."""
+    if (plan or {}).get("exact_cuts"):
+        return {"checked": False}
+    rounds = 0
+    replaced = 0
+    bad_d, bad_m = [], []
+    for rnd in range(max_rounds + 1):
+        bad_d, bad_m = [], []
+        for i, db in enumerate(dialogue_beats or []):
+            safe = None
+            try:
+                safe = safe_fn(db["k"]) if db.get("k") is not None else None
+            except Exception:
+                safe = None
+            if beat_is_bad(out_path, db.get("t0"), db.get("t1"), box, db.get("src_t"), safe):
+                bad_d.append(i)
+        for i, mb in enumerate(montage_beats or []):
+            safe = None
+            try:
+                safe = safe_fn(mb["k"])
+            except Exception:
+                safe = None
+            if beat_is_bad(out_path, mb.get("t0"), mb.get("t1"), box, mb.get("t"), safe):
+                bad_m.append(i)
+        if not bad_d and not bad_m:
+            break
+        if bad_d or rnd >= max_rounds:
+            break
+        rounds += 1
+        changed = False
+        for i in bad_m:
+            mb = montage_beats[i]
+            avoid = [float(mb["t"])]
+            cands = collect_montage_replacements(mb["k"], mb["d"], lock_win, used_iv, safe_fn, src_len_fn, srcs,
+                                                 avoid_ts=avoid, limit=8, round_idx=rnd, credit_check=shot_credit_card)
+            pick = None
+            for nk, nt in cands or []:
+                if shot_credit_card(srcs[nk], nt, mb["d"]) or spot_is_black(srcs[nk], nt, mb["d"]):
+                    continue
+                if float(nt) < LOGO_MAX_SEC:
+                    continue
+                pick = (nk, nt); break
+            if pick is None:
+                continue
+            recut_fn(mb, pick[0], pick[1])
+            changed = True; replaced += 1
+        if not changed:
+            break
+        rerender_fn()
+        log(f"CG:repair:{rounds}")
+    out = {"checked": True, "bad_dialogue": bad_d, "bad_montage": bad_m, "replaced": replaced, "rounds": rounds}
+    QA["credits_guard"] = out
+    if bad_d or bad_m:
+        log("CG:fail")
+        raise RuntimeError("credits/intro/trailer footage remains: no clean replacement found")
+    if replaced:
+        log(f"CG:fixed:{replaced}")
+    else:
+        log("CG:ok")
+    return out
+
+
 ESUB_MIN = 80     # planned line vs the file's own English subtitle cue (fuzzy score) for Japanese-audio anime
 
 def esub_match_block(L, start_txt, end_txt, ap, pad, cap):
@@ -2485,7 +2638,7 @@ def _center_place(tw, th, lay, faces, locked=None):
 # BiBi Dec 18: user asks -> song bed clearly audible under dialogue from 0 s (+5 dB, ducking kept), montage max 12-15 s,
 # quiet after the last spoken line max ~3 s, then straight into the montage with a smooth (not sudden) song rise.
 BED_BOOST_DB = 5.0          # added to the plan's dialogue-bed level (old bed felt too low, montage entry felt like a shock)
-SPEECH_OVER_MUSIC_DB = 5.0  # speech RMS stays >= this much above the ducked bed (was 9 dB)
+SPEECH_OVER_MUSIC_DB = 3.6  # speech RMS stays >= this much above the ducked bed (BiBi Dec 24: 5.0 -> 3.6)
 MON_MAX, MON_DEF = 15.0, 13.0
 MON_MAX_MUSIC_ONLY, MON_DEF_MUSIC_ONLY = 60.0, 20.0
 HOLD_DEF, HOLD_MAX = 1.5, 2.0  # BiBi Dec 18: clip ends 1-2 s after the last planned line, then straight into the montage
@@ -3134,7 +3287,8 @@ def build(srcs, song, plan, cat_entry, out_path):
                 segs.append(p); add_shots(info, tpos, infos[k][1], infos[k][2])
                 QA["faces"].setdefault(f"block{s['order']}", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
                 d_real = real_dur(p, x1 - x0)
-                dialogue_beats.append({"path": p, "t0": tpos, "t1": tpos + d_real, "dur": d_real})
+                dialogue_beats.append({"path": p, "t0": tpos, "t1": tpos + d_real, "dur": d_real,
+                                       "k": k, "src_t": float(m["st"]) + float(x0), "seg_idx": len(segs) - 1})
                 words += [{"t0": tpos + a - x0, "t1": tpos + min(b, x1) - x0, "word": w.upper(), "phrase": bool(_es)} for a, b, w in caps if x0 <= a < x1]
                 put_audio(srcs[k], m["st"] + x0, x1 - x0, tpos)
                 for a_, b_ in speech_spans([(a - x0, min(b, x1) - x0, w) for a, b, w in caps if x0 <= a < x1], d_real): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
@@ -3590,6 +3744,14 @@ def build(srcs, song, plan, cat_entry, out_path):
                 )
             except Exception as e:
                 log(f"FV:x:{type(e).__name__}")
+        try:
+            guard_final_footage(out_path, plan, srcs, dialogue_beats, montage_beats, lock_win, used_iv,
+                                _safe, _src_len, L.get("box"), _recut_montage_beat,
+                                lambda: (_join_tl(), _render_final()))
+        except RuntimeError:
+            raise
+        except Exception as e:
+            log(f"CG:x:{type(e).__name__}")
     finally:
         for p in segs + [tl, wav]:
             try:

@@ -1026,6 +1026,7 @@ if __name__ == "__main__":
                 "qa" if (isinstance(e, FinalQAFailError) or "final qa failed" in em) else
                 "dlg" if ("planned dialogue not found" in em or "no block verified" in em or "planned dialogue voice muted" in em) else
                 "hsub" if (isinstance(e, HardsubSourceError) or "hardsub source" in em) else
+                "credits" if "credits/intro/trailer footage remains" in em else
                 "timeout" if (isinstance(e, subprocess.TimeoutExpired) or "timeoutexpired" in em or "timed out" in em) else
                 "lowres" if "low res" in em else "song" if "song not found" in em else "render")
         try: open("fail_code.txt", "w").write(code)        # local only: plan_queue turns it into a private note

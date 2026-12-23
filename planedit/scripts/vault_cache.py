@@ -5,6 +5,8 @@ import io, json, os, re, random, hashlib
 from common import log, norm
 
 VAULT = os.environ.get("SKY_EDIT_DATA_VAULT", "").strip() or "Skywalker_Edit_Data"   # Skywalker-only (missing -> cache skipped)
+# The cache forum that really exists is named differently from the old default: accept it as a fallback (by name only).
+VAULT_FALLBACKS = ("Edit_Data_Vault",)
 VER = 1
 
 def src_key(plan, k):
@@ -44,10 +46,27 @@ def topic_names(plan):
 def block_key(start_txt, end_txt):
     return norm(start_txt or "")[:80] + "|" + norm(end_txt or "")[:80]
 
+def _vnorm(t):
+    return re.sub(r"\s+", " ", str(t or "")).strip().lower()
+
 async def _vault(c):
+    """Existing cache forum/channel by name, case-insensitive: configured name first, then the known real name.
+    Never creates a channel. -> entity or None."""
+    want = []
+    for n in (VAULT,) + tuple(VAULT_FALLBACKS):
+        n = _vnorm(n)
+        if n and n not in want: want.append(n)
+    found = {}
     async for d in c.iter_dialogs():
-        if d.name == VAULT and getattr(d, "is_channel", False):
-            return d.entity
+        nm = _vnorm(getattr(d, "name", ""))
+        if nm in want and (getattr(d, "is_channel", False) or getattr(d, "is_group", False)):
+            ent = d.entity
+            # prefer the topics (forum) version when two dialogs share the name
+            if nm not in found or (getattr(ent, "forum", False) and not getattr(found[nm], "forum", False)):
+                found[nm] = ent
+    for n in want:
+        if n in found:
+            return found[n]
     return None
 
 async def _topics(c, ch):
