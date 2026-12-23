@@ -985,3 +985,61 @@ def classify_footage_with_vision(items, env=None, post=None, sheet_path=None):
     if result:
         result["_model"] = model_used
     return result or None
+
+
+def planned_line_prompt(items, scenes):
+    sc = "\n".join(f"S{n}: starts \"{s.get('start', '')}\" ends \"{s.get('end', '')}\"" for n, s in enumerate(scenes))
+    it = "\n".join(
+        f"{t}: edit position {p.get('pos', '?')}; neighbouring subtitle lines before: \"{p.get('before', '')}\"; "
+        f"after: \"{p.get('after', '')}\"; words shown/heard in this cut: \"{p.get('caps', '')}\""
+        for t, p in items)
+    return ("An edit is copied from a reference. Each listed cut should show one planned dialogue, but the cut landed on "
+            "credits / an intro / a logo, so its own captions are not the dialogue. Using the planned dialogue scenes and the "
+            "subtitle lines of the neighbouring cuts, tell which planned dialogue line is spoken at the START of each cut.\n"
+            f"Planned dialogue scenes:\n{sc}\n\nCuts:\n{it}\n\n"
+            "Answer JSON only: {\"lines\": {\"<cut id>\": {\"scene\": <scene number>, \"line\": \"<the subtitle line spoken "
+            "at the start of that cut, copied from the neighbouring subtitle lines when possible>\"}}}")
+
+
+def identify_planned_lines(items, scenes, env=None, post=None):
+    """items: [(tag, {"pos", "before", "after", "caps"})]; scenes: [{"start", "end"}].
+    Gemini says which planned line each bad exact-copy cut should show. -> {tag: {"scene", "line"}} or None."""
+    items = [(str(t).upper(), p) for t, p in (items or [])]
+    if not items or not scenes or not keys(env)["gemini"]:
+        return None
+    post = post or _http
+    text = planned_line_prompt(items, scenes)
+    t_end = time.monotonic() + 60.0
+    for prov, i, key, mdl in gemini_attempts(env):
+        if time.monotonic() > t_end:
+            break
+        if _is_dead(prov, i, mdl):
+            continue
+        try:
+            raw = call_gemini(key, mdl, text, post=post)
+        except KeyBad:
+            _DEAD.add((prov, i, "*")); continue
+        except ModelGone:
+            _DEAD.add((prov, "*", mdl)); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError):
+            _mark_transient((prov, i, mdl)); continue
+        except LimitHit:
+            _DEAD.add((prov, i, mdl)); continue
+        except Exception as e:
+            _DEAD.add((prov, i, mdl)); log(f"CG:pl:{type(e).__name__}"); continue
+        ans = parse(raw)
+        lines = ans.get("lines") if isinstance(ans, dict) else None
+        if not isinstance(lines, dict):
+            continue
+        out = {}
+        for t, _p in items:
+            v = lines.get(t) or lines.get(t.lower())
+            if isinstance(v, dict) and str(v.get("line") or "").strip():
+                try:
+                    si = int(v.get("scene"))
+                except Exception:
+                    si = None
+                out[t] = {"scene": si, "line": str(v.get("line")).strip()}
+        if out:
+            return out
+    return None

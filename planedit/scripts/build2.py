@@ -1790,7 +1790,7 @@ def _src_spot_bad(src, t, d):
         return False
 
 
-def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=None, vision_ok=None):
+def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=None, vision_ok=None, piece_line_fn=None):
     """The SAME planned dialogue somewhere else with clean footage: every subtitle occurrence of the planned
     start line (whole track, every source), best text match first; each must pass the local card/black check,
     the audio check (the file's own audio / subtitles confirm the planned line there) and, when Gemini answers,
@@ -1799,6 +1799,17 @@ def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=Non
     text = str(db.get("text") or "").strip()
     if not text or subs_fn is None:
         return None
+    db = dict(db, _probe_text=text)
+    off = max(0.0, float(db.get("piece_off") or 0.0))
+    back = 0.3
+    if off > 0.2 and piece_line_fn is not None:
+        # a later piece of a tightened clip: look for the line spoken at THIS piece's start, not the scene opening
+        try:
+            pl_ = str(piece_line_fn(db) or "").strip()
+        except Exception:
+            pl_ = ""
+        if pl_:
+            text, off, back = pl_, 0.0, 0.15
     tw = text.split()
     probes = [text] if len(tw) <= 12 else [text, " ".join(tw[:10])]   # a long cut: its opening line finds the same dialogue
     cands = []
@@ -1816,7 +1827,7 @@ def find_clean_dialogue_footage(db, srcs, subs_fn, used_iv, dur, audio_check=Non
         for sc, a, _b in found:
             if sc < 85:
                 continue
-            t = max(0.0, float(L[a][0]) - 0.3)
+            t = max(0.0, float(L[a][0]) - back + off)
             if k == db.get("k") and db.get("src_t") is not None and abs(t - float(db["src_t"])) < max(3.0, dur):
                 continue                                   # the bad spot itself
             if any(kk == k and t < b_ + 0.2 and t + dur > a_ - 0.2 for kk, a_, b_ in used_iv or []):
@@ -3427,7 +3438,9 @@ def build(srcs, song, plan, cat_entry, out_path):
                 dialogue_beats.append({"path": p, "t0": tpos, "t1": tpos + d_real, "dur": d_real,
                                        "k": k, "src_t": float(m["st"]) + float(x0), "seg_idx": len(segs) - 1,
                                        "text": s.get("dialogue_start_text") or "", "end_text": s.get("dialogue_end_text") or "",
-                                       "grade": grade, "push": s.get("push_in") is True, "x0": float(x0)})
+                                       "grade": grade, "push": s.get("push_in") is True, "x0": float(x0),
+                                       "piece_off": float(x0) if n_ > 0 else 0.0, "clip_caps": list(caps),
+                                       "beat_caps": " ".join(str(w) for a, b, w in caps if x0 <= a < x1)})
                 words += [{"t0": tpos + a - x0, "t1": tpos + min(b, x1) - x0, "word": w.upper(), "phrase": bool(_es)} for a, b, w in caps if x0 <= a < x1]
                 put_audio(srcs[k], m["st"] + x0, x1 - x0, tpos)
                 for a_, b_ in speech_spans([(a - x0, min(b, x1) - x0, w) for a, b, w in caps if x0 <= a < x1], d_real): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
@@ -3713,10 +3726,30 @@ def build(srcs, song, plan, cat_entry, out_path):
         (dlg_ + mus).astype(np.float32).tofile(wav)
         afin = loud_chain(wav)
         db["k"] = nk; db["src_t"] = float(nt)
+        _retime_repaired_beat(db, nk, nt, dur_)
+
+    def _retime_repaired_beat(db, nk, nt, dur_):
+        """Captions of a repaired dialogue beat come from the NEW footage's own audio / subtitles, so they sit on
+        the words actually spoken there (the old beat's caption times belonged to the old footage)."""
+        try:
+            Ls_, o_ = real_subs(nk)
+            caps_ = retime_captions_for_span(srcs[nk], nt, dur_, Ls_, o_, esub=_esub_src(srcs[nk]))
+            swap_beat_words(words, db["t0"], db["t1"], caps_, phrase=_esub_src(srcs[nk]))
+            db["beat_caps"] = " ".join(str(w) for _a, _b, w in caps_)
+            if _CAP_REBUILD.get("fn"):
+                _CAP_REBUILD["fn"]()
+            QA.setdefault("credits_guard_caps", []).append({"beat": round(float(db["t0"]), 2), "words": len(caps_)})
+            log("CG:dcap")
+        except Exception as e:
+            note(stage="guard_caption_retime", err=type(e).__name__)
+
+    _CAP_REBUILD = {}
 
     def _dialogue_audio_ok(k, t, db):
         """The file's own subtitles / audio confirm the planned line at t."""
-        text = str(db.get("text") or "").strip()
+        text = str(db.get("_probe_text") or db.get("text") or "").strip()
+        if float(db.get("piece_off") or 0.0) > 0.2 and text == str(db.get("text") or "").strip():
+            return True     # later piece placed by offset from the scene opening: the opening line is not inside it
         if not text:
             return False
         Ls_, _o = real_subs(k)
@@ -3745,7 +3778,8 @@ def build(srcs, song, plan, cat_entry, out_path):
 
     def _find_dialogue_footage(db, dur_):
         return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs(k_)[0], used_iv, dur_,
-                                           audio_check=_dialogue_audio_ok, vision_ok=_spot_vision_ok)
+                                           audio_check=_dialogue_audio_ok, vision_ok=_spot_vision_ok,
+                                           piece_line_fn=piece_line_of)
 
     def _recut_montage_beat(mb, nk, nt):
         j_ = mb["j"]; p_ = mb["path"]; d_ = mb["d"]; g_ = mb["grade"]
@@ -3897,6 +3931,33 @@ def build(srcs, song, plan, cat_entry, out_path):
         note(stage="skycaps", err=f"{type(e).__name__}: {str(e)[:300]}")
     if not sky:
         R.make_ass([(w["t0"], w["t1"], w["word"]) for w in words], "", [], "glow", bh, ass, False); log("CAP:fb")
+    def _rebuild_caps_after_repair():
+        words[:] = drop_repeated_phrases(words)
+        if sky and os.path.exists(ass):
+            os.remove(ass)
+        try:
+            if (plan.get("caption") or {}).get("style", "serif_keyword_glow") == "serif_keyword_glow" and not L["full"]:
+                import kw_caps as KW
+                KW.build(words, ass, (bx, by, bw, bh), KW.pic_rows(tl, bh), faces_px, hl, CW, CH,
+                         fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro",
+                         side_clear=(lg or {}).get("clear", 0), phrase_mode=False)
+                return
+        except Exception as e:
+            note(stage="kwcaps_repair", err=type(e).__name__)
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(ROOT, "skycaps"))
+            import dialogue_caps as DC
+            from pathlib import Path
+            import caption_rotation as CRot
+            sty = CRot.STYLES.get((plan.get("caption") or {}).get("sky_style") or "P07") or CRot.STYLES["P07"]
+            DC.place = _center_place
+            if DC.build(words, total, lay, faces_at=faces_at, out_ass=Path(ass), shots=shots_tl, style=sty):
+                _recolor(ass, plan.get("caption") or {}); return
+        except Exception as e:
+            note(stage="skycaps_repair", err=type(e).__name__)
+        R.make_ass([(w["t0"], w["t1"], w["word"]) for w in words], "", [], "glow", bh, ass, False)
+    _CAP_REBUILD["fn"] = _rebuild_caps_after_repair
     # ---- hook: white bar at the very top of the canvas (fullscreen) / box touching the top of the video (landscape)
     hook_in = []; hook_f = ""
     if hook_png:
@@ -3945,7 +4006,9 @@ def build(srcs, song, plan, cat_entry, out_path):
         except RuntimeError:
             raise
         except Exception as e:
+            # the check itself broke: never deliver an unchecked edit that may still hold credits / intro footage
             log(f"CG:x:{type(e).__name__}")
+            raise RuntimeError("credits/intro/trailer footage remains: footage check could not finish") from e
     finally:
         for p in segs + [tl, wav]:
             try:
@@ -3960,6 +4023,292 @@ def build(srcs, song, plan, cat_entry, out_path):
 
 
 # ---------------- exact same-as-reference cuts (BiBi Dec 20) ----------------
+
+# ---------------- planned dialogue of exact-copy cuts + caption re-timing after a dialogue repair (BiBi Dec 24) ------
+_CREDITISH = re.compile(r"\b(directed|produced|written|executive|producer|producers|production|starring|copyright|"
+                        r"presents|studios?|music by|edited by|cast|screenplay|all rights reserved)\b", re.I)
+
+
+def _ts_sec(v):
+    try:
+        if v is None or v == "":
+            return None
+        if isinstance(v, (int, float)):
+            return float(v)
+        parts = [float(x) for x in str(v).strip().split(":")]
+        s = 0.0
+        for p in parts:
+            s = s * 60 + p
+        return s
+    except Exception:
+        return None
+
+
+def plan_dialogue_scenes(plan):
+    """Planned dialogue scenes of a plan: [{"start", "end", "approx"}] (normalized scenes, else raw timeline blocks)."""
+    out = []
+    for s in (plan or {}).get("scenes") or []:
+        if not isinstance(s, dict):
+            continue
+        a = str(s.get("dialogue_start_text") or s.get("dialogue_start") or s.get("dialogue") or "").strip()
+        if a:
+            out.append({"start": a, "end": str(s.get("dialogue_end_text") or s.get("dialogue_end") or "").strip(),
+                        "approx": _ts_sec(s.get("approx_time"))})
+    if not out:
+        for b in (plan or {}).get("timeline") or []:
+            if isinstance(b, dict) and b.get("type") == "dialogue_clip" and str(b.get("dialogue_start") or "").strip():
+                out.append({"start": str(b["dialogue_start"]).strip(), "end": str(b.get("dialogue_end") or "").strip(),
+                            "approx": _ts_sec(b.get("approx_time"))})
+    return out
+
+
+def _cut_own_line(c):
+    for key in ("own_line", "dialogue", "dialogue_start", "dialogue_start_text", "line", "text"):
+        v = (c or {}).get(key)
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    v = (c or {}).get("lines")
+    if isinstance(v, list):
+        v = " ".join(str(x).strip() for x in v if str(x).strip())
+    return v.strip() if isinstance(v, str) and v.strip() else ""
+
+
+def _line_sim(a, b):
+    a, b = norm(a), norm(b)
+    if not a or not b:
+        return 0
+    try:
+        from rapidfuzz import fuzz
+        return max(fuzz.partial_ratio(a, b), fuzz.token_set_ratio(a, b))
+    except Exception:
+        import difflib
+        return int(100 * difflib.SequenceMatcher(None, a, b).ratio())
+
+
+def _caps_are_planned(caps_text, scenes, own=""):
+    """True when the words of a cut belong to a planned dialogue (so they are the dialogue, not credits text)."""
+    t = str(caps_text or "").strip()
+    if not t or _CREDITISH.search(t):
+        return False
+    refs = [own] + [s["start"] for s in scenes] + [s["end"] for s in scenes if s.get("end")]
+    return any(r and _line_sim(t, r) >= 72 for r in refs)
+
+
+def _scene_of_cut(cuts, i, scenes, subs_text=None):
+    """Index of the planned scene a dialogue cut belongs to: by source time vs scene approx times, else by the
+    nearest neighbouring cut that could be placed, else by edit order."""
+    if not scenes:
+        return None
+    placed = {}
+    for j, c in enumerate(cuts):
+        if c["kind"] != "dialogue":
+            continue
+        best = None
+        for si, s in enumerate(scenes):
+            if s.get("approx") is None:
+                continue
+            dd = float(c["st"]) - float(s["approx"])
+            # a cut of a scene starts a little before its first line or anywhere inside the scene
+            score = abs(dd) if dd >= -25.0 else abs(dd) + 60.0
+            if best is None or score < best[0]:
+                best = (score, si, abs(dd))
+        if best and best[2] <= 240.0:
+            placed[j] = best[1]
+    if i in placed:
+        return placed[i]
+    prev = [placed[j] for j in sorted(placed) if j < i]
+    nxt = [placed[j] for j in sorted(placed) if j > i]
+    if prev:
+        return prev[-1]
+    if nxt:
+        return nxt[0]
+    # no scene could be placed by time: split the dialogue cuts by edit order
+    di = [j for j, c in enumerate(cuts) if c["kind"] == "dialogue"]
+    if i not in di:
+        return 0
+    return min(len(scenes) - 1, di.index(i) * len(scenes) // max(1, len(di)))
+
+
+def piece_line_of(db, scenes=None):
+    """The line spoken at the start of a later piece of a tightened dialogue clip, when that piece's own captions
+    are the planned dialogue. "" when unknown or when the captions are not dialogue (credits / intro text)."""
+    t = str(db.get("beat_caps") or "").strip()
+    if not t or _CREDITISH.search(t):
+        return ""
+    planned = " ".join([str(db.get("text") or ""), str(db.get("end_text") or "")] +
+                       [x for s_ in (scenes or []) for x in (s_.get("start", ""), s_.get("end", ""))])
+    clip = " ".join(str(w) for _a, _b, w in (db.get("clip_caps") or []))
+    if _line_sim(t, planned) >= 70 or (clip and _line_sim(t, clip) >= 85 and len(t.split()) >= 2):
+        return " ".join(t.split()[:12])
+    return ""
+
+
+def exact_cut_planned_lines(cuts, spans, plan, subs_fn, gemini_fn=None):
+    """For every exact-copy dialogue cut: the planned dialogue spoken at its start, taken from the plan (the cut's
+    own dialogue/lines field, else the planned scene lines) -- never from the cut's own captions when those are not
+    the planned dialogue (a cut that landed on credits / an intro).
+    -> list (per cut) of {"text", "end_text", "off", "src"} ; montage cuts get None."""
+    scenes = plan_dialogue_scenes(plan)
+    caps_txt = []
+    for sp in spans:
+        caps_txt.append(" ".join(str(w) for _a, _b, w in (sp[6] or [])).strip())
+    good = []
+    for i, c in enumerate(cuts):
+        good.append(c["kind"] == "dialogue" and _caps_are_planned(caps_txt[i], scenes, _cut_own_line(c)))
+    out, ask = [], []
+    for i, c in enumerate(cuts):
+        if c["kind"] != "dialogue":
+            out.append(None); continue
+        own = _cut_own_line(c)
+        si = _scene_of_cut(cuts, i, scenes)
+        sc = scenes[si] if si is not None and si < len(scenes) else None
+        info = {"text": "", "end_text": "", "off": 0.0, "src": "", "scene": si}
+        if own:
+            info.update(text=own, src="cut")
+        elif good[i]:
+            # the cut's captions are the planned dialogue: they are exactly the words spoken in THIS cut
+            info.update(text=caps_txt[i], src="caps")
+            if len(info["text"].split()) > 14:
+                info["text"] = " ".join(info["text"].split()[:14])
+        else:
+            # captions are not the dialogue: use the plan
+            line, before, after = "", "", ""
+            try:
+                L = subs_fn(spans[i][0]) or []
+            except Exception:
+                L = []
+            first = next((j for j in range(0, len(cuts)) if cuts[j]["kind"] == "dialogue" and good[j]
+                          and _scene_of_cut(cuts, j, scenes) == si), None)
+            if first is not None and L and sc:
+                # the scene's subtitle lines, anchored on the planned opening line nearest a good cut of this scene
+                anchor_t = float(cuts[first]["st"])
+                try:
+                    hits = sorted(((abs(float(L[a_][0]) - anchor_t), a_) for sc_, a_, _b in sub_cands(L, sc["start"], None) if sc_ >= 80))
+                except Exception:
+                    hits = []
+                if hits and hits[0][0] <= 30.0:
+                    a0 = hits[0][1]
+                    e0 = len(L) - 1
+                    if sc.get("end"):
+                        try:
+                            eh = sorted(((abs(float(L[b_][1]) - anchor_t), b_) for sc_, _a, b_ in sub_cands(L, sc["end"], None)
+                                         if sc_ >= 80 and b_ >= a0 and float(L[b_][0]) - anchor_t < 240.0))
+                            if eh:
+                                e0 = eh[0][1]
+                        except Exception:
+                            pass
+                    span_lines = L[a0:e0 + 1]
+                    # position of this cut inside the scene, in edit seconds from the anchor cut
+                    rel_i = float(spans[i][4]) - float(spans[first][4])
+                    rel_end = max([float(spans[j][4]) + float(spans[j][3]) for j in range(len(cuts))
+                                   if cuts[j]["kind"] == "dialogue" and _scene_of_cut(cuts, j, scenes) == si] or [rel_i + 1.0])
+                    rel_end -= float(spans[first][4])
+                    s0, s1 = float(L[a0][0]), float(L[e0][1])
+                    if span_lines and rel_end > 0.5 and s1 > s0:
+                        exp = s0 + max(0.0, rel_i) / rel_end * (s1 - s0)
+                        pick_l = min(span_lines, key=lambda r_: abs(float(r_[0]) - exp) if float(r_[1]) >= exp - 0.5 else abs(float(r_[1]) - exp) + 5.0)
+                        line = str(pick_l[2])
+                        before = " ".join(str(r_[2]) for r_ in span_lines if float(r_[0]) < float(pick_l[0]))
+                        after = " ".join(str(r_[2]) for r_ in span_lines if float(r_[0]) > float(pick_l[0]))
+            line = re.sub(r"\s+", " ", line).strip()
+            if line and not _CREDITISH.search(line):
+                info.update(text=line, src="plan_neighbours")
+            elif sc:
+                info.update(text=sc["start"], end_text=sc.get("end") or "", src="plan_scene")
+                # later cut of the same scene: offset from the scene's first dialogue cut (edit time)
+                first = next((j for j in range(0, i) if cuts[j]["kind"] == "dialogue" and _scene_of_cut(cuts, j, scenes) == si), None)
+                if first is not None:
+                    info["off"] = max(0.0, float(spans[i][4]) - float(spans[first][4]))
+                ask.append((i, {"pos": i + 1, "before": before[-300:], "after": after[:300], "caps": caps_txt[i][:200]}))
+            elif caps_txt[i] and not _CREDITISH.search(caps_txt[i]):
+                info.update(text=caps_txt[i], src="caps_noplan")
+        out.append(info)
+    if ask and gemini_fn is not None and scenes:
+        try:
+            ans = gemini_fn([(f"C{i}", p) for i, p in ask], scenes) or {}
+        except Exception:
+            ans = {}
+        for i, _p in ask:
+            v = ans.get(f"C{i}") or ans.get(f"c{i}")
+            if isinstance(v, dict) and str(v.get("line") or "").strip():
+                ln = str(v["line"]).strip()
+                if not _CREDITISH.search(ln):
+                    out[i].update(text=ln, end_text="", off=0.0, src="gemini")
+    return out
+
+
+def retime_captions_for_span(src, st, d, subs, origin, esub=False):
+    """Clip-relative caption words for the footage src[st, st+d], timed by that footage's own audio (heard words,
+    subtitle words timed by the heard words, forced alignment when clearly supported, onset snap, resync).
+    Same rules as the first caption pass: subtitle wording, heard timing; nothing when no word is heard."""
+    d = float(d)
+    if esub:
+        try:
+            return esub_caps(subs or [], st, d)
+        except Exception:
+            return []
+    heard = []
+    for vad in (True, False):
+        try:
+            heard = [(a, b, getattr(w_, "raw", "") or str(w_)) for a, b, w_ in src_words(src, st, d, vad=vad) if -0.05 <= a < d - 0.05]
+        except Exception:
+            heard = []
+        if heard:
+            break
+    caps = list(heard)
+    try:
+        sc = srt_caps_for_cut(subs, st, d, heard, "repair", origin)
+        if sc:
+            caps = sc
+    except Exception:
+        pass
+    if caps:
+        try:
+            txt = " ".join(str(w) for _a, _b, w in caps)
+            best = None
+            for kind in ("vox", "raw"):
+                arr = vocals(src, st, d) if kind == "vox" else pcm(src, st, d)
+                aw = forced_align(arr, txt)
+                af, am = align_confidence(aw)
+                if af >= ALIGN_FRAC_OVERRIDE and am >= ALIGN_MED_OVERRIDE and (best is None or af + am > best[0]):
+                    best = (af + am, aw)
+                if kind == "vox" and best is not None:
+                    break
+            if best is not None:
+                ac = [(max(0.0, a_), min(d, max(b_, a_ + 0.08)), getattr(w_, "raw", "") or str(w_))
+                      for a_, b_, w_, _p in _fix_align_times(best[1]) if -0.05 <= a_ < d - 0.05]
+                if ac:
+                    caps = ac
+        except Exception as e:
+            note(stage="repair_align", err=type(e).__name__)
+        try:
+            caps = snap_onsets(caps, vocals(src, st, d))
+        except Exception:
+            pass
+        try:
+            caps = resync(src, st, d, caps)
+        except Exception:
+            pass
+    if not caps:
+        return []
+    caps = dedupe_consecutive_caps([(max(0.0, float(a)), min(d, float(b)), w) for a, b, w in caps])
+    caps = mono(caps, d)
+    return drop_dangling_tail(caps, d)
+
+
+def swap_beat_words(words, t0, t1, caps, phrase=False):
+    """Replace the caption words of the output beat [t0, t1) with new beat-relative caps. -> removed count"""
+    t0, t1 = float(t0), float(t1)
+    keep = [w for w in words if not (t0 - 0.03 <= float(w["t0"]) < t1 - 0.03)]
+    removed = len(words) - len(keep)
+    for a, b, w in caps or []:
+        if float(a) >= (t1 - t0) - 0.03:
+            continue
+        keep.append({"t0": t0 + float(a), "t1": t0 + min(float(b), t1 - t0), "word": str(w).upper(), "phrase": bool(phrase)})
+    keep.sort(key=lambda w: float(w["t0"]))
+    words[:] = keep
+    return removed
+
 def exact_cuts_of(plan):
     """Validated 'exact_cuts' list from the plan, or None. Each cut: kind dialogue|montage, start_sec, end_sec (source seconds)."""
     cuts = plan.get("exact_cuts")
@@ -3971,7 +4320,8 @@ def exact_cuts_of(plan):
         a, b = float(c["start_sec"]), float(c["end_sec"])
         if b - a < 0.15: raise RuntimeError("exact cut too short")
         kind = "montage" if str(c.get("kind") or "dialogue") == "montage" else "dialogue"
-        out.append({"kind": kind, "source_id": c.get("source_id") or "main", "episode": c.get("episode"), "st": a, "en": b})
+        out.append({"kind": kind, "source_id": c.get("source_id") or "main", "episode": c.get("episode"), "st": a, "en": b,
+                    "own_line": _cut_own_line(c)})
     return out
 
 
@@ -4160,6 +4510,32 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     if not sky:
         R.make_ass([(w["t0"], w["t1"], w["word"]) for w in words], "", [], "glow", bh, ass, False); log("CAP:fb")
 
+    def _xrebuild_caps_after_repair():
+        words[:] = drop_repeated_phrases(words)
+        if sky and os.path.exists(ass):
+            os.remove(ass)
+        try:
+            if (plan.get("caption") or {}).get("style", "serif_keyword_glow") == "serif_keyword_glow" and not L["full"]:
+                KW.build(words, ass, (bx, by, bw, bh), pr_rows(tl, bh), faces_px, hl, CW, CH, fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro",
+                         side_clear=(lg or {}).get("clear", 0), phrase_mode=False)
+                return
+        except Exception as e:
+            note(stage="kwcaps_repair", err=type(e).__name__)
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(ROOT, "skycaps"))
+            import dialogue_caps as DC
+            from pathlib import Path
+            import caption_rotation as CRot
+            sty = CRot.STYLES.get((plan.get("caption") or {}).get("sky_style") or "P07") or CRot.STYLES["P07"]
+            DC.place = _center_place
+            if DC.build(words, total, lay, faces_at=faces_at, out_ass=Path(ass), shots=shots_tl, style=sty):
+                _recolor(ass, plan.get("caption") or {}); return
+        except Exception as e:
+            note(stage="skycaps_repair", err=type(e).__name__)
+        R.make_ass([(w["t0"], w["t1"], w["word"]) for w in words], "", [], "glow", bh, ass, False)
+    _XCAP["fn"] = _xrebuild_caps_after_repair
+
     bg = (f"[v2]scale=540:960:force_original_aspect_ratio=increase,crop=540:960,boxblur=24:3,eq=brightness=-0.14:saturation=0.80:contrast=0.95,scale={CW}:{CH},setsar=1[bg];"
           if bg_mode(plan) == "blur" else f"[v2]scale={CW}:{CH},setsar=1,drawbox=c=black:t=fill[bg];")
     ov_in, ov_f, ov_out = overlay_chain(L, hook_png, hh, lg)
@@ -4175,11 +4551,23 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
     log("X:exact")
     # ---- final credits / intro / logo / trailer guard on reference-copy edits too (BiBi Dec 24)
     xd_beats, xm_beats = [], []
+    try:
+        import ai_scene_finder as _AISF_PL
+        _gpl = _AISF_PL.identify_planned_lines if _AISF_PL.keys()["gemini"] else None
+    except Exception:
+        _gpl = None
+    _cuts_pl = [dict(c_, own_line=c_.get("own_line") or "") for c_ in cuts]
+    try:
+        xplanned = exact_cut_planned_lines(_cuts_pl, spans, plan, lambda k_: real_subs_x(k_)[0], gemini_fn=_gpl)
+    except Exception as e:
+        note(stage="exact_planned_lines", err=type(e).__name__); xplanned = [None] * len(spans)
     for xi_, (k_, st_, d_, dr_, at_, kind_, caps_) in enumerate(spans):
         b_ = {"path": xseg[xi_], "k": k_, "t0": at_, "t1": at_ + dr_, "dur": dr_, "seg_idx": xi_, "grade": grade}
         if kind_ == "dialogue":
             txt_ = " ".join(str(w_) for _a, _b, w_ in (caps_ or [])).strip()
-            b_.update({"src_t": float(st_), "text": txt_, "end_text": ""})
+            pl_ = xplanned[xi_] if xi_ < len(xplanned) else None
+            b_.update({"src_t": float(st_), "text": (pl_ or {}).get("text") or txt_, "end_text": (pl_ or {}).get("end_text") or "",
+                       "piece_off": float((pl_ or {}).get("off") or 0.0), "planned_src": (pl_ or {}).get("src") or "caps"})
             xd_beats.append(b_)
         else:
             b_.update({"t": float(st_), "d": float(d_), "j": xi_})
@@ -4212,6 +4600,8 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         box_segment(srcs[nk], nt, mb["d"], infos[nk][1], infos[nk][2], mode, "auto_face", L, grade, sharp, mb["path"], "xg%d" % mb["j"])
         mb["k"] = nk; mb["t"] = float(nt)
 
+    _XCAP = {}
+
     def _xrecut_dialogue(db, nk, nt):
         nonlocal afin
         dur_ = float(db["dur"])
@@ -4223,9 +4613,21 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         (dlg[:n] + mus).astype(np.float32).tofile(wav)
         afin = loud_chain(wav)
         db["k"] = nk; db["src_t"] = float(nt)
+        try:
+            Lx_, ox_ = real_subs_x(nk)
+            caps_ = retime_captions_for_span(srcs[nk], nt, dur_, Lx_, ox_, esub=_esub_src(srcs[nk]))
+            swap_beat_words(words, db["t0"], db["t1"], caps_, phrase=_esub_src(srcs[nk]))
+            if _XCAP.get("fn"):
+                _XCAP["fn"]()
+            QA.setdefault("credits_guard_caps", []).append({"beat": round(float(db["t0"]), 2), "words": len(caps_)})
+            log("CG:xdcap")
+        except Exception as e:
+            note(stage="guard_caption_retime", err=type(e).__name__)
 
     def _xaudio_ok(k, t, db):
-        text = str(db.get("text") or "").strip()
+        text = str(db.get("_probe_text") or db.get("text") or "").strip()
+        if float(db.get("piece_off") or 0.0) > 0.2 and text == str(db.get("text") or "").strip():
+            return True     # later cut placed by offset from the scene opening
         if not text:
             return False
         Lx_, _ox = real_subs_x(k)
@@ -4250,9 +4652,14 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             try: os.remove(p_)
             except Exception: pass
 
+    def _xpiece_line(db):
+        if db.get("planned_src") in ("caps", "cut", "plan_neighbours", "gemini"):
+            return ""          # text already names the line spoken at this cut's start
+        return piece_line_of(db, plan_dialogue_scenes(plan))
+
     def _xfind_dialogue(db, dur_):
         return find_clean_dialogue_footage(db, srcs, lambda k_: real_subs_x(k_)[0], xused, dur_,
-                                           audio_check=_xaudio_ok, vision_ok=_xvision_ok)
+                                           audio_check=_xaudio_ok, vision_ok=_xvision_ok, piece_line_fn=_xpiece_line)
 
     try:
         guard_final_footage(out_path, plan, srcs, xd_beats, xm_beats, None, xused, _xsafe, _xsrc_len, L.get("box"),
@@ -4262,6 +4669,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
         raise
     except Exception as e:
         log(f"CG:x:{type(e).__name__}")
+        raise RuntimeError("credits/intro/trailer footage remains: footage check could not finish") from e
     finally:
         for p_ in [tl, wav] + xseg:
             try:
