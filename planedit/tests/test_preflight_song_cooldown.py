@@ -68,7 +68,7 @@ class Banned(unittest.TestCase):
     def test_queue_skips_banned_before_download(self):
         src = open(pq.__file__).read()
         i = src.index("plan, pfv = run_preflight(plan, n, note)      # seconds, before any Telegram download")
-        self.assertLess(i, src.index("ok, why, auth, cap = process(plan, f[\"id\"], n)"))
+        self.assertLess(i, src.index("ok, why, auth, cap = process(plan, f[\"id\"], n"))
 
 
 class LineFix(unittest.TestCase):

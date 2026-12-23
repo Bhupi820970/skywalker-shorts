@@ -16,7 +16,7 @@ STOP = set("the a an and or but to of in on at for with from this that these tho
            "got get like know think dont im youre thats its well okay oh yeah hey".split())
 
 def ass_c(hexrgb, a=0):
-    h = hexrgb.lstrip("#"); return f"&H{a:02X}{h[4:6]}{h[2:4]}{h[0:2]}"
+    h = hexrgb.lstrip("#"); return f"&H{a:02X}{h[4:6]}{h[2:4]}{h[0:2]}&"
 
 def ts(t):
     t = max(0.0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
@@ -107,6 +107,16 @@ def _layers(fx, body, pos, sc):
 
 BOTTOM_BAND_MIN = 0.80   # detected picture bottom above this share of the box = a dark scene, not a letterbox bar
 
+def _style_pad(fx, sc):
+    """Vertical outline/blur/shadow padding (px) for the active caption style."""
+    r = lambda v: max(1, int(round(v * sc)))
+    if fx == "minimal_pro":   return 2 * (3 + 1) + 3
+    if fx == "thin_outline":  return 2 * (r(3) + r(1))
+    if fx == "soft_glow":     return 2 * (r(5) + r(8)) + r(4)
+    if fx == "clean_shadow":  return 2 * r(8) + r(5)
+    if fx == "cinematic_box": return 2 * r(18)
+    return 2 * (11 + 16) + 5  # "current" legacy heavy glow
+
 def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, fx="minimal_pro", side_clear=0, phrase_mode=False):
     """words: [{'t0','t1','word'}] on the final timeline. box=(bx,by,bw,bh) canvas px, pic_rows=(r0,r1) inside the box.
     faces_at(t) -> [(x,y,w,h)] canvas px. highlight: {word: '#RRGGBB'}. Returns QA rows."""
@@ -117,13 +127,15 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
     if p0 > by + bh * (1 - BOTTOM_BAND_MIN): p0 = by
     M = max(60, int(side_clear or 0))                       # keeps centred captions clear of the corner logo
     fs = max(48, min(int(round(OPT1_FS * W / 2160.0)), int((p1 - p0) * 0.14)))
-    # real rendered extent: line box ~1.25*fs (ascenders+descenders) scaled by the 112% pop, + 2*(bord11+blur16) glow + shad5
-    th = fs * 1.25 * 1.12 + 2 * (11 + 16) + 5
+    # real rendered extent: line box ~1.25*fs (ascenders+descenders) scaled by the 112% pop, + active style border/blur/shadow
+    th = fs * 1.25 * 1.12 + _style_pad(fx, W / 2160.0)
     hl = {_key(k): v for k, v in (highlight or {}).items()}
     ws, prev = [], -1.0
     for w in words:
         if not str(w.get("word", "")).strip(): continue
-        a = max(float(w["t0"]), prev + 0.06); ws.append((w["word"], a, max(float(w["t1"]), a + 0.12))); prev = a
+        a = max(float(w["t0"]), prev + 0.06)
+        ws.append((w["word"], a, max(float(w["t1"]), a + 0.12), bool(w.get("phrase"))))
+        prev = a
     ch = chunks_of(ws, fs, bw - 2 * M)
     ev, rows, pi = [], [], [0]
     # BiBi Dec 18: captions must not jump up and down. Choose one position for the whole edit,
@@ -157,9 +169,10 @@ def build(words, path, box, pic_rows, faces_at, highlight=None, W=2160, H=3840, 
         cols = colours(c, hl, pi)
         rows.append({"t0": round(a0, 2), "t1": round(e, 2), "x": round(x), "y": round(y), "w": round(tw), "face_ov": round(ov),
                      "in_pic": bool(in_x and in_y), "kw": sum(1 for k in cols if k != "#FFFFFF")})
-        for k in ([len(c) - 1] if phrase_mode else range(len(c))):
+        c_phrase = bool(phrase_mode) or any(len(w) > 3 and w[3] for w in c)
+        for k in ([len(c) - 1] if c_phrase else range(len(c))):
             a = c[k][1]; b = c[k + 1][1] if k + 1 < len(c) else e
-            if phrase_mode: a, b = a0, e            # phrase captions: the whole chunk shows at once
+            if c_phrase: a, b = a0, e               # phrase captions: the whole chunk shows at once
             b = min(b, e); a = max(a, a0)
             if b <= a: continue
             parts = []

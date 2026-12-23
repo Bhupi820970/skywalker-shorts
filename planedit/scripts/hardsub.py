@@ -134,7 +134,7 @@ def has_burned_in_subtitles(video_path, sample_times=None, env=None, post=None, 
         for prov, i, key, mdl in AI.gemini_attempts(env):
             if time.monotonic() > t_end:
                 break
-            if (prov, i, mdl) in AI._DEAD or (prov, i, "*") in AI._DEAD or (prov, "*", mdl) in AI._DEAD:
+            if AI._is_dead(prov, i, mdl):
                 continue
             try:
                 code, txt = post(AI.GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
@@ -145,6 +145,8 @@ def has_burned_in_subtitles(video_path, sample_times=None, env=None, post=None, 
                 AI._DEAD.add((prov, i, "*")); continue
             except AI.ModelGone:
                 AI._DEAD.add((prov, "*", mdl)); continue
+            except (AI.TransientError, TimeoutError, ConnectionError, OSError):
+                AI._mark_transient((prov, i, mdl)); continue
             except Exception:
                 AI._DEAD.add((prov, i, mdl)); continue
             ans = AI.parse(raw)

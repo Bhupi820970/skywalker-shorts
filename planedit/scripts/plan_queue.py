@@ -261,8 +261,47 @@ PLANS_FOLDER = "1asRucwDJkolxRsDtSevEZZZi5Zq3c_8V"     # Drive EditPlans/skywalk
 def _get(url, t=40):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=t).read().decode("utf-8", "ignore")
 
+def _list_drive_api():
+    """Paginated Drive API v3 listing when API key or service account credentials are present."""
+    api_key = os.environ.get("GOOGLE_DRIVE_API_KEY", "").strip()
+    sa_json = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+    if not api_key and not sa_json:
+        return None
+    try:
+        from googleapiclient.discovery import build as gbuild
+        if sa_json:
+            from google.oauth2 import service_account
+            creds = service_account.Credentials.from_service_account_info(
+                json.loads(sa_json), scopes=["https://www.googleapis.com/auth/drive.readonly"]
+            )
+            svc = gbuild("drive", "v3", credentials=creds, cache_discovery=False)
+        else:
+            svc = gbuild("drive", "v3", developerKey=api_key, cache_discovery=False)
+        files, tok = [], None
+        while True:
+            resp = svc.files().list(
+                q=f"'{PLANS_FOLDER}' in parents and trashed = false",
+                fields="nextPageToken, files(id, name, mimeType, modifiedTime, createdTime)",
+                pageSize=200, pageToken=tok, orderBy="createdTime asc"
+            ).execute()
+            for it in resp.get("files") or []:
+                name, mime = it.get("name") or "", it.get("mimeType") or ""
+                if wanted(name, mime):
+                    mt = it.get("modifiedTime") or "x"
+                    files.append({"id": it["id"], "name": name, "mime": mime, "mt": mt, "ct": it.get("createdTime") or mt})
+            tok = resp.get("nextPageToken")
+            if not tok:
+                break
+        return files
+    except Exception:
+        log("Q:driveapi:fb")
+        return None
+
 def list_drive():
-    """Public folder listing (no API key): newest Drive state of skywalker_plans."""
+    """Drive listing: paginated Drive API when credentials exist, else public folderview fallback."""
+    api_files = _list_drive_api()
+    if api_files is not None:
+        return "api", api_files
     import html as H
     try: page = _get(f"https://drive.google.com/embeddedfolderview?id={PLANS_FOLDER}")
     except Exception: log("Q:nodrive"); return None, None
@@ -410,6 +449,8 @@ WHY_MSG = {"nomedia": "teeno bots pe file nahi mili (ya English audio wali file 
            "qa": "final video auto-check pass nahi kar paya, isliye galat video upload nahi kiya",
            "fetch": "file laate waqt error aaya", "dlg": "dialogue match nahi hua, isliye galat scene upload nahi kiya",
            "lowres": "file ki quality kam thi", "song": "song Skywalker Songs group mein nahi mila",
+           "hsub": "file mein burned-in (hardcoded) subtitles the",
+           "timeout": "file bahut slow ya corrupt thi (timeout ho gaya)",
            "render": "edit banate waqt error aaya", "auth": "Telegram login issue", "cap": "aaj ki bot search limit khatam"}
 
 MAX_FILE_RETRIES = 2   # on noeng/dlg/lowres/hsub, skip the bad file and try up to 2 alternate files/bots
@@ -431,7 +472,7 @@ def tell_fail(plan, why):
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts/notify.py"), msg], cwd=ROOT)
 
 def cleanup():
-    subprocess.run(["rm", "-rf", "work", "final.mp4", "plan.json", "render_blob.txt", "dl_tmp.bin", "contact.png", "fail_code.txt", "fail_src_ids.json", "last_pick.json"], cwd=ROOT)
+    subprocess.run(["rm", "-rf", "work", "final.mp4", "plan.json", "render_blob.txt", "dl_tmp.bin", "contact.png", "fail_code.txt", "fail_src_ids.json", "last_pick.json", "dead_bots.json"], cwd=ROOT)
 
 def _blacklist_vault_ids(key, bad_ids):
     if not bad_ids: return
@@ -445,7 +486,28 @@ def _blacklist_vault_ids(key, bad_ids):
     except Exception:
         pass
 
-def process(plan, fid, n, state_marks=True):
+def _in_vault_index(st, plan):
+    """True when every episode/movie of plan already has an entry in state.vault_index."""
+    idx = (st or {}).get("vault_index") or {}
+    if not idx:
+        return False
+    try:
+        from common import norm
+    except Exception:
+        norm = lambda x: re.sub(r"[^a-z0-9]+", " ", str(x or "").lower()).strip()
+    title = norm(plan.get("title") or "")
+    yr = str(plan.get("year") or "")
+    eps = plan.get("episodes") or [None] if plan.get("content_type") != "movie" else [None]
+    sea = int(plan.get("season") or 1)
+    for ep in eps:
+        tag = f"S{sea:02d}E{int(ep):02d}" if ep is not None else ""
+        k1 = f"{title}|{yr}|{tag}"
+        k2 = f"{title}|{tag}"
+        if not (idx.get(k1) or idx.get(k2)):
+            return False
+    return True
+
+def process(plan, fid, n, state_marks=True, dead_bots=None, vault_only=False):
     """fetch -> render for one validated plan, with automatic alternate-file retry on noeng/dlg/lowres.
     returns (ok, reason, auth_failed, cap_hit)."""
     global LAST_E
@@ -462,14 +524,25 @@ def process(plan, fid, n, state_marks=True):
         json.dump(plan, open(os.path.join(ROOT, "plan.json"), "w"))
         LAST_E = ""
         fetch_env = {"INLINE_RENDER": "1"}
+        if vault_only:
+            fetch_env["VAULT_ONLY"] = "1"
+        if dead_bots:
+            fetch_env["SKIP_BOTS"] = ",".join(sorted(dead_bots))
         if skip_vault_ids:
             fetch_env["SKIP_VAULT_IDS"] = ",".join(str(x) for x in sorted(skip_vault_ids))
         if skip_pick_hashes:
             fetch_env["SKIP_PICK_HASHES"] = ",".join(sorted(skip_pick_hashes))
         rc, auth, cap = step("userbot/fetch.py", fetch_env, n)
+        if dead_bots is not None:
+            try:
+                db_p = os.path.join(ROOT, "dead_bots.json")
+                if os.path.exists(db_p):
+                    dead_bots.update(str(x) for x in json.load(open(db_p)) if x)
+            except Exception:
+                pass
         if rc != 0 or not os.path.exists(os.path.join(ROOT, "render_blob.txt")):
             cleanup()
-            if try_idx > 0 and LAST_E == "nomedia" and last_code in WHY_MSG:
+            if try_idx > 0 and (LAST_E == "nomedia" or cap) and last_code in WHY_MSG:
                 return False, last_code, auth, cap
             return False, ("auth" if auth else "cap" if cap else "nomedia" if LAST_E == "nomedia" else "fetch"), auth, cap
         blob = open(os.path.join(ROOT, "render_blob.txt")).read(); os.remove(os.path.join(ROOT, "render_blob.txt"))
@@ -495,8 +568,10 @@ def process(plan, fid, n, state_marks=True):
                 _blacklist_vault_ids("vault_noesub", bad_ids)
         elif code == "hsub":
             _blacklist_vault_ids("vault_hsub", bad_ids)   # burned-in subtitles: never picked again
-        # On file-specific failure (noeng/dlg/lowres), skip this file and retry with the next candidate/bot
-        if not auth and code in ("noeng", "dlg", "lowres", "hsub") and try_idx < MAX_FILE_RETRIES:
+        elif code == "timeout":
+            _blacklist_vault_ids("vault_timeout", bad_ids)   # slow/corrupt stream: skip and try alternate
+        # On file-specific failure (noeng/dlg/lowres/hsub/timeout), skip this file and retry with the next candidate/bot
+        if not auth and code in ("noeng", "dlg", "lowres", "timeout", "hsub") and try_idx < MAX_FILE_RETRIES:
             skip_vault_ids.update(bad_ids)
             try:
                 lp = os.path.join(ROOT, "last_pick.json")
@@ -550,7 +625,7 @@ def run():
         d, files = list_drive()
         if files is None: return 0
         st = load_enc("data/state.enc", {}); st = migrate(st, files); save_enc("data/state.enc", st)
-        tried = set(); t_start = time.time(); fail_notes = []
+        tried = set(); t_start = time.time(); fail_notes = []; dead_bots = set()
         sweep_failed_uploads(d, files)
         while not halted:
             if n and int(os.environ.get("MAX_ITEMS") or 0) and n >= int(os.environ.get("MAX_ITEMS")):
@@ -593,13 +668,25 @@ def run():
                 if until:
                     mark(f["id"], status="retry", attempts=att - 1, reason="cooldown", cool_until=int(until))
                     log(f"Q:{n}:cooldown"); push_state(); continue
-            plan, pfv = run_preflight(plan, n, note)      # seconds, before any Telegram download
+            st_now = load_enc("data/state.enc", {})
+            today_iso = datetime.date.today().isoformat()
+            capped_today = st_now.get("cap_day") == today_iso
+            if capped_today and not _in_vault_index(st_now, plan):
+                try:
+                    import preflight as PF
+                    pfv = "banned" if PF.is_banned(plan) else "ok"
+                except Exception:
+                    pfv = "ok"
+                if pfv != "banned":
+                    log("PF:skip:cap")
+            else:
+                plan, pfv = run_preflight(plan, n, note)      # seconds, before any Telegram download
             if pfv == "banned":
                 mark_final_failure(f["id"], f["name"], raw, "invalid", "banned")
                 summary["invalid"] += 1; log(f"Q:{n}:banned"); push_state(); continue
-            plan.setdefault("date", datetime.date.today().isoformat())
+            plan.setdefault("date", today_iso)
             note(stage="queue", n=n, title=plan["title"])
-            ok, why, auth, cap = process(plan, f["id"], n)
+            ok, why, auth, cap = process(plan, f["id"], n, dead_bots=dead_bots, vault_only=capped_today)
             if ok:
                 mark(f["id"], status="done", reason="", sha256=sha, name=f["name"], fp_pending=False); summary["done"] += 1; log(f"Q:{n}:done")
                 st = load_enc("data/state.enc", {}); save_enc("data/state.enc", record_title_done(st, plan["title"]))
@@ -607,10 +694,19 @@ def run():
                 mark(f["id"], status="retry", attempts=att - 1, reason="auth")
                 st = load_enc("data/state.enc", {}); st["auth_fail"] = int(time.time()); save_enc("data/state.enc", st)
                 log(f"Q:{n}:auth"); halted = True
-            elif cap:                                  # daily bot-search cap: don't burn attempt; later plans may be in the vault
-                mark(f["id"], status="retry", attempts=att - 1, reason="cap")
-                st = load_enc("data/state.enc", {}); st["cap_day"] = datetime.date.today().isoformat(); save_enc("data/state.enc", st)
-                log(f"Q:{n}:cap"); summary["cap"] = summary.get("cap", 0) + 1
+            elif cap:                                  # daily bot-search cap: record cap_day; refund attempt only if no render failed
+                st = load_enc("data/state.enc", {}); st["cap_day"] = today_iso; save_enc("data/state.enc", st)
+                summary["cap"] = summary.get("cap", 0) + 1
+                if why == "cap":
+                    mark(f["id"], status="retry", attempts=att - 1, reason="cap")
+                    log(f"Q:{n}:cap")
+                else:
+                    final = att >= MAX_ATTEMPTS
+                    if final: mark_final_failure(f["id"], f["name"], raw, "failed", why)
+                    else: mark(f["id"], status="retry", reason=why)
+                    summary["failed"] += final; log(f"Q:{n}:fail:{why}:a{att}")
+                    tell_fail(plan, why)
+                    if final: fail_notes.append(f"{f['name']} ({why})")
             else:
                 final = att >= MAX_ATTEMPTS
                 if final: mark_final_failure(f["id"], f["name"], raw, "failed", why)

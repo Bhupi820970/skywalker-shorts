@@ -608,7 +608,7 @@ def build(srcs, song, plan, cat_entry, out_path):
     infos = {}; subs = {}
     for k, p in srcs.items():
         info, w, h = probe(p)
-        if not (h >= 1080 or w >= 1920):
+        if not (h >= 700 or w >= 1200):
             log("Q:low"); raise RuntimeError(f"low res {w}x{h}")
         infos[k] = (info, w, h)
     log("Q:ok")
@@ -898,6 +898,7 @@ async def tg_part(blob):
     if rq.returncode != 0 or not os.path.exists(song):
         # BiBi Dec 21: never fail on a missing song -> any hard-beat song (local catalog last)
         rq = subprocess.run([sys.executable, sg, "pick", song, str(sp.get("mood") or "hype"), ""], env=env, capture_output=True, text=True)
+        print(rq.stdout, end="", flush=True)
         song_fb = True
         if not os.path.exists(song):
             lp = local_fallback_song(sp.get("mood") or "", song)
@@ -1025,6 +1026,7 @@ if __name__ == "__main__":
                 "qa" if (isinstance(e, FinalQAFailError) or "final qa failed" in em) else
                 "dlg" if ("planned dialogue not found" in em or "no block verified" in em or "planned dialogue voice muted" in em) else
                 "hsub" if (isinstance(e, HardsubSourceError) or "hardsub source" in em) else
+                "timeout" if (isinstance(e, subprocess.TimeoutExpired) or "timeoutexpired" in em or "timed out" in em) else
                 "lowres" if "low res" in em else "song" if "song not found" in em else "render")
         try: open("fail_code.txt", "w").write(code)        # local only: plan_queue turns it into a private note
         except OSError: pass

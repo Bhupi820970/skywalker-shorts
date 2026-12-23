@@ -4,7 +4,7 @@ Fail-safe: every error -> short coded warning (no titles/ids), never fails the e
 import io, json, os, re, random, hashlib
 from common import log, norm
 
-VAULT = os.environ.get("SKY_EDIT_DATA_VAULT", "Skywalker_Edit_Data")   # Skywalker-only (missing -> cache skipped)
+VAULT = os.environ.get("SKY_EDIT_DATA_VAULT", "").strip() or "Skywalker_Edit_Data"   # Skywalker-only (missing -> cache skipped)
 VER = 1
 
 def src_key(plan, k):

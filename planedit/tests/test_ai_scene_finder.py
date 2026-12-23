@@ -131,7 +131,11 @@ class Finder(unittest.TestCase):
         A.reset()
         rec = Recorder(lambda prov, url, body, h, n: answers[(n - 1) % len(answers)])
         self.assertIsNone(A.find_span(START, END, CUES, 24, env=ENV, post=rec))
-        self.assertEqual(len(rec.calls), A.MAX_ANSWERS)
+        # Per-(provider, model) cap: all providers (gemini, groq, openrouter) are tried, none exceeding MAX_ANSWERS per model
+        self.assertEqual({c[0] for c in rec.calls}, {"gemini", "groq", "openrouter"})
+        from collections import Counter
+        by_pm = Counter((c[0], (c[2].get("model") if isinstance(c[2], dict) else None) or c[1]) for c in rec.calls)
+        self.assertTrue(all(v <= A.MAX_ANSWERS for v in by_pm.values()))
 
     def test_confident_match_trusted_when_plan_misquotes_the_line(self):
         wrong_plan = {"start": "Scribble your title on this paper", "end": "Right, the entire secret pal"}
@@ -233,6 +237,95 @@ class BuildWiring(unittest.TestCase):
             self.assertIsNone(B.ai_rescue("x.mp4", CUES, DLG_PLAN["scenes"][0], 24, {"exact_cuts": [1], "scenes": []}, []))
         finally:
             A.rescue_span = old
+
+    def test_ai_block_falls_back_to_whisper_cues_when_sub_disagrees_with_dub_audio(self):
+        dub_cues = [
+            (595.0, 599.0, "Put your signature on this paper right now."),
+            (600.0, 604.0, "I do not carry a pen with me."),
+            (605.0, 609.0, "Precisely. That is the entire trick, pal."),
+        ]
+        seen_calls = []
+        old_wc, old_tm = B.whisper_cues, B.transcript_match
+        B.whisper_cues = lambda src, center, rad, **kw: dub_cues if abs(center - CUES[T0][0]) < 1.0 else []
+        B.transcript_match = lambda *a, **k: None
+        def fs(st_txt, en_txt, cues, cap, **kw):
+            seen_calls.append(cues is dub_cues)
+            if cues is dub_cues:
+                return {"a1": 0, "b2": 2, "st": dub_cues[0][0], "en": dub_cues[2][1], "provider": "gemini", "montage_sec": []}
+            return {"a1": T0, "b2": T0 + 2, "st": CUES[T0][0], "en": CUES[T0 + 2][1], "provider": "gemini", "montage_sec": []}
+        A.find_span = fs
+        A.find_dialogue_in_subtitles = fs
+        def mb(src, sub, st_txt, en_txt, ap, pad, cap):
+            if sub == dub_cues:
+                return {"st": 594.8, "en": 609.35, "verified": True, "method": "subtitle+vocals",
+                        "ws": [], "caption": [], "matched": "", "heard": ""}
+            return {"verified": False, "unverified": True, "method": "subtitle_only", "st": ap}
+        B.match_block = mb
+        try:
+            m = B.ai_block("x.mp4", CUES, DLG_PLAN["scenes"][0], 600.0, 24, DLG_PLAN)
+            self.assertIsNotNone(m)
+            self.assertEqual(m["ai"]["origin"], "whisper")
+            self.assertEqual(seen_calls, [False, True])
+            self.assertEqual(m["ai"]["start_text"], dub_cues[0][2])
+        finally:
+            B.whisper_cues, B.transcript_match = old_wc, old_tm
+            A.find_dialogue_in_subtitles = self._fs
+
+    def test_ai_rescue_falls_back_to_whisper_cues_when_sub_rescue_fails_audio(self):
+        dub_cues = [
+            (500.0, 505.0, "Never back down when the storm arrives."),
+            (505.5, 511.0, "Stand your ground and keep moving forward."),
+            (511.5, 517.0, "That is how you survive the night."),
+        ]
+        old_wc, old_rs, old_tm = B.whisper_cues, A.rescue_span, B.transcript_match
+        B.whisper_cues = lambda src, center, rad, **kw: dub_cues
+        B.transcript_match = lambda *a, **k: None
+        calls = []
+        def rs(cues, cap, **kw):
+            calls.append((cues is dub_cues, list(kw.get("avoid") or [])))
+            if cues is dub_cues:
+                return {"a1": 0, "b2": 2, "st": dub_cues[0][0], "en": dub_cues[2][1], "provider": "gemini", "rescue": True}
+            return {"a1": T0, "b2": T0 + 2, "st": CUES[T0][0], "en": CUES[T0 + 2][1], "provider": "gemini", "rescue": True}
+        A.rescue_span = rs
+        def mb(src, sub, st_txt, en_txt, ap, pad, cap):
+            if sub == dub_cues:
+                return {"st": 499.8, "en": 517.35, "verified": True, "method": "subtitle+vocals",
+                        "ws": [], "caption": [], "matched": "", "heard": ""}
+            return {"verified": False, "unverified": True, "method": "subtitle_only", "st": ap}
+        B.match_block = mb
+        try:
+            m = B.ai_rescue("x.mp4", CUES, DLG_PLAN["scenes"][0], 24, DLG_PLAN, [(10, 12)], ap=600.0)
+            self.assertIsNotNone(m)
+            self.assertTrue(m["ai"]["rescue"])
+            self.assertEqual(m["ai"]["origin"], "whisper")
+            self.assertEqual([c[0] for c in calls], [False, True])
+        finally:
+            B.whisper_cues, A.rescue_span, B.transcript_match = old_wc, old_rs, old_tm
+
+    def test_ai_verify_strips_sdh_brackets_and_handles_short_boundary_cue(self):
+        cues = [
+            (10.0, 11.0, "[sighs] Wait."),
+            (11.2, 16.0, "You never listened to a single word I said."),
+            (16.2, 20.0, "(laughs) Now watch closely."),
+        ]
+        seen = []
+        old_tm = B.transcript_match
+        B.transcript_match = lambda *a, **k: None
+        def mb(src, sub, st_txt, en_txt, ap, pad, cap):
+            seen.append((st_txt, en_txt))
+            if len(seen) == 1:
+                return {"verified": False, "unverified": True, "method": "subtitle_only", "st": ap}
+            return {"st": 9.8, "en": 20.35, "verified": True, "method": "subtitle+vocals",
+                    "ws": [], "caption": [], "matched": "", "heard": ""}
+        B.match_block = mb
+        try:
+            hit = {"a1": 0, "b2": 2, "st": 10.0, "en": 20.0, "provider": "gemini"}
+            m = B.ai_verify("x.mp4", cues, DLG_PLAN["scenes"][0], hit, 24)
+            self.assertIsNotNone(m)
+            self.assertEqual(seen[0], ("Wait.", "Now watch closely."))
+            self.assertEqual(seen[1], ("Wait. You never listened to a single word I said.", "Now watch closely."))
+        finally:
+            B.transcript_match = old_tm
 
     def test_build_tries_ai_first_then_local_matcher(self):
         src = open(B.__file__).read()

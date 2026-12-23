@@ -30,6 +30,24 @@ TRUST_CONF = 0.75           # BiBi Dec 21: a confident semantic match is trusted
 RESCUE_MIN, RESCUE_MAX = 12.0, 24.0   # rescue scene length (asked for 15-22 s of natural dialogue)
 
 _DEAD = set()               # (provider, key index, model) out of quota for this run (in memory = auto-recovery next run)
+_COOLDOWN = {}              # (provider, key index, model) -> monotonic deadline after transient error (503/timeout)
+TRANSIENT_BACKOFF = 30.0    # seconds before retrying a key/model after a transient error
+
+
+def _is_dead(prov, i, mdl):
+    tag = (prov, i, mdl)
+    if tag in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        return True
+    until = _COOLDOWN.get(tag)
+    if until is not None:
+        if time.monotonic() < until:
+            return True
+        _COOLDOWN.pop(tag, None)
+    return False
+
+
+def _mark_transient(tag):
+    _COOLDOWN[tag] = time.monotonic() + TRANSIENT_BACKOFF
 
 
 def log(c):
@@ -45,6 +63,10 @@ class KeyBad(Exception):
 
 
 class ModelGone(Exception):
+    pass
+
+
+class TransientError(LimitHit):
     pass
 
 
@@ -82,6 +104,7 @@ def enabled(env=None):
 
 def reset():
     _DEAD.clear()
+    _COOLDOWN.clear()
 
 
 # ---------------- text helpers ----------------
@@ -147,7 +170,9 @@ def _classify(code, txt):
         raise KeyBad(str(code))
     if code == 404:
         raise ModelGone("404")      # retired / unknown model: skip it on every key for this run
-    if code in (429, 503, 500, 502, 504, 403) or "quota" in low or "rate limit" in low or "resource_exhausted" in low:
+    if code in (500, 502, 503, 504):
+        raise TransientError(str(code))
+    if code in (429, 403) or "quota" in low or "rate limit" in low or "resource_exhausted" in low:
         raise LimitHit(str(code))
     if code != 200:
         raise LimitHit(str(code))
@@ -224,12 +249,14 @@ def find_span(start_txt, end_txt, cues, cap, approx=None, env=None, post=None):
     block = {"start": str(start_txt).strip(), "end": str(end_txt or "").strip(), "approx": approx}
     full = list(range(len(cues))) if len(cues) <= FULL_CUES_MAX else shortlist(cues, block["start"], block["end"], FULL_CUES_MAX)
     small = shortlist(cues, block["start"], block["end"])
-    texts, wrong, t_end = {}, 0, time.monotonic() + TIME_BUDGET
+    texts, wrong_by, t_end = {}, {}, time.monotonic() + TIME_BUDGET
     for prov, i, key, mdl in _attempts(env):
         if time.monotonic() > t_end:
             log("AI:time"); break
+        if wrong_by.get((prov, mdl), 0) >= MAX_ANSWERS:
+            continue
         tag = (prov, i, mdl)
-        if tag in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        if _is_dead(prov, i, mdl):
             continue
         idx = full if prov == "gemini" else small
         if prov not in texts: texts[prov] = prompt(block, cues, idx, cap)
@@ -242,6 +269,8 @@ def find_span(start_txt, end_txt, cues, cap, approx=None, env=None, post=None):
             _DEAD.add((prov, i, "*")); log(f"AI:{prov[:2]}{i}:key"); continue
         except ModelGone:
             _DEAD.add((prov, "*", mdl)); log(f"AI:{prov[:2]}:gone:{GEMINI_MODELS.index(mdl) if mdl in GEMINI_MODELS else 0}"); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError) as e:
+            _mark_transient(tag); log(f"AI:{prov[:2]}{i}:tmp:{type(e).__name__}"); continue
         except LimitHit as e:
             _DEAD.add(tag); log(f"AI:{prov[:2]}{i}:lim:{e}"); continue
         except Exception as e:
@@ -260,9 +289,8 @@ def find_span(start_txt, end_txt, cues, cap, approx=None, env=None, post=None):
             log(f"AI:{prov[:2]}{i}:ok")
             return {"a1": a1, "b2": b2, "st": float(cues[a1][0]), "en": float(cues[b2][1]), "provider": prov,
                     "model": mdl, "montage_sec": mon, "start_text": _clean(cues[a1][2]), "end_text": _clean(cues[b2][2])}
-        wrong += 1; log(f"AI:{prov[:2]}{i}:bad")
-        if wrong >= MAX_ANSWERS:
-            break
+        wrong_by[(prov, mdl)] = wrong_by.get((prov, mdl), 0) + 1
+        log(f"AI:{prov[:2]}{i}:bad")
     log("AI:none")
     return None
 
@@ -294,10 +322,13 @@ def rescue_span(cues, cap, mood="", hint="", avoid=(), env=None, post=None):
     idx = idx[:FULL_CUES_MAX]
     text = rescue_prompt(cues, idx, mood, hint, avoid)
     post = post or _http
-    wrong, t_end, ok_idx = 0, time.monotonic() + TIME_BUDGET, set(idx)
+    wrong_by, t_end, ok_idx = {}, time.monotonic() + TIME_BUDGET, set(idx)
     for prov, i, key, mdl in gemini_attempts(env):
         if time.monotonic() > t_end: break
-        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        if wrong_by.get((prov, mdl), 0) >= MAX_ANSWERS:
+            continue
+        tag = (prov, i, mdl)
+        if _is_dead(prov, i, mdl):
             continue
         try:
             out = call_gemini(key, mdl, text, post)
@@ -305,8 +336,10 @@ def rescue_span(cues, cap, mood="", hint="", avoid=(), env=None, post=None):
             _DEAD.add((prov, i, "*")); log(f"AI:rescue:ge{i}:key"); continue
         except ModelGone:
             _DEAD.add((prov, "*", mdl)); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError) as e:
+            _mark_transient(tag); log(f"AI:rescue:ge{i}:tmp:{type(e).__name__}"); continue
         except Exception as e:
-            _DEAD.add((prov, i, mdl)); log(f"AI:rescue:ge{i}:x:{type(e).__name__}"); continue
+            _DEAD.add(tag); log(f"AI:rescue:ge{i}:x:{type(e).__name__}"); continue
         ans = parse(out)
         try:
             a1, b2 = int(ans.get("start_cue")), int(ans.get("end_cue"))
@@ -322,8 +355,8 @@ def rescue_span(cues, cap, mood="", hint="", avoid=(), env=None, post=None):
             log(f"AI:rescue:ge{i}:ok")
             return {"a1": a1, "b2": b2, "st": st, "en": en, "provider": "gemini", "model": mdl, "rescue": True,
                     "montage_sec": [], "start_text": _clean(cues[a1][2]), "end_text": _clean(cues[b2][2])}
-        wrong += 1; log(f"AI:rescue:ge{i}:bad")
-        if wrong >= MAX_ANSWERS: break
+        wrong_by[(prov, mdl)] = wrong_by.get((prov, mdl), 0) + 1
+        log(f"AI:rescue:ge{i}:bad")
     log("AI:rescue:none")
     return None
 
@@ -454,7 +487,7 @@ def vet_candidate_clips_with_vision(frames, context="", env=None, post=None, she
     for prov, i, key, mdl in gemini_attempts(env):
         if time.monotonic() > t_end:
             log("VV:time"); break
-        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        if _is_dead(prov, i, mdl):
             continue
         try:
             code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
@@ -465,6 +498,8 @@ def vet_candidate_clips_with_vision(frames, context="", env=None, post=None, she
             _DEAD.add((prov, i, "*")); log(f"VV:ge{i}:key"); continue
         except ModelGone:
             _DEAD.add((prov, "*", mdl)); log(f"VV:ge:gone:{GEMINI_MODELS.index(mdl)}"); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError) as e:
+            _mark_transient((prov, i, mdl)); log(f"VV:ge{i}:tmp:{type(e).__name__}"); continue
         except LimitHit as e:
             _DEAD.add((prov, i, mdl)); log(f"VV:ge{i}:lim:{e}"); continue
         except Exception as e:
@@ -535,7 +570,7 @@ def verify_dialogue_cut_with_gemini(frames, lines, expected, dur, env=None, post
     wrong, t_end = 0, time.monotonic() + VISION_BUDGET
     for prov, i, key, mdl in gemini_attempts(env):
         if time.monotonic() > t_end: break
-        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        if _is_dead(prov, i, mdl):
             continue
         try:
             code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
@@ -546,6 +581,8 @@ def verify_dialogue_cut_with_gemini(frames, lines, expected, dur, env=None, post
             _DEAD.add((prov, i, "*")); continue
         except ModelGone:
             _DEAD.add((prov, "*", mdl)); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError) as e:
+            _mark_transient((prov, i, mdl)); log(f"CQ:ge{i}:tmp:{type(e).__name__}"); continue
         except Exception as e:
             _DEAD.add((prov, i, mdl)); log(f"CQ:ge{i}:x:{type(e).__name__}"); continue
         res = parse_cut(parse(raw))
@@ -727,7 +764,7 @@ def review_edit_with_vision(dialogue_frames, montage_frames, replacement_frames,
     for prov, i, key, mdl in gemini_attempts(env):
         if time.monotonic() > t_end:
             log("ER:time"); break
-        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        if _is_dead(prov, i, mdl):
             continue
         try:
             code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
@@ -738,6 +775,8 @@ def review_edit_with_vision(dialogue_frames, montage_frames, replacement_frames,
             _DEAD.add((prov, i, "*")); log(f"ER:ge{i}:key"); continue
         except ModelGone:
             _DEAD.add((prov, "*", mdl)); log(f"ER:ge:gone:{GEMINI_MODELS.index(mdl)}"); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError) as e:
+            _mark_transient((prov, i, mdl)); log(f"ER:ge{i}:tmp:{type(e).__name__}"); continue
         except LimitHit as e:
             _DEAD.add((prov, i, mdl)); log(f"ER:ge{i}:lim:{e}"); continue
         except Exception as e:
@@ -816,7 +855,7 @@ def verify_final_video_with_vision(dialogue_frames, montage_frames, plan_summary
     for prov, i, key, mdl in gemini_attempts(env):
         if time.monotonic() > t_end:
             log("FV:time"); break
-        if (prov, i, mdl) in _DEAD or (prov, i, "*") in _DEAD or (prov, "*", mdl) in _DEAD:
+        if _is_dead(prov, i, mdl):
             continue
         try:
             code, txt = post(GEMINI_URL.format(model=mdl), body, {"x-goog-api-key": key})
@@ -827,6 +866,8 @@ def verify_final_video_with_vision(dialogue_frames, montage_frames, plan_summary
             _DEAD.add((prov, i, "*")); log(f"FV:ge{i}:key"); continue
         except ModelGone:
             _DEAD.add((prov, "*", mdl)); log(f"FV:ge:gone:{GEMINI_MODELS.index(mdl)}"); continue
+        except (TransientError, TimeoutError, ConnectionError, urllib.error.URLError, OSError) as e:
+            _mark_transient((prov, i, mdl)); log(f"FV:ge{i}:tmp:{type(e).__name__}"); continue
         except LimitHit as e:
             _DEAD.add((prov, i, mdl)); log(f"FV:ge{i}:lim:{e}"); continue
         except Exception as e:

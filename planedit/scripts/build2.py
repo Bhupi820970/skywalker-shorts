@@ -708,6 +708,13 @@ def match_block(src, L, start_txt, end_txt, ap, pad, cap):
             fb_.update(extra); return fb_
     return {"verified": False, "npairs": len(pairs), **extra}
 
+def _spoken_cue_text(txt):
+    """Strip non-spoken SDH tags ([sighs], (laughs), music notes) when spoken words remain."""
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)|♪[^♪]*♪|♪", " ", str(txt or ""))
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if toks(t) else str(txt or "")
+
+
 def ai_verify(src, L, s, hit, cap):
     """cut the AI-named real cue span and let the clip's own audio confirm the cue words (captions + timing come from
     that check). -> match dict (with m["ai"]) or None."""
@@ -722,21 +729,34 @@ def ai_verify(src, L, s, hit, cap):
                        "rescue": bool(hit.get("rescue")), "start_text": sub[0][2], "end_text": sub[-1][2]}
             return m
         log("AI:esub:x"); return None
+    pad = s.get("pad") or [0.2, 0.35]
+    st_txt = _spoken_cue_text(sub[0][2])
+    en_txt = _spoken_cue_text(sub[-1][2]) if b2 > a1 else None
     try:
-        m = match_block(src, sub, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35], cap)
+        m = match_block(src, sub, st_txt, en_txt, float(sub[0][0]), pad, cap)
     except Exception as e:
         log(f"AI:v:{type(e).__name__}"); return None
+    if not (m.get("verified") and m.get("method") in ("subtitle+vocals", "vocals_transcript")) and len(sub) >= 3:
+        # 1-2 word boundary cues can be misheard even when the full span matches the audio -> anchor with neighbour cue
+        if len(toks(st_txt)) <= 2 or (en_txt and len(toks(en_txt)) <= 2):
+            st2 = _spoken_cue_text(sub[0][2] + " " + sub[1][2]) if len(toks(st_txt)) <= 2 else st_txt
+            en2 = _spoken_cue_text(sub[-2][2] + " " + sub[-1][2]) if (en_txt and len(toks(en_txt)) <= 2) else en_txt
+            try:
+                m2 = match_block(src, sub, st2, en2, float(sub[0][0]), pad, cap)
+                if m2.get("verified") and m2.get("method") in ("subtitle+vocals", "vocals_transcript"):
+                    m = m2
+            except Exception as e:
+                log(f"AI:v2:{type(e).__name__}")
     if not (m.get("verified") and m.get("method") in ("subtitle+vocals", "vocals_transcript")):
         # subtitle file from another release can sit a little early / late: look for the cue words in the audio nearby
         try:
-            tm = transcript_match(src, sub[0][2], sub[-1][2] if b2 > a1 else None, float(sub[0][0]), s.get("pad") or [0.2, 0.35],
-                                  cap, radii=(30, 90))
+            tm = transcript_match(src, st_txt, en_txt, float(sub[0][0]), pad, cap, radii=(30, 90))
             if tm: m = tm; log("AI:off")
         except Exception as e:
             log(f"AI:o:{type(e).__name__}")
     if m.get("verified") and m.get("method") in ("subtitle+vocals", "vocals_transcript") and m.get("st") is not None:
         m["ai"] = {"provider": hit["provider"], "cues": [a1, b2], "montage_sec": hit.get("montage_sec") or [],
-                   "rescue": bool(hit.get("rescue")), "start_text": sub[0][2], "end_text": sub[-1][2]}
+                   "rescue": bool(hit.get("rescue")), "start_text": st_txt, "end_text": en_txt or st_txt}
         return m
     log("AI:noaudio"); return None
 
@@ -745,9 +765,12 @@ WCUE_RINGS = (480.0, 1200.0)       # +-8 min around the planned time first, then
 _WCH = {}
 
 def whisper_cues(src, ap, radius, model="base.en", words=None):
-    """BiBi Dec 21 layer 4 (no subtitle anywhere): fast speech recognition of the raw audio around the planned time
-    -> timed cue lines [(start, end, text)] (absolute seconds), in cached 60 s chunks. These cues go to the same AI
-    scene finder as a real subtitle; the cut is then confirmed on the vocals stem like any subtitle match."""
+    """BiBi Dec 21 layer 4 (no subtitle anywhere, or subtitle script disagrees with spoken English dub): fast speech
+    recognition of the raw audio around the planned time -> timed cue lines [(start, end, text)] (absolute seconds),
+    in cached 60 s chunks. These cues go to the same AI scene finder as a real subtitle; the cut is then confirmed on
+    the vocals stem like any subtitle match."""
+    if words is None and not str(src).startswith("http") and not os.path.exists(str(src)):
+        return []
     words = words or (lambda s_, a_, d_: words_of(pcm(s_, a_, d_), model, True))
     lo = max(0.0, float(ap) - radius); hi = float(ap) + radius
     ws = []
@@ -775,46 +798,89 @@ def whisper_cues(src, ap, radius, model="base.en", words=None):
     log(f"WC:{len(cues)}")
     return cues
 
+def _avoid_for_cues(L_old, avoid, L_new):
+    """Map avoided cue-index ranges from L_old into overlapping cue-index ranges of L_new."""
+    if not L_old or not avoid or not L_new:
+        return []
+    out = []
+    for a, b in avoid:
+        try:
+            a, b = int(a), int(b)
+            if 0 <= a <= b < len(L_old):
+                t0, t1 = float(L_old[a][0]), float(L_old[b][1])
+                ov = [i for i, c in enumerate(L_new) if float(c[1]) > t0 and float(c[0]) < t1]
+                if ov:
+                    out.append((ov[0], ov[-1]))
+        except Exception:
+            continue
+    return out
+
+def _ai_whisper_block(src, s, center, cap, AISF, rings=WCUE_RINGS):
+    """Search speech-recognition cues of the file's own English audio around center with the AI scene finder."""
+    if center is None:
+        return None
+    for rad in rings:
+        Lw = whisper_cues(src, center, rad)
+        if not Lw:
+            continue
+        hit = AISF.find_dialogue_in_subtitles(s["dialogue_start_text"], s.get("dialogue_end_text"), Lw, cap,
+                                              approx=s.get("approx_time"))
+        m = ai_verify(src, Lw, s, hit, cap) if hit else None
+        if m:
+            m["ai"]["origin"] = "whisper"; log("AI:use:wc"); return m
+    return None
+
 def ai_rescue(src, L, s, cap, plan, avoid, ap=None):
     """BiBi Dec 21: the planned quote is nowhere in the film -> the film's strongest 15-22 s dialogue moment instead
-    of failing the edit (still audio-confirmed, still exact lip-synced captions)."""
+    of failing the edit (still audio-confirmed, still exact lip-synced captions). If an external subtitle script
+    disagrees with the spoken English track (e.g. dub vs translated sub), falls back to speech-recognition cues of
+    the file's own English audio."""
     try:
         import ai_scene_finder as AISF
         if AISF.bypass(plan):
             return None
-        if not L and ap is not None and AISF.keys()["gemini"]:
-            L = whisper_cues(src, ap, WCUE_RINGS[-1])
-        if not L:
-            return None
         mood = " ".join(str(x) for x in ((plan.get("top_hook") or {}).get("text"), (plan.get("song") or {}).get("name")) if x)
-        hit = AISF.rescue_span(L, max(cap, 24.0), mood=mood[:200],
-                               hint=(s["dialogue_start_text"] + " ... " + (s.get("dialogue_end_text") or ""))[:200], avoid=avoid)
+        hint = (s["dialogue_start_text"] + " ... " + (s.get("dialogue_end_text") or ""))[:200]
+        rcap = max(cap, 24.0)
+        hit = None
+        if L:
+            hit = AISF.rescue_span(L, rcap, mood=mood[:200], hint=hint, avoid=avoid)
+            m = ai_verify(src, L, s, hit, rcap) if hit else None
+            if m:
+                log("AI:rescue:use"); return m
+        if not _esub_src(src) and AISF.keys()["gemini"]:
+            center = (float(ap) if ap is not None else
+                      (float(hit["st"]) if (hit and hit.get("st") is not None) else
+                       ((float(L[0][0]) + float(L[-1][1])) / 2.0 if L else None)))
+            Lw = whisper_cues(src, center, WCUE_RINGS[-1]) if center is not None else []
+            if Lw:
+                avoid_w = _avoid_for_cues(L, avoid, Lw) if L else list(avoid or [])
+                for _ in range(2):
+                    hit_w = AISF.rescue_span(Lw, rcap, mood=mood[:200], hint=hint, avoid=avoid_w)
+                    if not hit_w:
+                        break
+                    m_w = ai_verify(src, Lw, s, hit_w, rcap)
+                    if m_w:
+                        m_w["ai"]["origin"] = "whisper"; log("AI:rescue:use:wc"); return m_w
+                    avoid_w.append((int(hit_w["a1"]), int(hit_w["b2"])))
     except Exception as e:
         log(f"AI:r:{type(e).__name__}"); return None
-    m = ai_verify(src, L, s, hit, max(cap, 24.0)) if hit else None
-    if m: log("AI:rescue:use")
-    return m
+    return None
 
 def ai_block(src, L, s, ap, cap, plan):
     """BiBi Dec 21: the AI scene finder names the planned passage in the REAL subtitle cues (whole film, any wording
     drift). That cue span is then cut and checked exactly like a subtitle match: the clip's own audio must say the
-    cue words (whisper on the vocals stem), and the caption words + timing come from that same check. Anything
-    else (no subtitles, no keys, limits hit, wrong / made-up answer, audio does not agree) -> None, and the normal
-    no-API whole-film matcher runs. Exact-copy and scene/song-only plans never get here."""
+    cue words (whisper on the vocals stem), and the caption words + timing come from that same check. If the
+    subtitle script disagrees with the file's spoken English track (e.g. dub vs translated sub, or large release
+    offset), falls back to speech-recognition cues of the file's own English audio around the matched spot. Anything
+    else (no keys, limits hit, wrong / made-up answer, audio does not agree) -> None, and the normal no-API
+    whole-film matcher runs. Exact-copy and scene/song-only plans never get here."""
     try:
         import ai_scene_finder as AISF
         if AISF.bypass(plan) or not AISF.enabled():
             return None
         if not L:       # layer 4: no subtitle anywhere -> speech-recognition cues around the planned time go to the AI
-            if ap is None: return None
-            for rad in WCUE_RINGS:
-                Lw = whisper_cues(src, ap, rad)
-                hit = AISF.find_dialogue_in_subtitles(s["dialogue_start_text"], s.get("dialogue_end_text"), Lw, cap,
-                                                      approx=s.get("approx_time")) if Lw else None
-                m = ai_verify(src, Lw, s, hit, cap) if hit else None
-                if m:
-                    m["ai"]["origin"] = "whisper"; log("AI:use:wc"); return m
-            return None
+            return _ai_whisper_block(src, s, ap, cap, AISF, WCUE_RINGS)
         hit = AISF.find_span(s["dialogue_start_text"], s.get("dialogue_end_text"), L, cap,
                              approx=s.get("approx_time"))
     except Exception as e:
@@ -822,8 +888,21 @@ def ai_block(src, L, s, ap, cap, plan):
     if not hit:
         return None
     m = ai_verify(src, L, s, hit, cap)
-    if m: log("AI:use")
-    return m
+    if m:
+        log("AI:use"); return m
+    if not _esub_src(src):
+        try:
+            c_hit = float(hit["st"]) if hit.get("st") is not None else ap
+            m = _ai_whisper_block(src, s, c_hit, cap, AISF, rings=(180.0, 480.0))
+            if m:
+                return m
+            if ap is not None and (c_hit is None or abs(float(ap) - c_hit) > 360.0):
+                m = _ai_whisper_block(src, s, float(ap), cap, AISF, rings=(180.0,))
+                if m:
+                    return m
+        except Exception as e:
+            log(f"AI:wc:{type(e).__name__}")
+    return None
 
 def frame_jpg(src, t, out, w=320):
     """one small JPEG frame of the source at t (never the video itself) -> out, or None."""
@@ -1441,6 +1520,7 @@ def gemini_review_and_repair_montage(plan, srcs, dialogue_beats, montage_beats, 
             reps_map = dict(res.get("replacements") or {})
             used_r = set()
             unresolved = []
+            replaced_now = []
             for mi in bad:
                 mb = montage_beats[mi]
                 avoid.add(round(float(mb["t"]), 2))
@@ -1454,9 +1534,12 @@ def gemini_review_and_repair_montage(plan, srcs, dialogue_beats, montage_beats, 
                 nk, nt = rep_cands[chosen_r]
                 recut_fn(mb, nk, nt)
                 total_replaced += 1
+                replaced_now.append(mi)
             log(f"ER:fix:{total_replaced}")
             if not unresolved:
-                # Re-check only the newly replaced shots if we still have a round, otherwise done
+                if replaced_now and rnd + 1 < max_rounds:
+                    active_targets = replaced_now
+                    continue
                 break
             # Ban rejected candidate timestamps so next round fetches fresh ones
             for r_idx, (_, rt) in enumerate(rep_cands):
@@ -2530,20 +2613,17 @@ def build(srcs, song, plan, cat_entry, out_path):
         k = key(s.get("episode")); Ls = subs_of(k)
         ap = R.ts(s["approx_time"]) if s.get("approx_time") else None
         bk = s["dialogue_start_text"][:80] + "|" + (s.get("dialogue_end_text") or "")[:80]
+        hit_blk = None
         try:
             import vault_cache as VC
             bk = VC.block_key(s["dialogue_start_text"], s.get("dialogue_end_text"))
-            hit = (CACHE_IN.get(k) or {}).get("blocks", {}).get(bk)
-            if hit: ap = float(hit[0]); log("VC:blk")       # known exact spot from an earlier render of this title
+            cin_k = CACHE_IN.get(k) or {}
+            fp_old = cin_k.get("src_fp")
+            fp_stale = bool(fp_old and SRC_FP.get(srcs[k]) and fp_old != SRC_FP.get(srcs[k]))
+            hit = None if fp_stale else (cin_k.get("blocks") or {}).get(bk)
+            if hit:
+                ap = float(hit[0]); hit_blk = hit; log("VC:blk")   # known exact spot from same source file
         except Exception: log("VC:w:blk")
-        hit_blk = None
-        try:
-            hit_blk = (CACHE_IN.get(k) or {}).get("blocks", {}).get(bk)
-            fp_old = (CACHE_IN.get(k) or {}).get("src_fp")
-            if fp_old and SRC_FP.get(srcs[k]) and fp_old != SRC_FP.get(srcs[k]):
-                hit_blk = None      # saved from a different file of this title: its times do not apply
-        except Exception:
-            hit_blk = None
         cap = float(s.get("max_clip_sec") or 30)
         m = None if _esub_src(srcs[k]) else cached_block(srcs[k], Ls, s, hit_blk, cap)
         if _esub_src(srcs[k]):
@@ -2774,11 +2854,10 @@ def build(srcs, song, plan, cat_entry, out_path):
     drop = float(song_p.get("beat_drop_sec") if song_p.get("beat_drop_sec") is not None else (cat_entry.get("beat_drop_sec") or 0))
     drop_o = (plan.get("audio") or {}).get("drop_order")
     ref = next((it for it in plan_items if drop_o is not None and it[1] == drop_o), None) or next((it for it in plan_items if it[0] == "m"), None)
-    if music_only and song_p.get("start_sec") is not None: offset = float(song_p["start_sec"]) - (ref[2] if ref else 0.0)
-    elif ref is not None: offset = drop - ref[2]
-    else: offset = float(song_p.get("start_sec") or 0)
+    s0 = float(song_p.get("start_sec") or 0)
+    offset = s0   # song_bed always plays straight from s0 -> timeline second t hears song second s0 + t
     note(stage="music", drop=drop, offset=round(offset, 2), tempo=round(tempo, 1), drop_at=None if ref is None else round(ref[2], 2))
-    all_beats = [b - offset for b in beats]
+    all_beats = [b - s0 for b in beats]
     mon_it = next((it for it in plan_items if it[0] == "m"), None)
     mon_start = mon_it[2] if mon_it else total; mon_end = mon_it[2] + mon_it[3] if mon_it else total
     tl_beats = [b for b in all_beats if mon_start - 0.01 <= b <= mon_end]
@@ -3015,8 +3094,9 @@ def build(srcs, song, plan, cat_entry, out_path):
                 log("CAP:noheard")
                 QA.setdefault("caption_missing", []).append(s["order"])
             caps = speech_only(caps, ws_clip)
-            try: caps = snap_onsets(caps, vocals(srcs[k], m["st"], d))
-            except Exception as e: note(stage="snap", err=type(e).__name__)
+            if not _es:
+                try: caps = snap_onsets(caps, vocals(srcs[k], m["st"], d))
+                except Exception as e: note(stage="snap", err=type(e).__name__)
             # BiBi Dec 19/20 (sync fix): every clip's caption times go through the second transcription pass as a
             # cross-check. resync only moves a word that is clearly misplaced (more than RESYNC_MAX_DEV from the
             # bias-free heard time); realign_if_drift only shifts a whole clip that is off by BLOCK_DRIFT_MIN+.
@@ -3055,7 +3135,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                 QA["faces"].setdefault(f"block{s['order']}", []).extend({"kind": x["kind"], "w": x["w"], "faces": x["faces"], "cut": x["cut_faces"]} for x in info)
                 d_real = real_dur(p, x1 - x0)
                 dialogue_beats.append({"path": p, "t0": tpos, "t1": tpos + d_real, "dur": d_real})
-                words += [{"t0": tpos + a - x0, "t1": tpos + min(b, x1) - x0, "word": w.upper()} for a, b, w in caps if x0 <= a < x1]
+                words += [{"t0": tpos + a - x0, "t1": tpos + min(b, x1) - x0, "word": w.upper(), "phrase": bool(_es)} for a, b, w in caps if x0 <= a < x1]
                 put_audio(srcs[k], m["st"] + x0, x1 - x0, tpos)
                 for a_, b_ in speech_spans([(a - x0, min(b, x1) - x0, w) for a, b, w in caps if x0 <= a < x1], d_real): dlg_windows.append((tpos + a_, tpos + b_, 1.0))
                 tpos += d_real
@@ -3194,7 +3274,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                     if not (lo_e <= t and t + d_j <= hi_e):
                         t = _clamp(k, t, d_j); log("MN:edge")
                     # _best_action_ts returns None when the spot is black or shows credit text.
-                    pr_ = _best_action_ts(srcs[k], t, d_j)
+                    pr_ = _best_action_ts(srcs[k], t, d_j, only_hint=True)
                     if pr_ is None:
                         alt_ = None
                         for q3 in range(30):
@@ -3314,7 +3394,8 @@ def build(srcs, song, plan, cat_entry, out_path):
             caps, ni = ([(a, b, w) for a, b, w in (m.get("cues") or []) if a < d - 0.05], 0) if _esub_src(srcs[k]) else align(m["caption"], m["ws"], d)
             if m.get("unverified") and m.get("cues") and (not caps or ni / max(1, len(m["caption"])) > 0.4):
                 caps = [(a, b, w) for a, b, w in m["cues"] if a < d - 0.05]
-            dlg_windows.append((at, at + d, 0.6))     # VO over montage: audio only, no captions (lips don't match); q.update({"heard": m["heard"], "at": round(at, 2)})
+            dlg_windows.append((at, at + d, 0.6))     # VO over montage: audio only, no captions (lips don't match)
+            q.update({"heard": m["heard"], "at": round(at, 2)})
             log("VO:ok" if m["verified"] else "VO:u")
         else:
             log("VO:x")
@@ -3444,7 +3525,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                 return [(f[0] * 2, f[1] * 2, f[2] * 2, f[3] * 2) for f in faces_at(tt)]
             QA["captions"] = KW.build(words, ass, (bx, by, bw, bh), pr, faces_px, hl, CW, CH, fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro",
                                      side_clear=(lg or {}).get("clear", 0),
-                                     phrase_mode=any(_esub_src(p_) for p_ in srcs.values()))
+                                     phrase_mode=False)
             QA["checks"]["captions"] = (QA["captions"] or {}).get("layout_qa") or {"ok": True}
             sky = True; log("CAP:kw")
         except Exception as e:
@@ -3621,7 +3702,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             _sc = srt_caps_for_cut(_Lx, c["st"], d, caps, i + 1, _ox)
             if _sc: caps = _sc
         if c["kind"] == "dialogue": caps = drop_dangling_tail(caps, d)
-        words += [{"t0": tpos + a, "t1": tpos + b, "word": str(w).upper()} for a, b, w in caps]
+        words += [{"t0": tpos + a, "t1": tpos + b, "word": str(w).upper(), "phrase": bool(_esub_src(src))} for a, b, w in caps]
         spans.append((k, c["st"], d, d_real, tpos, c["kind"], caps))
         QA["blocks"].append({"cut": i + 1, "kind": c["kind"], "src_start": round(c["st"], 2), "src_end": round(c["en"], 2),
                              "dur": round(d_real, 2), "out_start": round(tpos, 2)})
@@ -3702,7 +3783,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
                 return [(f[0] * 2, f[1] * 2, f[2] * 2, f[3] * 2) for f in faces_at(tt)]
             QA["captions"] = KW.build(words, ass, (bx, by, bw, bh), pr_rows(tl, bh), faces_px, hl, CW, CH, fx=cap_.get("fx") or os.environ.get("CAPTION_FX") or "minimal_pro",
                                      side_clear=(lg or {}).get("clear", 0),
-                                     phrase_mode=any(_esub_src(p_) for p_ in srcs.values()))
+                                     phrase_mode=False)
             sky = True; log("CAP:kw")
         except Exception as e:
             note(stage="kwcaps", err=f"{type(e).__name__}: {str(e)[:300]}")

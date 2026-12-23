@@ -77,7 +77,9 @@ class BuildOrder(unittest.TestCase):
         self.assertLess(i, j)
         self.assertEqual(s.count("_sc = None if _es else srt_caps_for_cut(_Lr"), 1)
     def test_phrase_mode_wired_for_esub(self):
-        self.assertEqual(self.src().count("phrase_mode=any(_esub_src(p_) for p_ in srcs.values())"), 2)
+        src = self.src()
+        self.assertIn('"phrase": bool(_es)', src)
+        self.assertIn('"phrase": bool(_esub_src(src))', src)
 
 class DanglingTail(unittest.TestCase):
     def setUp(self):

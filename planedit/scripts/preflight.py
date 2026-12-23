@@ -145,8 +145,24 @@ def check_scene(s, cues, finder=None, env=None):
         log(f"PF:ai:{type(e).__name__}"); r = None
     if not r:
         return "nofix"
-    s["dialogue_start_text"] = r.get("start_text") or str(cues[r["a1"]][2])
-    s["dialogue_end_text"] = r.get("end_text") or str(cues[r["b2"]][2])
+    a1, b2 = int(r["a1"]), int(r["b2"])
+    st_out = (r.get("start_text") or str(cues[a1][2])).strip()
+    en_out = (r.get("end_text") or str(cues[b2][2])).strip()
+    if a1 < b2:
+        if len(_norm(st_out).split()) < 4:
+            parts = [str(cues[a1][2]).strip()]
+            j = a1 + 1
+            while j <= b2 and len(_norm(" ".join(parts)).split()) < 4:
+                parts.append(str(cues[j][2]).strip()); j += 1
+            st_out = " ".join(p for p in parts if p)
+        if len(_norm(en_out).split()) < 4:
+            parts = [str(cues[b2][2]).strip()]
+            j = b2 - 1
+            while j >= a1 and len(_norm(" ".join(parts)).split()) < 4:
+                parts.insert(0, str(cues[j][2]).strip()); j -= 1
+            en_out = " ".join(p for p in parts if p)
+    s["dialogue_start_text"] = st_out
+    s["dialogue_end_text"] = en_out
     s["approx_time"] = _hms(r["st"])
     return "ai"
 

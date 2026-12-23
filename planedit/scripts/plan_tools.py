@@ -108,8 +108,14 @@ def normalize_v2(p):
     }
 
 def validate(plan):
-    if "timeline" in plan or "job_id" in plan:
-        return plan if plan.get("v") == 2 else normalize_v2(plan)
+    if "timeline" in plan:
+        return normalize_v2(plan)
+    if "job_id" in plan:
+        if plan.get("v") == 2:
+            if not isinstance(plan.get("title"), str) or not isinstance(plan.get("scenes"), list):
+                raise ValueError("invalid normalized v2 plan")
+            return plan
+        return normalize_v2(plan)
     jsonschema.validate(plan, SCHEMA)
     orders = sorted(s["order"] for s in plan["scenes"])
     if orders != list(range(1, len(orders) + 1)):

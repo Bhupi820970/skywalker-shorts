@@ -224,12 +224,22 @@ class GeminiVisionCreditsAndRepair(unittest.TestCase):
         def fake_strip(src, t, d, out, **kw):
             return make_dummy_jpg(out)
 
+        rev_calls = [0]
         def fake_review(d_fr, m_fr, r_fr, summary, sheet_path=None):
+            rev_calls[0] += 1
+            if rev_calls[0] == 1:
+                return {
+                    "follows_plan": True,
+                    "bad_montage": [0, 1, 2],
+                    "replacements": {0: 0, 1: 1, 2: 2},
+                    "clean_replacements": [0, 1, 2, 3, 4],
+                    "model": "test-vision",
+                }
             return {
                 "follows_plan": True,
-                "bad_montage": [0, 1, 2],
-                "replacements": {0: 0, 1: 1, 2: 2},
-                "clean_replacements": [0, 1, 2, 3, 4],
+                "bad_montage": [],
+                "replacements": {},
+                "clean_replacements": [0],
                 "model": "test-vision",
             }
 

@@ -24,6 +24,21 @@ MAX_PREF, MAX = 3 * 1024 ** 3, 8 * 1024 ** 3
 QRE = re.compile(r"(1080p|2160p|4k|uhd)", re.I)
 BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|trailers|teaser|promo|preview|recap|featurette|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
 DM_MAX, JOIN_MAX = 60, 12
+NOREPLY_MAX = 2   # consecutive B:noreply from one bot -> skip that bot for the rest of the run
+_DEAD_BOTS = set()
+
+def _skip_bots():
+    raw = os.environ.get("SKIP_BOTS", "").strip()
+    return {x.strip() for x in raw.split(",") if x.strip()} if raw else set()
+
+def _record_dead_bot(bname):
+    _DEAD_BOTS.add(bname)
+    try:
+        cur = set(json.load(open("dead_bots.json"))) if os.path.exists("dead_bots.json") else set()
+        cur.add(bname)
+        json.dump(sorted(cur), open("dead_bots.json", "w"))
+    except Exception:
+        pass
 
 def ep_tag(plan, ep):
     return f"S{int(plan.get('season') or 1):02d}E{int(ep):02d}"
@@ -334,6 +349,7 @@ async def from_vault(c, vault, plan, ep, state):
     bad |= set(state.get("vault_lowres") or [])
     bad |= _skip_vault_ids()
     bad |= set(state.get("vault_hsub") or [])       # files render found burned-in subtitles in
+    bad |= set(state.get("vault_timeout") or [])    # files that timed out during streaming/render
     second = None   # anime: newest Japanese audio + English soft subtitle file (fallback)
     # 1) the saved vault reference of this movie (an earlier plan of the same title): no scan, no bot
     for kk in (key, lk):
@@ -363,6 +379,7 @@ async def from_vault(c, vault, plan, ep, state):
 
 async def ask_bot(c, bot, q, plan, ep, state, loose):
     """One DM to the filter bot; waits for actual start= result links (ignores 'Searching...' placeholders)."""
+    state.pop("_last_noreply", None)
     last = await c.get_messages(bot, limit=1); base = last[0].id if last else 0
     await asyncio.sleep(random.uniform(5, 12))
     await flood(lambda: c.send_message(bot, q)); state["dms"] += 1; log("B:dm")
@@ -386,6 +403,8 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
             if searching_at and now - searching_at > 40: break
             if other_at and not searching_at and now - other_at > 20: break
     if reply is None:
+        if not not_found_at:
+            state["_last_noreply"] = True
         log("B:notfound" if not_found_at else "B:noreply")
         return None
     skip_hashes = _skip_pick_hashes()
@@ -519,6 +538,8 @@ def classify_lang(ss, nm="", allow_jpn_esub=False):
     return "unk"
 
 async def from_bot(c, vault, plan, ep, state):
+    if os.environ.get("VAULT_ONLY") == "1" or state.get("cap_day") == datetime.date.today().isoformat():
+        state["_hit_cap"] = True; log("B:cap:vaultonly"); return None
     # Strictly use Kakashi (PRIMARY_BOT) when configured; never fall back to old Hindi bot
     src_bots = PRIMARY_BOT if PRIMARY_BOT.strip() else BOT
     bots = []
@@ -558,6 +579,8 @@ async def _resolve_bot(c, bname, state):
     return None
 
 async def _from_one_bot(c, vault, plan, ep, state, bname):
+    if bname in _DEAD_BOTS or bname in _skip_bots():
+        log("B:skipdead"); return None
     if state["dms"] >= DM_MAX:
         state["_hit_cap"] = True; log("B:cap"); return None
     try:
@@ -567,6 +590,7 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
     if bot is None:
         log("B:nobot"); return None
     cands = None
+    nr_streak = 0
     for i, q in enumerate(query_variants(plan, ep)):
         if state["dms"] >= DM_MAX:
             state["_hit_cap"] = True; log("B:cap"); break
@@ -574,7 +598,16 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         note(stage="fetch", query=q)                                               # encrypted report only
         state.pop("_listed", None)
         cands = await ask_bot(c, bot, q, plan, ep, state, loose=i > 0)
-        if cands: break
+        if cands:
+            nr_streak = 0
+            break
+        if state.pop("_last_noreply", False):
+            nr_streak += 1
+            if nr_streak >= NOREPLY_MAX:
+                _record_dead_bot(bname); log("B:dead")
+                break
+        else:
+            nr_streak = 0
         if state.pop("_listed", False):
             log("B:listed")
             break
