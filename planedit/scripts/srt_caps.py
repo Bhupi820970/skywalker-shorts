@@ -200,6 +200,8 @@ def near_variant(sub_keys, heard_keys):
 HEARD_MIN_PROB = 0.45     # a heard word below this confidence never replaces a subtitle word
 HEARD_MIN_GAP = 0.3       # ... and it must beat the audio's support for the subtitle word by this much
 SUB_SUPPORT_MAX = 0.5     # ... while the audio supports the subtitle word less than this
+UNSUPPORTED_MAX = 0.1     # an unheard subtitle word at or below this audio support is not spoken
+EDGE_ADD_MIN_PROB = 0.6   # spoken words missing at the clip start/end are added only when this confident
 
 
 def prefer_heard_words(caps, heard, support=None, min_prob=HEARD_MIN_PROB):
@@ -227,8 +229,45 @@ def prefer_heard_words(caps, heard, support=None, min_prob=HEARD_MIN_PROB):
         if op == "equal":
             # keep the caption word, but a caption word whose time drifted off its heard word is not moved here
             out.extend(caps[i1:i2]); continue
+        if op == "delete":
+            # a subtitle word the transcription did not hear is dropped only when the audio itself gives it
+            # (almost) no support and the words on both sides are matched heard words
+            left_ok = n > 0 and ops[n - 1][0] == "equal"
+            right_ok = n + 1 < len(ops) and ops[n + 1][0] == "equal"
+            drop = False
+            if left_ok and right_ok and support is not None:
+                try:
+                    sup = [support(a, b, w) for a, b, w in caps[i1:i2]]
+                except Exception:
+                    sup = [None]
+                if sup and all(x is not None and float(x) <= UNSUPPORTED_MAX for x in sup):
+                    drop = True
+            if drop:
+                changed += 1; continue
+            out.extend(caps[i1:i2]); continue
+        if op == "insert":
+            # confident words spoken at the very start / end of the clip that the captions do not have are added
+            h_span = H[j1:j2]
+            edge = (i1 == 0 and i2 == 0) or (i1 == len(caps) and i2 == len(caps))
+            probs = [_prob(h[2]) for h in h_span]
+            if edge and caps and all(p is not None and p >= EDGE_ADD_MIN_PROB for p in probs) and \
+                    all(_key(h[2]) for h in h_span):
+                at_start = i1 == 0
+                if at_start:
+                    ok = h_span[-1][1] <= caps[0][0] + 0.15
+                else:
+                    ok = h_span[0][0] >= caps[-1][1] - 0.15
+                if ok:
+                    changed += 1
+                    for a, b, w in h_span:
+                        raw = str(getattr(w, 'raw', '') or w).strip().strip(',.;:!?"')
+                        if raw:
+                            raw = raw[:1].upper() + raw[1:]
+                            out.append((a, max(b, a + 0.08), raw))
+                    continue
+            out.extend(caps[i1:i2]); continue
         if op != "replace":
-            out.extend(caps[i1:i2]); continue          # delete: not heard -> subtitle word stays; insert: nothing added
+            out.extend(caps[i1:i2]); continue
         left_ok = n > 0 and ops[n - 1][0] == "equal"
         right_ok = n + 1 < len(ops) and ops[n + 1][0] == "equal"
         sub_span = caps[i1:i2]; h_span = H[j1:j2]
