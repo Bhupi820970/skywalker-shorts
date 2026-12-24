@@ -15,6 +15,47 @@ FALLBACK_BOTS = os.environ.get("FALLBACK_FILTER_BOTS", "")
 from common import is_language_free, is_anime, jpn_esub_tracks
 import hardsub as HS   # BiBi Dec 21: burned-in / hardcoded subtitle files are never used
 
+import source_qc as SQ   # BiBi Dec 24: look at the frames when a file is searched
+
+async def _picture_ok(c, m, state, name=""):
+    """Look at sampled frames. False = burned-in subs, cam print, logo, or unreadable picture."""
+    mid = getattr(m, "id", None)
+    clean = set(state.get("vault_pic_ok") or [])
+    dirty = set(state.get("vault_pic_bad") or [])
+    if mid in dirty:
+        return False
+    if mid in clean:
+        return True
+    if SQ.filename_bad_print(name) or SQ.filename_site_logo(name) or HS.filename_has_hardsub(name):
+        if mid is not None:
+            dirty.add(mid); state["vault_pic_bad"] = sorted(dirty)[-800:]
+        log("PIC:name")
+        return False
+    import tgstream
+    sv = None
+    try:
+        size = int(getattr(m.file, "size", 0) or 0)
+        if size <= 0:
+            log("PIC:unread"); return False
+        sv, port = await tgstream._serve(c, m, size)
+        ext = os.path.splitext(getattr(m.file, "name", None) or "x.mkv")[1] or ".mkv"
+        url = f"http://127.0.0.1:{port}/pic{ext}"
+        ok, why = await asyncio.to_thread(SQ.check_source, url, name)
+    except Exception as e:
+        log(f"PIC:x:{type(e).__name__}"); ok, why = False, "unread"
+    finally:
+        if sv is not None:
+            try: sv.close()
+            except Exception: pass
+    log(f"PIC:{why}")
+    if mid is not None and why != "unread":
+        if ok:
+            clean.add(mid); state["vault_pic_ok"] = sorted(clean)[-800:]
+        else:
+            dirty.add(mid); state["vault_pic_bad"] = sorted(dirty)[-800:]
+    return bool(ok)
+
+
 def any_lang(plan):
     """BiBi Dec 18: music_only / language_free / dialogue-free edits accept any audio language (Firefly-style);
     dialogue edits need English audio. Shared definition in scripts/common.py."""
@@ -349,6 +390,7 @@ async def from_vault(c, vault, plan, ep, state):
     bad |= set(state.get("vault_lowres") or [])
     bad |= _skip_vault_ids()
     bad |= set(state.get("vault_hsub") or [])       # files render found burned-in subtitles in
+    bad |= set(state.get("vault_pic_bad") or [])    # frames showed hardsubs, cam print, or a logo
     bad |= set(state.get("vault_timeout") or [])    # files that timed out during streaming/render
     second = None   # anime: newest Japanese audio + English soft subtitle file (fallback)
     # 1) the saved vault reference of this movie (an earlier plan of the same title): no scan, no bot
@@ -362,6 +404,9 @@ async def from_vault(c, vault, plan, ep, state):
             if ok_ == "jpn":
                 second = second or m.id; continue      # anime: English audio still preferred, look for it first
             if ok_:
+                nm = ((getattr(getattr(m, "file", None), "name", "") or "") + " " + (m.message or ""))
+                if not await _picture_ok(c, m, state, nm):
+                    log("V:picbad"); continue
                 idx[key] = idx[lk] = m.id; log("V:ref"); return m.id, key
     # 2) scan the whole vault, newest first (the file he just added wins); "English" is never required in the name
     async for m in c.iter_messages(vault, limit=None):
@@ -372,9 +417,18 @@ async def from_vault(c, vault, plan, ep, state):
         if not ok_: continue
         if ok_ == "jpn":
             second = second or m.id; continue
+        nm = ((i.get("name") or "") + " " + (i.get("caption") or ""))
+        if not await _picture_ok(c, m, state, nm):
+            log("V:picbad"); continue
         idx[key] = idx[lk] = m.id; return m.id, key
     if second is not None:
-        idx[key] = idx[lk] = second; log("V:jpnesub:use"); return second, key
+        try: sm = await c.get_messages(vault, ids=int(second))
+        except Exception: sm = None
+        if sm is not None:
+            nm = ((getattr(getattr(sm, "file", None), "name", "") or "") + " " + (sm.message or ""))
+            if await _picture_ok(c, sm, state, nm):
+                idx[key] = idx[lk] = second; log("V:jpnesub:use"); return second, key
+            log("V:picbad")
     return None, key
 
 async def ask_bot(c, bot, q, plan, ep, state, loose):
@@ -662,6 +716,9 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         vi = vinfo(got)
         if HS.filename_has_hardsub((vi.get("name") or "") + " " + (vi.get("caption") or "")):
             log("HSUB:reject"); continue          # burned-in subtitles: never stored in the vault, try the next file
+        nm = (vi.get("name") or "") + " " + (vi.get("caption") or "")
+        if not await _picture_ok(c, got, state, nm):
+            log("PIC:reject"); continue           # frames show hardsubs, a cam print, or a logo: try the next file
         if _is_1080_ok(vi):
             if any_lang(plan):                   # music_only: any audio language is fine
                 msg = got; break

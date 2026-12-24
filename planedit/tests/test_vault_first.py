@@ -51,10 +51,14 @@ class VaultFirst(unittest.TestCase):
         async def lang(c, m):
             self.lang.append(m.id); return "unk"
         self._lc, F._lang_check = F._lang_check, lang
+        async def pic(c, m, state, name=""):
+            return True
+        self._pic, F._picture_ok = F._picture_ok, pic
         self._skip = os.environ.pop("SKIP_VAULT_IDS", None)
 
     def tearDown(self):
         F._lang_check = self._lc
+        F._picture_ok = self._pic
         if self._skip is not None: os.environ["SKIP_VAULT_IDS"] = self._skip
 
     def run_(self, c, p, st, ep=None):
