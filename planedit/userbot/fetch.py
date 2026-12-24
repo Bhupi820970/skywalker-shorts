@@ -64,7 +64,7 @@ MIN_MOVIE, MIN_EP = 300 * 1024 ** 2, 50 * 1024 ** 2
 MAX_PREF, MAX = 3 * 1024 ** 3, 8 * 1024 ** 3
 QRE = re.compile(r"(1080p|2160p|4k|uhd)", re.I)
 BAD = re.compile(r"\b(cam|hdcam|camrip|hdts|ts|telesync|sample|trailer|trailers|teaser|promo|preview|recap|featurette|screener|scr|dvdrip|360p|480p|540p|560p|576p|720p)\b", re.I)
-DM_MAX, JOIN_MAX = 60, 12
+DM_MAX, JOIN_MAX = 200, 12   # BiBi Dec 24: daily filter-bot requests 200
 NOREPLY_MAX = 2   # consecutive B:noreply from one bot -> skip that bot for the rest of the run
 _DEAD_BOTS = set()
 
@@ -435,7 +435,7 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
     """One DM to the filter bot; waits for actual start= result links (ignores 'Searching...' placeholders)."""
     state.pop("_last_noreply", None)
     last = await c.get_messages(bot, limit=1); base = last[0].id if last else 0
-    await asyncio.sleep(random.uniform(5, 12))
+    await asyncio.sleep(random.uniform(10, 15))   # BiBi Dec 24: gap between bot requests
     await flood(lambda: c.send_message(bot, q)); state["dms"] += 1; log("B:dm")
     reply = None; end = time.time() + 90
     searching_at = None; not_found_at = None; other_at = None
@@ -475,7 +475,7 @@ async def ask_bot(c, bot, q, plan, ep, state, loose):
         prev_links = [x[0] for x in links]
         last_p = await c.get_messages(bot, limit=1)
         base_p = max(cur_reply.id, last_p[0].id if last_p else 0)
-        await asyncio.sleep(random.uniform(3, 6))
+        await asyncio.sleep(random.uniform(10, 15))
         try:
             await flood(lambda: cur_reply.click(ri, ci))
             pages_checked += 1
@@ -645,103 +645,108 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
         log("B:nobot"); return None
     cands = None
     nr_streak = 0
+    msg = None
     for i, q in enumerate(query_variants(plan, ep)):
         if state["dms"] >= DM_MAX:
             state["_hit_cap"] = True; log("B:cap"); break
-        if i: log(f"B:retry{i}"); await asyncio.sleep(random.uniform(25, 50))     # polite gap between tries
+        if i: log(f"B:retry{i}"); await asyncio.sleep(random.uniform(10, 15))     # BiBi Dec 24: 10-15s gap between searches
         note(stage="fetch", query=q)                                               # encrypted report only
         state.pop("_listed", None)
         cands = await ask_bot(c, bot, q, plan, ep, state, loose=i > 0)
         if cands:
             nr_streak = 0
-            break
-        if state.pop("_last_noreply", False):
-            nr_streak += 1
-            if nr_streak >= NOREPLY_MAX:
-                _record_dead_bot(bname); log("B:dead")
-                break
+            # look at the files from this search; if none is clean, search again (up to 3 searches)
         else:
-            nr_streak = 0
-        if state.pop("_listed", False):
-            log("B:listed")
-            break
-    if not cands: return None
-    msg = None; best_hd = None
-    jpn_fb = None   # anime: Japanese audio + English soft subtitles file, used only when no English-audio file comes
-    for ci_, (_, line, action, reply_msg) in enumerate(cands[:5]):   # try up to 5 files per bot before falling back to next bot
-        note(stage="fetch", pick=line)
-        last2 = await c.get_messages(bot, limit=1); base2 = max(reply_msg.id, last2[0].id if last2 else 0)
-        await asyncio.sleep(random.uniform(5, 12))
-        kind, val = action
-        got = None
-        if kind == "direct":
-            got = val
-        elif kind == "url":
-            m_pay = re.search(r"start=([\w-]+)", val)
-            if not m_pay: continue
-            await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
-        elif kind == "urlbtn":
-            ri, ci, u = val
-            m_pay = re.search(r"start=([\w-]+)", u or "")
-            if m_pay:
-                await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+            if state.pop("_last_noreply", False):
+                nr_streak += 1
+                if nr_streak >= NOREPLY_MAX:
+                    _record_dead_bot(bname); log("B:dead")
+                    break
             else:
+                nr_streak = 0
+            state.pop("_listed", None)
+            continue
+        msg = None; best_hd = None
+        jpn_fb = None   # anime: Japanese audio + English soft subtitles file, used only when no English-audio file comes
+        for ci_, (_, line, action, reply_msg) in enumerate(cands[:5]):   # try up to 5 files per bot before falling back to next bot
+            note(stage="fetch", pick=line)
+            last2 = await c.get_messages(bot, limit=1); base2 = max(reply_msg.id, last2[0].id if last2 else 0)
+            await asyncio.sleep(random.uniform(10, 15))
+            kind, val = action
+            got = None
+            if kind == "direct":
+                got = val
+            elif kind == "url":
+                m_pay = re.search(r"start=([\w-]+)", val)
+                if not m_pay: continue
+                await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+            elif kind == "urlbtn":
+                ri, ci, u = val
+                m_pay = re.search(r"start=([\w-]+)", u or "")
+                if m_pay:
+                    await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                else:
+                    try:
+                        res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb")
+                        ru = getattr(res, "url", None) or ""
+                        m_pay = re.search(r"start=([\w-]+)", ru)
+                        if m_pay:
+                            await asyncio.sleep(random.uniform(10, 15))
+                            await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                    except Exception:
+                        log("B:cbx"); continue
+            else:
+                ri, ci = val
                 try:
                     res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb")
                     ru = getattr(res, "url", None) or ""
-                    m_pay = re.search(r"start=([\w-]+)", ru)
-                    if m_pay:
-                        await asyncio.sleep(random.uniform(3, 7))
-                        await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                    if "start=" in ru:
+                        m_pay = re.search(r"start=([\w-]+)", ru)
+                        if m_pay:
+                            await asyncio.sleep(random.uniform(10, 15))
+                            await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
                 except Exception:
                     log("B:cbx"); continue
-        else:
-            ri, ci = val
-            try:
-                res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb")
-                ru = getattr(res, "url", None) or ""
-                if "start=" in ru:
-                    m_pay = re.search(r"start=([\w-]+)", ru)
-                    if m_pay:
-                        await asyncio.sleep(random.uniform(3, 7))
-                        await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
-            except Exception:
-                log("B:cbx"); continue
-        end = time.time() + (0 if got is not None else 240)   # BiBi Dec 24: wait up to 4 min for the bot to deliver the file
-        while time.time() < end and got is None:
-            await asyncio.sleep(5)
-            async for m in c.iter_messages(bot, min_id=base2, limit=10):
-                if not m.out and vinfo(m): got = m; break
-        if got is None: log("B:nofile"); continue
-        vi = vinfo(got)
-        if HS.filename_has_hardsub((vi.get("name") or "") + " " + (vi.get("caption") or "")):
-            log("HSUB:reject"); continue          # burned-in subtitles: never stored in the vault, try the next file
-        nm = (vi.get("name") or "") + " " + (vi.get("caption") or "")
-        if not await _picture_ok(c, got, state, nm):
-            log("PIC:reject"); continue           # frames show hardsubs, a cam print, or a logo: try the next file
-        if _is_1080_ok(vi):
-            if any_lang(plan):                   # music_only: any audio language is fine
+            end = time.time() + (0 if got is not None else 240)   # BiBi Dec 24: wait up to 4 min for the bot to deliver the file
+            while time.time() < end and got is None:
+                await asyncio.sleep(5)
+                async for m in c.iter_messages(bot, min_id=base2, limit=10):
+                    if not m.out and vinfo(m): got = m; break
+            if got is None: log("B:nofile"); continue
+            vi = vinfo(got)
+            if HS.filename_has_hardsub((vi.get("name") or "") + " " + (vi.get("caption") or "")):
+                log("HSUB:reject"); continue          # burned-in subtitles: never stored in the vault, try the next file
+            nm = (vi.get("name") or "") + " " + (vi.get("caption") or "")
+            if not await _picture_ok(c, got, state, nm):
+                log("PIC:reject"); continue           # frames show hardsubs, a cam print, or a logo: try the next file
+            if _is_1080_ok(vi):
+                if any_lang(plan):                   # music_only: any audio language is fine
+                    msg = got; break
+                lc = await (_lang_check(c, got, allow_jpn_esub=True) if is_anime(plan) else _lang_check(c, got)); log(f"B:lang:{lc}")
+                if lc == "no":                       # no English audio (e.g. Japanese/Hindi only): try the next file, never store it
+                    note(stage="fetch", rejected_noeng=vi.get("name")); continue
+                if lc == "jpn_esub":
+                    # BiBi Dec 21: English audio is still preferred for anime. Keep this file and try the remaining
+                    # candidates whose label does not name Hindi/Japanese first; none left -> use this file.
+                    if jpn_fb is None: jpn_fb = (got, line)
+                    if any(not _is_hindi_only(l2) for _k2, l2, _a2, _r2 in cands[ci_ + 1:5]):
+                        log("B:jpnesub:fb"); continue
+                    got, line = jpn_fb
+                state["_last_lang"] = lc
+                try: json.dump({"pick_hash": _pick_hash(line)}, open("last_pick.json", "w"))
+                except OSError: pass
                 msg = got; break
-            lc = await (_lang_check(c, got, allow_jpn_esub=True) if is_anime(plan) else _lang_check(c, got)); log(f"B:lang:{lc}")
-            if lc == "no":                       # no English audio (e.g. Japanese/Hindi only): try the next file, never store it
-                note(stage="fetch", rejected_noeng=vi.get("name")); continue
-            if lc == "jpn_esub":
-                # BiBi Dec 21: English audio is still preferred for anime. Keep this file and try the remaining
-                # candidates whose label does not name Hindi/Japanese first; none left -> use this file.
-                if jpn_fb is None: jpn_fb = (got, line)
-                if any(not _is_hindi_only(l2) for _k2, l2, _a2, _r2 in cands[ci_ + 1:5]):
-                    log("B:jpnesub:fb"); continue
-                got, line = jpn_fb
-            state["_last_lang"] = lc
+            log("B:lowres"); note(stage="fetch", rejected_lowres={"w": vi.get("w"), "h": vi.get("h")})
+        if msg is None and jpn_fb is not None:
+            msg, line = jpn_fb; state["_last_lang"] = "jpn_esub"; log("B:jpnesub")
             try: json.dump({"pick_hash": _pick_hash(line)}, open("last_pick.json", "w"))
             except OSError: pass
-            msg = got; break
-        log("B:lowres"); note(stage="fetch", rejected_lowres={"w": vi.get("w"), "h": vi.get("h")})
-    if msg is None and jpn_fb is not None:
-        msg, line = jpn_fb; state["_last_lang"] = "jpn_esub"; log("B:jpnesub")
-        try: json.dump({"pick_hash": _pick_hash(line)}, open("last_pick.json", "w"))
-        except OSError: pass
-    if msg is None: return None
+        if msg is None:
+            log("B:noclean")
+            continue
+        break
+    if msg is None:
+        return None
     await nap()
     try:
         r = await flood(lambda: c.forward_messages(vault, msg)); log("F:ok")
