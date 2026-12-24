@@ -1,0 +1,51 @@
+name: artifact-rewrap
+# Manual helper: re-wraps an encrypted video/contact artifact of an earlier run with the box report public key,
+# so the box can open it with its report key. No Telegram, no posting, nothing is written to the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id whose report-plan-edit artifact to re-wrap"
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rewrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: pip install -q pynacl
+      - name: Download artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n report-plan-edit -D in
+      - name: Rewrap
+        env:
+          DATA_KEY: ${{ secrets.PLAN_DATA_KEY }}
+        run: |
+          python - <<'PY'
+          import base64, glob, os
+          from nacl.secret import SecretBox
+          from nacl import public, encoding
+          sb = SecretBox(base64.b64decode(os.environ["DATA_KEY"]))
+          pk = public.PublicKey(open("planedit/report_pubkey.txt").read().strip().encode(), encoding.Base64Encoder())
+          os.makedirs("out", exist_ok=True)
+          fs = sorted(glob.glob("in/**/final_*.enc", recursive=True) + glob.glob("in/**/contact_*.enc", recursive=True))
+          for f in fs:
+              raw = sb.decrypt(base64.b64decode(open(f, "rb").read()))
+              name = os.path.basename(f).replace(".enc", ".rw.enc")
+              open(os.path.join("out", name), "wb").write(base64.b64encode(public.SealedBox(pk).encrypt(raw)))
+              print("RW:ok", len(raw))
+          print("RW:n", len(fs))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rewrapped
+          path: out/*
+          retention-days: 2
+          if-no-files-found: error
