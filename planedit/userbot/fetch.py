@@ -701,17 +701,35 @@ async def main():
     if state.get("day") != today: state.update(day=today, dms=0, joins=0)
     state.pop("_hit_cap", None)
     c = await tg_client(); ch = await channels(c); vault = ch["Raw_Media_Vault"]
-    eps = plan.get("episodes") or [None] if plan["content_type"] != "movie" else [None]
+    def _src_plan(base_plan, src):
+        q = str(src.get("search_query") or "").strip()
+        if not q:
+            return base_plan
+        m_yr = re.search(r"\b((?:19|20)\d{2})\b", q)
+        yr = int(m_yr.group(1)) if m_yr else base_plan.get("year")
+        tit = re.sub(r"\s*\(?\b(?:19|20)\d{2}\b\)?\s*$", "", q).strip() or base_plan.get("title")
+        sp = dict(base_plan)
+        sp["title"] = tit
+        sp["year"] = yr
+        sp["search_queries"] = [q]
+        return sp
+
+    movie_srcs = [s_ for s_ in (plan.get("sources") or []) if isinstance(s_, dict) and s_.get("id")]
+    if plan["content_type"] == "movie" and len(movie_srcs) > 1:
+        items = [(str(s_["id"]), None, _src_plan(plan, s_)) for s_ in movie_srcs]
+    else:
+        eps = plan.get("episodes") or [None] if plan["content_type"] != "movie" else [None]
+        items = [(str(ep) if ep is not None else "main", ep, plan) for ep in eps]
     ids = {}
-    for ep in eps:
-        mid, key = await from_vault(c, vault, plan, ep, state)
+    for slot_id, ep, sub_plan in items:
+        mid, key = await from_vault(c, vault, sub_plan, ep, state)
         if mid: log("V:hit")
         else:
-            log("V:miss"); mid = await from_bot(c, vault, plan, ep, state)
+            log("V:miss"); mid = await from_bot(c, vault, sub_plan, ep, state)
             if mid:
                 state["vault_index"][key] = mid
-                state["vault_index"][loose_key(plan, ep)] = mid      # next plan of this movie reuses it (no bot)
-                lk = "vault_anylang_ids" if any_lang(plan) else ("vault_jpnesub_ids" if state.pop("_last_lang", None) == "jpn_esub" else "vault_eng_ids")   # music_only files are not language-checked
+                state["vault_index"][loose_key(sub_plan, ep)] = mid      # next plan of this movie reuses it (no bot)
+                lk = "vault_anylang_ids" if any_lang(sub_plan) else ("vault_jpnesub_ids" if state.pop("_last_lang", None) == "jpn_esub" else "vault_eng_ids")   # music_only files are not language-checked
                 ids_ = set(state.get(lk) or [])
                 ids_.add(mid)
                 state[lk] = sorted(ids_)[-500:]
@@ -720,7 +738,7 @@ async def main():
             save_enc("data/state.enc", state)
             log("E:cap" if hit_cap else "E:nomedia")
             await c.disconnect(); return 1
-        ids[str(ep) if ep is not None else "main"] = mid
+        ids[slot_id] = mid
     state.pop("_hit_cap", None)
     save_enc("data/state.enc", state)
     await c.disconnect()

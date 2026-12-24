@@ -34,6 +34,7 @@ async def add(c, d):
         tp = await topics(c, g)
         for f in sorted(glob.glob(os.path.join(d, "*__*.mp3"))):
             genre, title = os.path.basename(f)[:-4].split("__", 1); title = title.replace("_", " ")
+            if is_banned(title) or is_banned(os.path.basename(f)): print("SG:banned"); continue
             tid = tp.get(genre.lower())
             if not tid: print("SG:notopic"); continue
             have = {norm(m.message) for m in await songs_in(c, g, tid)}

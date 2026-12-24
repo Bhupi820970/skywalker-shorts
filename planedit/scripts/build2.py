@@ -5809,7 +5809,7 @@ def exact_cuts_of(plan):
         if b - a < 0.15: raise RuntimeError("exact cut too short")
         kind = "montage" if str(c.get("kind") or "dialogue") == "montage" else "dialogue"
         out.append({"kind": kind, "source_id": c.get("source_id") or "main", "episode": c.get("episode"), "st": a, "en": b,
-                    "own_line": _cut_own_line(c)})
+                    "own_line": _cut_own_line(c), "caption_text": str(c.get("caption_text") or "").strip()})
     return out
 
 
@@ -5892,10 +5892,19 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
                 except Exception as e: note(stage="exact_caps_retry", err=type(e).__name__)
             caps = [(max(0.0, a), min(d, max(b, a + 0.08)), w) for a, b, w in caps]
             # BiBi Dec 20: exact subtitle words, timed by the heard words; heard words only when no subtitle exists
-            _Lx, _ox = real_subs_x(k)
-            _sc = srt_caps_for_cut(_Lx, c["st"], d, caps, i + 1, _ox)
-            if _sc: caps = _sc
-            caps = spoken_caption_words(src, c["st"], d, caps, i + 1)
+            if c.get("caption_text"):
+                toks = [w_ for w_ in c["caption_text"].split() if w_]
+                if toks:
+                    t0_ = caps[0][0] if caps else min(0.15, d * 0.1)
+                    t1_ = caps[-1][1] if caps else max(t0_ + 0.2, d - 0.1)
+                    t1_ = min(d, max(t1_, t0_ + 0.25))
+                    step_ = (t1_ - t0_) / len(toks)
+                    caps = [(round(t0_ + j_ * step_, 3), round(t0_ + (j_ + 1) * step_, 3), w_) for j_, w_ in enumerate(toks)]
+            else:
+                _Lx, _ox = real_subs_x(k)
+                _sc = srt_caps_for_cut(_Lx, c["st"], d, caps, i + 1, _ox)
+                if _sc: caps = _sc
+                caps = spoken_caption_words(src, c["st"], d, caps, i + 1)
         if c["kind"] == "dialogue": caps = drop_dangling_tail(caps, d)
         words += [{"t0": tpos + a, "t1": tpos + b, "word": str(w).upper(), "phrase": bool(_esub_src(src))} for a, b, w in caps]
         spans.append((k, c["st"], d, d_real, tpos, c["kind"], caps))

@@ -38,6 +38,10 @@ on:
         description: "1 = this run only: no Gemini keys, edit made by code"
         required: false
         default: "0"
+      no_publish:
+        description: "1 = skip posting to output channel (demo/artifact only)"
+        required: false
+        default: "0"
 permissions:
   contents: read
 jobs:
@@ -143,6 +147,7 @@ jobs:
           FAILED_PLANS_TOPIC_TGEF: ${{ secrets.FAILED_PLANS_TOPIC_TGEF }}
           SKY_EDIT_DATA_VAULT: ${{ secrets.SKY_EDIT_DATA_VAULT || vars.SKY_EDIT_DATA_VAULT }}
           WANT_ARTIFACT: ${{ inputs.want_artifact }}
+          NO_PUBLISH: ${{ inputs.no_publish }}
           GH_TOKEN: ${{ github.token }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
           MAX_ITEMS: ${{ inputs.max_items }}

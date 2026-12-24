@@ -84,6 +84,7 @@ def normalize_v2(p):
         "content_type": ct, "kind": p["content_type"], "category": p.get("category"),
         # BiBi Dec 21: anime may use Japanese audio + English soft subtitles (ESUB) when no English-audio file exists
         "allow_jpn_esub": str(p.get("content_type") or "").lower() == "anime" or str(p.get("category") or "").lower() == "anime" or p.get("allow_jpn_esub") is True, "title": p["title"], "year": p.get("year"), "season": sea,
+        "sources": p["sources"],
         "search_queries": [x.get("search_query") for x in p["sources"] if x.get("search_query")],
         "episodes": sorted({s["episode"] for s in p["sources"] if s.get("episode") is not None}) if ct == "series" else [],
         "scenes": scenes, "mode": mode,

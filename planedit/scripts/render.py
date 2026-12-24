@@ -1005,11 +1005,14 @@ async def tg_part(blob):
         cap_txt = "\n\n".join(x.strip() for x in parts if x and x.strip())
         if len(cap_txt) > 1024:
             cut_at = cap_txt.rfind(" ", 0, 1021); cap_txt = cap_txt[:cut_at if cut_at > 800 else 1021].rstrip() + "…"
-    if "Final_4K_Outputs" not in ch:
-        log("E:nochan"); raise RuntimeError("output channel missing")
-    vm = await c.send_file(ch["Final_4K_Outputs"], out, caption=cap_txt, supports_streaming=True,
-                           attributes=[types.DocumentAttributeVideo(duration=int(total), w=w, h=h, supports_streaming=True)])
-    log("U:ok")
+    if os.environ.get("NO_PUBLISH") == "1":
+        log("U:skip")
+    else:
+        if "Final_4K_Outputs" not in ch:
+            log("E:nochan"); raise RuntimeError("output channel missing")
+        vm = await c.send_file(ch["Final_4K_Outputs"], out, caption=cap_txt, supports_streaming=True,
+                               attributes=[types.DocumentAttributeVideo(duration=int(total), w=w, h=h, supports_streaming=True)])
+        log("U:ok")
     # BiBi Dec 18: no custom thumbnail and no separate cover message -> only the video (with its caption) goes to Final_4K_Outputs
     try:
         saves = {k: VC.merge(build2.CACHE_IN.get(k), v) for k, v in build2.CACHE_OUT.items()}
