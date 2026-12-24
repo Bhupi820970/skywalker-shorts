@@ -131,6 +131,7 @@ def words_of(arr, model="small.en", vad=True):
 
 def _copy_word(w):
     x = W(str(w)); x.raw = getattr(w, "raw", "")
+    if getattr(w, "prob", None) is not None: x.prob = float(w.prob)
     return x
 
 def _words_of_uncached(arr, model="small.en", vad=True):
@@ -145,7 +146,10 @@ def _words_of_uncached(arr, model="small.en", vad=True):
         for w in (s_.words or []):
             n_ = norm(w.word).replace(" ", "")
             if n_:
-                x = W(n_); x.raw = w.word.strip(); out.append((float(w.start), float(w.end), x))
+                x = W(n_); x.raw = w.word.strip()
+                try: x.prob = float(w.probability)
+                except Exception: pass
+                out.append((float(w.start), float(w.end), x))
     return out
 
 # ---------------- demucs vocal isolation (htdemucs, CPU) ----------------
@@ -210,12 +214,17 @@ def _audio_sig(src):
     return f"{_VOX_MAP.get(src) or ''}|{'raw' if src in VOX_RAW else 'vox'}"
 
 def _pack_words(ws):
-    return [[round(float(a), 3), round(float(b), 3), str(w), getattr(w, "raw", "") or ""] for a, b, w in ws]
+    return [[round(float(a), 3), round(float(b), 3), str(w), getattr(w, "raw", "") or ""]
+            + ([round(float(w.prob), 3)] if getattr(w, "prob", None) is not None else []) for a, b, w in ws]
 
 def _unpack_words(rows):
     out = []
-    for a, b, w, raw in rows:
+    for row in rows:
+        a, b, w, raw = row[:4]
         x = W(str(w)); x.raw = str(raw or "")
+        if len(row) > 4 and row[4] is not None:
+            try: x.prob = float(row[4])
+            except Exception: pass
         out.append((float(a), float(b), x))
     return out
 
@@ -3029,6 +3038,109 @@ def _recolor(path, cap):
     txt = re.sub(r"^(Style: [^,]+,[^,]+,\d+,[^,]+,[^,]+,[^,]+,[^,]+,)0,", r"\g<1>-1,", txt, flags=re.M)
     open(path, "w").write(txt)
 
+SPOKEN_CTX_PAD = 8.0      # seconds of the same source before/after the cut, used only as recognition context
+SPOKEN_SURE = 0.6         # a heard word at least this confident is not re-checked with context
+
+
+def _spoken_context_words(src, st, d):
+    """Real transcription passes over this cut plus surrounding seconds of the same source (context can make a
+    word clear that the cut alone leaves uncertain). -> list of passes, each clip-relative and cut to the clip."""
+    st, d = float(st), float(d)
+    pre = min(SPOKEN_CTX_PAD, max(0.0, st))
+    out = []
+    for vad in (False, True):
+        try:
+            ws = words_of(vocals(src, st - pre, pre + d + SPOKEN_CTX_PAD), "small.en", vad)
+        except Exception as e:
+            note(stage="cap_spoken_ctx", err=type(e).__name__); ws = []
+        out.append([(a - pre, b - pre, w_) for a, b, w_ in ws if -0.05 <= a - pre < d - 0.05])
+    return out
+
+
+def _merge_context_heard(heard, passes):
+    """A heard word the clip pass was unsure of takes the spelling and confidence of the surest context pass
+    word at the same time, but only when the confident context passes agree on that spelling."""
+    out = []
+    for a, b, w in heard:
+        p = getattr(w, "prob", None)
+        if p is None or float(p) >= SPOKEN_SURE:
+            out.append((a, b, w)); continue
+        mid = (float(a) + float(b)) / 2.0
+        found = []
+        for ps in passes:
+            hit = [x for x in ps if float(x[0]) - 0.05 <= mid <= float(x[1]) + 0.05]
+            if len(hit) == 1 and getattr(hit[0][2], "prob", None) is not None:
+                found.append(hit[0])
+        sure = [x for x in found if float(x[2].prob) >= SPOKEN_SURE]
+        if not sure:
+            out.append((a, b, w)); continue
+        keys = {norm(str(getattr(x[2], "raw", "") or x[2])).replace(" ", "") for x in sure}
+        if len(keys) != 1:
+            out.append((a, b, w)); continue
+        best = max(sure, key=lambda x: float(x[2].prob))
+        if float(best[2].prob) <= float(p):
+            out.append((a, b, w)); continue
+        x = _copy_word(best[2])
+        out.append((a, b, x))
+    return out
+
+
+def spoken_caption_words(src, st, d, caps, tag):
+    """English audio: a caption word (subtitle wording) is replaced by the word actually spoken only when a real
+    transcription pass of this clip's own audio clearly hears a different word there, bracketed by matching words,
+    confidently, and the audio supports the subtitle word clearly less (see srt_caps.prefer_heard_words).
+    Mishears, spelling/inflection variants, split words, unheard words and low-confidence words keep the subtitle."""
+    try:
+        if not caps or float(d) <= 0.3:
+            return caps
+        heard = []
+        for vad in (True, False):
+            try:
+                heard = [(a, b, w_) for a, b, w_ in src_words(src, st, d, vad=vad) if -0.05 <= a < float(d) - 0.05]
+            except Exception:
+                heard = []
+            if heard:
+                break
+        if heard and all(getattr(w_, "prob", None) is None for _a, _b, w_ in heard):
+            # saved words from an earlier render carry no confidence: listen to this clip again
+            try:
+                fresh = [(a, b, w_) for a, b, w_ in words_of(vocals(src, st, d), "small.en", True) if -0.05 <= a < float(d) - 0.05]
+                if fresh:
+                    heard = fresh
+            except Exception as e:
+                note(stage="cap_spoken_prob", err=type(e).__name__)
+        if not heard:
+            return caps
+        if any(getattr(w_, "prob", None) is not None and float(w_.prob) < SPOKEN_SURE for _a, _b, w_ in heard):
+            heard = _merge_context_heard(heard, _spoken_context_words(src, st, d))
+        import srt_caps as SC
+        supports = {}
+        try:
+            txt = " ".join(str(w) for _a, _b, w in caps)
+            aw = forced_align(vocals(src, st, d), txt)
+            if len(aw) == len(caps):
+                for i, x in enumerate(aw):
+                    supports[i] = float(x[3])
+        except Exception as e:
+            note(stage="cap_spoken_align", err=type(e).__name__)
+        idx = {id(c): i for i, c in enumerate(caps)}
+        def support(a, b, w):
+            for i, c in enumerate(caps):
+                if c[0] == a and c[1] == b and c[2] == w and i in supports:
+                    return supports[i]
+            return None
+        new, n_ = SC.prefer_heard_words(caps, heard, support=support if supports else None)
+        if n_:
+            new = mono(dedupe_consecutive_caps(new), float(d))
+            QA.setdefault("caption_spoken_words", []).append({"block": tag, "spans": n_})
+            log("CAP:spoken")
+            return new
+        return caps
+    except Exception as e:
+        note(stage="cap_spoken", err=type(e).__name__)
+        return caps
+
+
 def srt_caps_for_cut(L, st, d, heard, tag, origin):
     """BiBi Dec 20: caption words = the English subtitle's own words whenever a real subtitle exists (speech
     recognition only times them; unheard subtitle lines keep their own cue time, so no spoken line is dropped).
@@ -3757,6 +3869,7 @@ def build(srcs, song, plan, cat_entry, out_path):
                 med, nm, sync_fixed, ref_bias = None, len(caps), False, None
             else:
                 caps, med, nm, sync_fixed, ref_bias = realign_if_drift(srcs[k], m["st"], d, caps)
+                caps = spoken_caption_words(srcs[k], m["st"], d, caps, s["order"])
             QA["sync"].append({"block": s["order"], "median_ms": med, "n": nm, "interp": n_interp, "words": len(caps), "timing": tsrc,
                                "fixed": sync_fixed, "ref_bias_ms": ref_bias})
             # tighten dead gaps (> GAP_MAX s) between two lines: the clip is cut into speech runs played back to back
@@ -5200,7 +5313,8 @@ def retime_captions_for_span(src, st, d, subs, origin, esub=False):
         return []
     caps = dedupe_consecutive_caps([(max(0.0, float(a)), min(d, float(b)), w) for a, b, w in caps])
     caps = mono(caps, d)
-    return drop_dangling_tail(caps, d)
+    caps = drop_dangling_tail(caps, d)
+    return spoken_caption_words(src, st, d, caps, "repair")
 
 
 def _span_has_speech(src, st, d, subs=None):
@@ -5420,6 +5534,7 @@ def build_exact(srcs, song, plan, cat_entry, out_path, cuts):
             _Lx, _ox = real_subs_x(k)
             _sc = srt_caps_for_cut(_Lx, c["st"], d, caps, i + 1, _ox)
             if _sc: caps = _sc
+            caps = spoken_caption_words(src, c["st"], d, caps, i + 1)
         if c["kind"] == "dialogue": caps = drop_dangling_tail(caps, d)
         words += [{"t0": tpos + a, "t1": tpos + b, "word": str(w).upper(), "phrase": bool(_esub_src(src))} for a, b, w in caps]
         spans.append((k, c["st"], d, d_real, tpos, c["kind"], caps))

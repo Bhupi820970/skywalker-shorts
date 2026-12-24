@@ -6,6 +6,7 @@ subtitle words (dynamic-programming alignment with fuzzy word matching), and eve
 hear (quiet voice, fast back-and-forth, music on top) is placed inside its own subtitle cue, shifted by the
 offset measured from the matched words. No spoken subtitle line inside the cut is ever dropped.
 Pure data in -> data out (no audio, no models), so it is unit tested directly."""
+import difflib
 import re
 import statistics
 import unicodedata
@@ -155,3 +156,112 @@ def srt_caption(cues, st, d, heard, margin=8.0, min_fit=0.50):
         caps.append((a, b, w[2])); prev = a
     info.update({"sub_words": len(caps), "used": bool(caps)})
     return (caps or None), info
+
+
+def _prob(w):
+    p = getattr(w, "prob", None)
+    try:
+        return None if p is None else float(p)
+    except Exception:
+        return None
+
+
+def _edit(a, b):
+    if a == b:
+        return 0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def near_variant(sub_keys, heard_keys):
+    """True when the heard words are the same word(s) as the subtitle words: same spelling, a near spelling or
+    inflection (colour/color, going/goin', die/died, bit/but), or one word split into pieces (sandman / sand men)."""
+    a = "".join(sub_keys); b = "".join(heard_keys)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    dist = _edit(a, b)
+    if dist <= 1:
+        return True
+    if dist <= 2 and min(len(a), len(b)) >= 5 and _sim_fn()(a, b) >= 0.7:
+        return True
+    # short words are often misheard by one or two sounds (bit/put, when/with, him/them)
+    if len(sub_keys) == 1 and len(heard_keys) == 1 and max(len(a), len(b)) <= 4 and dist <= 3:
+        return True
+    return False
+
+
+HEARD_MIN_PROB = 0.45     # a heard word below this confidence never replaces a subtitle word
+HEARD_MIN_GAP = 0.3       # ... and it must beat the audio's support for the subtitle word by this much
+SUB_SUPPORT_MAX = 0.5     # ... while the audio supports the subtitle word less than this
+
+
+def prefer_heard_words(caps, heard, support=None, min_prob=HEARD_MIN_PROB):
+    """Caption words that follow what is actually spoken (English audio).
+
+    caps: [(t0, t1, word)] clip-relative caption words (subtitle wording).
+    heard: [(t0, t1, word)] clip-relative words of a real transcription pass on this clip's own audio; a word may
+           carry its recognition probability (attribute .prob).
+    support: optional fn(t0, t1, subtitle_word) -> probability that the subtitle word is spoken there (forced
+           alignment of the subtitle wording on the same audio), or None when it cannot be measured.
+    Only a caption span bracketed on both sides by caption words that the heard words match exactly is changed,
+    and only when the heard words there clearly say something else: not a spelling/inflection variant, not a
+    split/joined word, every heard word confident, and (when measurable) the audio supports the heard words
+    clearly better than the subtitle words. The replacement words take the heard words' own times.
+    -> (caps, n_changed_spans)"""
+    caps = [(float(a), float(b), w) for a, b, w in (caps or [])]
+    H = [(float(h[0]), float(h[1]), h[2]) for h in (heard or [])]
+    if not caps or not H:
+        return caps, 0
+    A = [_key(c[2]) for c in caps]; B = [_key(h[2]) for h in H]
+    sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
+    ops = [o for o in sm.get_opcodes()]
+    out, changed = [], 0
+    for n, (op, i1, i2, j1, j2) in enumerate(ops):
+        if op == "equal":
+            # keep the caption word, but a caption word whose time drifted off its heard word is not moved here
+            out.extend(caps[i1:i2]); continue
+        if op != "replace":
+            out.extend(caps[i1:i2]); continue          # delete: not heard -> subtitle word stays; insert: nothing added
+        left_ok = n > 0 and ops[n - 1][0] == "equal"
+        right_ok = n + 1 < len(ops) and ops[n + 1][0] == "equal"
+        sub_span = caps[i1:i2]; h_span = H[j1:j2]
+        keep = not (left_ok and right_ok)
+        if not keep and near_variant(A[i1:i2], B[j1:j2]):
+            keep = True
+        probs = [_prob(h[2]) for h in h_span]
+        if not keep and any(p is None or p < min_prob for p in probs):
+            keep = True
+        if not keep and any(not b for b in B[j1:j2]):
+            keep = True
+        if not keep and support is not None:
+            try:
+                sup = [support(a, b, w) for a, b, w in sub_span]
+            except Exception:
+                sup = [None]
+            sup = [s for s in sup if s is not None]
+            if not sup:
+                keep = True
+            else:
+                s_sub = min(float(s) for s in sup)
+                if s_sub >= SUB_SUPPORT_MAX or min(probs) - s_sub < HEARD_MIN_GAP:
+                    keep = True
+        if keep:
+            out.extend(sub_span); continue
+        changed += 1
+        for a, b, w in h_span:
+            raw = str(getattr(w, 'raw', '') or w).strip().strip(',.;:!?"')
+            sw = str(sub_span[0][2]) if sub_span else ""
+            if sw[:1].isupper() and raw[:1].islower():
+                raw = raw[:1].upper() + raw[1:]
+            if sw[-1:] in ",.;:!?" and raw[-1:] not in ",.;:!?":
+                raw += sw[-1]
+            out.append((a, max(b, a + 0.08), raw))
+    out.sort(key=lambda c: c[0])
+    return out, changed
