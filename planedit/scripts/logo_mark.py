@@ -5,7 +5,7 @@ import os
 
 TEXT = "SKYWALKER"
 SIZE, TRACK, PAD = 20, 3, 10          # px at 1080 wide
-MARGIN_X, MARGIN_Y = 22, 14           # from the picture's left / bottom edge (px at 1080 wide)
+MARGIN_X, MARGIN_Y = 58, 38           # from the picture's left / bottom edge (px at 1080 wide); Dec 24: moved a little right (+36) and up (+24)
 GLASS, LIFT, TINT, EDGE, SHADOW, FILL = 0.34, 1.12, 12, 0.20, 0.08, 0.13
 # frosted glass lift of the picture under the letters, expressed as extra white coverage (mid-grey picture)
 GLASS_WHITE = GLASS * ((LIFT * (1 - TINT / 255.0) - 1.0) * 128 + TINT) / 127.0

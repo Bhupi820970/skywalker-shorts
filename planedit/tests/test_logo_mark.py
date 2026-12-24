@@ -22,8 +22,8 @@ class LogoMark(unittest.TestCase):
         bx, by, bw, bh = 0, 1312, 2160, 1216
         w, h = 348, 70
         x, y = LM.position(bx, by + bh, w, h, 2160)
-        self.assertEqual(x, 44)
-        self.assertEqual(y, by + bh - h - 28)
+        self.assertEqual(x, 116)
+        self.assertEqual(y, by + bh - h - 76)
         self.assertGreater(y, by + bh * 0.85)
 
     def test_captions_never_cover_mark(self):
