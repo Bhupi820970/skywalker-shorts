@@ -59,5 +59,37 @@ class Edges(unittest.TestCase):
         self.assertEqual(words(out), "so often in this place".split())
 
 
+    def test_start_word_added_when_first_caption_pulled_early(self):
+        # Alignment on captions missing the opening word can pull caps[0][0] into that word's tail
+        caps = [(0.58, 1.04, "leave"), (1.04, 1.34, "so"), (1.34, 1.78, "often")]
+        ws = [
+            (0.18, 0.74, self._hw("Hikers", 0.81)),
+            (0.74, 1.04, self._hw("leave", 0.99)),
+            (1.04, 1.34, self._hw("so", 0.99)),
+            (1.34, 1.78, self._hw("often", 0.99)),
+        ]
+        out, n = SC.prefer_heard_words(caps, ws)
+        self.assertEqual([w.lower() for w in words(out)], ["hikers", "leave", "so", "often"])
+        self.assertEqual(n, 1)
+        self.assertAlmostEqual(out[0][0], 0.18, places=2)
+        self.assertGreaterEqual(out[1][0], out[0][1] - 0.01)
+
+    def test_end_word_added_when_last_caption_stretched_late(self):
+        caps = [(0.10, 0.40, "keep"), (0.40, 0.95, "moving")]
+        ws = [
+            (0.10, 0.40, self._hw("keep", 0.98)),
+            (0.40, 0.72, self._hw("moving", 0.98)),
+            (0.75, 1.15, self._hw("forward", 0.91)),
+        ]
+        out, n = SC.prefer_heard_words(caps, ws)
+        self.assertEqual([w.lower() for w in words(out)], ["keep", "moving", "forward"])
+        self.assertEqual(n, 1)
+        self.assertLessEqual(out[1][1], out[2][0] + 0.01)
+
+    @staticmethod
+    def _hw(raw, prob):
+        x = HW(raw.lower().strip(".,?!")); x.raw = raw; x.prob = prob
+        return x
+
 if __name__ == "__main__":
     unittest.main()

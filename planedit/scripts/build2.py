@@ -425,24 +425,255 @@ def _sub_caption_near(L, start_txt, end_txt, st, en):
         while b2 + 1 < len(L) and L[b2 + 1][1] <= en + 0.5: b2 += 1
     return sub_caption(L, a1, b2), cue_times(L, a1, b2, st)
 
+
+_PARA_STOP = frozenset({
+    "the", "a", "an", "is", "are", "was", "were", "be", "been", "being", "to", "of", "in", "on", "at", "for",
+    "and", "or", "but", "not", "no", "it", "its", "this", "that", "these", "those", "i", "me", "my", "you",
+    "your", "he", "him", "his", "she", "her", "we", "us", "our", "they", "them", "their", "do", "does", "did",
+    "have", "has", "had", "will", "would", "can", "could", "should", "may", "might", "so", "as", "by", "with",
+    "from", "into", "up", "out", "if", "than", "then", "just", "all", "any", "too", "very", "about", "here", "there",
+})
+
+def _content_toks(text):
+    ts = [t for t in toks(text) if len(t) >= 3 and t not in _PARA_STOP]
+    if len(ts) < 2:
+        ts = [t for t in toks(text) if len(t) >= 2] or toks(text)
+    seen, out = set(), []
+    for t in ts:
+        if t not in seen:
+            seen.add(t); out.append(t)
+    return out
+
+def _para_word_match(a, b):
+    if a == b:
+        return True
+    if min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)):
+        return True
+    if min(len(a), len(b)) >= 4:
+        try:
+            from rapidfuzz import fuzz
+            return fuzz.ratio(a, b) >= 82
+        except Exception:
+            return difflib.SequenceMatcher(None, a, b).ratio() >= 0.82
+    return False
+
+def _bag_recall(want_toks, got_toks):
+    if not want_toks or not got_toks:
+        return 0, 0.0, 0
+    mc, lmc = 0, 0
+    for w in want_toks:
+        if any(_para_word_match(w, g) for g in got_toks):
+            mc += 1
+            if len(w) >= 5:
+                lmc += 1
+    return mc, mc / len(want_toks), lmc
+
+def _bag_ok(want_toks, mc, rec, lmc):
+    if not want_toks:
+        return False
+    if len(want_toks) <= 2:
+        return mc >= len(want_toks) and lmc >= 1
+    return (mc >= 2 and rec >= 0.50) or (mc >= 3 and rec >= 0.42 and lmc >= 1)
+
+def sub_paraphrase_centers(L, start_txt, ap=None, limit=3):
+    """Order-independent content-word search over subtitle cues for dub-vs-sub or paraphrased plan lines."""
+    want = _content_toks(start_txt)
+    if not L or not want:
+        return []
+    hits = []
+    for i in range(len(L)):
+        for span in (1, 2, 3):
+            j = i + span - 1
+            if j >= len(L) or L[j][1] - L[i][0] > 10.0:
+                break
+            got = toks(" ".join(x[2] for x in L[i:j + 1]))
+            mc, rec, lmc = _bag_recall(want, got)
+            if _bag_ok(want, mc, rec, lmc):
+                t = float(L[i][0])
+                dist = abs(t - float(ap)) if ap is not None else 0.0
+                hits.append((rec, mc, lmc, -dist, t))
+                break
+    hits.sort(reverse=True)
+    out = []
+    for _, _, _, _, t in hits:
+        if all(abs(t - x) >= 30.0 for x in out):
+            out.append(t)
+            if len(out) >= limit:
+                break
+    return out
+
+def paraphrase_match_words(ws, start_txt, end_txt, ap, pad, cap):
+    """Pure-code order-independent content-word matcher on spoken words ws (vocals stem).
+    Handles paraphrased plan lines or dub-vs-subtitle wording differences without AI, while still
+    requiring strong content-word overlap on the clip's own audio (never picks a random scene)."""
+    want_s = _content_toks(start_txt)
+    if not ws or not want_s:
+        return None
+    wlim = max(20, len(toks(start_txt)) + 10)
+    best = None
+    for i in range(len(ws)):
+        j = i
+        t_start = float(ws[i][0])
+        while j < len(ws) and (j - i) < wlim and float(ws[j][1]) - t_start <= 8.0:
+            j += 1
+        win_toks = [str(w[2]) for w in ws[i:j]]
+        mc, rec, lmc = _bag_recall(want_s, win_toks)
+        if not _bag_ok(want_s, mc, rec, lmc):
+            continue
+        dist = abs(t_start - float(ap)) if ap is not None else 0.0
+        cand = (rec, mc, lmc, -dist, i, j)
+        if best is None or cand > best:
+            best = cand
+    if best is None:
+        return None
+    rec, mc, lmc, _, bi, bj = best
+    # Anchor at the first matched word, then walk back to the start of its spoken sentence
+    first_m = bi
+    for q in range(bi, bj):
+        if any(_para_word_match(w, str(ws[q][2])) for w in want_s):
+            first_m = q; break
+    i0 = first_m
+    while i0 > 0:
+        if float(ws[i0][0]) - float(ws[i0 - 1][1]) > 0.45:
+            break
+        prev_raw = str(getattr(ws[i0 - 1][2], "raw", "") or ws[i0 - 1][2]).rstrip()
+        if prev_raw.endswith((".", "?", "!")):
+            break
+        if float(ws[first_m][0]) - float(ws[i0 - 1][0]) > 3.0:
+            break
+        i0 -= 1
+    # Find end boundary: prefer planned end line (order or content match), else continuous speech to clean sentence end
+    max_dur = min(max(float(cap), 12.0), 32.0)
+    hi = i0
+    while hi + 1 < len(ws) and float(ws[hi + 1][1]) - float(ws[i0][0]) <= max_dur:
+        hi += 1
+    j1 = None
+    if end_txt:
+        ee = toks(end_txt)
+        if ee:
+            try:
+                re_, _, ej = find_seq(ee, ws, last=True, lo=i0)
+            except Exception:
+                re_, ej = 0.0, None
+            if ej is not None and re_ >= 0.55 and ej <= hi:
+                j1 = ej
+        if j1 is None:
+            want_e = _content_toks(end_txt)
+            if want_e:
+                ebest = None
+                for q in range(i0, hi + 1):
+                    r_ = q
+                    while r_ <= hi and (r_ - q) < 12 and float(ws[r_][1]) - float(ws[q][0]) <= 5.0:
+                        r_ += 1
+                    emc, erec, elmc = _bag_recall(want_e, [str(w[2]) for w in ws[q:r_]])
+                    if _bag_ok(want_e, emc, erec, elmc):
+                        last_em = r_ - 1
+                        for u in range(r_ - 1, q - 1, -1):
+                            if any(_para_word_match(w, str(ws[u][2])) for w in want_e):
+                                last_em = u; break
+                        ec = (erec, emc, last_em)
+                        if ebest is None or ec > ebest:
+                            ebest = ec
+                if ebest is not None:
+                    j1 = ebest[2]
+        if j1 is not None:
+            while j1 < hi:
+                cur_raw = str(getattr(ws[j1][2], "raw", "") or ws[j1][2]).rstrip()
+                if cur_raw.endswith((".", "?", "!")) or float(ws[j1 + 1][0]) - float(ws[j1][1]) > 0.45:
+                    break
+                if float(ws[j1 + 1][1]) - float(ws[i0][0]) > float(cap) - 0.5:
+                    break
+                j1 += 1
+    if j1 is None:
+        target_lim = min(float(cap) - float(pad[0]) - float(pad[-1]), 24.0)
+        target_lim = max(target_lim, 8.0)
+        q = max(i0, min(bj - 1, hi))
+        last_sent = None
+        while q < hi and float(ws[q + 1][1]) - float(ws[i0][0]) <= target_lim:
+            if float(ws[q + 1][0]) - float(ws[q][1]) >= 2.5 and float(ws[q][1]) - float(ws[i0][0]) >= 6.0:
+                break
+            cur_raw = str(getattr(ws[q][2], "raw", "") or ws[q][2]).rstrip()
+            if cur_raw.endswith((".", "?", "!")) or float(ws[q + 1][0]) - float(ws[q][1]) >= 0.5:
+                last_sent = q
+            q += 1
+        cur_raw = str(getattr(ws[q][2], "raw", "") or ws[q][2]).rstrip()
+        if cur_raw.endswith((".", "?", "!")):
+            j1 = q
+        elif last_sent is not None and float(ws[last_sent][1]) - float(ws[i0][0]) >= 6.0:
+            j1 = last_sent
+        else:
+            j1 = q
+    st = max(0.0, float(ws[i0][0]) - float(pad[0]))
+    en = float(ws[j1][1]) + float(pad[-1])
+    if en - st > float(cap):
+        en = st + float(cap)
+    seg = [(float(a) - st, float(b) - st, w) for a, b, w in ws[i0:j1 + 1]]
+    raws = [str(getattr(w, "raw", "") or w) for _, _, w in seg]
+    return {
+        "st": st, "en": en, "ws": seg, "caption": raws, "cues": [], "cue_st": st, "ws_st": st,
+        "verified": True, "unverified": False, "method": "vocals_transcript",
+        "paraphrase_start": " ".join(raws[:min(10, len(raws))]),
+        "paraphrase_end": " ".join(raws[max(0, len(raws) - 10):]),
+        "matched": " ".join(raws)[:300],
+        "heard": " ".join(str(w) for _, _, w in seg)[:300],
+    }
+
+def paraphrase_match(src, start_txt, end_txt, centers, pad, cap, radii=(60, 180, 480)):
+    """Search vocals-stem transcripts around candidate centers for a paraphrased / dub-vs-sub planned scene."""
+    uniq = []
+    for c in (centers or []):
+        if c is None:
+            continue
+        cf = float(c)
+        if all(abs(cf - x) >= 30.0 for x in uniq):
+            uniq.append(cf)
+    if not uniq:
+        return None
+    for r in radii:
+        for c in uniq:
+            try:
+                ws = vwords(src, max(0.0, c - r), c + r)
+            except Exception:
+                continue
+            m = paraphrase_match_words(ws, start_txt, end_txt, c, pad, cap)
+            if m is not None:
+                m["radius"] = r
+                return m
+    return None
+
 def cached_block(src, L, s, hit, cap):
     """BiBi Dec 18: a dialogue block saved by an earlier render of this title is reused only if the audio
-    of that saved clip really says the planned start and end lines. Otherwise the normal search runs."""
+    of that saved clip really says the planned start and end lines (exact or paraphrased content match).
+    Otherwise the normal search runs."""
     try:
         if not hit or len(hit) < 2: return None
         st, en = float(hit[0]), float(hit[1])
         if en - st < 0.5 or en - st > max(cap + 4, 48.0) + 1: return None
         ws = src_words(src, st, en - st)
-        rs, re_, i0, j1 = _line_scores(ws, s["dialogue_start_text"], s.get("dialogue_end_text"))
-        if not (rs >= 0.68 and re_ >= 0.68 and i0 is not None and j1 is not None and j1 >= i0): return None
-        capt, cues = _sub_caption_near(L, s["dialogue_start_text"], s.get("dialogue_end_text"), st, en)
+        try:
+            rs, re_, i0, j1 = _line_scores(ws, s["dialogue_start_text"], s.get("dialogue_end_text"))
+        except Exception:
+            rs, re_, i0, j1 = 0.0, 0.0, None, None
+        exact_ok = (rs >= 0.68 and re_ >= 0.68 and i0 is not None and j1 is not None and j1 >= i0)
+        para_ok = False
+        if not exact_ok and ws:
+            want_s = _content_toks(s["dialogue_start_text"])
+            mc, rec, lmc = _bag_recall(want_s, [str(w[2]) for w in ws])
+            para_ok = _bag_ok(want_s, mc, rec, lmc)
+        if not (exact_ok or para_ok): return None
+        capt, cues = _sub_caption_near(L, s["dialogue_start_text"], s.get("dialogue_end_text"), st, en) if exact_ok else (None, None)
+        raws = [str(getattr(w[2], "raw", "") or w[2]) for w in ws]
         if not capt:
-            capt = [w for w in (s["dialogue_start_text"] + " " + (s.get("dialogue_end_text") or "")).split() if norm(w)]
+            capt = raws if para_ok else [w for w in (s["dialogue_start_text"] + " " + (s.get("dialogue_end_text") or "")).split() if norm(w)]
             cues = []
         seg = [(a, b, w) for a, b, w in ws]
-        return {"st": st, "en": en, "ws": seg, "caption": capt, "cues": cues or [], "cue_st": st,
-                "verified": True, "method": "vocals_transcript", "cached": True,
-                "matched": " ".join(capt)[:300], "heard": " ".join(str(w[2]) for w in ws)[:300]}
+        out = {"st": st, "en": en, "ws": seg, "caption": capt, "cues": cues or [], "cue_st": st,
+               "verified": True, "method": "vocals_transcript", "cached": True,
+               "matched": " ".join(capt)[:300], "heard": " ".join(str(w[2]) for w in ws)[:300]}
+        if para_ok and raws:
+            out["paraphrase_start"] = " ".join(raws[:min(10, len(raws))])
+            out["paraphrase_end"] = " ".join(raws[max(0, len(raws) - 10):])
+        return out
     except Exception as e:
         note(stage="vc_block", err=type(e).__name__)
         return None
@@ -3462,6 +3693,13 @@ def build(srcs, song, plan, cat_entry, out_path):
                     m = af_; ok_ = True; log("M:align")
                 else:
                     log("M:align:x")
+        if not ok_ and not _esub_src(srcs[k]):
+            p_centers_ = [m.get("st") if m.get("method") in ("subtitle_only", "subtitle_start_only") else None, ap]
+            p_centers_ += sub_paraphrase_centers(Ls, s["dialogue_start_text"], ap)
+            pm_ = paraphrase_match(srcs[k], s["dialogue_start_text"], s.get("dialogue_end_text"),
+                                   p_centers_, s.get("pad") or [LEAD_PAD, HOLD_DEF], cap)
+            if pm_ is not None:
+                m = pm_; ok_ = True; log("M:para")
         if not ok_:
             # BiBi Dec 21 rescue: never drop the edit because the plan file quoted a wrong line / wrong scene
             used_cues_ = [tuple(c_[2]["ai"]["cues"]) for c_ in clips if c_[0] == k and c_[2].get("ai")]
@@ -3489,6 +3727,9 @@ def build(srcs, song, plan, cat_entry, out_path):
         if m.get("ai") and (m["ai"].get("rescue") or m["ai"].get("start_text")):
             # the real spoken cue lines (not the plan's possibly wrong quote) drive the lead / tail trims below
             s = dict(s, dialogue_start_text=m["ai"]["start_text"], dialogue_end_text=m["ai"]["end_text"])
+        elif m.get("paraphrase_start"):
+            s = dict(s, dialogue_start_text=m["paraphrase_start"],
+                     dialogue_end_text=m.get("paraphrase_end") or m["paraphrase_start"])
         clips.append((k, s, m, q))
     log(f"M:{len(clips)}:{sum(1 for c in clips if c[2].get('unverified'))}")
     n_req = len(plan["scenes"]); QA["preflight"] = {"requested": n_req, "resolved": len(clips),

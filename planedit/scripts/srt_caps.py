@@ -254,11 +254,22 @@ def prefer_heard_words(caps, heard, support=None, min_prob=HEARD_MIN_PROB):
                     all(_key(h[2]) for h in h_span):
                 at_start = i1 == 0
                 if at_start:
-                    ok = h_span[-1][1] <= caps[0][0] + 0.15
+                    # forced alignment on captions that missed the opening word can pull caps[0][0] early into that word
+                    ok = (h_span[-1][1] <= caps[0][0] + 0.15) or (
+                        h_span[0][0] < caps[0][0] and h_span[-1][1] <= caps[0][1] + 0.05
+                    )
                 else:
-                    ok = h_span[0][0] >= caps[-1][1] - 0.15
+                    ok = (h_span[0][0] >= caps[-1][1] - 0.15) or (
+                        h_span[-1][1] > caps[-1][1] and h_span[0][0] >= caps[-1][0] - 0.05
+                    )
                 if ok:
                     changed += 1
+                    if at_start and h_span[-1][1] > caps[0][0]:
+                        c0a, c0b, c0w = caps[0]
+                        caps[0] = (min(h_span[-1][1], max(c0a, c0b - 0.08)), c0b, c0w)
+                    elif (not at_start) and out and out[-1][1] > h_span[0][0]:
+                        la, lb, lw = out[-1]
+                        out[-1] = (la, max(la + 0.08, h_span[0][0]), lw)
                     for a, b, w in h_span:
                         raw = str(getattr(w, 'raw', '') or w).strip().strip(',.;:!?"')
                         if raw:
