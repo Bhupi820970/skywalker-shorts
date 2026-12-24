@@ -727,7 +727,9 @@ def run():
                     log(f"Q:{n}:cooldown"); push_state(); continue
             st_now = load_enc("data/state.enc", {})
             today_iso = datetime.date.today().isoformat()
-            capped_today = st_now.get("cap_day") == today_iso
+            # BiBi Dec 24: daily bot limit is 200. An earlier cap today must not keep searches vault-only while under 200.
+            used_today = int(st_now.get("dms") or 0) if st_now.get("day") == today_iso else 0
+            capped_today = st_now.get("cap_day") == today_iso and used_today >= 200
             if capped_today and not _in_vault_index(st_now, plan):
                 try:
                     import preflight as PF

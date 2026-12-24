@@ -592,7 +592,8 @@ def classify_lang(ss, nm="", allow_jpn_esub=False):
     return "unk"
 
 async def from_bot(c, vault, plan, ep, state):
-    if os.environ.get("VAULT_ONLY") == "1" or state.get("cap_day") == datetime.date.today().isoformat():
+    used_today = int(state.get("dms") or 0) if state.get("day") == datetime.date.today().isoformat() else 0
+    if os.environ.get("VAULT_ONLY") == "1" or (state.get("cap_day") == datetime.date.today().isoformat() and used_today >= DM_MAX):
         state["_hit_cap"] = True; log("B:cap:vaultonly"); return None
     # Strictly use Kakashi (PRIMARY_BOT) when configured; never fall back to old Hindi bot
     src_bots = PRIMARY_BOT if PRIMARY_BOT.strip() else BOT
