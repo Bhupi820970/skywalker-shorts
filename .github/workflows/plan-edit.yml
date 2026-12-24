@@ -34,6 +34,10 @@ on:
         type: boolean
         required: false
         default: false
+      no_gemini:
+        description: "1 = this run only: no Gemini keys, edit made by code"
+        required: false
+        default: "0"
 permissions:
   contents: read
 jobs:
@@ -60,6 +64,7 @@ jobs:
           DATA_KEY: ${{ secrets.PLAN_DATA_KEY }}
           PLAN_BLOB: ${{ inputs.plan_blob }}
           EVENT_NAME: ${{ github.event_name }}
+          ONLY_NAME: ${{ inputs.only_name }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
           GH_TOKEN: ${{ github.token }}
         run: python -u planedit/scripts/plan_queue.py check
@@ -144,7 +149,12 @@ jobs:
           ONLY_NAME: ${{ inputs.only_name }}
           ALLOW_SAME_TITLE: ${{ inputs.allow_same_title && '1' || '0' }}
           PLAN_RUN: "1"
-        run: nice -n 5 python -u planedit/scripts/plan_queue.py run
+        run: |
+          if [ "${{ inputs.no_gemini }}" = "1" ]; then
+            for v in $(env | grep -o '^GEMINI_API_KEY[A-Z0-9_]*'); do unset "$v"; done
+            echo "NG:on keys=$(env | grep -c '^GEMINI_API_KEY' || true)"
+          fi
+          nice -n 5 python -u planedit/scripts/plan_queue.py run
       - name: Save state + wipe
         if: always()
         run: |
