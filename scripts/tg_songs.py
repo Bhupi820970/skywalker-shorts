@@ -24,7 +24,7 @@ async def songs_in(c, g, tid):
     out = []
     async for m in c.iter_messages(g, reply_to=tid, limit=500):
         if m.audio or (m.document and (m.file.mime_type or "").startswith("audio")): out.append(m)
-    return out
+    return allowed(out)                                     # banned songs never enter any pool
 
 async def add(c, d):
     targets = [f"{P} Songs"] + (["Common Songs"] if os.environ.get("COMMON") == "1" else [])
@@ -79,6 +79,56 @@ def fallback_index(captions, mood, avoid=""):
         if best is None or sc > best[0]: best = (sc, i)
     return None if best is None else best[1]
 
+# Permanently banned songs (config/music_denylist.json) are never picked: not as the exact song a plan names,
+# not as the mood fallback, not as a random pick. A plan that names a banned song still gets an edit, with the
+# best allowed hard-beat song for its mood instead.
+_DENY_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "music_denylist.json")
+
+def deny_entries(path=None):
+    try:
+        import json
+        return [e for e in (json.load(open(path or _DENY_PATH)).get("entries") or []) if isinstance(e, dict)]
+    except Exception:
+        return []
+
+def _flat(t): return re.sub(r"[^a-z0-9]+", "", (t or "").lower())
+
+def msg_text(m):
+    """caption plus the audio file name / performer / title tags, so a renamed caption cannot hide a song."""
+    parts = [getattr(m, "message", "") or ""]
+    try: parts.append(getattr(getattr(m, "file", None), "name", "") or "")
+    except Exception: pass
+    try:
+        for a in (getattr(getattr(m, "document", None), "attributes", None) or []):
+            for k in ("file_name", "performer", "title"):
+                v = getattr(a, k, None)
+                if v: parts.append(str(v))
+    except Exception:
+        pass
+    return " ".join(parts)
+
+def is_banned(text, entries=None):
+    """True if this song text (caption / file name / requested song name) is on the permanent denylist."""
+    blob = _flat(text)
+    if not blob: return False
+    for e in (deny_entries() if entries is None else entries):
+        ef = (e.get("file") or "").lower()
+        if ef and ef in (text or "").lower(): return True
+        es = _flat(e.get("source_id") or "")
+        if es and len(es) >= 8 and es in blob: return True
+        need = [_flat(x) for x in (e.get("all_of") or []) if _flat(x)]
+        if need:
+            if all(x in blob for x in need): return True
+            continue
+        for key in ("artist", "title", "file", "source_id"):
+            val = _flat(e.get(key) or "")
+            if len(val) >= 8 and val in blob: return True
+    return False
+
+def allowed(msgs, entries=None):
+    ents = deny_entries() if entries is None else entries
+    return [m for m in msgs if not is_banned(msg_text(m), ents)]
+
 MIN_FULL_SEC = 70.0   # a song shorter than this cannot cover a full edit (<= 60 s) -> treated as a short clip
 
 def song_dur(m):
@@ -118,6 +168,8 @@ async def pick(c, out, genre="", words=""):
             if t == genre.lower(): gm += ms
         pools.append((allm, gm))
     w = norm(words)
+    if w and is_banned(words):                               # plan names a banned song -> mood fallback instead
+        print("SG:banned"); w = ""
     short_exact = []
     if w:                                                   # the exact song the plan asked for, anywhere
         for allm, _ in pools:

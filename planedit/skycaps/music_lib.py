@@ -233,7 +233,7 @@ def is_denied_track(t: dict | None, AE: Path | None = None) -> bool:
     blob = _norm_music(" ".join([
         t.get("file") or "", t.get("source_id") or "",
         t.get("artist") or "", t.get("title") or "",
-        t.get("credit") or "", t.get("source_file") or "",
+        t.get("credit") or "", t.get("source_file") or "", t.get("source_url") or "",
     ]))
     for e in entries:
         ef = (e.get("file") or "").lower()
@@ -242,6 +242,13 @@ def is_denied_track(t: dict | None, AE: Path | None = None) -> bool:
             return True
         if es and sid and es == sid:
             return True
+        # all_of: every word must be present (artist + title together), so a ban on one
+        # artist + title pair never bans another song that only shares the title word.
+        need = [_norm_music(x) for x in (e.get("all_of") or []) if _norm_music(x)]
+        if need:
+            if all(x in blob for x in need):
+                return True
+            continue
         for key in ("artist", "title", "file", "source_id"):
             val = _norm_music(e.get(key) or "")
             if len(val) >= 8 and val in blob:

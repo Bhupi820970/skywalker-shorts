@@ -84,6 +84,7 @@ def longer_local_song(need_sec, avoid=None):
     best = None
     for f in sorted(glob.glob(os.path.join(md, "*.mp3")) + glob.glob(os.path.join(md, "lib", "*.mp3"))):
         if avoid and os.path.abspath(f) == os.path.abspath(avoid): continue
+        if R.song_file_banned(f): continue
         d = _song_file_dur(f)
         if d >= need_sec and (best is None or d > best[0]): best = (d, f)
     return None if best is None else best[1]

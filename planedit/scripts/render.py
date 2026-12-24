@@ -568,12 +568,22 @@ def text_behind(canvas_in, canvas_out, hook, secs=3.0):
     if enc.returncode != 0: raise RuntimeError("tbh enc")
 
 # ---------- main build ----------
+def song_file_banned(path):
+    """True if a local mp3 is a permanently banned song (config/music_denylist.json)."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "scripts"))
+        import tg_songs as TS
+        return TS.is_banned(os.path.basename(path))
+    except Exception:
+        return False
+
 def build2_longer_local_song(need_sec, avoid=None):
     """longest track in the repo music/ folder that lasts at least need_sec, or None."""
     md = os.path.join(os.path.dirname(ROOT), "music")
     best = None
     for f in sorted(glob.glob(os.path.join(md, "*.mp3")) + glob.glob(os.path.join(md, "lib", "*.mp3"))):
         if avoid and os.path.abspath(f) == os.path.abspath(avoid): continue
+        if song_file_banned(f): continue
         try:
             d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
                                                "default=nk=1:nw=1", f], text=True, timeout=30).strip())
@@ -592,7 +602,7 @@ def local_fallback_song(mood, out):
         lib = json.load(open(os.path.join(md, "library.json"))).get("tracks") or []
         have = [(t_, os.path.join(md, t_.get("file") or "")) for t_ in lib if t_.get("file")]
         have += [(t_, os.path.join(md, "lib", t_.get("file") or "")) for t_ in lib if t_.get("file")]
-        have = [(t_, f) for t_, f in have if os.path.isfile(f)]
+        have = [(t_, f) for t_, f in have if os.path.isfile(f) and not song_file_banned(f) and not TS.is_banned(" ".join(str(t_.get(k) or "") for k in ("file", "artist", "title", "credit")))]
         caps = [" ".join(str(t_.get(k) or "") for k in ("title", "genre")) for t_, _ in have]
         i = TS.fallback_index(caps, mood)
         if i is None: return None
