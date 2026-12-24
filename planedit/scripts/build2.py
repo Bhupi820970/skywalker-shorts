@@ -1071,6 +1071,113 @@ def _ai_whisper_block(src, s, center, cap, AISF, rings=WCUE_RINGS):
             m["ai"]["origin"] = "whisper"; log("AI:use:wc"); return m
     return None
 
+def plan_time_block(src, L, ap, pad, cap, esub=False):
+    """Every matcher failed but the plan gives this scene a time: cut the planned scene AT that time.
+    The edges snap to the speech (or, for embedded-subtitle audio, subtitle cue) edges of the speech that is at
+    that time, within the clip length limit. Nothing is searched away from the plan time and no other line is
+    picked. Captions are the words actually spoken inside the cut. -> match dict."""
+    def _plain():
+        # no speech / cue edge at the plan time: cut straight from the plan time, captions from the cut's own audio
+        st = max(0.0, float(ap))
+        cp = max(2.0, float(cap))
+        log("M:plantime:plain")
+        return {"st": st, "en": st + cp, "ws": [], "caption": [], "cues": [], "cue_st": st, "ws_st": st,
+                "verified": True, "unverified": False, "method": "plan_time", "matched": "", "heard": ""}
+    try:
+        ap = float(ap)
+        cap = max(2.0, float(cap))
+        pad = list(pad or [LEAD_PAD, HOLD_DEF])
+        lead, hold = float(pad[0]), float(pad[-1])
+        if esub:
+            cues = [(float(a), float(b), str(t)) for a, b, t in (L or []) if str(t).strip()]
+            if not cues:
+                return _plain()
+            inside = [i for i, c in enumerate(cues) if c[0] - 0.5 <= ap <= c[1] + 0.5]
+            if inside:
+                i0 = inside[0]
+            else:
+                nxt = [i for i, c in enumerate(cues) if c[0] >= ap]
+                prv = [i for i, c in enumerate(cues) if c[1] < ap]
+                if nxt and cues[nxt[0]][0] - ap <= 3.0:
+                    i0 = nxt[0]
+                elif prv and ap - cues[prv[0]][1] <= 3.0:
+                    i0 = prv[0]
+                else:
+                    return _plain()
+            # walk back to the start of this cue's sentence only across a tiny gap
+            while i0 > 0 and cues[i0][0] - cues[i0 - 1][1] <= 0.3 and ap - cues[i0 - 1][0] <= 3.0                     and not cues[i0 - 1][2].rstrip().endswith((".", "?", "!")):
+                i0 -= 1
+            j1 = i0
+            lim = cap - lead - hold
+            while j1 + 1 < len(cues) and cues[j1 + 1][0] - cues[j1][1] <= 1.5                     and cues[j1 + 1][1] - cues[i0][0] <= lim:
+                j1 += 1
+                if cues[j1][2].rstrip().endswith((".", "?", "!")) and cues[j1][1] - cues[i0][0] >= 6.0:
+                    break
+            st = max(0.0, cues[i0][0] - lead)
+            en = cues[j1][1] + hold
+            if en - st > cap:
+                en = st + cap
+            caps = [w for i in range(i0, j1 + 1) for w in cues[i][2].split()]
+            log("M:plantime")
+            return {"st": st, "en": en, "ws": [], "caption": caps, "cues": [], "cue_st": st, "ws_st": st,
+                    "verified": True, "unverified": False, "method": "plan_time",
+                    "matched": " ".join(caps)[:300], "heard": ""}
+        t0 = max(0.0, ap - 8.0)
+        ws = sorted(((float(a), float(b), w) for a, b, w in (vwords(src, t0, ap + cap + 8.0) or [])),
+                    key=lambda w: w[0])
+        if not ws:
+            return _plain()
+        idx = [i for i, w in enumerate(ws) if w[0] - 0.3 <= ap <= w[1] + 0.3]
+        if idx:
+            i0 = idx[0]
+        else:
+            nxt = [i for i, w in enumerate(ws) if w[0] >= ap]
+            prv = [i for i, w in enumerate(ws) if w[1] < ap]
+            if nxt and ws[nxt[0]][0] - ap <= 3.0:
+                i0 = nxt[0]
+            elif prv and ap - ws[prv[0]][1] <= 3.0:
+                i0 = prv[0]
+            else:
+                return _plain()
+        raw = lambda w: str(getattr(w[2], "raw", "") or w[2]).rstrip()
+        # start edge: back to the start of the sentence being spoken at the plan time
+        while i0 > 0:
+            if ws[i0][0] - ws[i0 - 1][1] > 0.6 or raw(ws[i0 - 1]).endswith((".", "?", "!")):
+                break
+            if ap - ws[i0 - 1][0] > 6.0:
+                break
+            i0 -= 1
+        # end edge: forward through continuous speech to a sentence end / pause, within the clip limit
+        lim = cap - lead - hold
+        hi = i0
+        while hi + 1 < len(ws) and ws[hi + 1][1] - ws[i0][0] <= lim:
+            hi += 1
+        j1, last_sent = hi, None
+        for q in range(i0, hi):
+            gap = ws[q + 1][0] - ws[q][1]
+            spoken = ws[q][1] - ws[i0][0]
+            if gap >= 1.5 and spoken >= 4.0:
+                j1 = q; break
+            if (raw(ws[q]).endswith((".", "?", "!")) or gap >= 0.5) and spoken >= 8.0:
+                j1 = q; break
+        else:
+            if raw(ws[hi]).endswith((".", "?", "!")):
+                j1 = hi
+        st = max(0.0, ws[i0][0] - lead)
+        en = ws[j1][1] + hold
+        if en - st > cap:
+            en = st + cap
+        seg = [(a - st, b - st, w) for a, b, w in ws[i0:j1 + 1] if b - st <= en - st + 0.05]
+        raws = [str(getattr(w, "raw", "") or w).strip() for _, _, w in seg]
+        log("M:plantime")
+        return {"st": st, "en": en, "ws": seg, "caption": raws, "cues": [], "cue_st": st, "ws_st": st,
+                "verified": True, "unverified": False, "method": "plan_time",
+                "matched": " ".join(raws)[:300], "heard": " ".join(raws)[:300]}
+    except Exception as e:
+        note(stage="plan_time", err=type(e).__name__)
+        return _plain()
+
+
 def ai_rescue(src, L, s, cap, plan, avoid, ap=None):
     """BiBi Dec 21: the planned quote is nowhere in the film -> the film's strongest 15-22 s dialogue moment instead
     of failing the edit (still audio-confirmed, still exact lip-synced captions). If an external subtitle script
@@ -1980,8 +2087,11 @@ def beat_is_bad(path, t0, t1, box, src_t=None, safe=None):
         if st < LOGO_MAX_SEC and (cards >= 1 or flat >= 1):   # very start of the file: studio logos / distributor cards
             return True
         if safe is not None and (st < float(safe[0]) or st >= float(safe[1])):
-            # inside the opening / ending zone only when the picture also looks card-like (dark scenes there are fine)
-            if cards >= 1 or flat >= 1:
+            # inside the opening / ending zone the same share thresholds as the normal rule apply: a few dark
+            # story frames are not credits, a beat that is mostly card / flat frames still is
+            if cards >= min(CARD_MIN_FRAMES, nf) and cards >= 0.34 * nf:
+                return True
+            if flat >= min(CARD_MIN_FRAMES, nf) and flat >= 0.5 * nf:
                 return True
     return False
 
@@ -3710,7 +3820,14 @@ def build(srcs, song, plan, cat_entry, out_path):
             q.update({"status": "FAILED", "why": "planned_lines_not_found", "method_seen": m.get("method"),
                       "fail_note": "planned dialogue not found in subtitles/audio with high confidence -> edit not made (no random scene)",
                       "closest_start": m.get("closest_start")})
-            QA["blocks"].append(q); log("M:x:nf"); continue
+            # the plan names this scene's time: cut the planned scene there instead of dropping the edit
+            pt_ = R.ts(s["approx_time"]) if s.get("approx_time") else None
+            m_pt = plan_time_block(srcs[k], Ls, pt_, s.get("pad") or [LEAD_PAD, HOLD_DEF], cap,
+                                   esub=_esub_src(srcs[k])) if pt_ is not None else None
+            if m_pt is not None:
+                m = m_pt; ok_ = True; q["plan_time_cut"] = True
+            else:
+                QA["blocks"].append(q); log("M:x:nf"); continue
         q.update({"status": "unverified" if m.get("unverified") else "verified", "method": m.get("method"), "matched": m["matched"],
                   "heard": m["heard"], "src_t": round(m["st"], 2), "dur": round(m["en"] - m["st"], 2)})
         if m.get("closest_start") is not None: q.update({"closest_start": m["closest_start"], "closest_end": m["closest_end"]})
@@ -3739,7 +3856,7 @@ def build(srcs, song, plan, cat_entry, out_path):
         QA["fail_note"] = "planned dialogue line(s) not found with high confidence: " + ", ".join(str(b.get("order")) for b in QA["blocks"] if b.get("status") == "FAILED")
         log("PF:x"); raise RuntimeError("planned dialogue not found")
     for _k, s, m, _q in clips:      # no dead footage: start ~0.7 s before the FIRST PLANNED word, end 1-2 s after the LAST one
-        if m.get("method") in ("forced_alignment", "esub_subtitle"):
+        if m.get("method") in ("forced_alignment", "esub_subtitle", "plan_time"):
             continue    # BiBi Dec 19: these clip edges already come from the audio alignment of the planned words
         try:
             d0 = float(m["en"]) - float(m["st"])
@@ -3764,6 +3881,8 @@ def build(srcs, song, plan, cat_entry, out_path):
         try:
             cq_ = gemini_cut_qa(srcs[k_c], m_c, s_c, plan)
             if not cq_: continue
+            if m_c.get("method") == "plan_time":
+                cq_.pop("flagged", None)    # cut at the plan's own time on purpose: never swapped for another scene
             q_c["gemini_cut"] = cq_
             if cq_.get("flagged"):
                 used_ = [tuple(c_[2]["ai"]["cues"]) for c_ in clips if c_[0] == k_c and c_[2].get("ai") and c_[2] is not m_c]
