@@ -633,6 +633,39 @@ async def _resolve_bot(c, bname, state):
             cache[bname] = e.id; return e
     return None
 
+def _parse_start_url(u):
+    u = u or ""
+    m_pay = re.search(r"start=([\w-]+)", u)
+    if not m_pay:
+        return None, None
+    m_bot = re.search(r"(?:t\.me|telegram\.me)/([A-Za-z0-9_]{4,})\?", u, re.I)
+    if not m_bot:
+        m_bot = re.search(r"domain=([A-Za-z0-9_]{4,})", u, re.I)
+    return (m_bot.group(1) if m_bot else None), m_pay.group(1)
+
+_NOFILE_TXT = re.compile(r"not found|expired|invalid|verify|shortlink|join|subscribe|try again|limit|quota|sorry|channel", re.I)
+
+async def _send_start_target(c, bot, u, state):
+    t_uname, pay = _parse_start_url(u)
+    if not pay:
+        return None, 0
+    target = bot
+    same = True
+    cur_u = (getattr(bot, "username", None) or "").lower()
+    if t_uname and t_uname.lower() != cur_u:
+        try:
+            ent = await _resolve_bot(c, t_uname, state)
+            if ent is not None:
+                target = ent
+                same = False
+        except Exception:
+            pass
+    last_t = await c.get_messages(target, limit=1)
+    base_t = last_t[0].id if last_t else 0
+    await flood(lambda: c.send_message(target, "/start " + pay))
+    log("B:st" if same else "B:st2")
+    return target, base_t
+
 async def _from_one_bot(c, vault, plan, ep, state, bname):
     if bname in _DEAD_BOTS or bname in _skip_bots():
         log("B:skipdead"); return None
@@ -669,51 +702,77 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
             continue
         msg = None; best_hd = None
         jpn_fb = None   # anime: Japanese audio + English soft subtitles file, used only when no English-audio file comes
+        cbx_streak = 0
         for ci_, (_, line, action, reply_msg) in enumerate(cands[:5]):   # try up to 5 files per bot before falling back to next bot
             note(stage="fetch", pick=line)
             last2 = await c.get_messages(bot, limit=1); base2 = max(reply_msg.id, last2[0].id if last2 else 0)
+            target = bot
             await asyncio.sleep(random.uniform(10, 15))
             kind, val = action
             got = None
             if kind == "direct":
                 got = val
             elif kind == "url":
-                m_pay = re.search(r"start=([\w-]+)", val)
-                if not m_pay: continue
-                await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                target, b_t = await _send_start_target(c, bot, val, state)
+                if target is None: continue
+                base2 = b_t if target is not bot else max(base2, b_t)
             elif kind == "urlbtn":
                 ri, ci, u = val
-                m_pay = re.search(r"start=([\w-]+)", u or "")
-                if m_pay:
-                    await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                if "start=" in (u or ""):
+                    target, b_t = await _send_start_target(c, bot, u, state)
+                    if target is None: continue
+                    base2 = b_t if target is not bot else max(base2, b_t)
                 else:
                     try:
-                        res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb")
+                        res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb"); cbx_streak = 0
                         ru = getattr(res, "url", None) or ""
-                        m_pay = re.search(r"start=([\w-]+)", ru)
-                        if m_pay:
+                        if "start=" in ru:
                             await asyncio.sleep(random.uniform(10, 15))
-                            await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                            target, b_t = await _send_start_target(c, bot, ru, state)
+                            if target is None: continue
+                            base2 = b_t if target is not bot else max(base2, b_t)
                     except Exception:
-                        log("B:cbx"); continue
+                        log("B:cbx"); cbx_streak += 1
+                        if cbx_streak >= 2: break
+                        continue
             else:
                 ri, ci = val
                 try:
-                    res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb")
+                    res = await flood(lambda: reply_msg.click(ri, ci)); log("B:cb"); cbx_streak = 0
                     ru = getattr(res, "url", None) or ""
                     if "start=" in ru:
-                        m_pay = re.search(r"start=([\w-]+)", ru)
-                        if m_pay:
-                            await asyncio.sleep(random.uniform(10, 15))
-                            await flood(lambda: c.send_message(bot, "/start " + m_pay.group(1))); log("B:st")
+                        await asyncio.sleep(random.uniform(10, 15))
+                        target, b_t = await _send_start_target(c, bot, ru, state)
+                        if target is None: continue
+                        base2 = b_t if target is not bot else max(base2, b_t)
                 except Exception:
-                    log("B:cbx"); continue
+                    log("B:cbx"); cbx_streak += 1
+                    if cbx_streak >= 2: break
+                    continue
             end = time.time() + (0 if got is not None else 240)   # BiBi Dec 24: wait up to 4 min for the bot to deliver the file
+            txt_at = None
+            hopped = False
             while time.time() < end and got is None:
                 await asyncio.sleep(5)
-                async for m in c.iter_messages(bot, min_id=base2, limit=10):
-                    if not m.out and vinfo(m): got = m; break
-            if got is None: log("B:nofile"); continue
+                async for m in c.iter_messages(target, min_id=base2, limit=10):
+                    if m.out: continue
+                    if vinfo(m): got = m; break
+                    if not hopped:
+                        rlinks = _result_links(m)
+                        hop_u = next((a[1] for _l, a in rlinks if a[0] == "url" and "start=" in (a[1] or "")), None)
+                        if hop_u:
+                            hopped = True
+                            await asyncio.sleep(random.uniform(10, 15))
+                            t2, b2 = await _send_start_target(c, target, hop_u, state)
+                            if t2 is not None:
+                                target, base2 = t2, b2
+                                txt_at = None
+                                break
+                    if _NOFILE_TXT.search(m.message or ""):
+                        txt_at = txt_at or time.time()
+                if got is None and txt_at and time.time() - txt_at > 20:
+                    break
+            if got is None: log("B:nofile:txt" if txt_at else "B:nofile"); continue
             vi = vinfo(got)
             if HS.filename_has_hardsub((vi.get("name") or "") + " " + (vi.get("caption") or "")):
                 log("HSUB:reject"); continue          # burned-in subtitles: never stored in the vault, try the next file

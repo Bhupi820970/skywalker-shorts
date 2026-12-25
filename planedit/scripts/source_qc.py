@@ -15,7 +15,7 @@ CAM_RE = re.compile(
     re.I,
 )
 SITE_RE = re.compile(
-    r"(?<![a-z0-9])(?:yts|yify|rarbg|psa|evo|ettv|galaxyrg|tgx|torrentgalaxy|mkvcage|pahe|games?[\s._-]?site)(?![a-z0-9])",
+    r"(?<![a-z0-9])(?:1xbet|melbet|mostbet|stake|parimatch|betwinner|bet365|4rabet|fairplay|lotus365|games?[\s._-]?site|filmyzilla|vegamovies|bollyflix|hdhub4u|mkvcinemas|khatrimaza|mp4moviez|1tamilmv|tamilrockers|skymovieshd)(?![a-z0-9])",
     re.I,
 )
 FRACTIONS = (0.18, 0.32, 0.46, 0.60, 0.74, 0.86)
@@ -89,7 +89,7 @@ def _content(im):
 
 def _bottom(im):
     h = im.shape[0]
-    return im[int(h * 0.55):]
+    return im[int(h * 0.76):]
 
 
 def _corners(im):
@@ -112,9 +112,13 @@ def _cjk_count(text):
 
 
 def _latin_subtitle_line(text):
-    """A bottom line with several real words, not a couple of OCR crumbs."""
-    words = _WORD.findall(text or "")
-    return len(words) >= 4 and sum(len(w) for w in words) >= 16
+    """A bottom horizontal line with real spoken-style words, not random OCR crumbs."""
+    for ln in (text or "").splitlines():
+        words = _WORD.findall(ln)
+        real = [w for w in words if len(w) >= 3 and re.search(r"[aeiouyAEIOUY]", w)]
+        if len(words) >= 4 and len(real) >= 2 and sum(len(w) for w in words) >= 16:
+            return True
+    return False
 
 
 def inspect_image(path, lang):
@@ -130,19 +134,20 @@ def inspect_image(path, lang):
         cv2.imwrite(tmp, bot)
         text = _ocr(tmp, lang, "6")
         text2 = _ocr(tmp, lang, "11")
-        text = text + "\n" + text2
     finally:
         try:
             os.remove(tmp)
         except OSError:
             pass
     hit = None
-    if _arabic_count(text) >= 6:
-        hit = "hardsub"
-    elif _cjk_count(text) >= 4:
-        hit = "hardsub"
-    elif _latin_subtitle_line(text):
-        hit = "hardsub"
+    for t_pass in (text, text2):
+        if _arabic_count(t_pass) >= 6:
+            hit = "hardsub"; break
+        if _cjk_count(t_pass) >= 4:
+            hit = "hardsub"; break
+        if _latin_subtitle_line(t_pass):
+            hit = "hardsub"; break
+    text = text + "\n" + text2
     logo = False
     for c in _corners(im):
         fd, tmp = tempfile.mkstemp(suffix=".jpg")

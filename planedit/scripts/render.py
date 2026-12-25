@@ -961,11 +961,11 @@ async def tg_part(blob):
             nm = ""
         try:
             if HS.filename_has_hardsub(nm): why = "name"
-            elif HS.metadata_has_hardsub(srcs[k]): why = "meta"
-            elif HS.has_burned_in_subtitles(srcs[k]): why = "vision"
+            elif await asyncio.to_thread(HS.metadata_has_hardsub, srcs[k]): why = "meta"
+            elif await asyncio.to_thread(HS.has_burned_in_subtitles, srcs[k]): why = "vision"
             else:
                 import source_qc as SQ
-                ok_pic, why_pic = SQ.check_source(srcs[k], nm)
+                ok_pic, why_pic = await asyncio.to_thread(SQ.check_source, srcs[k], nm)
                 if not ok_pic:
                     why = why_pic or "hardsub"
         except Exception as e:
