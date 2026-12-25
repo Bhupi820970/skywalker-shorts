@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-25T15:43:46Z",
-  "last_upload_at": "2026-12-25T15:43:46Z"
+  "last_run_at": "2026-12-25T15:56:20Z",
+  "last_upload_at": "2026-12-25T15:56:20Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -124,6 +124,7 @@
   "yt:Db0YAFlcKHo",
   "yt:Dbvj1prhdr8",
   "yt:Dey2_shAaWI",
+  "yt:DgGxMLZVjxo",
   "yt:Dw_oH5oiUSE",
   "yt:E4ScPro8YcI",
   "yt:EKuVC2aVdI8",
@@ -562,17 +563,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "rockstarjordan_scene1_h264.mp4",
-   "id": "yt:p9DQINKZxWE",
-   "title": "ROCKSTAR: Sadda Haq (Full Video) Song | Ranbir Kapoor | A.R. Rahman | Mohit Chauhan | Irshaad Kamil",
-   "channel": "T-Series",
-   "kind": "scene",
-   "res": "1920x1080",
-   "kbps": 3647,
-   "by": "box",
-   "at": "2026-12-02T14:17:51Z"
-  },
   {
    "asset": "rockstarjordan_scene2_h264.mp4",
    "id": "yt:QTQVG5rSMkQ",
@@ -4760,6 +4750,17 @@
    "kbps": 1932,
    "by": "box",
    "at": "2026-12-25T15:43:46Z"
+  },
+  {
+   "asset": "theavengers_scene3_h264.mp4",
+   "id": "yt:DgGxMLZVjxo",
+   "title": "Why is Gamora?! | Avengers: Infinity War | Official Clip",
+   "channel": "Marvel Entertainment",
+   "kind": "scene",
+   "res": "3840x2160",
+   "kbps": 5710,
+   "by": "box",
+   "at": "2026-12-25T15:56:20Z"
   }
  ],
  "github": {
@@ -4819,28 +4820,27 @@
    "empty": 0
   },
   "scoob": {
-   "q": 12,
-   "last": "2026-12-10T19:52:24Z",
-   "empty": 0,
+   "q": 16,
+   "last": "2026-12-25T15:45:11Z",
+   "empty": 1,
    "rest_until": "2026-12-24T19:52:24Z"
   },
   "legobatman": {
-   "q": 12,
-   "last": "2026-12-10T19:53:02Z",
-   "empty": 0,
+   "q": 16,
+   "last": "2026-12-25T15:45:53Z",
+   "empty": 1,
    "rest_until": "2026-12-24T19:53:02Z"
   },
   "spacejam": {
-   "q": 12,
-   "last": "2026-12-10T19:53:40Z",
-   "empty": 0,
+   "q": 16,
+   "last": "2026-12-25T15:47:39Z",
+   "empty": 1,
    "rest_until": "2026-12-24T19:53:40Z"
   },
   "theavengers": {
-   "q": 12,
-   "last": "2026-12-10T19:54:21Z",
-   "empty": 0,
-   "rest_until": "2026-12-24T19:54:21Z"
+   "q": 16,
+   "last": "2026-12-25T15:56:19Z",
+   "empty": 0
   },
   "fantasticfour": {
    "q": 12,
