@@ -2411,6 +2411,37 @@
       ],
       "added_by": "footage_refill",
       "category": "cartoon"
+    },
+    {
+      "id": "backup-eldenring",
+      "pillar": "anime",
+      "source_url": "https://www.youtube.com/watch?v=RY19OQYvxAM",
+      "fallback_mp4": [
+        "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/eldenring_scene1_h264.mp4",
+        "https://github.com/Bhupi820970/skywalker-shorts/releases/download/sources/eldenring_scene2_h264.mp4"
+      ],
+      "template": "whitebar",
+      "hook": "Why nobody beats Malenia first try",
+      "words": "ELDEN RING",
+      "title": "Why nobody beats Malenia first try | Elden Ring | #edit",
+      "description": "Why nobody beats Malenia first try. From official Elden Ring clips. Edit by Skywalker.\nSource: official studio/distributor clip. All rights to the film/series belong to their owners; short commentary edit.\n#edit #shorts #eldenring #anime #edit",
+      "tags": [
+        "eldenring",
+        "anime",
+        "edit",
+        "shorts"
+      ],
+      "target_dur": 26,
+      "market": "US/UK",
+      "fallback_release": "sources",
+      "fallback_asset": "eldenring_scene1_h264.mp4",
+      "content_kind": "best scene",
+      "scene_assets": [
+        "eldenring_scene1_h264.mp4",
+        "eldenring_scene2_h264.mp4"
+      ],
+      "added_by": "footage_refill",
+      "category": "game"
     }
   ]
 }
