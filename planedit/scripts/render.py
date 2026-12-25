@@ -891,7 +891,9 @@ async def tg_part(blob):
     from common import tg_client, channels
     from plan_tools import validate, add_history
     data = json.loads(dec_bytes(blob.encode()))
-    plan = validate(data["plan"]); ids = data["vault_ids"]
+    plan = validate(data["plan"]); ids = data.get("vault_ids") or {}; local_srcs = data.get("local_srcs") or {}
+    if data.get("yt_fallback"):
+        plan["_short_clip"] = True
     try: json.dump(list(ids.values()), open("fail_src_ids.json", "w"))
     except Exception: pass
     # Skywalker: the song comes from Skywalker's own "Skywalker Songs" Telegram group (exact title first, then genre)
@@ -929,9 +931,14 @@ async def tg_part(blob):
         plan["_song_fallback"] = True
         entry["beat_drop_sec"] = 0; sp["beat_drop_sec"] = None     # the plan's drop second belongs to the missing song
     log("P:s")
-    c = await tg_client(); ch = await channels(c)
+    c = None; ch = {}
     srcs = {}; servers = []; src_fps = {}; src_names = {}
-    for k, mid in ids.items():
+    for k, lp in local_srcs.items():
+        srcs[k] = lp
+        src_names[k] = os.path.basename(str(lp))
+    if ids:
+        c = await tg_client(); ch = await channels(c)
+    for k in list(srcs.keys()):
         m = await c.get_messages(ch["Raw_Media_Vault"], ids=int(mid))
         try: src_names[k] = (getattr(m.file, "name", "") or "") + " " + ((m.message or "")[:200])
         except Exception: src_names[k] = ""
@@ -978,16 +985,17 @@ async def tg_part(blob):
     build2.SRC_FP.clear()
     for k, p_ in srcs.items():
         if k in src_fps: build2.SRC_FP[p_] = src_fps[k]
-    try:
-        build2.CACHE_IN.update(await asyncio.wait_for(VC.load(c, plan, list(ids.keys())), 90))
-    except Exception as e:
-        log(f"VC:w:load:{type(e).__name__}")
+    if c is not None and ids:
+        try:
+            build2.CACHE_IN.update(await asyncio.wait_for(VC.load(c, plan, list(ids.keys())), 90))
+        except Exception as e:
+            log(f"VC:w:load:{type(e).__name__}")
     out = "final.mp4"
     try:   # build runs in a worker thread so this loop keeps serving Telegram byte ranges to ffmpeg
         total = await asyncio.to_thread(build2.build, srcs, song, plan, entry, out)
     finally:
         for sv in servers: sv.close()
-        await c.disconnect()
+        if c is not None: await c.disconnect()
         try:
             import tgstream; log(f"S:pulled {tgstream.STATS['bytes'] // 2**20}MB")
         except Exception: pass

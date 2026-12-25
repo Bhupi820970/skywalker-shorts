@@ -3680,6 +3680,10 @@ def build(srcs, song, plan, cat_entry, out_path):
             elif cs:
                 subs[k] = [(float(a), float(b), str(t)) for a, b, t in cs]; log("VC:subs")
                 sub_origin[k] = (CACHE_IN.get(k) or {}).get("subs_origin") or "cache"
+            elif plan.get("_short_clip") or float((infos[k][0].get("format") or {}).get("duration") or 0) < 900.0:
+                _d0 = float((infos[k][0].get("format") or {}).get("duration") or 180.0)
+                subs[k] = whisper_cues(srcs[k], _d0 / 2.0, _d0 / 2.0 + 5.0)
+                sub_origin[k] = "whisper" if subs[k] else "none"
             else:
                 subs[k] = R.get_subs(srcs[k], infos[k][0], plan, k)
                 sub_origin[k] = R.SUB_ORIGIN.get(srcs[k], "none")
@@ -3709,6 +3713,9 @@ def build(srcs, song, plan, cat_entry, out_path):
     for s in sorted(plan["scenes"], key=lambda s: s["order"]):
         k = key(s.get("episode")); Ls = subs_of(k)
         ap = R.ts(s["approx_time"]) if s.get("approx_time") else None
+        _src_dur = float((infos[k][0].get("format") or {}).get("duration") or 0)
+        if _src_dur > 0 and (plan.get("_short_clip") or _src_dur < 900.0) and (ap is None or ap > _src_dur):
+            ap = _src_dur / 2.0
         bk = s["dialogue_start_text"][:80] + "|" + (s.get("dialogue_end_text") or "")[:80]
         hit_blk = None
         try:

@@ -564,6 +564,28 @@ def _in_vault_index(st, plan):
             return False
     return True
 
+def _file_in_vault_hint(st, f):
+    """Fast vault-first priority hint without downloading Drive JSON: matches saved title or filename against vault_index."""
+    idx = (st or {}).get("vault_index") or {}
+    if not idx:
+        return False
+    try:
+        from common import norm
+    except Exception:
+        norm = lambda x: re.sub(r"[^a-z0-9]+", " ", str(x or "").lower()).strip()
+    rec = ((st or {}).get("plans") or {}).get(f.get("id") or "") or {}
+    saved_t = norm(rec.get("title") or "")
+    fname_n = norm(f.get("name") or "")
+    for k in idx:
+        t = (str(k).split("|", 1)[0] or "").strip()
+        if len(t) < 4:
+            continue
+        if saved_t and (t == saved_t or t in saved_t):
+            return True
+        if fname_n and t in fname_n:
+            return True
+    return False
+
 def process(plan, fid, n, state_marks=True, dead_bots=None, vault_only=False):
     """fetch -> render for one validated plan, with automatic alternate-file retry on noeng/dlg/lowres.
     returns (ok, reason, auth_failed, cap_hit)."""
@@ -599,6 +621,32 @@ def process(plan, fid, n, state_marks=True, dead_bots=None, vault_only=False):
                 pass
         if rc != 0 or not os.path.exists(os.path.join(ROOT, "render_blob.txt")):
             cleanup()
+            if not auth and (LAST_E == "nomedia" or cap) and try_idx == 0:
+                try:
+                    import yt_fallback as YTF
+                    yt_out = os.path.join(ROOT, "work", f"yt_src_{n}.mp4")
+                    yt_ok, yt_st = YTF.resolve_for_plan(plan, yt_out)
+                    log(f"YT:{yt_st}")
+                    if yt_ok and os.path.exists(yt_out):
+                        from common import enc_bytes
+                        yt_blob = enc_bytes(json.dumps({
+                            "plan": plan,
+                            "vault_ids": {},
+                            "local_srcs": {"main": yt_out},
+                            "yt_fallback": True,
+                            "artifact": os.environ.get("WANT_ARTIFACT") == "1",
+                        }).encode()).decode()
+                        rc_r, auth_r, _ = step("scripts/render.py", {"RENDER_BLOB": yt_blob}, n)
+                        if os.path.exists(yt_out):
+                            try: os.remove(yt_out)
+                            except Exception: pass
+                        if rc_r == 0:
+                            cleanup()
+                            return True, "", auth_r, False
+                    elif yt_st == "queued":
+                        return False, "yt_wait", False, False
+                except Exception as e:
+                    log(f"YT:err:{type(e).__name__}")
             if try_idx > 0 and (LAST_E == "nomedia" or cap) and last_code in WHY_MSG:
                 return False, last_code, auth, cap
             return False, ("auth" if auth else "cap" if cap else "nomedia" if LAST_E == "nomedia" else "fetch"), auth, cap
@@ -697,6 +745,7 @@ def run():
                 todo = [f for f in unprocessed(st, files, retry_failed=retry_failed) if (f["id"], f["mt"]) not in tried
                     and (not os.environ.get("ONLY_NAME") or os.environ["ONLY_NAME"].lower() in f["name"].lower())]
                 if not todo: break
+            todo.sort(key=lambda x: 0 if _file_in_vault_hint(st, x) else 1)
             f = todo[0]; tried.add((f["id"], f["mt"])); n += 1
             att = attempts_for(st, f, retry_failed=retry_failed) + 1
             mark(f["id"], mt=f["mt"], status="running", attempts=att, name=f["name"]); push_state()
@@ -715,7 +764,7 @@ def run():
                 mark_final_failure(f["id"], f["name"], raw, "invalid", "schema"); note(stage="queue", file=f["name"], invalid=str(e)[:300])
                 summary["invalid"] += 1; fail_notes.append(f"{f['name']} (bad JSON)"); log(f"Q:{n}:invalid"); push_state(); continue
             sha = sha_of(raw)
-            mark(f["id"], sha256=sha, name=f["name"])
+            mark(f["id"], sha256=sha, name=f["name"], title=plan.get("title") or "")
             if not os.environ.get("ONLY_NAME") and content_dup(load_enc("data/state.enc", {}), f, sha):
                 mark(f["id"], status="dup", reason="same_content"); summary["dup"] += 1; log(f"Q:{n}:dup:content"); push_state(); continue
             if not os.environ.get("ONLY_NAME") and is_duplicate(plan, load_enc("data/history.enc", {})):
@@ -749,6 +798,9 @@ def run():
             if ok:
                 mark(f["id"], status="done", reason="", sha256=sha, name=f["name"], fp_pending=False); summary["done"] += 1; log(f"Q:{n}:done")
                 st = load_enc("data/state.enc", {}); save_enc("data/state.enc", record_title_done(st, plan["title"]))
+            elif why == "yt_wait":                     # queued for box YouTube clip fetch: refund attempt, retry next run
+                mark(f["id"], status="retry", attempts=att - 1, reason="yt_wait")
+                log(f"Q:{n}:yt_wait")
             elif auth:                                 # not the plan's fault: don't burn an attempt, stop, back off
                 mark(f["id"], status="retry", attempts=att - 1, reason="auth")
                 st = load_enc("data/state.enc", {}); st["auth_fail"] = int(time.time()); save_enc("data/state.enc", st)

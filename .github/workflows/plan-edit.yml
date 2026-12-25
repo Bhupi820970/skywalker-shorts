@@ -105,11 +105,12 @@ jobs:
           restore-keys: models-htdemucs-whisper-
       - run: |
           pip install -q --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1" "torchaudio==2.5.1"
-          pip install -q "numpy<2" "demucs==4.0.1" "scipy==1.17.1" telethon cryptg pynacl jsonschema google-api-python-client google-auth rapidfuzz librosa soundfile pysubs2 "faster-whisper==1.2.1" pillow "opencv-python-headless==4.11.0.86"
+          pip install -q "numpy<2" "demucs==4.0.1" "scipy==1.17.1" telethon cryptg pynacl jsonschema google-api-python-client google-auth rapidfuzz librosa soundfile pysubs2 "faster-whisper==1.2.1" pillow "opencv-python-headless==4.11.0.86" yt-dlp
       - name: Process queue
         id: run
         env:
           DATA_KEY: ${{ secrets.PLAN_DATA_KEY }}
+          BOX_YT_KEY: ${{ secrets.BOX_YT_KEY }}
           PLAN_BLOB: ${{ inputs.plan_blob }}
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}

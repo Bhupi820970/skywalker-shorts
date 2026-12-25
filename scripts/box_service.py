@@ -1019,6 +1019,25 @@ def ensure_deps() -> list[str]:
     return []
 
 
+
+def step_plan_yt(st: dict) -> None:
+    """Fulfill pending encrypted YouTube scene-clip requests from planedit/data/yt_requests.enc."""
+    pe_scripts = str(REPO / "planedit" / "scripts")
+    if pe_scripts not in sys.path:
+        sys.path.insert(0, pe_scripts)
+    import yt_fallback as YTF
+    n = YTF.fulfill_box_requests(REPO, WORK / "pe_yt", max_per_cycle=3)
+    if n:
+        log(f"plan_yt: uploaded {n} scene clip(s) to sources release")
+        try:
+            run(["git", *GIT_ID, "add", "planedit/data/yt_requests.enc"], timeout=30)
+            if run(["git", "diff", "--cached", "--quiet"], timeout=30).returncode != 0:
+                run(["git", *GIT_ID, "commit", "-qm", "box: update plan_yt request status"], timeout=30)
+                run(["git", "pull", "--rebase", "origin", "main"], timeout=60)
+                run(["git", "push", "origin", "HEAD:main"], timeout=60)
+        except Exception:
+            pass
+
 def cycle(only: str = "") -> int:
     HOME.mkdir(parents=True, exist_ok=True)
     lock = open(HOME / "cycle.lock", "w")
@@ -1040,6 +1059,7 @@ def cycle(only: str = "") -> int:
         ("refill", 2 * 3600, lambda: step_refill(st)),
         ("fingerprints", 1800, lambda: step_fingerprints(st)),
         ("requests", 2 * 3600, lambda: step_requests(st)),  # also drains config/clip_wishlist.json
+        ("plan_yt", 300, lambda: step_plan_yt(st)),         # fulfills encrypted planedit YouTube scene-clip requests
     ]
     for name, every, fn in steps:
         if only and name != only:
