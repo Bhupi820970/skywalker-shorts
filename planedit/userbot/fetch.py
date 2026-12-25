@@ -770,8 +770,8 @@ async def _from_one_bot(c, vault, plan, ep, state, bname):
                                 break
                     if _NOFILE_TXT.search(m.message or ""):
                         txt_at = txt_at or time.time()
-                if got is None and txt_at and time.time() - txt_at > 20:
-                    break
+                # Do not stop early on a text reply. Bots often send "join channel" style text
+                # and deliver the file 30-80s later. The 4 min wait stays until a file arrives.
             if got is None: log("B:nofile:txt" if txt_at else "B:nofile"); continue
             vi = vinfo(got)
             if HS.filename_has_hardsub((vi.get("name") or "") + " " + (vi.get("caption") or "")):
