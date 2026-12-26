@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-26T05:32:10Z",
-  "last_upload_at": "2026-12-26T05:32:10Z"
+  "last_run_at": "2026-12-26T05:33:46Z",
+  "last_upload_at": "2026-12-26T05:33:46Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -51,6 +51,7 @@
   "yt:3q0mxPLg39I",
   "yt:41ZzItlOHjA",
   "yt:4IWb5IdVyP0",
+  "yt:4SQWlYhnRpg",
   "yt:4V-f74tX5mQ",
   "yt:4ZkOJjwRYoQ",
   "yt:4frfkxIubLc",
@@ -570,16 +571,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "dandadan_scene3_h264.mp4",
-   "id": "yt:-VE7havwyoM",
-   "title": "Okarun Finally Gets It | DAN DA DAN | Clip | Netflix Anime",
-   "channel": "Netflix Anime",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-04T18:37:02Z"
-  },
   {
    "asset": "princessmononoke_scene1_h264.mp4",
    "id": "yt:BU--ttm4nYs",
@@ -4768,6 +4759,17 @@
    "kbps": 12111,
    "by": "box",
    "at": "2026-12-26T05:32:10Z"
+  },
+  {
+   "asset": "alienromulus_scene2_h264.mp4",
+   "id": "yt:4SQWlYhnRpg",
+   "title": "Alien: Romulus | In Theaters August 16",
+   "channel": "20th Century Studios",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2595,
+   "by": "box",
+   "at": "2026-12-26T05:33:46Z"
   }
  ],
  "github": {
@@ -4879,10 +4881,9 @@
    "rest_until": "2026-12-24T19:59:59Z"
   },
   "alienromulus": {
-   "q": 16,
-   "last": "2026-12-25T16:18:10Z",
-   "empty": 1,
-   "rest_until": "2026-12-24T20:01:21Z"
+   "q": 20,
+   "last": "2026-12-26T05:33:44Z",
+   "empty": 0
   },
   "sonic3": {
    "q": 16,
