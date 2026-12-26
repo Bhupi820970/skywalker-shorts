@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-26T05:33:46Z",
-  "last_upload_at": "2026-12-26T05:33:46Z"
+  "last_run_at": "2026-12-26T11:26:25Z",
+  "last_upload_at": "2026-12-26T11:26:25Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -399,6 +399,7 @@
   "yt:fs2ZGve6ERI",
   "yt:fzLMMCPgF4s",
   "yt:gDhtSggAoNI",
+  "yt:gGXuAuaA0RU",
   "yt:gPECYXOC9z4",
   "yt:gavPKwaMFyc",
   "yt:golG9lmaR_U",
@@ -571,16 +572,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "princessmononoke_scene1_h264.mp4",
-   "id": "yt:BU--ttm4nYs",
-   "title": "Princess Mononoke | Multi-Audio Clip: \"There's a Demon Inside of You.\" | Netflix",
-   "channel": "Netflix Anime",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-04T18:37:58Z"
-  },
   {
    "asset": "princessmononoke_scene2_h264.mp4",
    "id": "yt:OoEU8GnGlcU",
@@ -4770,6 +4761,17 @@
    "kbps": 2595,
    "by": "box",
    "at": "2026-12-26T05:33:46Z"
+  },
+  {
+   "asset": "despicableme2_scene5_h264.mp4",
+   "id": "yt:gGXuAuaA0RU",
+   "title": "Despicable Me 2 | Clip: \"Lucy & Gru are Rescued by Two Minions\" | Illumination",
+   "channel": "Illumination",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1960,
+   "by": "box",
+   "at": "2026-12-26T11:26:25Z"
   }
  ],
  "github": {
@@ -4886,21 +4888,21 @@
    "empty": 0
   },
   "sonic3": {
-   "q": 16,
-   "last": "2026-12-25T16:20:22Z",
-   "empty": 1,
+   "q": 20,
+   "last": "2026-12-26T08:26:13Z",
+   "empty": 2,
    "rest_until": "2026-12-24T20:02:41Z"
   },
   "transformersone": {
-   "q": 16,
-   "last": "2026-12-25T16:22:21Z",
-   "empty": 1,
+   "q": 20,
+   "last": "2026-12-26T08:26:56Z",
+   "empty": 2,
    "rest_until": "2026-12-24T20:03:23Z"
   },
   "greenland2": {
-   "q": 16,
-   "last": "2026-12-25T16:23:46Z",
-   "empty": 1,
+   "q": 20,
+   "last": "2026-12-26T08:27:39Z",
+   "empty": 2,
    "rest_until": "2026-12-24T20:04:06Z"
   },
   "sing2": {
@@ -5179,16 +5181,15 @@
    "empty": 0
   },
   "thecreator": {
-   "q": 28,
-   "last": "2026-12-25T16:19:09Z",
-   "empty": 1,
+   "q": 32,
+   "last": "2026-12-26T05:35:58Z",
+   "empty": 2,
    "rest_until": "2026-12-25T10:14:53Z"
   },
   "despicableme2": {
-   "q": 16,
-   "last": "2026-12-25T16:25:51Z",
-   "empty": 1,
-   "rest_until": "2026-12-25T00:25:07Z"
+   "q": 20,
+   "last": "2026-12-26T11:26:21Z",
+   "empty": 0
   },
   "joker": {
    "q": 4,
