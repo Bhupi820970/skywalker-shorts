@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-26T18:46:31Z",
-  "last_upload_at": "2026-12-26T18:46:31Z"
+  "last_run_at": "2026-12-26T18:51:33Z",
+  "last_upload_at": "2026-12-26T18:51:33Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -415,6 +415,7 @@
   "yt:hXBZgGaHTKA",
   "yt:hZNUSd2_7-A",
   "yt:hebYxhjgQL0",
+  "yt:hf4_Lo4va_s",
   "yt:iAIBF2ngbWY",
   "yt:iFuT1BsZRiw",
   "yt:iH_YJde1yps",
@@ -573,16 +574,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "titanic_scene4_h264.mp4",
-   "id": "yt:OSqS2ESN_ys",
-   "title": "“I’ll Never Let Go...\" | Titanic’s Most Heartbreaking Scene (4K)",
-   "channel": "JoBlo Movie Clips",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-04T18:39:50Z"
-  },
   {
    "asset": "arcane2_scene3_h264.mp4",
    "id": "yt:ZVTDEZvFU6k",
@@ -4774,6 +4765,17 @@
    "kbps": 2082,
    "by": "box",
    "at": "2026-12-26T18:46:31Z"
+  },
+  {
+   "asset": "sonic3_scene3_h264.mp4",
+   "id": "yt:hf4_Lo4va_s",
+   "title": "Sonic the Hedgehog 3 | Gerald Robotnik Timelapse (2024 Movie) - Jim Carrey",
+   "channel": "Paramount Pictures",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 3641,
+   "by": "box",
+   "at": "2026-12-26T18:51:33Z"
   }
  ],
  "github": {
@@ -4890,10 +4892,9 @@
    "empty": 0
   },
   "sonic3": {
-   "q": 20,
-   "last": "2026-12-26T08:26:13Z",
-   "empty": 2,
-   "rest_until": "2026-12-24T20:02:41Z"
+   "q": 24,
+   "last": "2026-12-26T18:51:30Z",
+   "empty": 0
   },
   "transformersone": {
    "q": 20,
@@ -5186,10 +5187,10 @@
    "empty": 1
   },
   "thecreator": {
-   "q": 32,
-   "last": "2026-12-26T05:35:58Z",
-   "empty": 2,
-   "rest_until": "2026-12-25T10:14:53Z"
+   "q": 36,
+   "last": "2026-12-26T18:48:48Z",
+   "empty": 0,
+   "rest_until": "2027-01-09T18:48:48Z"
   },
   "despicableme2": {
    "q": 20,
