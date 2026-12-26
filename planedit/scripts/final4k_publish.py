@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 STATE = "data/posted_final4k.enc"
 POST_SINCE = "2026-12-21T11:02:02+00:00"   # only edits uploaded from the chosen start edit onward are posted; earlier ones are skipped
-MIN_GAP_MIN = 140                          # >= 2h20m guard for 7 peak-time slots/day (3h apart, absorbs cron jitter)
+MIN_GAP_MIN = 480                          # >= 8h guard for 2 peak-time slots/day (9h apart, absorbs cron jitter)
 MAX_FAILS = 3
 MIN_POST_SEC = 25.0                        # BiBi Dec 20: never post an edit shorter than 25 s
 DEFAULT_TITLE = "This scene hits different"
