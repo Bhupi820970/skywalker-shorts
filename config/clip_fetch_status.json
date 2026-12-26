@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-26T18:53:05Z",
-  "last_upload_at": "2026-12-26T18:53:05Z"
+  "last_run_at": "2026-12-26T18:59:51Z",
+  "last_upload_at": "2026-12-26T18:59:51Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -137,6 +137,7 @@
   "yt:Ek40XtVsO7g",
   "yt:EovTf8Mydo4",
   "yt:Ev0FRl7IRkU",
+  "yt:EwUilIo036g",
   "yt:F3jePdO9_jc",
   "yt:F7BH2Gr7dmc",
   "yt:FH44_pDxs-A",
@@ -575,16 +576,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "bleachtybw_scene1_h264.mp4",
-   "id": "yt:Za4kyckczXI",
-   "title": "Bleach Funniest Moments #1 | English Dub |",
-   "channel": "Bleach Watch",
-   "kind": "scene",
-   "res": "1440x1080",
-   "by": "box",
-   "at": "2026-12-04T19:09:59Z"
-  },
   {
    "asset": "dandadan2_scene3_h264.mp4",
    "id": "yt:FpR2IaKqF64",
@@ -4778,6 +4769,17 @@
    "kbps": 4576,
    "by": "box",
    "at": "2026-12-26T18:53:05Z"
+  },
+  {
+   "asset": "deadpool3_scene1_h264.mp4",
+   "id": "yt:EwUilIo036g",
+   "title": "Deadpool | 'Superhero Landing' | Official HD Clip 2016",
+   "channel": "20th Century Studios UK",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 1900,
+   "by": "box",
+   "at": "2026-12-26T18:59:51Z"
   }
  ],
  "github": {
@@ -4904,16 +4906,16 @@
    "empty": 0
   },
   "greenland2": {
-   "q": 20,
-   "last": "2026-12-26T08:27:39Z",
-   "empty": 2,
-   "rest_until": "2026-12-24T20:04:06Z"
+   "q": 24,
+   "last": "2026-12-26T18:53:49Z",
+   "empty": 0,
+   "rest_until": "2027-01-09T18:53:49Z"
   },
   "sing2": {
-   "q": 20,
-   "last": "2026-12-26T11:27:05Z",
-   "empty": 2,
-   "rest_until": "2026-12-24T20:06:30Z"
+   "q": 24,
+   "last": "2026-12-26T18:55:17Z",
+   "empty": 0,
+   "rest_until": "2027-01-09T18:55:17Z"
   },
   "onepunchmansaitama": {
    "q": 12,
@@ -4950,10 +4952,10 @@
    "empty": 1
   },
   "lalaland": {
-   "q": 20,
-   "last": "2026-12-26T11:29:23Z",
-   "empty": 2,
-   "rest_until": "2026-12-25T03:39:57Z"
+   "q": 24,
+   "last": "2026-12-26T18:57:10Z",
+   "empty": 0,
+   "rest_until": "2027-01-09T18:57:10Z"
   },
   "thesummeritp": {
    "q": 4,
@@ -4998,9 +5000,9 @@
    "rest_until": "2027-01-09T12:40:50Z"
   },
   "deadpool3": {
-   "q": 8,
-   "last": "2026-12-11T04:09:57Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-26T18:59:49Z",
+   "empty": 0
   },
   "furiosa": {
    "q": 8,
@@ -5420,15 +5422,15 @@
    "empty": 2
   },
   "supermariogalaxymovie": {
-   "q": 24,
-   "last": "2026-12-26T11:27:41Z",
-   "empty": 2,
-   "rest_until": "2026-12-25T14:33:40Z"
+   "q": 28,
+   "last": "2026-12-26T18:55:53Z",
+   "empty": 0,
+   "rest_until": "2027-01-09T18:55:53Z"
   },
   "peanutsmovie": {
-   "q": 28,
-   "last": "2026-12-26T11:28:42Z",
-   "empty": 1,
+   "q": 32,
+   "last": "2026-12-26T18:56:30Z",
+   "empty": 2,
    "rest_until": "2026-12-25T19:03:32Z"
   },
   "shrek2": {
