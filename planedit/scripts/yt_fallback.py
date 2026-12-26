@@ -294,9 +294,48 @@ def _vet_clip(path: str, title: str = "") -> bool:
         ok, _ = SQ.check_source(path, title)
         if not ok:
             return False
+        # Sparse source_qc samples can miss burned-in English lines.
+        # Reject a fallback clip when a real Latin subtitle line shows up on 2+ frames.
+        if _latin_hardsub_hits(path, SQ) >= 2:
+            return False
     except Exception:
         pass
     return True
+
+
+def _latin_hardsub_hits(path: str, SQ) -> int:
+    dur = 0.0
+    try:
+        dur = float(SQ._duration(path) or 0)
+    except Exception:
+        return 0
+    if dur <= 0:
+        return 0
+    lang = SQ._langs()
+    hits = 0
+    tmp = None
+    try:
+        import tempfile
+        tmp = tempfile.mkdtemp(prefix="yt_hs_")
+        t = 4.0
+        n = 0
+        while t < dur - 1 and n < 24:
+            fp = os.path.join(tmp, f"f{n}.jpg")
+            if SQ._grab(path, t, fp):
+                info = SQ.inspect_image(fp, lang)
+                if info and SQ._latin_subtitle_line(info.get("text") or ""):
+                    hits += 1
+                    if hits >= 2:
+                        return hits
+            t += 8.0
+            n += 1
+    except Exception:
+        return hits
+    finally:
+        if tmp:
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
+    return hits
 
 
 def download_clean_scene(queries: list[str], out_path: str, use_box_auth: bool = False) -> bool:
