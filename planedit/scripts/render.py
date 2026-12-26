@@ -938,7 +938,7 @@ async def tg_part(blob):
         src_names[k] = os.path.basename(str(lp))
     if ids:
         c = await tg_client(); ch = await channels(c)
-    for k in list(srcs.keys()):
+    for k, mid in ids.items():
         m = await c.get_messages(ch["Raw_Media_Vault"], ids=int(mid))
         try: src_names[k] = (getattr(m.file, "name", "") or "") + " " + ((m.message or "")[:200])
         except Exception: src_names[k] = ""
@@ -960,7 +960,7 @@ async def tg_part(blob):
     # (vision) the real bottom of the frames are checked BEFORE the build; a hit fails with code 'hsub' so the queue
     # skips this file and fetches the next candidate. Any check error never blocks the render.
     import hardsub as HS
-    for k, mid in ids.items():
+    for k in list(dict.fromkeys([*ids.keys(), *local_srcs.keys()])):
         why = None
         try:
             nm = src_names.get(k) or ""
