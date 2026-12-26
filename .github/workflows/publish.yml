@@ -1,20 +1,15 @@
 name: publish
 
 # BiBi Dec 20: auto-post finished edits from the private Final 4K Telegram channel to YouTube Shorts.
-# One video per run (7 peak-time slots/day, oldest unposted first), never the same Telegram message twice
+# One video per run (2 peak-time slots/day, oldest unposted first), never the same Telegram message twice
 # (encrypted ledger planedit/data/posted_final4k.enc), uploaded with the SKY_YT_* secrets.
 # BiBi Dec 21: publish uses its OWN Telegram login (TG_PUBLISH_SESSION), so it runs alongside plan-edit and is
 # never skipped while a render is queued or running. Its own 'skywalker-publish' group only stops two publish runs
 # from overlapping. TG_SESSION stays wired as a fallback for the case the dedicated login is missing.
 on:
   schedule:
-    - cron: "0 4 * * *"   # 9:30 AM IST (India morning)
     - cron: "0 7 * * *"   # 12:30 PM IST (India lunch / EU morning)
-    - cron: "0 10 * * *"  # 3:30 PM IST (India afternoon / EU midday)
-    - cron: "0 13 * * *"  # 6:30 PM IST (India evening / US East morning)
     - cron: "0 16 * * *"  # 9:30 PM IST (India night peak / US afternoon)
-    - cron: "0 20 * * *"  # 1:30 AM IST (US East evening prime)
-    - cron: "0 23 * * *"  # 4:30 AM IST (US West evening prime)
   workflow_dispatch:
     inputs:
       dry_run:
