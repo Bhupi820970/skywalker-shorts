@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2026-12-26T03:56:13Z",
-  "last_upload_at": "2026-12-25T21:16:04Z"
+  "last_run_at": "2026-12-26T04:04:06Z",
+  "last_upload_at": "2026-12-26T04:04:06Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -298,6 +298,7 @@
   "yt:X4r796TmduQ",
   "yt:X5Q2GEcl62w",
   "yt:X5npfFNjrgU",
+  "yt:XGjpwAJgS2s",
   "yt:XY-XgQ25fKM",
   "yt:XnseVYTF8_0",
   "yt:XxFyjEtUock",
@@ -4755,6 +4756,17 @@
    "kbps": 3935,
    "by": "box",
    "at": "2026-12-25T21:16:04Z"
+  },
+  {
+   "asset": "scoob_scene5_h264.mp4",
+   "id": "yt:XGjpwAJgS2s",
+   "title": "Feel The Falcon Fury | Scoob! | Max Family",
+   "channel": "HBO Max Family",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 3582,
+   "by": "box",
+   "at": "2026-12-26T04:04:06Z"
   }
  ],
  "github": {
@@ -4797,15 +4809,15 @@
    "rest_until": "2027-01-07T15:09:23Z"
   },
   "kikisdelivery": {
-   "q": 12,
-   "last": "2026-12-10T15:39:30Z",
-   "empty": 0,
+   "q": 16,
+   "last": "2026-12-26T03:56:57Z",
+   "empty": 1,
    "rest_until": "2026-12-24T15:39:30Z"
   },
   "pussinbootslastwish": {
-   "q": 12,
-   "last": "2026-12-10T15:40:10Z",
-   "empty": 0,
+   "q": 16,
+   "last": "2026-12-26T03:57:32Z",
+   "empty": 1,
    "rest_until": "2026-12-24T15:40:10Z"
   },
   "despicableme4": {
@@ -4815,10 +4827,9 @@
    "rest_until": "2026-12-25T00:20:37Z"
   },
   "scoob": {
-   "q": 12,
-   "last": "2026-12-10T19:52:24Z",
-   "empty": 0,
-   "rest_until": "2026-12-24T19:52:24Z"
+   "q": 16,
+   "last": "2026-12-26T04:04:03Z",
+   "empty": 0
   },
   "legobatman": {
    "q": 12,
@@ -5203,9 +5214,9 @@
    "empty": 1
   },
   "thewildrobot": {
-   "q": 24,
-   "last": "2026-12-11T12:26:03Z",
-   "empty": 0,
+   "q": 28,
+   "last": "2026-12-26T03:59:41Z",
+   "empty": 1,
    "rest_until": "2026-12-25T12:26:03Z"
   },
   "chainsawman01": {
