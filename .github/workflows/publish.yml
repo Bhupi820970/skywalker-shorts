@@ -24,6 +24,10 @@ on:
         description: "Delete queued videos with foreign logos; publish nothing"
         type: boolean
         default: false
+      cleanup_target_size:
+        description: "Optional exact file size of the video to check during logo cleanup"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -56,6 +60,7 @@ jobs:
           SKY_YT_REFRESH_TOKEN: ${{ secrets.SKY_YT_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
           CLEANUP_LOGOS: ${{ github.event.inputs.cleanup_logos == 'true' && '1' || '0' }}
+          CLEANUP_TARGET_SIZE: ${{ github.event.inputs.cleanup_target_size }}
           FORCE_NOW: ${{ github.event.inputs.force_now == 'true' && '1' || '0' }}
         run: python -u planedit/scripts/final4k_publish.py
       - name: Save ledger
