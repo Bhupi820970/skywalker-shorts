@@ -106,10 +106,6 @@ jobs:
       - run: |
           pip install -q --index-url https://download.pytorch.org/whl/cpu "torch==2.14.1" "torchaudio==2.11.1"
           pip install -q "numpy<2" "demucs==4.0.1" "scipy==1.17.1" telethon cryptg pynacl jsonschema google-api-python-client google-auth rapidfuzz librosa soundfile pysubs2 "faster-whisper==1.2.1" pillow "opencv-python-headless==4.11.0.86" yt-dlp
-      - name: Wait for Telegram lock
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python -u planedit/scripts/tg_lock.py
       - name: Process queue
         id: run
         env:
