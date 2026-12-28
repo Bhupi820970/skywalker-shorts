@@ -35,11 +35,12 @@ jobs:
           TG_SESSION: ${{ secrets.TG_SESSION }}
           PRIMARY_FILTER_BOT: ${{ secrets.PRIMARY_FILTER_BOT }}
           FILTER_BOT: ${{ secrets.FILTER_BOT }}
+          FALLBACK_FILTER_BOTS: ${{ secrets.FALLBACK_FILTER_BOTS }}
           ONLY: ${{ inputs.only }}
           KEEP_CLIPS: "0"
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "::add-mask::$PRIMARY_FILTER_BOT"; echo "::add-mask::$FILTER_BOT"
+          echo "::add-mask::$PRIMARY_FILTER_BOT"; echo "::add-mask::$FILTER_BOT"; echo "::add-mask::$FALLBACK_FILTER_BOTS"
           python -u scripts/tpl_demo.py
       - name: Upload demos
         if: always()
