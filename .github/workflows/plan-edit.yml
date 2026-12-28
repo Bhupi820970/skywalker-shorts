@@ -162,6 +162,7 @@ jobs:
             for v in $(env | grep -o '^GEMINI_API_KEY[A-Z0-9_]*'); do unset "$v"; done
             echo "NG:on keys=$(env | grep -c '^GEMINI_API_KEY' || true)"
           fi
+          (cd planedit && timeout 600 python -u scripts/notify.py --setup) || echo "N:setupx"
           nice -n 5 python -u planedit/scripts/plan_queue.py run
       - name: Save state + wipe
         if: always()
