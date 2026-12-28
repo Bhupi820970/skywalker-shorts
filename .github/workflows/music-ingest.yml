@@ -47,10 +47,12 @@ jobs:
           echo "local mp3s: $(ls music/lib/*.mp3 2>/dev/null | wc -l)"
       - name: Ingest CC tracks
         env:
+          WF_INPUT_MAX_NEW: ${{ github.event.inputs.max_new || '120' }}
+          WF_INPUT_TARGET: ${{ github.event.inputs.target || '250' }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          MAX_NEW="${{ github.event.inputs.max_new || '120' }}"
-          TARGET="${{ github.event.inputs.target || '250' }}"
+          MAX_NEW="${WF_INPUT_MAX_NEW}"
+          TARGET="${WF_INPUT_TARGET}"
           if [ -f config/force_music_ingest.json ]; then
             EN=$(python3 -c "import json; d=json.load(open('config/force_music_ingest.json')); print('1' if d.get('enabled', True) else '0')")
             if [ "$EN" = "0" ] && [ "${{ github.event_name }}" = "push" ]; then
