@@ -148,6 +148,7 @@ jobs:
           OPENROUTER_API_KEY_3: ${{ secrets.OPENROUTER_API_KEY_3 }}
           FAILED_PLANS_CHAT_ID: ${{ secrets.FAILED_PLANS_CHAT_ID }}
           FAILED_PLANS_TOPIC_TGEF: ${{ secrets.FAILED_PLANS_TOPIC_TGEF }}
+          TEMP_VAULT_CHAT_ID: ${{ secrets.TEMP_VAULT_CHAT_ID }}
           SKY_EDIT_DATA_VAULT: ${{ secrets.SKY_EDIT_DATA_VAULT || vars.SKY_EDIT_DATA_VAULT }}
           WANT_ARTIFACT: ${{ inputs.want_artifact }}
           NO_PUBLISH: ${{ inputs.no_publish }}
