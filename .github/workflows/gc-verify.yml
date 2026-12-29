@@ -31,7 +31,7 @@ jobs:
               sourcing._RELEASE_ASSETS.pop(tag, None) if hasattr(sourcing, "_RELEASE_ASSETS") else None
           src = sourcing.release_source_assets()
           assert src and len(src) > 50, f"sources listing: {len(src or [])}"
-          from render_item import download_url
+          download_url = sourcing.download_direct
           a = sorted(n for n in src if n.endswith(".mp4"))[0]
           ok, info = download_url(f"https://github.com/${{ github.repository }}/releases/download/sources/{a}", Path("/tmp/t.mp4"))
           assert ok, info
