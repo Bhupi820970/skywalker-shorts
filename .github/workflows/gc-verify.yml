@@ -1,0 +1,43 @@
+name: gc-verify
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Unlock repo (gc-unlock)
+        shell: bash
+        env:
+          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -f "$(git rev-parse --git-dir)/git-crypt/keys/default" ]; then exit 0; fi
+          command -v git-crypt >/dev/null || sudo apt-get install -y -qq git-crypt >/dev/null 2>&1 || { sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq git-crypt >/dev/null; }
+          k="$RUNNER_TEMP/gck.$$"; printf '%s' "$GIT_CRYPT_KEY" | base64 -d > "$k"; git-crypt unlock "$k"; rm -f "$k"
+      - name: Deps
+        run: pip install -q numpy pillow opencv-python-headless librosa scipy requests
+      - name: Hidden release access check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import sys, subprocess
+          from pathlib import Path
+          sys.path.insert(0, "."); sys.path.insert(0, "scripts")
+          import sourcing
+          for tag in ("sources", "precut", "music", "backup-stock"):
+              sourcing._RELEASE_ASSETS.pop(tag, None) if hasattr(sourcing, "_RELEASE_ASSETS") else None
+          src = sourcing.release_source_assets()
+          assert src and len(src) > 50, f"sources listing: {len(src or [])}"
+          from render_item import download_url
+          a = sorted(n for n in src if n.endswith(".mp4"))[0]
+          ok, info = download_url(f"https://github.com/${{ github.repository }}/releases/download/sources/{a}", Path("/tmp/t.mp4"))
+          assert ok, info
+          m = subprocess.run(["gh","release","view","music","-R","${{ github.repository }}","--json","assets","-q",".assets[].name"],capture_output=True,text=True).stdout.split()
+          assert len(m) > 100, "music listing"
+          r = subprocess.run(["gh","release","download","tools","-R","${{ github.repository }}","-p","ffmpeg-linux64-gpl.tar.xz","-O","/tmp/ff.txz","--clobber"])
+          assert r.returncode == 0, "tools"
+          print("RELEASE_OK sources", len(src), "music", len(m), a, info[:40])
+          PY
