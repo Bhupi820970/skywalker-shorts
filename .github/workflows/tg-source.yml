@@ -67,14 +67,14 @@ jobs:
           song=$(python -c "import json,random;s=[x['file'] for x in json.load(open('config/bibi_songs.json'))['songs'] if x.get('skywalker_cat')=='cinematic'];print(random.choice(s))")
           gh release download music -p "$song" -D tgwork --clobber
           mkdir -p tgwork/demo && python -u scripts/tg_edit.py "$man" 0 "$clip" "tgwork/$song" "tgwork/demo/demo-$(basename $man .json).mp4"
-          gh release view tg-demo >/dev/null 2>&1 || gh release create tg-demo --title tg-demo --notes "Skywalker Telegram demo edits" --prerelease
+          gh release view tg-demo >/dev/null 2>&1 || gh release create tg-demo --title tg-demo --notes "Skywalker Telegram demo edits" --prerelease --draft
           gh release upload tg-demo tgwork/demo/* --clobber
       - name: Upload clips to release tg-dialogue
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           ls tgwork/out/*.mp4 >/dev/null 2>&1 || { echo "no clips"; exit 0; }
-          gh release view tg-dialogue >/dev/null 2>&1 || gh release create tg-dialogue --title tg-dialogue --notes "Telegram dialogue clips for Skywalker" --prerelease
+          gh release view tg-dialogue >/dev/null 2>&1 || gh release create tg-dialogue --title tg-dialogue --notes "Telegram dialogue clips for Skywalker" --prerelease --draft
           gh release upload tg-dialogue tgwork/out/*.mp4 tgwork/out/*.json --clobber
       - name: Save state
         if: always()
