@@ -71,12 +71,21 @@ def song_score(caption, mood):
             pref += sum(2 for w in words if _has(t, w))
     return hard + pref
 
+# Dec 31 review: prefer stronger-performing songs among mood fallbacks.
+# Exact songs requested by a plan are picked before this fallback.
+PROVEN_FALLBACK = ("heavenly jumpstyle", "montagem mizuki", "funk power", "pyre", "montagem guerreiro")
+WEAK_FALLBACK = ("montagem dune", "montagem santa fe 2")
+
+
 def fallback_index(captions, mood, avoid=""):
     """index of the best hard-beat, mood-matched caption (ties: first), or None."""
     best = None; av = norm(avoid)
     for i, cap in enumerate(captions):
         sc = song_score(cap, mood)
         if sc is None or (av and norm(cap) == av): continue
+        t = norm(cap)
+        if any(_has(t, w) for w in PROVEN_FALLBACK): sc += 1.5
+        if any(_has(t, w) for w in WEAK_FALLBACK): sc -= 1.5
         if best is None or sc > best[0]: best = (sc, i)
     return None if best is None else best[1]
 

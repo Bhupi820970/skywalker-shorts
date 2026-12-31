@@ -30,6 +30,10 @@ _GENERIC_TAGS = {
     "shorts", "short", "edit", "edits", "movieedit", "movieedits", "animeedit", "animeedits",
     "amv", "sigma", "legend", "viral", "trending", "fyp", "comedy", "action", "romance",
     "drama", "movie", "anime", "series", "film",
+    "youtubeshorts", "ytshorts", "movieclips", "moviescenes", "animescenes", "animeclips",
+    "cinema", "filmedit", "fanedit", "cinematic", "cinematicedit", "videoedit", "montage",
+    "hollywood", "animation", "cartoon", "horror", "fight", "phonk", "aura", "skywalker",
+    "iconicscenes", "storytelling", "entertainment", "seriesedit", "4k",
 }
 
 
@@ -72,13 +76,34 @@ def meta_from_caption(caption):
     # the character and the movie/series. Put the first specific hashtag back
     # into the title when the hook itself does not already name it.
     series = _series_from_tags(tags)
+    # Dec 31 review: named characters and series outperformed generic titles.
+    # Replace only the existing generic fallback title.
+    if series and re.sub(r"\s+#shorts\b", "", title, flags=re.I).strip().casefold() == DEFAULT_TITLE.casefold():
+        second = _series_from_tags([t for t in tags if t.lstrip("#").replace("_", " ").lower() not in
+                                    {series.lower(), series.replace(" ", "").lower()}])
+        title = f"{second} | {series}" if second and len(second) + len(series) < 85 else series
+    suffix = ""
     if series and series.lower() not in title.lower():
         suffix = " | " + series
-        if len(title) + len(suffix) + 8 <= 100:
-            title = title + suffix
-    if "#shorts" not in title.lower() and len(title) + 8 <= 100:
-        title += " #Shorts"
-    title = title[:100].rstrip()
+    has_shorts = "#shorts" in title.lower()
+    tail = suffix + ("" if has_shorts else " #Shorts")
+    if len(title) + len(tail) <= 100:
+        title += tail
+    elif len(title) + len(suffix) <= 100:
+        title += suffix
+    elif len(tail) < 60:
+        # Keep the identifying movie/series name when a long hook is shortened.
+        room = 100 - len(tail)
+        cut = title[:room + 1]
+        title = (cut.rsplit(" ", 1)[0] if " " in cut else title[:room]).rstrip(" |-,:;")
+        while " " in title and title.rsplit(" ", 1)[-1].lower() in {
+                "a", "an", "the", "and", "or", "to", "for", "of", "in", "on", "who", "finally"}:
+            title = title.rsplit(" ", 1)[0].rstrip(" |-,:;")
+        if not title:
+            title = cut[:room].rstrip()
+        title += tail
+    else:
+        title = title[:100].rstrip()
     seen, clean = set(), []
     for t in tags + ["#" + x for x in BASE_TAGS]:
         k = t.lstrip("#").lower()

@@ -174,7 +174,7 @@ def _make_item(day: str, hhmm: str, topic: dict, have: set[str] | None = None) -
         "title": topic["title"],
         "description": topic["description"],
         "tags": list(topic.get("tags") or [])[:10],
-        "target_dur": max(24, min(29, int(topic.get("target_dur") or 26))),
+        "target_dur": max(29, min(32, int(topic.get("target_dur") or 30))),
         "status": "queued",
         "market": topic.get("market") or "US/UK",
         "content_kind": topic.get("content_kind") or "best scene",
@@ -189,7 +189,7 @@ def _make_item(day: str, hhmm: str, topic: dict, have: set[str] | None = None) -
             item["pillar"] = "romance"
             item["edit_format"] = "love"
             item["content_kind"] = topic.get("content_kind") or "romance scene"
-            item["target_dur"] = max(24, min(29, int(item.get("target_dur") or 26)))
+            item["target_dur"] = max(29, min(32, int(item.get("target_dur") or 30)))
         elif fmt == "gta6":
             item["edit_format"] = "gta6"
             item["content_kind"] = "gameplay"
