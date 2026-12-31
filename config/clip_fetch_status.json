@@ -1,6 +1,6 @@
 {
  "box": {
-  "last_run_at": "2026-12-31T19:54:21Z",
+  "last_run_at": "2026-12-31T19:59:46Z",
   "last_upload_at": "2026-12-31T19:54:21Z"
  },
  "done_ids": [
@@ -585,16 +585,6 @@
   "yt:zvbukjztF9c"
  ],
  "clips": [
-  {
-   "asset": "violetevergarden_scene3_h264.mp4",
-   "id": "yt:HgwIz90uzTg",
-   "title": "Violet Evergarden | Clip: Anne's Tears | Netflix Anime",
-   "channel": "Netflix Anime",
-   "kind": "scene",
-   "res": "1920x1080",
-   "by": "box",
-   "at": "2026-12-05T04:02:40Z"
-  },
   {
    "asset": "weatheringwithyou_scene2_h264.mp4",
    "id": "yt:oddK59XKKK0",
@@ -5804,24 +5794,27 @@
    "empty": 0
   },
   "howlsofficialscenes": {
-   "q": 8,
-   "last": "2026-12-31T17:22:07Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-31T19:56:23Z",
+   "empty": 0,
+   "rest_until": "2027-01-14T19:56:23Z"
   },
   "lalalandmia": {
-   "q": 8,
-   "last": "2026-12-31T17:26:31Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-31T19:57:04Z",
+   "empty": 0,
+   "rest_until": "2027-01-14T19:57:04Z"
   },
   "paddingtonofficial": {
-   "q": 8,
-   "last": "2026-12-31T17:27:15Z",
-   "empty": 1
+   "q": 12,
+   "last": "2026-12-31T19:57:44Z",
+   "empty": 2
   },
   "mobpsychoofficial": {
-   "q": 8,
-   "last": "2026-12-31T17:29:14Z",
-   "empty": 2
+   "q": 12,
+   "last": "2026-12-31T19:59:43Z",
+   "empty": 0,
+   "rest_until": "2027-01-14T19:59:43Z"
   }
  }
 }
