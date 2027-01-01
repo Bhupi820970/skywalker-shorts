@@ -1,7 +1,7 @@
 {
  "box": {
-  "last_run_at": "2027-01-01T08:17:25Z",
-  "last_upload_at": "2026-12-31T19:54:21Z"
+  "last_run_at": "2027-01-01T08:25:00Z",
+  "last_upload_at": "2027-01-01T08:25:00Z"
  },
  "done_ids": [
   "yt:-39ze2hLUrE",
@@ -254,6 +254,7 @@
   "yt:QeSym53bZYg",
   "yt:QnhcD_tnyA0",
   "yt:QzZLiknSbdk",
+  "yt:R2_kYFwfwlA",
   "yt:RFw842uWcbY",
   "yt:RGenZI9HT_Y",
   "yt:RR2nFS042dg",
@@ -4789,6 +4790,17 @@
    "kbps": 1576,
    "by": "box",
    "at": "2026-12-31T19:54:21Z"
+  },
+  {
+   "asset": "madmaxfuryroadjan_scene1_h264.mp4",
+   "id": "yt:R2_kYFwfwlA",
+   "title": "Furiosa: A Mad Max Saga | Car Chase Movie Clip | Warner Bros. Entertainment",
+   "channel": "Warner Bros. Entertainment",
+   "kind": "scene",
+   "res": "1920x1080",
+   "kbps": 2692,
+   "by": "box",
+   "at": "2027-01-01T08:25:00Z"
   }
  ],
  "github": {
@@ -5817,6 +5829,21 @@
    "last": "2026-12-31T19:59:43Z",
    "empty": 0,
    "rest_until": "2027-01-14T19:59:43Z"
+  },
+  "ponyoofficialjan": {
+   "q": 4,
+   "last": "2027-01-01T08:18:30Z",
+   "empty": 1
+  },
+  "totoroofficialjan": {
+   "q": 4,
+   "last": "2027-01-01T08:19:50Z",
+   "empty": 1
+  },
+  "madmaxfuryroadjan": {
+   "q": 4,
+   "last": "2027-01-01T08:24:58Z",
+   "empty": 0
   }
  }
 }
