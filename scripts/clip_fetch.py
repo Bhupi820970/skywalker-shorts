@@ -207,6 +207,11 @@ def search(req: dict, youtube: bool) -> list[dict]:
                     continue  # long 30-40 min sources are split into <12 min parts after download
                 if not is_official(e, chans):
                     continue
+                # Jan 1 review: an official channel can still upload a different movie
+                # (a Casper clip was saved under Spirited Away).
+                required = req.get("required_title_terms") or []
+                if required and not any(norm(term) in norm(title) for term in required if norm(term)):
+                    continue
                 ch = e.get("channel") or e.get("uploader") or ""
                 if sourcing.is_logo_burn_channel(ch):
                     continue  # Crunchyroll / Muse / Ani-One burn a logo or subs
@@ -216,6 +221,9 @@ def search(req: dict, youtube: bool) -> list[dict]:
                 found.append({"id": f"{pfx[:2]}:{vid}", "url": url, "title": title, "kind": "scene",
                               "channel": ch})
     head, rest = found[:n_first], found[n_first:]
+    # Prefer the strongest recently producing kinds: real scenes over promotional material.
+    rest = [c for c in rest if not re.search(r"\b(behind the scenes|audition|day one on set|world premiere|ending theme)\b",
+                                            c.get("title") or "", re.I)]
     eng = bool(req.get("prefer_english"))
     rest.sort(key=lambda c: (sourcing.channel_preference(c.get("channel") or ""),
                              0 if not eng or ENGLISH.search(c.get("title") or "") else 1))

@@ -23,7 +23,7 @@ def recent_topics(days: int = 7) -> set[str]:
     """Slugs/words queued or posted in the last `days` days (no repeats)."""
     cut = (datetime.now(IST) - timedelta(days=days)).strftime("%Y-%m-%d")
     used = set()
-    for p in (REPO / "queue").glob("2026-*.json"):
+    for p in (REPO / "queue").glob("20[0-9][0-9]-*.json"):
         if p.stem < cut:
             continue
         try:

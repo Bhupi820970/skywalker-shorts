@@ -34,7 +34,7 @@ jobs:
           sys.path.insert(0, ".")
           import hook_text
           seen, bad = set(), []
-          for f in sorted(glob.glob("queue/2026-*.json")):
+          for f in sorted(glob.glob("queue/20[0-9][0-9]-*.json")):
               for it in json.load(open(f)):
                   if it["id"] in seen: bad.append("dup " + it["id"])
                   seen.add(it["id"])

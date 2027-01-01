@@ -198,7 +198,7 @@ def occupied_times(all_r, posts, now):
             taken.append(dt)
     qdir = REPO / "queue"
     if qdir.exists():
-        for f in sorted(qdir.glob("2026-*.json")):
+        for f in sorted(qdir.glob("20[0-9][0-9]-*.json")):
             try:
                 items = json.loads(f.read_text())
             except Exception:

@@ -48,7 +48,7 @@ def result_for(root: Path, iid: str) -> dict | None:
 
 def queue_items(root: Path) -> list[dict]:
     out = []
-    for f in sorted((root / "queue").glob("2026-*.json")):
+    for f in sorted((root / "queue").glob("20[0-9][0-9]-*.json")):
         try:
             out.extend(json.loads(Path(f).read_text()))
         except Exception:

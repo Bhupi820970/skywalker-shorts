@@ -652,6 +652,15 @@ def pick(AE: Path, pillar: str, seed: str = "", exclude: list[str] | None = None
             sc += 8
         if t.get("drop_t") is not None:
             sc += 3
+        # Jan 1 review: within BiBi's own library, beat-driven tracks earned more views
+        # than these slow ballads. Keep all of them available, only lower the fallback rank.
+        if fn in ("bibi_way_down_we_go_slowed_kaleo.mp3", "bibi_creep_slowed_radiohead.mp3",
+                  "bibi_what_a_wonderful_world_louis_armstrong.mp3", "bibi_sweater_weather_slowed_the_neighbourhood.mp3",
+                  "bibi_another_love_slowed_tom_odell.mp3"):
+            sc -= 10
+        if fn in ("bibi_funk_power_extremely_slowed_yatashi.mp3", "bibi_headlights_alok_alan_walker_ft_kiddo.mp3",
+                  "bibi_the_perfect_girl_mareux.mp3"):
+            sc += 5
         # Weight toward songs that historically earned views (with exploration).
         if _perf:
             try:

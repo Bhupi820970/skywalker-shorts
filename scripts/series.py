@@ -174,7 +174,7 @@ def existing_parts(root: Path, slug: str) -> set[int]:
             continue
     qdir = root / "queue"
     if qdir.exists():
-        for p in qdir.glob("2026-*.json"):
+        for p in qdir.glob("20[0-9][0-9]-*.json"):
             try:
                 for it in json.loads(p.read_text()):
                     visit(it)

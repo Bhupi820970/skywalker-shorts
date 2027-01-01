@@ -541,7 +541,7 @@ def recently_used_slugs(root: Path | None = None, *, days: int = RECENT_TITLE_DA
                 r.get("stock_topic"), r.get("backup_item"),
             )
 
-    for p in (root / "queue").glob("2026-*.json"):
+    for p in (root / "queue").glob("20[0-9][0-9]-*.json"):
         try:
             items = json.loads(p.read_text())
         except Exception:

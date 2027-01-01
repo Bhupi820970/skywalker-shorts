@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -247,6 +248,15 @@ def fill_day(day: str, catalog: list[dict], used: set[str], have: set[str] | Non
                 base += float(perf.title_bonus(perf_data, t.get("slug")))
             except Exception:
                 base = 0.0
+        # Jan 1 review: character-specific curiosity hooks beat generic "Watch" hooks;
+        # hooks that are only a quoted line were among the weakest (median 85 views).
+        hook = str(t.get("hook") or "").strip()
+        if re.match(r"(?i)^why\s+\w+", hook):
+            base += 2.0
+        elif hook.lower().startswith("watch "):
+            base -= 4.0
+        elif hook.startswith(('"', "“", "‘")):
+            base -= 5.0
         # Prefer titles with 3+ official scene clips so the render can merge shots.
         n_scenes = len(topic_assets(t, have))
         if n_scenes >= 5:

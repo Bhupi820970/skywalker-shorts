@@ -4,6 +4,162 @@
  "min_height": 1080,
  "requests": [
   {
+   "slug": "ponyoofficialjan",
+   "pillar": "anime",
+   "words": "PONYO",
+   "scene_types": [
+    "emotional"
+   ],
+   "official_channels": [
+    "HBO Max Family",
+    "Max Family"
+   ],
+   "hook": "Why Ponyo and Sosuke share every meal",
+   "title": "Why Ponyo and Sosuke share every meal | Ponyo",
+   "tags": [
+    "ponyo",
+    "sosuke",
+    "anime"
+   ],
+   "search_queries": [
+    "Ponyo English dub official scene"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=qV1Mzw9Gir8"
+   ],
+   "required_title_terms": [
+    "Ponyo",
+    "Sosuke",
+    "Sōsuke"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "totoroofficialjan",
+   "pillar": "anime",
+   "words": "MY NEIGHBOR TOTORO",
+   "scene_types": [
+    "magic"
+   ],
+   "official_channels": [
+    "HBO Max Family",
+    "Max Family"
+   ],
+   "hook": "Totoro takes the children on the Cat Bus",
+   "title": "Totoro takes the children on the Cat Bus | My Neighbor Totoro",
+   "tags": [
+    "totoro",
+    "myneighbortotoro",
+    "anime"
+   ],
+   "search_queries": [
+    "My Neighbor Totoro English dub official scene"
+   ],
+   "links": [
+    "https://www.youtube.com/watch?v=vPOgiR5aUWE"
+   ],
+   "required_title_terms": [
+    "Totoro",
+    "Cat Bus",
+    "Mei",
+    "Satsuki"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "madmaxfuryroadjan",
+   "pillar": "hollywood",
+   "words": "MAD MAX: FURY ROAD",
+   "scene_types": [
+    "fight",
+    "action"
+   ],
+   "official_channels": [
+    "Warner Bros. Entertainment",
+    "Warner Bros. Pictures"
+   ],
+   "hook": "Why Max and Furiosa kept racing through the desert",
+   "title": "Why Max and Furiosa kept racing through the desert | Mad Max: Fury Road",
+   "tags": [
+    "madmax",
+    "furyroad",
+    "furiosa",
+    "action"
+   ],
+   "search_queries": [
+    "Mad Max Fury Road official clip",
+    "Mad Max Fury Road Furiosa scene official"
+   ],
+   "required_title_terms": [
+    "Mad Max",
+    "Fury Road",
+    "Furiosa"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "princessmononokejan",
+   "pillar": "anime",
+   "words": "PRINCESS MONONOKE",
+   "scene_types": [
+    "emotional",
+    "fight"
+   ],
+   "official_channels": [
+    "HBO Max Family",
+    "Max Family",
+    "GKIDS Films",
+    "GKIDS"
+   ],
+   "hook": "Why Ashitaka stood between San and the army",
+   "title": "Why Ashitaka stood between San and the army | Princess Mononoke",
+   "tags": [
+    "princessmononoke",
+    "ashitaka",
+    "san",
+    "anime"
+   ],
+   "search_queries": [
+    "Princess Mononoke English dub official scene",
+    "Princess Mononoke Ashitaka San official clip"
+   ],
+   "required_title_terms": [
+    "Princess Mononoke",
+    "Ashitaka"
+   ],
+   "market": "US/UK"
+  },
+  {
+   "slug": "astarisbornromance",
+   "pillar": "romance",
+   "words": "A STAR IS BORN",
+   "scene_types": [
+    "romance",
+    "emotional"
+   ],
+   "official_channels": [
+    "Warner Bros. Entertainment",
+    "Warner Bros. Pictures"
+   ],
+   "hook": "Why Jack and Ally sang together for the first time",
+   "title": "Why Jack and Ally sang together for the first time | A Star Is Born",
+   "tags": [
+    "astarisborn",
+    "romance"
+   ],
+   "search_queries": [
+    "A Star Is Born 2018 official clip",
+    "A Star Is Born Jack Ally official scene"
+   ],
+   "required_title_terms": [
+    "A Star Is Born",
+    "Jackson",
+    "Ally",
+    "Shallow"
+   ],
+   "market": "US/UK"
+  },
+  {
    "slug": "spiritedawaynew",
    "pillar": "anime",
    "words": "SPIRITED AWAY",
@@ -27,7 +183,12 @@
     "Spirited Away English dub official scene",
     "Spirited Away Chihiro Haku official clip"
    ],
-   "market": "US/UK"
+   "market": "US/UK",
+   "required_title_terms": [
+    "Spirited Away",
+    "Chihiro",
+    "Haku"
+   ]
   },
   {
    "slug": "howlsofficialscenes",
@@ -54,7 +215,11 @@
     "Howl's Moving Castle English dub official scene",
     "Howl's Moving Castle official clip"
    ],
-   "market": "US/UK"
+   "market": "US/UK",
+   "required_title_terms": [
+    "Howl",
+    "Sophie"
+   ]
   },
   {
    "slug": "lalalandmia",
@@ -82,7 +247,12 @@
     "https://www.youtube.com/watch?v=cZAw8qxn0ZE",
     "https://www.youtube.com/watch?v=NMmJQdRZRpg"
    ],
-   "market": "US/UK"
+   "market": "US/UK",
+   "required_title_terms": [
+    "La La Land",
+    "City of Stars",
+    "Sebastian"
+   ]
   },
   {
    "slug": "paddingtonofficial",
@@ -107,7 +277,10 @@
     "Paddington 2 official clip",
     "Paddington 2 StudioCanal official scene"
    ],
-   "market": "US/UK"
+   "market": "US/UK",
+   "required_title_terms": [
+    "Paddington"
+   ]
   },
   {
    "slug": "mobpsychoofficial",
@@ -132,7 +305,11 @@
     "Mob Psycho 100 English dub official scene",
     "Mob Psycho 100 official clip"
    ],
-   "market": "US/UK"
+   "market": "US/UK",
+   "required_title_terms": [
+    "Mob Psycho",
+    "Mob"
+   ]
   },
   {
    "slug": "frieren",

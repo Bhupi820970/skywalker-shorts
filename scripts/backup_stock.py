@@ -1064,7 +1064,7 @@ def assign_to_slot(root: Path, slot_s: str, now: datetime | None = None) -> dict
 
 def queue_items(root: Path) -> list[dict]:
     out = []
-    for f in sorted(glob.glob(str(root / "queue" / "2026-*.json"))):
+    for f in sorted(glob.glob(str(root / "queue" / "20[0-9][0-9]-*.json"))):
         try:
             out.extend(json.load(open(f)))
         except Exception:
